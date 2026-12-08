@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,000
+Chào mừng các em đến với bài toán ứng dụng tích phân thiết kế cổng chào Parabol.
+
+2
+00:00:05,000 --> 00:00:12,500
+Gắn hệ trục tọa độ Oxy với gốc O tại trung điểm chân cổng, parabol có phương trình y bằng 4 trừ một phần tư x bình.
+
+3
+00:00:12,500 --> 00:00:19,700
+Tổng diện tích mặt thoáng cổng vòm được tính bằng tích phân từ âm 4 đến 4, cho kết quả 64 phần 3 mét vuông.
+
+4
+00:00:19,700 --> 00:00:27,100
+Đặt nửa bề rộng cửa kính là t, khi t thay đổi từ 0 đến 4 thì diện tích cửa kính biến thiên như đồ thị bên dưới.
+
+5
+00:00:27,100 --> 00:00:34,600
+Lấy đạo hàm S phẩy theo t bằng 8 trừ ba phần hai t bình bằng 0, ta tìm được t tối ưu xấp xỉ 2 phẩy 31 mét.
+
+6
+00:00:34,600 --> 00:00:43,000
+Khi đó diện tích cửa kính đạt cực đại khoảng 12 phẩy 32 mét vuông, giúp phần đá ốp trang trí nhỏ nhất còn khoảng 9 phẩy 02 mét vuông.

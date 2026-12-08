@@ -1,0 +1,207 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.8cm, bottom=1.8cm, left=1.8cm, right=1.8cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{fancyhdr}
+% Nếu máy có cài gói qrcode, có thể bỏ comment dòng dưới và dùng \qrcode[height=1.9cm]{URL}
+% \usepackage{qrcode}
+
+% Bảng màu chủ đạo
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Ứng dụng đạo hàm giải bài toán tối ưu thực tế}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.3,2.3);
+  \draw[dashed, color=#3!60] (0.2,0.2) rectangle (2.1,2.1);
+  % Góc định vị kiểu mã QR
+  \draw[fill=#3] (0.3,1.7) rectangle (0.65,2.05);
+  \draw[fill=white] (0.38,1.78) rectangle (0.57,1.97);
+  \draw[fill=#3] (1.65,1.7) rectangle (2.0,2.05);
+  \draw[fill=white] (1.73,1.78) rectangle (1.92,1.97);
+  \draw[fill=#3] (0.3,0.3) rectangle (0.65,0.65);
+  \draw[fill=white] (0.38,0.38) rectangle (0.57,0.57);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.15,1.15) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.15,-0.05) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ & THÔNG TIN HỌC SINH + MÃ QR ====================
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=8pt, bottom=8pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries TỐI ƯU CHI PHÍ ĐƯỜNG ỐNG DẪN DẦU}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng đạo hàm giải bài toán lộ trình hai môi trường}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.4cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{VIDEO}{Video Manim (YouTube)}{PrimaryBlue}
+\hspace{4pt}
+\qrbox{WEB}{Web tương tác \& Nộp bài}{AccentTeal}
+\end{minipage}
+
+\vspace{6pt}
+
+% ==================== PHẦN I: TÓM TẮT LÝ THUYẾT ====================
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\textbf{1. Quy trình 4 bước giải bài toán tối ưu thực tế bằng đạo hàm:}
+\begin{enumerate}[leftmargin=18pt, itemsep=2pt, topsep=3pt]
+  \item \textbf{Chọn ẩn \& đặt điều kiện thực tế:} Chọn đại lượng đặc trưng $x$ (thường là độ dài, tọa độ, thời gian...) và xác định chính xác miền giá trị $x \in [a; b]$.
+  \item \textbf{Thiết lập hàm mục tiêu:} Biểu diễn đại lượng cần tối ưu (chi phí, thời gian, diện tích, thể tích...) thành hàm số $f(x)$ liên tục trên $[a; b]$.
+  \item \textbf{Khảo sát bằng đạo hàm:} Tính $f'(x)$, tìm các điểm tới hạn $x_i \in (a; b)$ sao cho $f'(x_i) = 0$ (hoặc $f'(x)$ không xác định).
+  \item \textbf{So sánh và kết luận:} Tính $f(a), f(b), f(x_i)$ (hoặc lập bảng biến thiên trên $[a; b]$) để kết luận giá trị nhỏ nhất (GTNN) hoặc giá trị lớn nhất (GTLN).
+\end{enumerate}
+
+\textbf{2. Mô hình bài toán lộ trình hai môi trường (Định luật khúc xạ tối ưu):}
+\begin{itemize}[leftmargin=18pt, itemsep=2pt, topsep=2pt]
+  \item Đi từ $A$ (cách đường thẳng $BC$ một khoảng $AB = h$) đến điểm $M \in BC$ ($BM = x$) với đơn giá/trọng số $c_1$, rồi đi trên bờ từ $M$ đến $C$ ($MC = d - x$) với đơn giá/trọng số $c_2$ ($c_1 > c_2 > 0$):
+  \[
+    C(x) = c_1\sqrt{h^2 + x^2} + c_2(d - x), \quad x \in [0; d].
+  \]
+  \item Đạo hàm: $C'(x) = \dfrac{c_1 x}{\sqrt{h^2 + x^2}} - c_2 = 0 \iff x_0 = \dfrac{c_2 h}{\sqrt{c_1^2 - c_2^2}}$.
+\end{itemize}
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.6pt, arc=2pt, top=3pt, bottom=3pt]
+\small\textbf{Lưu ý phân hóa (Bẫy đầu mút):} Nếu $x_0 > d$, điểm dừng $x_0$ nằm \textbf{ngoài} đoạn $[0; d]$. Khi đó $C'(x) < 0$ với mọi $x \in [0; d]$, hàm số nghịch biến nên GTNN đạt tại $x = d$ (tức là đi thẳng từ $A$ tới $C$, $M \equiv C$).
+\end{tcolorbox}
+\end{tcolorbox}
+
+% ==================== PHẦN II: BÀI TOÁN MẪU ====================
+\section*{\color{PrimaryBlue}\large II. BÀI TOÁN MẪU CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\begin{minipage}[t]{0.58\textwidth}
+\textbf{Đề bài:} Một giàn khoan ngoài khơi đặt tại vị trí $A$ cách bờ biển thẳng $BC$ một khoảng $AB = 6\text{ km}$. Nhà máy lọc dầu đặt tại $C$ trên bờ biển cách $B$ một khoảng $BC = 12\text{ km}$. Chi phí lắp đặt đường ống dẫn dầu dưới biển là $5\text{ tỷ đồng/km}$ và trên bờ là $3\text{ tỷ đồng/km}$. Người ta cần chọn điểm tiếp bờ $M$ trên đoạn $BC$ sao cho tổng chi phí lắp đặt đường ống theo đường gấp khúc $A \to M \to C$ là nhỏ nhất. Tính chi phí nhỏ nhất đó và vị trí điểm $M$.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.39\textwidth}
+\vspace{-8pt}
+\centering
+\begin{tikzpicture}[scale=0.45]
+  % Biển và bờ
+  \fill[blue!10] (-0.8,0) rectangle (12.8,6.8);
+  \fill[brown!15] (-0.8,-1.2) rectangle (12.8,0);
+  \draw[thick, brown!60!black] (-0.8,0) -- (12.8,0);
+  % Các đoạn thẳng
+  \draw[dashed, SlateGray] (0,6) -- (0,0) node[midway, left, font=\scriptsize] {$h=6$};
+  \draw[ultra thick, red!80!black] (0,6) -- (4.5,0) node[midway, above right, font=\scriptsize] {$\sqrt{x^2+36}$};
+  \draw[ultra thick, green!55!black] (4.5,0) -- (12,0);
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, SlateGray] (0,-0.4) -- (4.5,-0.4) node[midway, below=3pt, font=\scriptsize] {$x$};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, SlateGray] (4.5,-0.4) -- (12,-0.4) node[midway, below=3pt, font=\scriptsize] {$12-x$};
+  % Các điểm
+  \fill[PrimaryBlue] (0,6) circle (4pt) node[above, font=\scriptsize\bfseries] {$A$ (Giàn khoan)};
+  \fill[black] (0,0) circle (3.5pt) node[above left, font=\scriptsize] {$B$};
+  \fill[red!80!black] (4.5,0) circle (4pt) node[above, font=\scriptsize\bfseries] {$M$};
+  \fill[AccentTeal] (12,0) circle (4pt) node[above, font=\scriptsize\bfseries] {$C$ (Nhà máy)};
+  \node[font=\tiny\itshape, blue!60!black] at (9.5,5.3) {VÙNG BIỂN ($5\text{ tỷ/km}$)};
+  \node[font=\tiny\itshape, brown!60!black] at (9.5,-0.9) {ĐẤT LIỀN ($3\text{ tỷ/km}$)};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\noindent\textbf{Hướng dẫn tư duy giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Bước 1 (Đặt ẩn):} Đặt $BM = x\text{ (km)}$. Do $M$ chạy trên đoạn $BC$ nên $x \in [0; 12]$ và $MC = 12 - x$.
+  \item \textbf{Bước 2 (Hàm mục tiêu):} Theo định lý Pythagore, $AM = \sqrt{AB^2 + BM^2} = \sqrt{x^2 + 36}$. Tổng chi phí là:
+  \[
+    C(x) = 5\sqrt{x^2 + 36} + 3(12 - x) \quad (\text{tỷ đồng}), \quad x \in [0; 12].
+  \]
+  \item \textbf{Bước 3 (Tìm cực trị):} Ta có $C'(x) = \dfrac{5x}{\sqrt{x^2 + 36}} - 3$. Giải $C'(x) = 0$:
+  \[
+    \dfrac{5x}{\sqrt{x^2 + 36}} = 3 \iff 5x = 3\sqrt{x^2 + 36} \iff \begin{cases} x \ge 0 \\ 25x^2 = 9(x^2 + 36) \end{cases} \iff 16x^2 = 324 \iff x = 4{,}5 \in (0; 12).
+  \]
+  \item \textbf{Bước 4 (So sánh giá trị):}
+  $C(0) = 5\cdot 6 + 3\cdot 12 = 66$; \quad $C(4{,}5) = 5\sqrt{4{,}5^2+36} + 3(12 - 4{,}5) = 5\cdot 7{,}5 + 22{,}5 = 60$; \quad $C(12) = 5\sqrt{180} \approx 67{,}08$.
+  \item \textbf{Kết luận:} Chi phí lắp đặt nhỏ nhất là $\mathbf{60\text{ tỷ đồng}}$ khi chọn điểm $M$ cách $B$ một khoảng $\mathbf{4{,}5\text{ km}}$.
+\end{itemize}
+
+% ==================== PHẦN III: HỆ THỐNG CÂU HỎI ĐỀ THI MỚI ====================
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP (CHUẨN CẤU TRÚC ĐỀ THI MỚI)}
+
+\noindent\textbf{\color{AccentTeal}Phần 1. Câu trắc nghiệm nhiều phương án lựa chọn.} \textit{Thí sinh chọn một phương án đúng từ A, B, C, D.}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Một công ty viễn thông cần lắp đặt đường cáp quang từ trạm phát $A$ ngoài đảo cách bờ biển thẳng $BC$ một khoảng $AB = 4\text{ km}$ đến điểm $C$ trên bờ cách $B$ một khoảng $BC = 10\text{ km}$. Chi phí lắp cáp dưới biển là $120\text{ triệu đồng/km}$ và trên bờ là $80\text{ triệu đồng/km}$. Gọi $M$ là điểm tiếp bờ thuộc đoạn $BC$ với $BM = x\text{ (km)}$. Hàm số biểu diễn tổng chi phí $T(x)$ (triệu đồng) theo $x$ là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $T(x) = 120\sqrt{x^2 + 16} + 80(10 - x)$ với $x \in [0; 10]$.
+    \item $T(x) = 80\sqrt{x^2 + 16} + 120(10 - x)$ với $x \in [0; 10]$.
+    \item $T(x) = 120\sqrt{16 - x^2} + 80(10 - x)$ với $x \in [0; 4]$.
+    \item $T(x) = 120(x + 4) + 80(10 - x)$ với $x \in [0; 10]$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Cho hàm chi phí xây dựng một tuyến ống dẫn khí là $C(x) = 10\sqrt{x^2 + 9} + 6(7 - x)$ (tỷ đồng) với $x \in [0; 7]$. Giá trị của $x$ để tổng chi phí đạt giá trị nhỏ nhất là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $x = 2{,}00$. \hspace{1.2cm} \textbf{B.} $x = 2{,}25$. \hspace{1.2cm} \textbf{C.} $x = 2{,}50$. \hspace{1.2cm} \textbf{D.} $x = 3{,}00$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Một nhân viên cứu hộ đang ở vị trí $A$ trên mặt hồ cách bờ thẳng $BC$ một khoảng $AB = 3\text{ km}$, cần di chuyển tới vị trí $C$ trên bờ cách $B$ một khoảng $BC = 5\text{ km}$. Vận tốc bơi của người đó là $3\text{ km/h}$ và vận tốc chạy bộ trên bờ là $5\text{ km/h}$. Thời gian ngắn nhất để người cứu hộ đi từ $A$ đến $C$ (bơi thẳng từ $A$ đến $M \in BC$ rồi chạy bộ từ $M$ đến $C$) bằng bao nhiêu?
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $1{,}6\text{ giờ}$. \hspace{1cm} \textbf{B.} $1{,}75\text{ giờ}$. \hspace{1cm} \textbf{C.} $1{,}8\text{ giờ}$. \hspace{1cm} \textbf{D.} $2{,}0\text{ giờ}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Giả sử giàn khoan $A$ cách bờ biển thẳng $BC$ một khoảng $AB = 8\text{ km}$, nhà máy $C$ nằm trên bờ cách $B$ một khoảng $BC = d\text{ km}$ ($d > 0$). Biết chi phí lắp đặt ống dưới biển là $5\text{ tỷ đồng/km}$ và trên bờ là $4\text{ tỷ đồng/km}$. Tìm tất cả các giá trị của $d$ để phương án lắp đặt tiết kiệm nhất là đi thẳng trực tiếp dưới biển từ $A$ đến $C$ (tức điểm tiếp bờ $M \equiv C$).
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0 < d \le \dfrac{32}{3}$. \hspace{0.9cm} \textbf{B.} $d > \dfrac{32}{3}$. \hspace{0.9cm} \textbf{C.} $0 < d \le \dfrac{24}{5}$. \hspace{0.9cm} \textbf{D.} $d \ge 12$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần 2. Câu trắc nghiệm đúng sai.} \textit{Trong mỗi ý a), b), c), d) ở câu sau, thí sinh chọn Đúng hoặc Sai.}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Một khu nghỉ dưỡng nằm trên hòn đảo nhỏ tại vị trí $A$ cách bờ biển thẳng $BC$ một khoảng $AB = 6\text{ km}$. Thị trấn $C$ nằm trên bờ biển cách $B$ một khoảng $BC = 12\text{ km}$. Người ta thiết kế tuyến đường hỗn hợp gồm cầu vượt biển từ $A$ đến điểm $M$ trên đoạn $BC$ (chi phí $5\text{ triệu USD/km}$) và đường bộ ven biển từ $M$ đến $C$ (chi phí $3\text{ triệu USD/km}$). Đặt $BM = x\text{ (km)}$. Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Tổng chi phí xây dựng tuyến đường là $C(x) = 5\sqrt{x^2 + 36} + 3(12 - x)$ (triệu USD) với $x \in [0; 12]$.
+    \item Phương trình $C'(x) = 0$ có nghiệm duy nhất trên đoạn $[0; 12]$ là $x = 4{,}5$.
+    \item Nếu xây cầu vượt biển thẳng từ $A$ đến $C$ (không làm đường bộ), tổng chi phí sẽ thấp hơn $65\text{ triệu USD}$.
+    \item Nếu khoảng cách $BC$ thu ngắn lại chỉ còn $4\text{ km}$ thì vị trí điểm $M$ tối ưu trùng với điểm $B$ ($x = 0$).
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần 3. Câu trắc nghiệm trả lời ngắn.} \textit{Thí sinh điền kết quả số vào ô trả lời.}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Một trạm cấp nước $A$ nằm bên kia sông cách bờ thẳng $BC$ một khoảng $AB = 3\text{ km}$. Khu dân cư $C$ nằm trên bờ cách $B$ một khoảng $BC = 8\text{ km}$. Chi phí lắp đặt đường ống dẫn nước ngầm dưới đáy sông là $100\text{ triệu đồng/km}$ và chi phí lắp đặt trên bờ là $60\text{ triệu đồng/km}$. Tìm tổng chi phí nhỏ nhất (tính theo đơn vị triệu đồng) để dẫn nước từ $A$ về $C$ theo đường gấp khúc $A \to M \to C$ với $M$ thuộc đoạn $BC$.
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{(triệu đồng)}
+  \end{flushright}
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=gray!8, colframe=gray!40, boxrule=0.5pt, arc=2pt, top=4pt, bottom=4pt]
+\footnotesize\textbf{ĐÁP ÁN THAM KHẢO (Dành cho giáo viên / tự kiểm tra):}
+\textbf{Phần 1:} 1.A \quad 2.B \quad 3.C \quad 4.A. \quad
+\textbf{Phần 2:} 5a) Đúng, 5b) Đúng, 5c) Sai ($30\sqrt{5} \approx 67{,}08 > 65$), 5d) Sai ($x_0 = 4{,}5 > 4 \Rightarrow$ tối ưu tại $M \equiv C$). \quad
+\textbf{Phần 3:} Câu 6: \textbf{720} ($x = 2{,}25\text{ km}$, $C_{\min} = 100 \cdot 3{,}75 + 60 \cdot 5{,}75 = 720$).
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Ứng dụng tích phân: Cổng Parabol &amp; Khối tròn xoay</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: { scale: 1 }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    header.hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
+
+    /* === KHU VỰC 1: MÔ PHỎNG === */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .controls-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .control-item { margin-bottom: 14px; }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .control-label span.val {
+      color: var(--yellow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    button.btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+
+    .btn-accent {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v { font-size: 1rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .stat-box.highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(6, 95, 70, 0.28);
+    }
+    .stat-box.highlight .v { color: #6ee7b7; }
+
+    .notice-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .canvas-stack { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .canvas-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .canvas-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #090f1d; }
+
+    /* === KHU VỰC 2: VIDEO === */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #020617;
+    }
+    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .teacher-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      font-size: 0.86rem;
+      color: #bae6fd;
+    }
+    .teacher-tip code {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--yellow);
+    }
+
+    /* === KHU VỰC 3: PHIẾU & TỰ CHẤM ĐIỂM === */
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .form-grid-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+
+    .field-group input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .field-group input[type="text"]:focus { outline: none; border-color: var(--primary); }
+
+    .quiz-part-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 20px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .question-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.graded-ok { border-color: rgba(16, 185, 129, 0.7); }
+    .question-card.graded-bad { border-color: rgba(239, 68, 68, 0.7); }
+
+    .question-stem { font-size: 0.95rem; margin-bottom: 10px; color: #f8fafc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+    .tf-choices { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .grading-panel {
+      display: none;
+      margin-top: 20px;
+      border-radius: 12px;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .grading-panel.visible { display: block; }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .total-score-badge {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+
+    .part-scores { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .part-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .detail-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+    }
+
+    .detail-item {
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+    }
+    .detail-item.ok { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .detail-item.bad { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+    @media (max-width: 900px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .options-grid, .form-grid-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Ứng dụng tích phân: Cổng chào Parabol &amp; Khối tròn xoay</h1>
+        <p>Khám phá trực quan tích phân diện tích hình phẳng \(S = \int_{-w/2}^{w/2} f(x)\,dx\), tối ưu cửa kính nội tiếp và làm bài tập tự chấm điểm chuẩn MathJax.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video Manim</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Chấm điểm</a>
+      </nav>
+    </header>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TRỰC QUAN -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Mô phỏng Trực quan Cổng Parabol &amp; Cửa kính Tối ưu</h2>
+        <span class="section-sub">Điều chỉnh kích thước cổng \((w, h)\) và nửa bề rộng cửa kính \(t\)</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Nửa bề rộng cửa kính \(t\)</span>
+              <span class="val" id="val-t">2.31 m</span>
+            </div>
+            <input type="range" id="slider-t" min="0.1" max="3.9" step="0.02" value="2.31" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Chiều rộng chân cổng \(w = AB\)</span>
+              <span class="val" id="val-w">8.0 m</span>
+            </div>
+            <input type="range" id="slider-w" min="4" max="16" step="0.5" value="8" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Chiều cao đỉnh cổng \(h\)</span>
+              <span class="val" id="val-h">4.0 m</span>
+            </div>
+            <input type="range" id="slider-h" min="2" max="10" step="0.5" value="4" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Đơn giá ốp đá trang trí</span>
+              <span class="val" id="val-price">1.5 tr/m²</span>
+            </div>
+            <input type="range" id="slider-price" min="0.5" max="5.0" step="0.1" value="1.5" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-optimal">Đặt t tối ưu</button>
+            <button type="button" class="btn btn-primary" id="btn-reset">Khôi phục bài mẫu</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k">Tổng diện tích cổng \(S_{\text{cổng}}\)</div>
+              <div class="v" id="out-arch">21.33 m²</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Diện tích cửa kính \(S_{\text{kính}}\)</div>
+              <div class="v" id="out-glass" style="color: var(--primary);">12.32 m²</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Phần ốp đá \(S_{\text{đá}}\)</div>
+              <div class="v" id="out-stone" style="color: var(--orange);">9.02 m²</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k">Chi phí ốp đá hiện tại</div>
+              <div class="v" id="out-cost">13.52 triệu</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Tối ưu tại \(t^* = \frac{w}{2\sqrt{3}} \approx 2.31\text{ m}\), khi đó \(\frac{S_{\text{kính max}}}{S_{\text{cổng}}} = \frac{\sqrt{3}}{3} \approx 57.7\%\).
+          </div>
+        </div>
+
+        <div class="canvas-stack">
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Mặt cắt cổng Parabol &amp; Cửa kính nội tiếp MNPQ</span>
+              <span id="live-parabola-eq" style="color: var(--primary);">\(y = 4 - 0.25x^2\)</span>
+            </div>
+            <canvas id="archCanvas" width="760" height="300"></canvas>
+          </div>
+
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Đồ thị hàm diện tích cửa kính \(S_{\text{kính}}(t)\) theo \(t\)</span>
+              <span style="color: var(--accent);">Xanh lá: Điểm cực đại (t*, S<sub>max</sub>)</span>
+            </div>
+            <canvas id="graphCanvas" width="760" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG MANIM -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa Manim (Có giọng đọc &amp; Phụ đề)</h2>
+        <span class="section-sub">Xem lời giảng trực quan trước khi làm bài tập tự chấm điểm</span>
+      </div>
+
+      <div class="video-wrapper">
+        <!-- HƯỚNG DẪN GIÁO VIÊN: Dán ID video YouTube sau khi tải file video_hoan_chinh.mp4 lên YouTube -->
+        <iframe
+          id="youtube-iframe"
+          src="https://www.youtube.com/embed/PASTE_YOUTUBE_VIDEO_ID_HERE"
+          title="Video bài giảng Manim - Ứng dụng tích phân Cổng Parabol"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="teacher-tip">
+        <strong>Hướng dẫn giáo viên:</strong> Chạy <code>python manim_simulation.py --build-video</code> (trên máy có kết nối mạng) để xuất file <code>video_hoan_chinh.mp4</code> kèm giọng đọc <code>edge-tts</code> và phụ đề <code>subtitles.srt</code>, sau đó tải lên YouTube và thay <code>PASTE_YOUTUBE_VIDEO_ID_HERE</code> bằng ID video của bạn.
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI TỰ CHẤM ĐIỂM -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài Tự chấm điểm (Thang 10)</h2>
+        <span class="section-sub">Hệ thống tự động chấm điểm ngay và lưu kết quả về Google Form</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">
+          📄 Mở / In Phiếu học tập (PDF)
+        </a>
+        <a class="btn btn-accent" href="./phieu_hoc_tap.pdf" download="phieu_hoc_tap.pdf">
+          ⬇ Tải file PDF
+        </a>
+        <a class="btn btn-ghost" href="./phieu_hoc_tap.tex" download="phieu_hoc_tap.tex">
+          📝 Tải mã nguồn LaTeX (.tex)
+        </a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Mã bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Trần Minh Anh" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A2" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần I. Trắc nghiệm nhiều phương án lựa chọn (4,0 điểm — 1,0 điểm/câu)</div>
+
+        <!-- Câu 1 -->
+        <div class="question-card" id="card-q1">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Một cổng vòm hình parabol có chiều rộng chân cổng bằng \(6\text{ m}\) và chiều cao đỉnh cổng bằng \(4{,}5\text{ m}\). Diện tích toàn phần mặt thoáng của cổng vòm đó bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> \(12\text{ m}^2\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> \(18\text{ m}^2\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> \(24\text{ m}^2\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> \(27\text{ m}^2\)</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-card" id="card-q2">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Một chi tiết hoa văn trang trí được giới hạn bởi parabol \(y = x^2\) và đường thẳng \(y = 2x + 3\). Diện tích của phần hoa văn đó bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> \(\dfrac{32}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> \(\dfrac{16}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> \(\dfrac{28}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> \(12\)</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-card" id="card-q3">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Cho hình phẳng \((H)\) giới hạn bởi đồ thị hàm số \(y = \sqrt{4 - x^2}\), trục \(Ox\) và hai đường thẳng \(x = -1\), \(x = 1\). Khi quay \((H)\) quanh trục \(Ox\), thể tích khối tròn xoay thu được bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> \(\dfrac{11\pi}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> \(\dfrac{20\pi}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> \(\dfrac{22\pi}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> \(\dfrac{32\pi}{3}\)</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-card" id="card-q4">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Một cổng parabol \((P): y = 9 - x^2\) (đơn vị mét) nằm phía trên trục \(Ox\) (\(y \ge 0\)). Người ta lắp một khung đèn hình chữ nhật \(MNPQ\) nội tiếp dưới \((P)\) với \(M, N \in Ox\) và \(P, Q \in (P)\). Gọi \(S_1\) là diện tích khung đèn lớn nhất có thể, \(S_2\) là tổng diện tích cổng parabol. Tỉ số \(\dfrac{S_1}{S_2}\) bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> \(\dfrac{1}{2}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> \(\dfrac{\sqrt{3}}{2}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> \(\dfrac{2}{3}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> \(\dfrac{\sqrt{3}}{3}\)</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần II. Câu trắc nghiệm Đúng / Sai (4,0 điểm — 1 ý: 0,4đ | 2 ý: 1,0đ | 3 ý: 2,0đ | 4 ý: 4,0đ)</div>
+
+        <div class="question-card" id="card-q5">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Một cổng chào hình parabol có chiều rộng chân cổng \(AB = 8\text{ m}\) và chiều cao \(h = 4\text{ m}\). Gắn hệ trục \(Oxy\) với gốc \(O\) là trung điểm \(AB\), trục \(Ox\) trùng \(AB\), đỉnh cổng là \(I(0; 4)\). Bên trong cổng lắp một cửa kính hình chữ nhật \(MNPQ\) có \(M(-t; 0)\), \(N(t; 0)\) với \(t \in (0; 4)\) và \(P, Q\) thuộc parabol.
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Phương trình của parabol là \(y = 4 - \dfrac{1}{4}x^2\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Tổng diện tích mặt thoáng của toàn bộ cổng parabol là \(\dfrac{64}{3}\text{ m}^2\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Diện tích cửa kính hình chữ nhật \(MNPQ\) được biểu diễn bởi hàm số \(S(t) = 4t - \dfrac{1}{4}t^3\) với \(t \in (0; 4)\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Khi cửa kính \(MNPQ\) có diện tích lớn nhất thì chiều cao của cửa kính bằng \(\dfrac{8}{3}\text{ m}\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm)</div>
+
+        <div class="question-card" id="card-q6">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Một cổng chào hình parabol có chiều rộng chân cổng \(8\text{ m}\) và chiều cao \(4\text{ m}\) (như mô tả ở Câu 5). Người ta lắp cửa kính hình chữ nhật \(MNPQ\) có diện tích lớn nhất có thể ở chính giữa cổng, phần diện tích còn lại xung quanh cửa kính được ốp đá hoa cương với chi phí \(1{,}5\text{ triệu đồng/m}^2\). Hỏi số tiền ốp đá hoa cương ít nhất bằng bao nhiêu triệu đồng? <em>(Làm tròn kết quả đến hàng phần mười).</em>
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số (triệu đồng) *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 13.5" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài &amp; Chấm điểm ngay</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Kết quả được chấm tức thì trên trang và gửi ngầm về Google Form của giáo viên.</span>
+        </div>
+
+        <div id="gradingPanel" class="grading-panel" aria-live="polite">
+          <div class="score-hero">
+            <div>
+              <div style="font-size: 0.9rem; color: var(--muted);">KẾT QUẢ BÀI LÀM</div>
+              <div id="studentSummary" style="font-size: 1.08rem; font-weight: 700;"></div>
+              <div id="syncNote" style="font-size: 0.83rem; color: #93c5fd; margin-top: 2px;"></div>
+            </div>
+            <div class="total-score-badge" id="totalScoreText">0.0 / 10</div>
+          </div>
+          <div class="part-scores" id="partScores"></div>
+          <div class="detail-list" id="detailList"></div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // ==================== CẤU HÌNH CHỦ ĐỀ, ĐÁP ÁN & GOOGLE FORM ====================
+    const CURRENT_TOPIC_NAME = "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    const ANSWER_KEY = {
+      q1: "B",
+      q2: "A",
+      q3: "C",
+      q4: "D",
+      q5a: "Đúng",
+      q5b: "Đúng",
+      q5c: "Sai",
+      q5d: "Đúng",
+      q6: 13.5
+    };
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    // ==================== MÔ PHỎNG CANVAS CỔNG PARABOL ====================
+    const sliderT = document.getElementById("slider-t");
+    const sliderW = document.getElementById("slider-w");
+    const sliderH = document.getElementById("slider-h");
+    const sliderPrice = document.getElementById("slider-price");
+
+    const archCanvas = document.getElementById("archCanvas");
+    const graphCanvas = document.getElementById("graphCanvas");
+    const archCtx = archCanvas.getContext("2d");
+    const graphCtx = graphCanvas.getContext("2d");
+
+    function getParams() {
+      const w = parseFloat(sliderW.value);
+      const h = parseFloat(sliderH.value);
+      const price = parseFloat(sliderPrice.value);
+      const halfW = w / 2;
+      sliderT.max = (halfW - 0.05).toFixed(2);
+      if (parseFloat(sliderT.value) >= halfW) {
+        sliderT.value = (halfW - 0.05).toFixed(2);
+      }
+      const t = parseFloat(sliderT.value);
+      const a = (4 * h) / (w * w);
+      return { t, w, h, price, halfW, a };
+    }
+
+    function parabolY(x, p) {
+      return Math.max(0, p.h - p.a * x * x);
+    }
+
+    function glassArea(t, p) {
+      return 2 * t * parabolY(t, p);
+    }
+
+    function drawArch(p) {
+      const W = archCanvas.width;
+      const H = archCanvas.height;
+      archCtx.clearRect(0, 0, W, H);
+
+      const padX = 56;
+      const padT = 26;
+      const groundY = H - 42;
+      const scaleX = (W - 2 * padX) / Math.max(p.w * 1.15, 1);
+      const scaleY = (groundY - padT) / Math.max(p.h * 1.15, 1);
+      const scale = Math.min(scaleX, scaleY);
+
+      const cx = W / 2;
+      const toPx = (x) => cx + x * scale;
+      const toPy = (y) => groundY - y * scale;
+
+      // Mặt đất và trục tọa độ
+      archCtx.strokeStyle = "#475569";
+      archCtx.lineWidth = 1.5;
+      archCtx.beginPath();
+      archCtx.moveTo(24, groundY);
+      archCtx.lineTo(W - 24, groundY);
+      archCtx.moveTo(cx, groundY + 18);
+      archCtx.lineTo(cx, 12);
+      archCtx.stroke();
+
+      // Vùng đá trang trí dưới Parabol
+      archCtx.beginPath();
+      archCtx.moveTo(toPx(-p.halfW), toPy(0));
+      for (let i = 0; i <= 120; i++) {
+        const xv = -p.halfW + (p.w * i) / 120;
+        archCtx.lineTo(toPx(xv), toPy(parabolY(xv, p)));
+      }
+      archCtx.lineTo(toPx(p.halfW), toPy(0));
+      archCtx.closePath();
+      archCtx.fillStyle = "rgba(249, 115, 22, 0.22)";
+      archCtx.fill();
+
+      // Cửa kính MNPQ
+      const yGlass = parabolY(p.t, p);
+      const gx1 = toPx(-p.t);
+      const gx2 = toPx(p.t);
+      const gyTop = toPy(yGlass);
+      archCtx.fillStyle = "rgba(56, 189, 248, 0.35)";
+      archCtx.fillRect(gx1, gyTop, gx2 - gx1, groundY - gyTop);
+      archCtx.strokeStyle = "#38bdf8";
+      archCtx.lineWidth = 2.5;
+      archCtx.strokeRect(gx1, gyTop, gx2 - gx1, groundY - gyTop);
+
+      // Đường cong Parabol
+      archCtx.strokeStyle = "#f97316";
+      archCtx.lineWidth = 3.5;
+      archCtx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const xv = -p.halfW + (p.w * i) / 120;
+        const px = toPx(xv);
+        const py = toPy(parabolY(xv, p));
+        if (i === 0) archCtx.moveTo(px, py);
+        else archCtx.lineTo(px, py);
+      }
+      archCtx.stroke();
+
+      // Nhãn các điểm
+      archCtx.fillStyle = "#e2e8f0";
+      archCtx.font = "bold 12px Segoe UI";
+      archCtx.fillText(`A(-${p.halfW.toFixed(1)};0)`, toPx(-p.halfW) - 34, groundY + 18);
+      archCtx.fillText(`B(${p.halfW.toFixed(1)};0)`, toPx(p.halfW) - 20, groundY + 18);
+      archCtx.fillText(`I(0;${p.h.toFixed(1)})`, cx + 8, toPy(p.h) - 6);
+      archCtx.fillStyle = "#7dd3fc";
+      archCtx.fillText(`Cửa kính: ${(2 * p.t).toFixed(2)}m × ${yGlass.toFixed(2)}m`, cx - 72, (groundY + gyTop) / 2 + 4);
+      archCtx.fillStyle = "#fdba74";
+      archCtx.fillText(`M`, gx1 - 14, groundY + 16);
+      archCtx.fillText(`N`, gx2 + 4, groundY + 16);
+      archCtx.fillText(`Q`, gx1 - 14, gyTop - 4);
+      archCtx.fillText(`P`, gx2 + 4, gyTop - 4);
+    }
+
+    function drawGraph(p) {
+      const W = graphCanvas.width;
+      const H = graphCanvas.height;
+      graphCtx.clearRect(0, 0, W, H);
+
+      const padL = 56, padR = 26, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const tOpt = p.w / (2 * Math.sqrt(3));
+      const sMax = glassArea(tOpt, p);
+      const yHigh = Math.max(sMax * 1.18, 2);
+
+      const toX = (tv) => padL + (tv / p.halfW) * plotW;
+      const toY = (sv) => padT + plotH - (sv / yHigh) * plotH;
+
+      // Lưới ngang
+      graphCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      graphCtx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const yv = (yHigh * i) / 4;
+        const py = toY(yv);
+        graphCtx.beginPath();
+        graphCtx.moveTo(padL, py);
+        graphCtx.lineTo(W - padR, py);
+        graphCtx.stroke();
+        graphCtx.fillStyle = "#94a3b8";
+        graphCtx.font = "11px Segoe UI";
+        graphCtx.fillText(yv.toFixed(1), 10, py + 4);
+      }
+
+      // Trục
+      graphCtx.strokeStyle = "#64748b";
+      graphCtx.lineWidth = 1.8;
+      graphCtx.beginPath();
+      graphCtx.moveTo(padL, padT);
+      graphCtx.lineTo(padL, padT + plotH);
+      graphCtx.lineTo(W - padR, padT + plotH);
+      graphCtx.stroke();
+
+      // Đường cong S(t)
+      graphCtx.strokeStyle = "#38bdf8";
+      graphCtx.lineWidth = 3;
+      graphCtx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const tv = (p.halfW * i) / 120;
+        const px = toX(tv);
+        const py = toY(glassArea(tv, p));
+        if (i === 0) graphCtx.moveTo(px, py);
+        else graphCtx.lineTo(px, py);
+      }
+      graphCtx.stroke();
+
+      // Điểm cực đại
+      const maxPx = toX(tOpt);
+      const maxPy = toY(sMax);
+      graphCtx.save();
+      graphCtx.setLineDash([5, 4]);
+      graphCtx.strokeStyle = "#10b981";
+      graphCtx.beginPath();
+      graphCtx.moveTo(maxPx, padT + plotH);
+      graphCtx.lineTo(maxPx, maxPy);
+      graphCtx.stroke();
+      graphCtx.restore();
+
+      graphCtx.fillStyle = "#10b981";
+      graphCtx.beginPath();
+      graphCtx.arc(maxPx, maxPy, 6, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.fillStyle = "#6ee7b7";
+      graphCtx.font = "bold 12px Segoe UI";
+      graphCtx.fillText(`Max (${tOpt.toFixed(2)}; ${sMax.toFixed(2)})`, Math.min(maxPx + 8, W - 155), Math.max(maxPy - 8, 16));
+
+      // Điểm hiện tại
+      const curS = glassArea(p.t, p);
+      const curPx = toX(p.t);
+      const curPy = toY(curS);
+      graphCtx.fillStyle = "#fde047";
+      graphCtx.beginPath();
+      graphCtx.arc(curPx, curPy, 6.5, 0, Math.PI * 2);
+      graphCtx.fill();
+
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "11px Segoe UI";
+      graphCtx.fillText("0", padL - 3, padT + plotH + 15);
+      graphCtx.fillText(`${p.halfW.toFixed(1)} m`, W - padR - 30, padT + plotH + 15);
+      graphCtx.fillStyle = "#fde047";
+      graphCtx.fillText(`t=${p.t.toFixed(2)}`, Math.max(padL, Math.min(curPx - 16, W - 70)), padT + plotH + 28);
+    }
+
+    function updateSimulation() {
+      const p = getParams();
+      const sArch = (2 / 3) * p.w * p.h;
+      const sGlass = glassArea(p.t, p);
+      const sStone = Math.max(0, sArch - sGlass);
+      const stoneCost = sStone * p.price;
+      const tOpt = p.w / (2 * Math.sqrt(3));
+      const sGlassMax = glassArea(tOpt, p);
+
+      document.getElementById("val-t").textContent = `${p.t.toFixed(2)} m`;
+      document.getElementById("val-w").textContent = `${p.w.toFixed(1)} m`;
+      document.getElementById("val-h").textContent = `${p.h.toFixed(1)} m`;
+      document.getElementById("val-price").textContent = `${p.price.toFixed(1)} tr/m²`;
+
+      document.getElementById("out-arch").textContent = `${sArch.toFixed(2)} m²`;
+      document.getElementById("out-glass").textContent = `${sGlass.toFixed(2)} m²`;
+      document.getElementById("out-stone").textContent = `${sStone.toFixed(2)} m²`;
+      document.getElementById("out-cost").textContent = `${stoneCost.toFixed(2)} triệu`;
+
+      document.getElementById("live-parabola-eq").textContent = `y = ${p.h.toFixed(1)} − ${p.a.toFixed(3)}x²`;
+      document.getElementById("sim-notice").textContent =
+        `Tối ưu tại t* = ${tOpt.toFixed(2)} m ⇒ S_kính max = ${sGlassMax.toFixed(2)} m² (${((sGlassMax / sArch) * 100).toFixed(1)}% diện tích cổng).`;
+
+      drawArch(p);
+      drawGraph(p);
+    }
+
+    [sliderT, sliderW, sliderH, sliderPrice].forEach((el) => el.addEventListener("input", updateSimulation));
+    document.getElementById("btn-optimal").addEventListener("click", () => {
+      const p = getParams();
+      sliderT.value = (p.w / (2 * Math.sqrt(3))).toFixed(2);
+      updateSimulation();
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      sliderW.value = 8;
+      sliderH.value = 4;
+      sliderPrice.value = 1.5;
+      sliderT.max = 3.95;
+      sliderT.value = 2.31;
+      updateSimulation();
+    });
+    updateSimulation();
+
+    // ==================== CHẤM ĐIỂM TỰ ĐỘNG & GỬI GOOGLE FORM ====================
+    function scoreTrueFalse(correctCount) {
+      if (correctCount === 4) return 4.0;
+      if (correctCount === 3) return 2.0;
+      if (correctCount === 2) return 1.0;
+      if (correctCount === 1) return 0.4;
+      return 0.0;
+    }
+
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const gradingPanel = document.getElementById("gradingPanel");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang chấm điểm & gửi bài...";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      // 1. Lấy đáp án học sinh
+      const ans = {
+        q1: formData.get("entry.963995213") || "",
+        q2: formData.get("entry.630697823") || "",
+        q3: formData.get("entry.1812337632") || "",
+        q4: formData.get("entry.386971324") || "",
+        q5a: formData.get("entry.242055718") || "",
+        q5b: formData.get("entry.1875323159") || "",
+        q5c: formData.get("entry.337845801") || "",
+        q5d: formData.get("entry.1886196735") || "",
+        q6Raw: (formData.get("entry.296083013") || "").trim()
+      };
+
+      // 2. Chấm Phần I (4 câu x 1,0đ = 4,0đ)
+      let part1Score = 0;
+      const part1Results = ["q1", "q2", "q3", "q4"].map((key, idx) => {
+        const ok = ans[key] === ANSWER_KEY[key];
+        if (ok) part1Score += 1.0;
+        const card = document.getElementById(`card-${key}`);
+        card.classList.remove("graded-ok", "graded-bad");
+        card.classList.add(ok ? "graded-ok" : "graded-bad");
+        return {
+          label: `Câu ${idx + 1}`,
+          ok,
+          detail: ok ? `Đúng (${ans[key]})` : `Sai (Chọn ${ans[key] || "—"} | Đáp án: ${ANSWER_KEY[key]})`
+        };
+      });
+
+      // 3. Chấm Phần II (Câu 5: 1->0.4, 2->1.0, 3->2.0, 4->4.0)
+      let tfCorrectCount = 0;
+      const tfResults = ["q5a", "q5b", "q5c", "q5d"].map((key) => {
+        const ok = ans[key] === ANSWER_KEY[key];
+        if (ok) tfCorrectCount += 1;
+        return {
+          label: `Câu 5${key.slice(-1)}`,
+          ok,
+          detail: ok ? `Đúng (${ans[key]})` : `Sai (Chọn ${ans[key] || "—"} | Đáp án: ${ANSWER_KEY[key]})`
+        };
+      });
+      const part2Score = scoreTrueFalse(tfCorrectCount);
+      const cardQ5 = document.getElementById("card-q5");
+      cardQ5.classList.remove("graded-ok", "graded-bad");
+      cardQ5.classList.add(tfCorrectCount === 4 ? "graded-ok" : "graded-bad");
+
+      // 4. Chấm Phần III (Câu 6: 2,0đ)
+      const q6Num = parseFloat(ans.q6Raw.replace(",", "."));
+      const q6Ok = !Number.isNaN(q6Num) && Math.abs(q6Num - ANSWER_KEY.q6) < 1e-6;
+      const part3Score = q6Ok ? 2.0 : 0.0;
+      const cardQ6 = document.getElementById("card-q6");
+      cardQ6.classList.remove("graded-ok", "graded-bad");
+      cardQ6.classList.add(q6Ok ? "graded-ok" : "graded-bad");
+      const q6Result = {
+        label: "Câu 6 (Trả lời ngắn)",
+        ok: q6Ok,
+        detail: q6Ok ? `Đúng (${ans.q6Raw})` : `Sai (Nhập "${ans.q6Raw}" | Đáp án: 13.5)`
+      };
+
+      const totalScore = part1Score + part2Score + part3Score;
+
+      // 5. Hiển thị bảng điểm chi tiết trên trang
+      document.getElementById("studentSummary").textContent =
+        `${formData.get("entry.36965356")} — Lớp ${formData.get("entry.100231852")}`;
+      document.getElementById("totalScoreText").textContent = `${totalScore.toFixed(1)} / 10`;
+
+      document.getElementById("partScores").innerHTML = `
+        <span class="part-pill">Phần I (Trắc nghiệm): <strong>${part1Score.toFixed(1)} / 4.0 đ</strong></span>
+        <span class="part-pill">Phần II (Đúng/Sai - ${tfCorrectCount}/4 ý): <strong>${part2Score.toFixed(1)} / 4.0 đ</strong></span>
+        <span class="part-pill">Phần III (Trả lời ngắn): <strong>${part3Score.toFixed(1)} / 2.0 đ</strong></span>
+      `;
+
+      const allItems = [...part1Results, ...tfResults, q6Result];
+      document.getElementById("detailList").innerHTML = allItems
+        .map(
+          (item) =>
+            `<div class="detail-item ${item.ok ? "ok" : "bad"}"><strong>${item.label}:</strong> ${item.detail}</div>`
+        )
+        .join("");
+
+      gradingPanel.classList.add("visible");
+
+      // 6. Gửi ngầm dữ liệu về Google Form (mode: no-cors, không chuyển trang)
+      const syncNote = document.getElementById("syncNote");
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        });
+        syncNote.textContent = `✓ Đã gửi dữ liệu bài làm lên Google Form cho chủ đề ${CURRENT_TOPIC_NAME}.`;
+        syncNote.style.color = "#6ee7b7";
+      } catch (err) {
+        syncNote.textContent = "⚠ Đã chấm điểm xong, nhưng gửi Google Form gặp lỗi kết nối mạng.";
+        syncNote.style.color = "#fca5a5";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp lại bài";
+        gradingPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  </script>
+</body>
+</html>

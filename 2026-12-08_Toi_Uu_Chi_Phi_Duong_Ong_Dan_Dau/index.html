@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Tối ưu chi phí đường ống dẫn dầu</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    header.hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* === KHU VỰC 1: MÔ PHỎNG === */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .controls-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .control-item {
+      margin-bottom: 14px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .control-label span.val {
+      color: var(--yellow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button.btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    .btn-accent {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .btn-accent:hover {
+      background: var(--accent);
+      color: #06281e;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .stat-box .k {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .stat-box .v {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box.highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(6, 95, 70, 0.28);
+    }
+
+    .stat-box.highlight .v {
+      color: #6ee7b7;
+    }
+
+    .notice-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    .canvas-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .canvas-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .canvas-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background: #090f1d;
+    }
+
+    /* === KHU VỰC 2: VIDEO === */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #020617;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .teacher-tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      font-size: 0.86rem;
+      color: #bae6fd;
+    }
+
+    .teacher-tip code {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--yellow);
+    }
+
+    /* === KHU VỰC 3: PHIẾU & NỘP BÀI === */
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .form-grid-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .field-group input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .field-group input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .quiz-part-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 20px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .question-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-stem {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+    }
+
+    .option-label input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .tf-row:first-of-type {
+      border-top: none;
+    }
+
+    .tf-text {
+      flex: 1 1 460px;
+      font-size: 0.91rem;
+    }
+
+    .tf-choices {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tf-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    @media (max-width: 900px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .options-grid,
+      .form-grid-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Tối ưu chi phí đường ống dẫn dầu (Lộ trình hai môi trường)</h1>
+        <p>Khám phá trực quan mối liên hệ giữa vị trí điểm tiếp bờ <strong>M</strong>, hàm chi phí <strong>C(x)</strong> và đạo hàm <strong>C'(x) = 0</strong>.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video Manim</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
+      </nav>
+    </header>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Phòng thí nghiệm Mô phỏng Tương tác</h2>
+        <span class="section-sub">Kéo thanh trượt để thay đổi vị trí điểm M và các tham số thực tế</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Vị trí điểm tiếp bờ BM = x</span>
+              <span class="val" id="val-x">4.50 km</span>
+            </div>
+            <input type="range" id="slider-x" min="0" max="12" step="0.05" value="4.5" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Khoảng cách ra khơi h = AB</span>
+              <span class="val" id="val-h">6.0 km</span>
+            </div>
+            <input type="range" id="slider-h" min="2" max="15" step="0.5" value="6" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Chiều dài bờ biển d = BC</span>
+              <span class="val" id="val-d">12.0 km</span>
+            </div>
+            <input type="range" id="slider-d" min="2" max="20" step="0.5" value="12" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Đơn giá dưới biển c₁</span>
+              <span class="val" id="val-c1">5.0 tỷ/km</span>
+            </div>
+            <input type="range" id="slider-c1" min="2" max="12" step="0.5" value="5" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Đơn giá trên bờ c₂</span>
+              <span class="val" id="val-c2">3.0 tỷ/km</span>
+            </div>
+            <input type="range" id="slider-c2" min="1" max="10" step="0.5" value="3" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-optimal">Đặt M tối ưu</button>
+            <button type="button" class="btn btn-ghost" id="btn-boundary">Thử bẫy d = 4 km</button>
+            <button type="button" class="btn btn-primary" id="btn-reset">Bài mẫu</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k">Đoạn biển AM</div>
+              <div class="v" id="out-am">7.50 km</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Đoạn bờ MC</div>
+              <div class="v" id="out-mc">7.50 km</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Chi phí hiện tại C(x)</div>
+              <div class="v" id="out-cost" style="color: var(--yellow);">60.00 tỷ</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k">Chi phí nhỏ nhất C<sub>min</sub></div>
+              <div class="v" id="out-min">60.00 tỷ</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Điểm dừng x₀ (C'=0)</div>
+              <div class="v" id="out-x0">4.50 km</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Đi thẳng AC tốn</div>
+              <div class="v" id="out-direct">67.08 tỷ</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Trạng thái: Điểm dừng x₀ nằm trong [0; d]. Đạt cực tiểu tại x* = 4.50 km.
+          </div>
+        </div>
+
+        <div class="canvas-stack">
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Sơ đồ thực tế: Giàn khoan A → Điểm tiếp bờ M → Nhà máy C</span>
+              <span style="color: var(--orange);">Cam: dưới biển | <span style="color: var(--accent);">Xanh: trên bờ</span></span>
+            </div>
+            <canvas id="mapCanvas" width="760" height="300"></canvas>
+          </div>
+
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Đồ thị hàm chi phí C(x) = c₁√(x² + h²) + c₂(d - x) trên [0; d]</span>
+              <span id="formula-live" style="color: var(--primary);">C(x) = 5√(x² + 36) + 3(12 - x)</span>
+            </div>
+            <canvas id="graphCanvas" width="760" height="270"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG MANIM -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa (Manim)</h2>
+        <span class="section-sub">Xem lại diễn biến đồ thị và từng bước giải phương trình đạo hàm</span>
+      </div>
+
+      <div class="video-wrapper">
+        <!-- HƯỚNG DẪN GIÁO VIÊN: Thay PASTE_YOUTUBE_VIDEO_ID_HERE bằng ID video YouTube sau khi upload file MP4 render từ manim_simulation.py -->
+        <iframe
+          id="youtube-iframe"
+          src="https://www.youtube.com/embed/PASTE_YOUTUBE_VIDEO_ID_HERE"
+          title="Video bài giảng Manim - Tối ưu chi phí đường ống dẫn dầu"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="teacher-tip">
+        <strong>Ghi chú dành cho giáo viên:</strong> Sau khi render file <code>manim_simulation.py</code> (lệnh <code>python -m manim -pqh manim_simulation.py OilPipelineOptimization</code>) và tải lên YouTube, hãy thay chuỗi <code>PASTE_YOUTUBE_VIDEO_ID_HERE</code> trong thẻ <code>&lt;iframe&gt;</code> bằng ID video YouTube của bạn.
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+        <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.tex" download="phieu_hoc_tap.tex">
+          ⬇ Tải Phiếu học tập (.tex)
+        </a>
+        <a class="btn btn-ghost" href="./phieu_hoc_tap.tex" target="_blank" rel="noopener">
+          📄 Xem mã nguồn Phiếu học tập
+        </a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <!-- Trường ẩn tự động gán tên thư mục bài học -->
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</div>
+
+        <!-- Câu 1 -->
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Một công ty viễn thông cần lắp đặt đường cáp quang từ trạm phát <em>A</em> ngoài đảo cách bờ biển thẳng <em>BC</em> một khoảng <em>AB = 4 km</em> đến điểm <em>C</em> trên bờ cách <em>B</em> một khoảng <em>BC = 10 km</em>. Chi phí lắp cáp dưới biển là <em>120 triệu đồng/km</em> và trên bờ là <em>80 triệu đồng/km</em>. Gọi <em>M</em> là điểm tiếp bờ thuộc đoạn <em>BC</em> với <em>BM = x (km)</em>. Hàm số biểu diễn tổng chi phí <em>T(x)</em> (triệu đồng) theo <em>x</em> là:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> T(x) = 120√(x² + 16) + 80(10 − x) với x ∈ [0; 10]</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> T(x) = 80√(x² + 16) + 120(10 − x) với x ∈ [0; 10]</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> T(x) = 120√(16 − x²) + 80(10 − x) với x ∈ [0; 4]</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> T(x) = 120(x + 4) + 80(10 − x) với x ∈ [0; 10]</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Cho hàm chi phí xây dựng một tuyến ống dẫn khí là <em>C(x) = 10√(x² + 9) + 6(7 − x)</em> (tỷ đồng) với <em>x ∈ [0; 7]</em>. Giá trị của <em>x</em> để tổng chi phí đạt giá trị nhỏ nhất là:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> x = 2,00</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> x = 2,25</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> x = 2,50</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> x = 3,00</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Một nhân viên cứu hộ đang ở vị trí <em>A</em> trên mặt hồ cách bờ thẳng <em>BC</em> một khoảng <em>AB = 3 km</em>, cần di chuyển tới vị trí <em>C</em> trên bờ cách <em>B</em> một khoảng <em>BC = 5 km</em>. Vận tốc bơi là <em>3 km/h</em> và vận tốc chạy bộ trên bờ là <em>5 km/h</em>. Thời gian ngắn nhất để người cứu hộ đi từ <em>A</em> đến <em>C</em> (bơi thẳng từ <em>A</em> đến <em>M ∈ BC</em> rồi chạy từ <em>M</em> đến <em>C</em>) bằng bao nhiêu?
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> 1,6 giờ</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> 1,75 giờ</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> 1,8 giờ</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> 2,0 giờ</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Giả sử giàn khoan <em>A</em> cách bờ biển thẳng <em>BC</em> một khoảng <em>AB = 8 km</em>, nhà máy <em>C</em> nằm trên bờ cách <em>B</em> một khoảng <em>BC = d (km)</em> (<em>d &gt; 0</em>). Biết chi phí lắp đặt ống dưới biển là <em>5 tỷ đồng/km</em> và trên bờ là <em>4 tỷ đồng/km</em>. Tìm tất cả các giá trị của <em>d</em> để phương án lắp đặt tiết kiệm nhất là đi thẳng trực tiếp dưới biển từ <em>A</em> đến <em>C</em> (tức <em>M ≡ C</em>).
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> 0 &lt; d ≤ 32/3</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> d &gt; 32/3</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> 0 &lt; d ≤ 24/5</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> d ≥ 12</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 2. Trắc nghiệm Đúng / Sai (Câu 5 gồm 4 ý a, b, c, d)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Một khu nghỉ dưỡng nằm trên hòn đảo nhỏ tại vị trí <em>A</em> cách bờ biển thẳng <em>BC</em> một khoảng <em>AB = 6 km</em>. Thị trấn <em>C</em> nằm trên bờ biển cách <em>B</em> một khoảng <em>BC = 12 km</em>. Người ta thiết kế tuyến đường hỗn hợp gồm cầu vượt biển từ <em>A</em> đến điểm <em>M</em> trên đoạn <em>BC</em> (chi phí <em>5 triệu USD/km</em>) và đường bộ ven biển từ <em>M</em> đến <em>C</em> (chi phí <em>3 triệu USD/km</em>). Đặt <em>BM = x (km)</em>.
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Tổng chi phí xây dựng tuyến đường là <em>C(x) = 5√(x² + 36) + 3(12 − x)</em> (triệu USD) với <em>x ∈ [0; 12]</em>.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Phương trình <em>C'(x) = 0</em> có nghiệm duy nhất trên đoạn <em>[0; 12]</em> là <em>x = 4,5</em>.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Nếu xây cầu vượt biển thẳng từ <em>A</em> đến <em>C</em> (không làm đường bộ), tổng chi phí sẽ thấp hơn <em>65 triệu USD</em>.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Nếu khoảng cách <em>BC</em> thu ngắn lại chỉ còn <em>4 km</em> thì vị trí điểm <em>M</em> tối ưu trùng với điểm <em>B</em> (<em>x = 0</em>).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 3. Trắc nghiệm trả lời ngắn (Câu 6)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Một trạm cấp nước <em>A</em> nằm bên kia sông cách bờ thẳng <em>BC</em> một khoảng <em>AB = 3 km</em>. Khu dân cư <em>C</em> nằm trên bờ cách <em>B</em> một khoảng <em>BC = 8 km</em>. Chi phí lắp đặt đường ống dẫn nước ngầm dưới đáy sông là <em>100 triệu đồng/km</em> và chi phí lắp đặt trên bờ là <em>60 triệu đồng/km</em>. Tìm tổng chi phí nhỏ nhất (tính theo đơn vị triệu đồng) để dẫn nước từ <em>A</em> về <em>C</em> theo đường gấp khúc <em>A → M → C</em> với <em>M</em> thuộc đoạn <em>BC</em>.
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số (triệu đồng) *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 720" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài lên hệ thống</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Dữ liệu được gửi trực tiếp về Google Form của giáo viên mà không chuyển trang.</span>
+        </div>
+
+        <div id="submitStatus" class="status-banner" role="status"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // ==================== CẤU HÌNH BÀI HỌC & GOOGLE FORM ====================
+    const CURRENT_TOPIC_NAME = "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    // ==================== MÔ PHỎNG TƯƠNG TÁC CANVAS ====================
+    const sliderX = document.getElementById("slider-x");
+    const sliderH = document.getElementById("slider-h");
+    const sliderD = document.getElementById("slider-d");
+    const sliderC1 = document.getElementById("slider-c1");
+    const sliderC2 = document.getElementById("slider-c2");
+
+    const mapCanvas = document.getElementById("mapCanvas");
+    const graphCanvas = document.getElementById("graphCanvas");
+    const mapCtx = mapCanvas.getContext("2d");
+    const graphCtx = graphCanvas.getContext("2d");
+
+    function getParams() {
+      const h = parseFloat(sliderH.value);
+      const d = parseFloat(sliderD.value);
+      const c1 = parseFloat(sliderC1.value);
+      const c2 = parseFloat(sliderC2.value);
+      // Đồng bộ giới hạn của slider x theo d
+      sliderX.max = d;
+      if (parseFloat(sliderX.value) > d) {
+        sliderX.value = d;
+      }
+      const x = parseFloat(sliderX.value);
+      return { x, h, d, c1, c2 };
+    }
+
+    function costAt(x, h, d, c1, c2) {
+      return c1 * Math.hypot(x, h) + c2 * (d - x);
+    }
+
+    function computeOptimum(h, d, c1, c2) {
+      if (c1 <= c2) {
+        // Nếu đi dưới biển không đắt hơn trên bờ, đi thẳng từ A đến C là tối ưu nhất
+        return { x0: Infinity, xOpt: d, mode: "c1_le_c2" };
+      }
+      const x0 = (c2 * h) / Math.sqrt(c1 * c1 - c2 * c2);
+      if (x0 <= d) {
+        return { x0, xOpt: x0, mode: "interior" };
+      }
+      return { x0, xOpt: d, mode: "boundary" };
+    }
+
+    function drawMap(p, opt) {
+      const w = mapCanvas.width;
+      const hCanvas = mapCanvas.height;
+      mapCtx.clearRect(0, 0, w, hCanvas);
+
+      const padL = 65;
+      const padR = 55;
+      const padT = 32;
+      const coastY = hCanvas - 58;
+
+      // Vùng biển và vùng đất
+      const seaGrad = mapCtx.createLinearGradient(0, 0, 0, coastY);
+      seaGrad.addColorStop(0, "#082f49");
+      seaGrad.addColorStop(1, "#0c4a6e");
+      mapCtx.fillStyle = seaGrad;
+      mapCtx.fillRect(0, 0, w, coastY);
+
+      mapCtx.fillStyle = "#3b2314";
+      mapCtx.fillRect(0, coastY, w, hCanvas - coastY);
+
+      // Bờ biển
+      mapCtx.strokeStyle = "#fbbf24";
+      mapCtx.lineWidth = 3;
+      mapCtx.beginPath();
+      mapCtx.moveTo(0, coastY);
+      mapCtx.lineTo(w, coastY);
+      mapCtx.stroke();
+
+      // Tỉ lệ quy đổi km -> pixel
+      const maxDrawableW = w - padL - padR;
+      const maxDrawableH = coastY - padT;
+      const scale = Math.min(maxDrawableW / Math.max(p.d, 1), maxDrawableH / Math.max(p.h, 1));
+
+      const bx = padL;
+      const by = coastY;
+      const ax = bx;
+      const ay = by - p.h * scale;
+      const cx = bx + p.d * scale;
+      const cy = by;
+      const mx = bx + p.x * scale;
+      const my = by;
+      const optX = bx + opt.xOpt * scale;
+
+      // Đoạn vuông góc AB (nét đứt)
+      mapCtx.save();
+      mapCtx.setLineDash([6, 5]);
+      mapCtx.strokeStyle = "#94a3b8";
+      mapCtx.lineWidth = 2;
+      mapCtx.beginPath();
+      mapCtx.moveTo(ax, ay);
+      mapCtx.lineTo(bx, by);
+      mapCtx.stroke();
+      mapCtx.restore();
+
+      // Đường đi thẳng A -> C mờ để so sánh
+      mapCtx.save();
+      mapCtx.setLineDash([4, 4]);
+      mapCtx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      mapCtx.lineWidth = 1.5;
+      mapCtx.beginPath();
+      mapCtx.moveTo(ax, ay);
+      mapCtx.lineTo(cx, cy);
+      mapCtx.stroke();
+      mapCtx.restore();
+
+      // Vạch vị trí tối ưu M*
+      mapCtx.strokeStyle = "#10b981";
+      mapCtx.lineWidth = 2;
+      mapCtx.beginPath();
+      mapCtx.moveTo(optX, coastY - 12);
+      mapCtx.lineTo(optX, coastY + 12);
+      mapCtx.stroke();
+      mapCtx.fillStyle = "#6ee7b7";
+      mapCtx.font = "bold 12px Segoe UI";
+      mapCtx.fillText(`M* (${opt.xOpt.toFixed(2)})`, optX - 24, coastY + 30);
+
+      // Ống biển AM
+      mapCtx.strokeStyle = "#f97316";
+      mapCtx.lineWidth = 4.5;
+      mapCtx.beginPath();
+      mapCtx.moveTo(ax, ay);
+      mapCtx.lineTo(mx, my);
+      mapCtx.stroke();
+
+      // Ống bờ MC
+      mapCtx.strokeStyle = "#10b981";
+      mapCtx.lineWidth = 4.5;
+      mapCtx.beginPath();
+      mapCtx.moveTo(mx, my);
+      mapCtx.lineTo(cx, cy);
+      mapCtx.stroke();
+
+      // Nhãn độ dài
+      const amLen = Math.hypot(p.x, p.h);
+      const mcLen = p.d - p.x;
+      mapCtx.fillStyle = "#fed7aa";
+      mapCtx.font = "bold 12px Segoe UI";
+      mapCtx.fillText(`AM = ${amLen.toFixed(2)} km`, (ax + mx) / 2 + 8, (ay + my) / 2 - 6);
+
+      if (mcLen > 0.2) {
+        mapCtx.fillStyle = "#a7f3d0";
+        mapCtx.fillText(`MC = ${mcLen.toFixed(2)} km`, (mx + cx) / 2 - 36, coastY - 12);
+      }
+
+      mapCtx.fillStyle = "#cbd5e1";
+      mapCtx.font = "12px Segoe UI";
+      mapCtx.fillText(`h = ${p.h.toFixed(1)} km`, ax - 58, (ay + by) / 2 + 4);
+      mapCtx.fillText(`BIỂN (c₁ = ${p.c1.toFixed(1)} tỷ/km)`, w - 165, 24);
+      mapCtx.fillStyle = "#fcd34d";
+      mapCtx.fillText(`BỜ BIỂN (c₂ = ${p.c2.toFixed(1)} tỷ/km)`, 16, hCanvas - 14);
+
+      // Các điểm A, B, M, C
+      const drawPoint = (px, py, color, label, dx, dy) => {
+        mapCtx.fillStyle = color;
+        mapCtx.beginPath();
+        mapCtx.arc(px, py, 6.5, 0, Math.PI * 2);
+        mapCtx.fill();
+        mapCtx.strokeStyle = "#0f172a";
+        mapCtx.lineWidth = 1.5;
+        mapCtx.stroke();
+        mapCtx.fillStyle = "#ffffff";
+        mapCtx.font = "bold 13px Segoe UI";
+        mapCtx.fillText(label, px + dx, py + dy);
+      };
+
+      drawPoint(ax, ay, "#38bdf8", "A (Giàn khoan)", 10, 4);
+      drawPoint(bx, by, "#e2e8f0", "B", -16, 18);
+      drawPoint(cx, cy, "#10b981", "C (Nhà máy)", -42, -14);
+      drawPoint(mx, my, "#f97316", `M (x=${p.x.toFixed(2)})`, -26, -16);
+    }
+
+    function drawGraph(p, opt) {
+      const w = graphCanvas.width;
+      const hCanvas = graphCanvas.height;
+      graphCtx.clearRect(0, 0, w, hCanvas);
+
+      const padL = 62;
+      const padR = 26;
+      const padT = 24;
+      const padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = hCanvas - padT - padB;
+
+      // Lấy mẫu miền giá trị để co giãn trục Y tự động
+      const samples = 120;
+      let yMin = Infinity;
+      let yMax = -Infinity;
+      for (let i = 0; i <= samples; i++) {
+        const xv = (p.d * i) / samples;
+        const yv = costAt(xv, p.h, p.d, p.c1, p.c2);
+        if (yv < yMin) yMin = yv;
+        if (yv > yMax) yMax = yv;
+      }
+      const span = Math.max(yMax - yMin, 4);
+      const yLow = yMin - span * 0.18;
+      const yHigh = yMax + span * 0.18;
+
+      const toX = (xv) => padL + (xv / Math.max(p.d, 0.01)) * plotW;
+      const toY = (yv) => padT + plotH - ((yv - yLow) / (yHigh - yLow)) * plotH;
+
+      // Lưới ngang nhẹ
+      graphCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      graphCtx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const yVal = yLow + ((yHigh - yLow) * i) / 4;
+        const py = toY(yVal);
+        graphCtx.beginPath();
+        graphCtx.moveTo(padL, py);
+        graphCtx.lineTo(w - padR, py);
+        graphCtx.stroke();
+        graphCtx.fillStyle = "#94a3b8";
+        graphCtx.font = "11px Segoe UI";
+        graphCtx.fillText(yVal.toFixed(1), 10, py + 4);
+      }
+
+      // Trục tọa độ
+      graphCtx.strokeStyle = "#64748b";
+      graphCtx.lineWidth = 1.8;
+      graphCtx.beginPath();
+      graphCtx.moveTo(padL, padT);
+      graphCtx.lineTo(padL, padT + plotH);
+      graphCtx.lineTo(w - padR, padT + plotH);
+      graphCtx.stroke();
+
+      // Đường cong C(x)
+      graphCtx.strokeStyle = "#38bdf8";
+      graphCtx.lineWidth = 3;
+      graphCtx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const xv = (p.d * i) / samples;
+        const yv = costAt(xv, p.h, p.d, p.c1, p.c2);
+        const px = toX(xv);
+        const py = toY(yv);
+        if (i === 0) graphCtx.moveTo(px, py);
+        else graphCtx.lineTo(px, py);
+      }
+      graphCtx.stroke();
+
+      // Điểm cực tiểu (xOpt, cMin)
+      const cMin = costAt(opt.xOpt, p.h, p.d, p.c1, p.c2);
+      const minPx = toX(opt.xOpt);
+      const minPy = toY(cMin);
+
+      graphCtx.save();
+      graphCtx.setLineDash([5, 4]);
+      graphCtx.strokeStyle = "#10b981";
+      graphCtx.lineWidth = 1.5;
+      graphCtx.beginPath();
+      graphCtx.moveTo(minPx, padT + plotH);
+      graphCtx.lineTo(minPx, minPy);
+      graphCtx.lineTo(padL, minPy);
+      graphCtx.stroke();
+      graphCtx.restore();
+
+      graphCtx.fillStyle = "#10b981";
+      graphCtx.beginPath();
+      graphCtx.arc(minPx, minPy, 6, 0, Math.PI * 2);
+      graphCtx.fill();
+
+      graphCtx.fillStyle = "#6ee7b7";
+      graphCtx.font = "bold 12px Segoe UI";
+      const minLabelX = Math.min(minPx + 8, w - padR - 125);
+      graphCtx.fillText(`Min (${opt.xOpt.toFixed(2)}; ${cMin.toFixed(2)})`, minLabelX, Math.max(minPy - 10, 18));
+
+      // Điểm hiện tại (x, C(x))
+      const curCost = costAt(p.x, p.h, p.d, p.c1, p.c2);
+      const curPx = toX(p.x);
+      const curPy = toY(curCost);
+
+      graphCtx.save();
+      graphCtx.setLineDash([4, 4]);
+      graphCtx.strokeStyle = "#fde047";
+      graphCtx.lineWidth = 1.5;
+      graphCtx.beginPath();
+      graphCtx.moveTo(curPx, padT + plotH);
+      graphCtx.lineTo(curPx, curPy);
+      graphCtx.stroke();
+      graphCtx.restore();
+
+      graphCtx.fillStyle = "#fde047";
+      graphCtx.beginPath();
+      graphCtx.arc(curPx, curPy, 6.5, 0, Math.PI * 2);
+      graphCtx.fill();
+
+      // Nhãn trục X
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "11px Segoe UI";
+      graphCtx.fillText("0", padL - 3, padT + plotH + 16);
+      graphCtx.fillText(`${p.d.toFixed(1)} km`, w - padR - 28, padT + plotH + 16);
+      graphCtx.fillStyle = "#fde047";
+      graphCtx.fillText(`x=${p.x.toFixed(2)}`, Math.max(padL, Math.min(curPx - 18, w - padR - 45)), padT + plotH + 30);
+    }
+
+    function updateSimulation() {
+      const p = getParams();
+      const opt = computeOptimum(p.h, p.d, p.c1, p.c2);
+
+      document.getElementById("val-x").textContent = `${p.x.toFixed(2)} km`;
+      document.getElementById("val-h").textContent = `${p.h.toFixed(1)} km`;
+      document.getElementById("val-d").textContent = `${p.d.toFixed(1)} km`;
+      document.getElementById("val-c1").textContent = `${p.c1.toFixed(1)} tỷ/km`;
+      document.getElementById("val-c2").textContent = `${p.c2.toFixed(1)} tỷ/km`;
+
+      const am = Math.hypot(p.x, p.h);
+      const mc = p.d - p.x;
+      const curCost = costAt(p.x, p.h, p.d, p.c1, p.c2);
+      const minCost = costAt(opt.xOpt, p.h, p.d, p.c1, p.c2);
+      const directCost = p.c1 * Math.hypot(p.d, p.h);
+
+      document.getElementById("out-am").textContent = `${am.toFixed(2)} km`;
+      document.getElementById("out-mc").textContent = `${mc.toFixed(2)} km`;
+      document.getElementById("out-cost").textContent = `${curCost.toFixed(2)} tỷ`;
+      document.getElementById("out-min").textContent = `${minCost.toFixed(2)} tỷ`;
+      document.getElementById("out-x0").textContent = Number.isFinite(opt.x0) ? `${opt.x0.toFixed(2)} km` : "Không có";
+      document.getElementById("out-direct").textContent = `${directCost.toFixed(2)} tỷ`;
+      document.getElementById("formula-live").textContent =
+        `C(x) = ${p.c1}√(x² + ${(p.h * p.h).toFixed(2)}) + ${p.c2}(${p.d} − x)`;
+
+      const noticeEl = document.getElementById("sim-notice");
+      if (opt.mode === "c1_le_c2") {
+        noticeEl.textContent =
+          "Lưu ý: Đơn giá biển c₁ ≤ đơn giá bờ c₂ ⇒ Chi phí nhỏ nhất khi đi thẳng dưới biển A → C (x* = d).";
+      } else if (opt.mode === "boundary") {
+        noticeEl.textContent =
+          `Bẫy đầu mút! Nghiệm x₀ = ${opt.x0.toFixed(2)} > d = ${p.d.toFixed(1)} ⇒ C'(x) < 0 trên [0; d], hàm nghịch biến nên tối ưu tại M ≡ C (x* = ${p.d.toFixed(1)} km).`;
+      } else {
+        noticeEl.textContent =
+          `Nghiệm x₀ = ${opt.x0.toFixed(2)} ∈ [0; ${p.d.toFixed(1)}]. Đạt chi phí nhỏ nhất ${minCost.toFixed(2)} tỷ tại x* = ${opt.xOpt.toFixed(2)} km.`;
+      }
+
+      drawMap(p, opt);
+      drawGraph(p, opt);
+    }
+
+    [sliderX, sliderH, sliderD, sliderC1, sliderC2].forEach((el) => {
+      el.addEventListener("input", updateSimulation);
+    });
+
+    document.getElementById("btn-optimal").addEventListener("click", () => {
+      const p = getParams();
+      const opt = computeOptimum(p.h, p.d, p.c1, p.c2);
+      sliderX.value = opt.xOpt.toFixed(2);
+      updateSimulation();
+    });
+
+    document.getElementById("btn-boundary").addEventListener("click", () => {
+      sliderH.value = 6;
+      sliderD.value = 4;
+      sliderC1.value = 5;
+      sliderC2.value = 3;
+      sliderX.max = 4;
+      sliderX.value = 4;
+      updateSimulation();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      sliderH.value = 6;
+      sliderD.value = 12;
+      sliderC1.value = 5;
+      sliderC2.value = 3;
+      sliderX.max = 12;
+      sliderX.value = 4.5;
+      updateSimulation();
+    });
+
+    updateSimulation();
+
+    // ==================== GỬI FORM GOOGLE FORMS (NO-CORS) ====================
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitStatus = document.getElementById("submitStatus");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi bài...";
+      submitStatus.className = "status-banner";
+      submitStatus.textContent = "";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+
+        // Kiểm tra nhanh đáp án tự luyện để học sinh đối chiếu ngay sau khi nộp
+        const q1 = formData.get("entry.963995213");
+        const q2 = formData.get("entry.630697823");
+        const q3 = formData.get("entry.1812337632");
+        const q4 = formData.get("entry.386971324");
+        const q5a = formData.get("entry.242055718");
+        const q5b = formData.get("entry.1875323159");
+        const q5c = formData.get("entry.337845801");
+        const q5d = formData.get("entry.1886196735");
+        const q6Raw = (formData.get("entry.296083013") || "").trim().replace(",", ".");
+
+        let mcCorrect = 0;
+        if (q1 === "A") mcCorrect++;
+        if (q2 === "B") mcCorrect++;
+        if (q3 === "C") mcCorrect++;
+        if (q4 === "A") mcCorrect++;
+
+        let tfCorrect = 0;
+        if (q5a === "Đúng") tfCorrect++;
+        if (q5b === "Đúng") tfCorrect++;
+        if (q5c === "Sai") tfCorrect++;
+        if (q5d === "Sai") tfCorrect++;
+
+        const q6Ok = parseFloat(q6Raw) === 720;
+
+        submitStatus.className = "status-banner success";
+        submitStatus.innerHTML =
+          `<strong>Nộp bài thành công!</strong> Kết quả của <strong>${formData.get("entry.36965356")}</strong> (Lớp ${formData.get("entry.100231852")}) đã được gửi cho chủ đề <code>${CURRENT_TOPIC_NAME}</code>.<br>` +
+          `Đối chiếu nhanh: Trắc nghiệm đúng <strong>${mcCorrect}/4</strong> câu • Đúng/Sai đúng <strong>${tfCorrect}/4</strong> ý • Câu trả lời ngắn: <strong>${q6Ok ? "Chính xác (720)" : "Chưa khớp (Đáp án: 720)"}</strong>.`;
+      } catch (err) {
+        submitStatus.className = "status-banner error";
+        submitStatus.textContent =
+          "Có lỗi mạng khi gửi bài. Vui lòng kiểm tra kết nối Internet và thử lại.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp bài lại";
+      }
+    });
+  </script>
+</body>
+</html>

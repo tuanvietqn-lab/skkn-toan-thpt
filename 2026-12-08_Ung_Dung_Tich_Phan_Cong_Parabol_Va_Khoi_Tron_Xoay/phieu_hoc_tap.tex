@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.7cm, bottom=1.7cm, left=1.8cm, right=1.8cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Ứng dụng tích phân: Cổng Parabol \& Khối tròn xoay}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ & MÃ QR ====================
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries ỨNG DỤNG TÍCH PHÂN TRONG THỰC TẾ}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Cổng chào Parabol, tối ưu hình học \& Khối tròn xoay}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{VIDEO}{Video bài giảng Manim}{PrimaryBlue}
+\hspace{4pt}
+\qrbox{WEB}{Web mô phỏng \& Chấm điểm}{AccentTeal}
+\end{minipage}
+
+\vspace{6pt}
+
+% ==================== I. TÓM TẮT LÝ THUYẾT ====================
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\textbf{1. Diện tích hình phẳng:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Giới hạn bởi đồ thị $y = f(x)$, trục $Ox$ và hai đường thẳng $x = a$, $x = b$ ($a < b$):
+  \[
+    S = \int_{a}^{b} |f(x)|\,dx.
+  \]
+  \item Giới hạn bởi hai đồ thị $y = f(x)$, $y = g(x)$ và $x = a$, $x = b$: \quad $S = \displaystyle\int_{a}^{b} |f(x) - g(x)|\,dx$.
+  \item \textbf{Công thức nhanh cung Parabol:} Với cổng vòm parabol có bề rộng chân cổng $w$ và chiều cao $h$, diện tích mặt thoáng luôn bằng:
+  \[
+    S_{\text{parabol}} = \frac{2}{3}\,w\,h.
+  \]
+\end{itemize}
+
+\textbf{2. Thể tích khối tròn xoay:}
+Khi quay hình phẳng giới hạn bởi $y = f(x)$ liên tục trên $[a; b]$, trục $Ox$, $x = a$, $x = b$ quanh trục $Ox$, ta thu được khối tròn xoay có thể tích:
+\[
+  V = \pi \int_{a}^{b} \big[f(x)\big]^2\,dx.
+\]
+
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.6pt, arc=2pt, top=3pt, bottom=3pt]
+\small\textbf{Chiến lược gắn hệ trục tọa độ $Oxy$ cho bài toán thực tế:} Luôn chọn gốc $O$ tại trung điểm chân cổng (hoặc tâm đối xứng), trục $Oy$ là trục đối xứng đi qua đỉnh parabol $I(0; h)$. Khi đó phương trình parabol có dạng đối xứng cực gọn: $y = h - a x^2$ ($a > 0$), giúp triệt tiêu bậc nhất và tận dụng tính chất hàm chẵn: $\displaystyle\int_{-c}^{c} f(x)\,dx = 2\int_{0}^{c} f(x)\,dx$.
+\end{tcolorbox}
+\end{tcolorbox}
+
+% ==================== II. BÀI TOÁN MẪU ====================
+\section*{\color{PrimaryBlue}\large II. BÀI TOÁN MẪU CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\begin{minipage}[t]{0.57\textwidth}
+\textbf{Đề bài:} Một kiến trúc sư thiết kế cổng chào hình Parabol có chiều rộng chân cổng $AB = 8\text{ m}$ và chiều cao đỉnh cổng $h = 4\text{ m}$. Bên trong cổng, người ta lắp đặt một cửa kính hình chữ nhật $MNPQ$ sao cho hai đỉnh $M, N$ nằm trên đoạn $AB$ (đối xứng qua tâm cổng), còn hai đỉnh $P, Q$ nằm trên vòm Parabol. Phần diện tích còn lại xung quanh cửa kính dùng để ốp đá hoa cương trang trí.
+\begin{enumerate}[leftmargin=15pt, itemsep=2pt, topsep=3pt]
+  \item Tính tổng diện tích mặt thoáng của toàn bộ cổng Parabol.
+  \item Tìm kích thước cửa kính $MNPQ$ sao cho diện tích cửa kính đạt giá trị lớn nhất, từ đó suy ra diện tích phần ốp đá nhỏ nhất.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{-6pt}
+\centering
+\begin{tikzpicture}[scale=0.52]
+  % Vùng đá trang trí dưới parabol
+  \fill[orange!18, domain=-4:4, samples=80] plot (\x, {4 - 0.25*\x*\x}) -- (4,0) -- (-4,0) -- cycle;
+  % Cửa kính hình chữ nhật tối ưu t = 4/sqrt(3) ≈ 2.31, y = 8/3 ≈ 2.67
+  \fill[cyan!22] (-2.31, 0) rectangle (2.31, 2.67);
+  \draw[thick, PrimaryBlue] (-2.31, 0) rectangle (2.31, 2.67);
+  % Parabol
+  \draw[ultra thick, red!75!black, domain=-4:4, samples=80] plot (\x, {4 - 0.25*\x*\x});
+  % Trục tọa độ
+  \draw[-{Latex}, SlateGray] (-4.7,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+  \draw[-{Latex}, SlateGray] (0,-0.5) -- (0,4.8) node[above, font=\scriptsize] {$y$};
+  % Nhãn điểm
+  \node[below left, font=\scriptsize] at (-4,0) {$A(-4;0)$};
+  \node[below right, font=\scriptsize] at (4,0) {$B(4;0)$};
+  \node[below, font=\scriptsize] at (-2.31,-0.05) {$M(-t;0)$};
+  \node[below, font=\scriptsize] at (2.31,-0.05) {$N(t;0)$};
+  \node[above left, font=\scriptsize] at (-2.31,2.67) {$Q$};
+  \node[above right, font=\scriptsize] at (2.31,2.67) {$P$};
+  \node[above right, font=\scriptsize, PrimaryBlue] at (0,4) {$I(0;4)$};
+  \node[font=\tiny\bfseries, PrimaryBlue] at (0,1.3) {Cửa kính};
+  \node[font=\tiny\itshape, red!75!black] at (2.8,3.3) {$(P)$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\noindent\textbf{Hướng dẫn tư duy giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Bước 1 (Tìm phương trình Parabol):} Chọn gốc $O$ là trung điểm $AB$, trục $Ox$ trùng $AB$, đỉnh $I(0; 4)$. Khi đó $A(-4; 0)$, $B(4; 0)$ và parabol $(P)$ có dạng $y = 4 - ax^2$. Thay $x = 4, y = 0 \implies 4 - 16a = 0 \implies a = \dfrac{1}{4}$. Vậy $(P): y = 4 - \dfrac{1}{4}x^2$.
+  \item \textbf{Bước 2 (Tổng diện tích cổng):}
+  \[
+    S_{\text{cổng}} = \int_{-4}^{4}\left(4 - \frac{1}{4}x^2\right)dx = 2\left[4x - \frac{x^3}{12}\right]_{0}^{4} = 2\left(16 - \frac{64}{12}\right) = \frac{64}{3}\text{ m}^2 \approx 21{,}33\text{ m}^2.
+  \]
+  \item \textbf{Bước 3 (Tối ưu diện tích cửa kính):} Đặt $N(t; 0)$ với $t \in (0; 4)$. Khi đó chiều rộng $MN = 2t$, chiều cao $NP = 4 - \dfrac{1}{4}t^2$. Hàm diện tích cửa kính là:
+  \[
+    S_{\text{kính}}(t) = 2t\left(4 - \frac{1}{4}t^2\right) = 8t - \frac{1}{2}t^3, \quad t \in (0; 4).
+  \]
+  Đạo hàm: $S'_{\text{kính}}(t) = 8 - \dfrac{3}{2}t^2 = 0 \iff t^2 = \dfrac{16}{3} \iff t = \dfrac{4\sqrt{3}}{3} \approx 2{,}31\text{ m} \in (0; 4)$.
+  \item \textbf{Kết luận:} Cửa kính có diện tích lớn nhất khi chiều rộng $2t = \dfrac{8\sqrt{3}}{3}\text{ m}$, chiều cao $y = 4 - \dfrac{1}{4}\cdot\dfrac{16}{3} = \dfrac{8}{3}\text{ m}$. Khi đó $S_{\text{kính max}} = \dfrac{64\sqrt{3}}{9}\text{ m}^2$ và phần ốp đá nhỏ nhất bằng $\dfrac{64}{3} - \dfrac{64\sqrt{3}}{9}\text{ m}^2 \approx 9{,}02\text{ m}^2$.
+\end{itemize}
+
+% ==================== III. HỆ THỐNG BÀI TẬP ====================
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP (CẤU TRÚC ĐỀ THI MỚI)}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).} \textit{Mỗi câu đúng được 1,0 điểm.}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Một cổng vòm hình parabol có chiều rộng chân cổng bằng $6\text{ m}$ và chiều cao đỉnh cổng bằng $4{,}5\text{ m}$. Diện tích toàn phần mặt thoáng của cổng vòm đó bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $12\text{ m}^2$. \hspace{1.2cm} \textbf{B.} $18\text{ m}^2$. \hspace{1.2cm} \textbf{C.} $24\text{ m}^2$. \hspace{1.2cm} \textbf{D.} $27\text{ m}^2$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Một chi tiết hoa văn trang trí được giới hạn bởi parabol $y = x^2$ và đường thẳng $y = 2x + 3$. Diện tích của phần hoa văn đó bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{32}{3}$. \hspace{1.3cm} \textbf{B.} $\dfrac{16}{3}$. \hspace{1.3cm} \textbf{C.} $\dfrac{28}{3}$. \hspace{1.3cm} \textbf{D.} $12$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = \sqrt{4 - x^2}$, trục $Ox$ và hai đường thẳng $x = -1$, $x = 1$. Khi quay $(H)$ quanh trục $Ox$, thể tích khối tròn xoay thu được bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{11\pi}{3}$. \hspace{1.1cm} \textbf{B.} $\dfrac{20\pi}{3}$. \hspace{1.1cm} \textbf{C.} $\dfrac{22\pi}{3}$. \hspace{1.1cm} \textbf{D.} $\dfrac{32\pi}{3}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Một cổng parabol $(P): y = 9 - x^2$ (đơn vị mét) nằm phía trên trục $Ox$ ($y \ge 0$). Người ta lắp một khung đèn hình chữ nhật $MNPQ$ nội tiếp dưới $(P)$ với $M, N \in Ox$ và $P, Q \in (P)$. Gọi $S_1$ là diện tích khung đèn lớn nhất có thể, $S_2$ là tổng diện tích cổng parabol. Tỉ số $\dfrac{S_1}{S_2}$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{1}{2}$. \hspace{1.3cm} \textbf{B.} $\dfrac{\sqrt{3}}{2}$. \hspace{1.3cm} \textbf{C.} $\dfrac{2}{3}$. \hspace{1.3cm} \textbf{D.} $\dfrac{\sqrt{3}}{3}$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).} \textit{Đúng 1 ý: 0,4đ; 2 ý: 1,0đ; 3 ý: 2,0đ; 4 ý: 4,0đ.}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Một cổng chào hình parabol có chiều rộng chân cổng $AB = 8\text{ m}$ và chiều cao $h = 4\text{ m}$. Gắn hệ trục $Oxy$ với gốc $O$ là trung điểm $AB$, trục $Ox$ trùng đường thẳng $AB$, đỉnh cổng là $I(0; 4)$. Bên trong cổng lắp một cửa kính hình chữ nhật $MNPQ$ có $M(-t; 0)$, $N(t; 0)$ với $t \in (0; 4)$ và $P, Q$ thuộc parabol. Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Phương trình của parabol là $y = 4 - \dfrac{1}{4}x^2$.
+    \item Tổng diện tích mặt thoáng của toàn bộ cổng parabol là $\dfrac{64}{3}\text{ m}^2$.
+    \item Diện tích cửa kính hình chữ nhật $MNPQ$ được biểu diễn bởi hàm số $S(t) = 4t - \dfrac{1}{4}t^3$ với $t \in (0; 4)$.
+    \item Khi cửa kính $MNPQ$ có diện tích lớn nhất thì chiều cao của cửa kính bằng $\dfrac{8}{3}\text{ m}$.
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Một cổng chào hình parabol có chiều rộng chân cổng $8\text{ m}$ và chiều cao $4\text{ m}$ (như mô tả ở Câu 5). Người ta lắp cửa kính hình chữ nhật $MNPQ$ có diện tích lớn nhất có thể ở chính giữa cổng, phần diện tích còn lại xung quanh cửa kính được ốp đá hoa cương với chi phí $1{,}5\text{ triệu đồng/m}^2$. Hỏi số tiền ốp đá hoa cương ít nhất bằng bao nhiêu triệu đồng? \textit{(Làm tròn kết quả đến hàng phần mười).}
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{(triệu đồng)}
+  \end{flushright}
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=gray!8, colframe=gray!40, boxrule=0.5pt, arc=2pt, top=4pt, bottom=4pt]
+\footnotesize\textbf{ĐÁP ÁN CHUẨN:}
+\textbf{Phần I:} 1.B \quad 2.A \quad 3.C \quad 4.D. \quad
+\textbf{Phần II:} 5a) Đúng, 5b) Đúng, 5c) Sai ($S(t) = 8t - \frac{1}{2}t^3$), 5d) Đúng. \quad
+\textbf{Phần III:} Câu 6: \textbf{13,5} ($1{,}5 \times (\frac{64}{3} - \frac{64\sqrt{3}}{9}) \approx 13{,}525$).
+\end{tcolorbox}
+
+\end{document}
