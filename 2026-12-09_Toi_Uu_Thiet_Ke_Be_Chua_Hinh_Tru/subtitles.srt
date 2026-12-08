@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,500
+Chào mừng các em đến với bài toán tối ưu chi phí thiết kế bể chứa hình trụ có nắp.
+
+2
+00:00:05,500 --> 00:00:13,000
+Bể hình trụ có thể tích V = 54π m³, bán kính đáy r và chiều cao h = 54 / r².
+
+3
+00:00:13,000 --> 00:00:21,000
+Diện tích toàn phần của bể là S(r) = 2πr² + 108π / r, phụ thuộc duy nhất vào bán kính r.
+
+4
+00:00:21,000 --> 00:00:28,500
+Khi thay đổi bán kính r, chiều cao h biến thiên nghịch biến và đồ thị S(r) đạt đáy tại một điểm duy nhất.
+
+5
+00:00:28,500 --> 00:00:37,000
+Giải phương trình đạo hàm S'(r) = 4πr − 108π / r² = 0, ta tìm được r³ = 27 nên r = 3 m.
+
+6
+00:00:37,000 --> 00:00:45,000
+Khi r = 3 m và h = 6 m, tổng diện tích thép nhỏ nhất bằng 54π m², xấp xỉ 169,65 m².

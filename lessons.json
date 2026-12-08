@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru",
+    "title": "Tối ưu thiết kế bể chứa hình trụ",
+    "date": "2026-12-09",
+    "summary": "Ứng dụng đạo hàm tối ưu chi phí vật liệu chế tạo bể chứa hình trụ có nắp và không nắp với thể tích cố định.",
+    "path": "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/index.html",
+    "pdf": "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau",
     "title": "Ứng dụng Oxyz: Đường bay Flycam và vùng phủ sóng Radar",
     "date": "2026-12-08",

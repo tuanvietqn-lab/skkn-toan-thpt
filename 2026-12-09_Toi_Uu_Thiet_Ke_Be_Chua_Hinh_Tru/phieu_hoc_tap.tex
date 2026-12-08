@@ -1,0 +1,217 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Ứng dụng đạo hàm: Tối ưu thiết kế bể chứa hình trụ}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ & MÃ QR ====================
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries TỐI ƯU THIẾT KẾ BỂ CHỨA HÌNH TRỤ}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng đạo hàm giải bài toán tối ưu vật liệu trong sản xuất}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{WEB}{Trang web bài học}{AccentTeal}
+\hspace{4pt}
+\qrbox{VIDEO}{Video bài giảng Manim}{PrimaryBlue}
+\end{minipage}
+
+\vspace{6pt}
+
+% ==================== I. TÓM TẮT LÝ THUYẾT ====================
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\textbf{1. Các công thức hình trụ} (bán kính đáy $r > 0$, chiều cao $h > 0$):
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Thể tích:} $V = \pi r^2 h \implies h = \dfrac{V}{\pi r^2}$.
+  \item \textbf{Diện tích xung quanh:} $S_{\text{xq}} = 2\pi r h$; \qquad \textbf{Diện tích một đáy:} $S_{\text{đáy}} = \pi r^2$.
+  \item \textbf{Diện tích vật liệu theo $r$:}
+  \[
+    \text{Có nắp: } S_{\text{tp}}(r) = 2\pi r^2 + \frac{2V}{r}; \qquad \text{Không nắp: } S(r) = \pi r^2 + \frac{2V}{r}.
+  \]
+\end{itemize}
+
+\textbf{2. Phương pháp tối ưu bằng đạo hàm trên $(0; +\infty)$:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Tổng quát hóa bài toán chi phí với đơn giá mặt đáy $p_1$ và đơn giá thành bên $p_2$:
+  \[
+    T(r) = k\pi r^2 p_1 + \frac{2V p_2}{r} \quad (k = 2 \text{ nếu có nắp},\; k = 1 \text{ nếu không nắp}).
+  \]
+  \item Tính đạo hàm $T'(r) = 2k\pi p_1 r - \dfrac{2V p_2}{r^2} = 0 \iff r^3 = \dfrac{V p_2}{k\pi p_1}$. Vì $T'(r)$ đổi dấu từ âm sang dương qua $r_0$ nên $T(r)$ đạt giá trị nhỏ nhất tại $r_0$.
+\end{itemize}
+
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.6pt, arc=2pt, top=3pt, bottom=3pt]
+\small\textbf{Nhận xét nhanh (khi đồng giá vật liệu $p_1 = p_2$):} Hình trụ \textbf{có nắp} tối ưu khi $h = 2r$ (tiết diện trục là hình vuông); hình trụ \textbf{không nắp} tối ưu khi $h = r$.
+\end{tcolorbox}
+\end{tcolorbox}
+
+% ==================== II. BÀI TOÁN MẪU ====================
+\section*{\color{PrimaryBlue}\large II. BÀI TOÁN MẪU CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\begin{minipage}[t]{0.60\textwidth}
+\textbf{Đề bài:} Một doanh nghiệp cần chế tạo một bể chứa nước hình trụ \textbf{có nắp} (kín hai đầu) bằng thép không gỉ có thể tích cố định $V = 54\pi\text{ m}^3$. Gọi $r\text{ (m)}$ là bán kính đáy và $h\text{ (m)}$ là chiều cao của bể chứa ($r > 0, h > 0$). Hãy tìm kích thước $r, h$ sao cho tổng diện tích thép cần dùng (diện tích toàn phần $S_{\text{tp}}$) là nhỏ nhất và tính diện tích nhỏ nhất đó.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\vspace{-6pt}
+\centering
+\begin{tikzpicture}[scale=0.68]
+  % Thân hình trụ tô nhẹ
+  \fill[cyan!10] (-1.6,0) -- (-1.6,2.8) arc (180:360:1.6 and 0.45) -- (1.6,0) arc (0:-180:1.6 and 0.45) -- cycle;
+  % Nắp trên (nhìn thấy -> nét liền)
+  \draw[thick, PrimaryBlue, fill=cyan!18] (0,2.8) ellipse (1.6 and 0.45);
+  % Đáy dưới: nửa sau khuất (nét đứt), nửa trước nhìn thấy (nét liền)
+  \draw[dashed, PrimaryBlue!75] (1.6,0) arc (0:180:1.6 and 0.45);
+  \draw[thick, PrimaryBlue] (-1.6,0) arc (180:360:1.6 and 0.45);
+  % Hai đường sinh biên (nét liền)
+  \draw[thick, PrimaryBlue] (-1.6,0) -- (-1.6,2.8);
+  \draw[thick, PrimaryBlue] (1.6,0) -- (1.6,2.8);
+  % Đường cao trục và bán kính bên trong (nét đứt)
+  \draw[dashed, SlateGray] (0,0) -- (0,2.8);
+  \draw[dashed, red!80!black] (0,0) -- (1.6,0);
+  \draw[dashed, red!80!black] (0,2.8) -- (1.6,2.8);
+  % Điểm tâm
+  \fill[PrimaryBlue] (0,0) circle (2pt) node[below left, font=\scriptsize] {$O$};
+  \fill[PrimaryBlue] (0,2.8) circle (2pt) node[above left, font=\scriptsize] {$O'$};
+  % Nhãn kích thước tách khỏi nét vẽ
+  \node[below, font=\scriptsize\bfseries, red!80!black] at (0.8,-0.02) {$r$};
+  \node[left, font=\scriptsize\bfseries, SlateGray] at (-0.05,1.4) {$h$};
+  \node[right, font=\scriptsize, PrimaryBlue] at (1.7,1.4) {$V = 54\pi\text{ m}^3$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\noindent\textbf{Hướng dẫn tư duy giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Bước 1 (Khử biến $h$ theo $r$):} Từ giả thiết $V = \pi r^2 h = 54\pi \implies h = \dfrac{54}{r^2}\text{ (m)}$ với $r > 0$.
+  \item \textbf{Bước 2 (Thiết lập hàm mục tiêu):} Diện tích toàn phần gồm 2 đáy và mặt xung quanh:
+  \[
+    S_{\text{tp}}(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + 2\pi r \cdot \frac{54}{r^2} = 2\pi r^2 + \frac{108\pi}{r} \quad (r > 0).
+  \]
+  \item \textbf{Bước 3 (Khảo sát đạo hàm):} Ta có $S'_{\text{tp}}(r) = 4\pi r - \dfrac{108\pi}{r^2} = \dfrac{4\pi(r^3 - 27)}{r^2}$.
+  Giải $S'_{\text{tp}}(r) = 0 \iff r^3 = 27 \iff r = 3\text{ m}$. Dấu của $S'_{\text{tp}}(r)$ âm trên $(0; 3)$ và dương trên $(3; +\infty)$, nên hàm số đạt GTNN duy nhất tại $r = 3\text{ m}$.
+  \item \textbf{Bước 4 (Kết luận):} Khi $r = 3\text{ m}$ thì $h = \dfrac{54}{3^2} = 6\text{ m}$ ($h = 2r$), và diện tích thép nhỏ nhất là:
+  \[
+    S_{\min} = 2\pi\cdot 3^2 + \frac{108\pi}{3} = 18\pi + 36\pi = \mathbf{54\pi\text{ m}^2} \approx 169{,}65\text{ m}^2.
+  \]
+\end{itemize}
+
+% ==================== III. HỆ THỐNG BÀI TẬP ====================
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP (CẤU TRÚC ĐỀ THI MỚI)}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).} \textit{Mỗi câu đúng được 1,0 điểm.}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Một lon nước ngọt hình trụ có nắp với thể tích $V = 16\pi\text{ cm}^3$ và bán kính đáy là $r\text{ (cm)}$ ($r > 0$). Diện tích toàn phần $S(r)$ ($\text{cm}^2$) của lon nước theo $r$ là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $S(r) = \pi r^2 + \dfrac{32\pi}{r}$.
+    \item $S(r) = 2\pi r^2 + \dfrac{32\pi}{r}$.
+    \item $S(r) = 2\pi r^2 + \dfrac{16\pi}{r}$.
+    \item $S(r) = 2\pi r^2 + \dfrac{32}{r}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Một bể chứa nước hình trụ \textbf{không có nắp} có thể tích $V = 8\pi\text{ m}^3$. Để diện tích vật liệu làm bể nhỏ nhất thì bán kính đáy $r$ bằng bao nhiêu mét?
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $r = 1\text{ m}$.
+    \item $r = \sqrt{2}\text{ m}$.
+    \item $r = 2\text{ m}$.
+    \item $r = 4\text{ m}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Từ một tấm tôn có tổng diện tích $S = 27\pi\text{ dm}^2$, người ta gò thành một thùng hình trụ \textbf{không nắp} (dùng hết toàn bộ diện tích tôn, bỏ qua mép hàn). Thể tích lớn nhất của thùng hình trụ thu được bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $18\pi\text{ dm}^3$.
+    \item $24\pi\text{ dm}^3$.
+    \item $27\pi\text{ dm}^3$.
+    \item $36\pi\text{ dm}^3$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Một công ty thiết kế bể lọc nước hình trụ \textbf{không nắp} có thể tích $V = 128\pi\text{ m}^3$. Chi phí làm mặt đáy là $400\text{ nghìn đồng/m}^2$, chi phí làm thành xung quanh là $200\text{ nghìn đồng/m}^2$. Chi phí nhỏ nhất để làm bể là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $19{,}2\pi\text{ triệu đồng}$.
+    \item $12{,}8\pi\text{ triệu đồng}$.
+    \item $24\pi\text{ triệu đồng}$.
+    \item $38{,}4\pi\text{ triệu đồng}$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).} \textit{Đúng 1 ý: 0,4đ; 2 ý: 1,0đ; 3 ý: 2,0đ; 4 ý: 4,0đ.}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Một nhà máy dự định chế tạo một bồn chứa hóa chất hình trụ \textbf{có nắp} (kín hai đầu) với thể tích cố định $V = 54\pi\text{ m}^3$. Gọi $r\text{ (m)}$ là bán kính đáy và $h\text{ (m)}$ là chiều cao của bồn chứa ($r > 0$). Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Chiều cao của bồn chứa biểu diễn theo $r$ là $h = \dfrac{54}{r^2}\text{ (m)}$.
+    \item Diện tích toàn phần của bồn chứa là $S(r) = 2\pi r^2 + \dfrac{108\pi}{r}\text{ (m}^2\text{)}$.
+    \item Để lượng vật liệu chế tạo bồn là ít nhất thì chiều cao $h$ phải bằng bán kính đáy $r$.
+    \item Diện tích vật liệu tối thiểu cần dùng bằng $54\pi\text{ m}^2$.
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Một xưởng cơ khí cần gia công một thùng chứa hình trụ \textbf{có nắp} với thể tích $V = 32\pi\text{ m}^3$. Biết chi phí làm hai mặt đáy (nắp và đáy) là $2\text{ triệu đồng/m}^2$, còn chi phí làm mặt xung quanh là $1\text{ triệu đồng/m}^2$. Hỏi chi phí vật liệu nhỏ nhất để gia công thùng chứa bằng bao nhiêu triệu đồng? \textit{(Làm tròn kết quả đến hàng phần mười, sử dụng giá trị $\pi$ chính xác trên máy tính).}
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{(triệu đồng)}
+  \end{flushright}
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=gray!8, colframe=gray!40, boxrule=0.5pt, arc=2pt, top=4pt, bottom=4pt]
+\footnotesize\textbf{ĐÁP ÁN CHUẨN:}
+\textbf{Phần I:} 1.B \quad 2.C \quad 3.C \quad 4.A. \quad
+\textbf{Phần II:} 5a) Đúng, 5b) Đúng, 5c) Sai ($h = 2r = 6\text{ m}$), 5d) Đúng. \quad
+\textbf{Phần III:} Câu 6: \textbf{150,8} ($T(r) = 4\pi r^2 + \frac{64\pi}{r}$, đạt cực tiểu tại $r = 2 \Rightarrow T_{\min} = 48\pi \approx 150{,}8$).
+\end{tcolorbox}
+
+\end{document}
