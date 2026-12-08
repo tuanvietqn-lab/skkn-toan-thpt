@@ -1,10 +1,18 @@
 [
   {
-    "id": "2026-12-08_Ung_Dung_Tich_Phan",
-    "title": "Ứng dụng tích phân tính diện tích hình phẳng thực tế",
+    "id": "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau",
+    "title": "Bài toán tối ưu chi phí đường ống dẫn dầu",
     "date": "2026-12-08",
-    "summary": "Bài toán thiết kế cổng chào Parabol, mô phỏng trực quan sự thay đổi diện tích theo tham số và bài tập chuẩn cấu trúc TN THPT.",
-    "path": "./2026-12-08_Ung_Dung_Tich_Phan/index.html",
-    "pdf": "./2026-12-08_Ung_Dung_Tich_Phan/phieu_hoc_tap.pdf"
+    "summary": "Ứng dụng đạo hàm giải quyết bài toán tối ưu chi phí xây dựng đường ống thực tế, kèm mô phỏng trực quan và phiếu luyện tập.",
+    "path": "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html",
+    "pdf": "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/phieu_hoc_tap.pdf"
+  },
+  {
+    "id": "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay",
+    "title": "Ứng dụng tích phân: Cổng Parabol và Khối tròn xoay",
+    "date": "2026-12-08",
+    "summary": "Bài toán thiết kế cổng chào Parabol và tính thể tích khối tròn xoay, mô phỏng trực quan và bài tập chuẩn cấu trúc TN THPT.",
+    "path": "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/index.html",
+    "pdf": "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/phieu_hoc_tap.pdf"
   }
 ]
