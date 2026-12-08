@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Ứng dụng Oxyz: Đường bay Flycam &amp; Mặt cầu Radar</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: { scale: 1 }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); color: #fff; margin-bottom: 6px; }
+    header.hero p { color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
+
+    /* === KHU VỰC 1 === */
+    .sim-grid { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
+    .controls-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .control-item { margin-bottom: 14px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    .control-label span.val { color: var(--yellow); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+    .btn-accent { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-box { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat-box.highlight { border-color: rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.28); }
+    .stat-box.highlight .v { color: #6ee7b7; }
+
+    .notice-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+    }
+
+    .canvas-stack { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .canvas-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .canvas-title {
+      font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #090f1d; }
+
+    /* === KHU VỰC 2 === */
+    .video-wrapper { position: relative; width: 100%; padding-top: 56.25%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #020617; }
+    .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .teacher-tip {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08); border: 1px dashed rgba(56, 189, 248, 0.4);
+      font-size: 0.86rem; color: #bae6fd;
+    }
+    .teacher-tip code { background: rgba(15, 23, 42, 0.85); padding: 2px 6px; border-radius: 5px; color: var(--yellow); }
+
+    /* === KHU VỰC 3 === */
+    .worksheet-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+      padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .form-grid-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    .field-group input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.95rem;
+    }
+    .field-group input[type="text"]:focus { outline: none; border-color: var(--primary); }
+
+    .quiz-part-title { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    .question-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 15px 16px; margin-bottom: 14px; }
+    .question-card.graded-ok { border-color: rgba(16, 185, 129, 0.7); }
+    .question-card.graded-bad { border-color: rgba(239, 68, 68, 0.7); }
+    .question-stem { font-size: 0.95rem; margin-bottom: 10px; color: #f8fafc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.55); cursor: pointer; font-size: 0.9rem;
+    }
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(51, 65, 85, 0.7); }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+    .tf-choices { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-choices label {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.7); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+
+    .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .grading-panel {
+      display: none; margin-top: 20px; border-radius: 12px; padding: 18px;
+      background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .grading-panel.visible { display: block; }
+    .score-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .total-score-badge { font-size: 1.8rem; font-weight: 800; color: #6ee7b7; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.5); padding: 8px 18px; border-radius: 12px; }
+    .part-scores { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .part-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.86rem; }
+    .detail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
+    .detail-item { padding: 8px 11px; border-radius: 8px; font-size: 0.86rem; border: 1px solid var(--border); }
+    .detail-item.ok { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .detail-item.bad { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+    @media (max-width: 900px) {
+      .sim-grid, .options-grid, .form-grid-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Ứng dụng \(Oxyz\): Đường bay Flycam &amp; Vùng phủ sóng Radar</h1>
+        <p>Quan sát mô hình không gian 3D tương tác của mặt cầu \((S): (x-1)^2+(y-3)^2+(z-5)^2=R^2\), quỹ đạo \(M(t)\) và làm bài tập tự chấm điểm.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng 3D</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video Manim</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Chấm điểm</a>
+      </nav>
+    </header>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TRỰC QUAN -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Mô phỏng Trực quan Không gian 3D Oxyz</h2>
+        <span class="section-sub">Kéo thanh trượt thời gian \(t\), bán kính \(R\) và góc xoay 3D để quan sát tương giao</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Thời gian bay \(t\) (phút)</span>
+              <span class="val" id="val-t">2.00 phút</span>
+            </div>
+            <input type="range" id="slider-t" min="0" max="4.5" step="0.02" value="2.0" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Bán kính phủ sóng Radar \(R\)</span>
+              <span class="val" id="val-r">5.0 km</span>
+            </div>
+            <input type="range" id="slider-r" min="2.5" max="8.0" step="0.2" value="5.0" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Góc xoay ngang 3D (\(\theta\))</span>
+              <span class="val" id="val-yaw">35°</span>
+            </div>
+            <input type="range" id="slider-yaw" min="0" max="360" step="2" value="35" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Góc nhìn cao (\(\varphi\))</span>
+              <span class="val" id="val-pitch">24°</span>
+            </div>
+            <input type="range" id="slider-pitch" min="10" max="65" step="1" value="24" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-closest">Gần radar nhất (t=2)</button>
+            <button type="button" class="btn btn-primary" id="btn-animate">Chạy Flycam</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset">Mặc định</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k">Tọa độ Flycam \(M(t)\)</div>
+              <div class="v" id="out-coords">(3.0; 1.0; 6.0)</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Khoảng cách \(IM(t)\)</div>
+              <div class="v" id="out-dist" style="color: var(--yellow);">3.00 km</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k">Trạng thái phủ sóng</div>
+              <div class="v" id="out-status">TRONG RADAR</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Độ dài dây cung \(MN\)</div>
+              <div class="v" id="out-chord" style="color: var(--primary);">8.00 km</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Tại \(R = 5.0\text{ km} > IH = 3\text{ km}\), flycam nằm trong vùng quét \(2.67\text{ phút}\) (\(t \in [0.67;\; 3.33]\)).
+          </div>
+        </div>
+
+        <div class="canvas-stack">
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Chiếu 3D không gian Oxyz: Mặt cầu Radar (I) &amp; Đường bay Flycam</span>
+              <span style="color: var(--accent);">Đoạn xanh lá: nằm trong vùng phủ sóng</span>
+            </div>
+            <canvas id="spaceCanvas" width="760" height="330"></canvas>
+          </div>
+
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Đồ thị khoảng cách \(IM(t) = 3\sqrt{(t-2)^2 + 1}\) theo thời gian \(t\)</span>
+              <span style="color: var(--primary);">Đường nét đứt: Ngưỡng bán kính R</span>
+            </div>
+            <canvas id="graphCanvas" width="760" height="245"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG MANIM -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa Manim (Có giọng đọc &amp; Phụ đề)</h2>
+        <span class="section-sub">Theo dõi lời giảng trực quan trước khi làm bài tập tự chấm điểm</span>
+      </div>
+
+      <div class="video-wrapper">
+        <!-- HƯỚNG DẪN GIÁO VIÊN: Thay PASTE_YOUTUBE_VIDEO_ID_HERE bằng ID video YouTube sau khi tải video_hoan_chinh.mp4 lên YouTube -->
+        <iframe
+          id="youtube-iframe"
+          src="https://www.youtube.com/embed/PASTE_YOUTUBE_VIDEO_ID_HERE"
+          title="Video bài giảng Manim - Đường bay Flycam & Radar Oxyz"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="teacher-tip">
+        <strong>Hướng dẫn giáo viên:</strong> Chạy <code>python manim_simulation.py --build-video</code> để tạo <code>video_hoan_chinh.mp4</code> kèm giọng đọc <code>edge-tts</code> và phụ đề <code>subtitles.srt</code>, tải lên YouTube rồi dán ID video vào thay cho <code>PASTE_YOUTUBE_VIDEO_ID_HERE</code>.
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI TỰ CHẤM ĐIỂM -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài Tự chấm điểm (Thang 10)</h2>
+        <span class="section-sub">Chấm điểm tức thì trên trang và gửi đồng bộ về Google Form</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">
+          📄 Mở / In Phiếu học tập (PDF)
+        </a>
+        <a class="btn btn-accent" href="./phieu_hoc_tap.pdf" download="phieu_hoc_tap.pdf">
+          ⬇ Tải file PDF
+        </a>
+        <a class="btn btn-ghost" href="./phieu_hoc_tap.tex" download="phieu_hoc_tap.tex">
+          📝 Tải mã nguồn LaTeX (.tex)
+        </a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Mã bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Lê Hoàng Nam" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A3" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần I. Trắc nghiệm nhiều phương án lựa chọn (4,0 điểm — 1,0 điểm/câu)</div>
+
+        <!-- Câu 1 -->
+        <div class="question-card" id="card-q1">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Trong không gian \(Oxyz\) (đơn vị km), một trạm radar đặt tại \(I(1; 3; 5)\) có bán kính phủ sóng \(R = 5\text{ km}\). Phương trình mặt cầu mô tả ranh giới vùng phủ sóng của trạm radar là:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> \((x + 1)^2 + (y + 3)^2 + (z + 5)^2 = 25\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> \((x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 5\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> \((x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 25\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> \((x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 10\)</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="question-card" id="card-q2">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Một máy bay không người lái bay theo đường thẳng \(d\) đi qua \(A(1; -3; 2)\) và có vectơ chỉ phương \(\vec{u} = (1; 2; 2)\). Khoảng cách ngắn nhất từ trạm radar \(I(1; 3; 5)\) đến đường bay \(d\) bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> \(3\text{ km}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> \(4\text{ km}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> \(5\text{ km}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> \(3\sqrt{2}\text{ km}\)</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="question-card" id="card-q3">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Trong không gian \(Oxyz\), một flycam xuất phát từ điểm \(M(2; -1; 4)\). Gọi \((P)\) là mặt phẳng vùng kiểm soát có phương trình \(2x + y - 2z + 11 = 0\). Khoảng cách từ điểm \(M\) đến mặt phẳng \((P)\) bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> \(1\text{ km}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> \(2\text{ km}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> \(3\text{ km}\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> \(6\text{ km}\)</span></label>
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="question-card" id="card-q4">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Một drone cất cánh từ điểm \(B(2; 1; 0)\) trên mặt đất \((Oxy)\) và bay thẳng qua điểm \(C(5; 5; 5)\). Góc nâng giữa đường bay \(BC\) và mặt đất \((Oxy)\) bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> \(30^\circ\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> \(45^\circ\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> \(60^\circ\)</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> \(75^\circ\)</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần II. Câu trắc nghiệm Đúng / Sai (4,0 điểm — 1 ý: 0,4đ | 2 ý: 1,0đ | 3 ý: 2,0đ | 4 ý: 4,0đ)</div>
+
+        <div class="question-card" id="card-q5">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Trong không gian \(Oxyz\) (đơn vị km), trạm kiểm soát radar đặt tại \(I(1; 3; 5)\) có bán kính phủ sóng \(R = 5\text{ km}\). Một flycam xuất phát tại \(A(1; -3; 2)\) lúc \(t = 0\) (phút) và chuyển động thẳng đều theo phương trình tham số:
+            \[\begin{cases} x = 1 + t \\ y = -3 + 2t \\ z = 2 + 2t \end{cases} \quad (t \ge 0).\]
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Tốc độ bay của flycam bằng \(3\text{ km/phút}\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Tại thời điểm xuất phát \(t = 0\), flycam đã nằm bên trong vùng phủ sóng của trạm radar.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Thời điểm flycam ở gần trạm radar \(I\) nhất là \(t = 2\text{ phút}\), khi đó khoảng cách tới \(I\) bằng \(3\text{ km}\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Tổng độ dài đoạn đường bay của flycam nằm bên trong vùng phủ sóng radar bằng \(8\text{ km}\).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm)</div>
+
+        <div class="question-card" id="card-q6">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Một thiết bị bay không người lái chuyển động thẳng đều trong không gian \(Oxyz\) (đơn vị km) theo phương trình tham số \(\begin{cases} x = 2t \\ y = t \\ z = 1 + 2t \end{cases}\) với \(t \ge 0\) (tính bằng phút). Một trạm thu phát tín hiệu đặt tại \(I(3; 0; 7)\) có bán kính phủ sóng \(R = 5\text{ km}\). Hỏi thiết bị bay nằm trong vùng phủ sóng của trạm trong khoảng thời gian bao nhiêu <strong>giây</strong>?
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số (giây) *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 160" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài &amp; Chấm điểm ngay</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Chấm điểm ngay trên trang và gửi ngầm về Google Form.</span>
+        </div>
+
+        <div id="gradingPanel" class="grading-panel" aria-live="polite">
+          <div class="score-hero">
+            <div>
+              <div style="font-size: 0.9rem; color: var(--muted);">KẾT QUẢ BÀI LÀM</div>
+              <div id="studentSummary" style="font-size: 1.08rem; font-weight: 700;"></div>
+              <div id="syncNote" style="font-size: 0.83rem; color: #93c5fd; margin-top: 2px;"></div>
+            </div>
+            <div class="total-score-badge" id="totalScoreText">0.0 / 10</div>
+          </div>
+          <div class="part-scores" id="partScores"></div>
+          <div class="detail-list" id="detailList"></div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // ==================== CẤU HÌNH BÀI HỌC, ĐÁP ÁN & GOOGLE FORM ====================
+    const CURRENT_TOPIC_NAME = "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    const ANSWER_KEY = {
+      q1: "C",
+      q2: "A",
+      q3: "B",
+      q4: "B",
+      q5a: "Đúng",
+      q5b: "Sai",
+      q5c: "Đúng",
+      q5d: "Đúng",
+      q6: 160
+    };
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    // ==================== MÔ PHỎNG 3D OXYZ & ĐỒ THỊ IM(t) ====================
+    const sliderT = document.getElementById("slider-t");
+    const sliderR = document.getElementById("slider-r");
+    const sliderYaw = document.getElementById("slider-yaw");
+    const sliderPitch = document.getElementById("slider-pitch");
+
+    const spaceCanvas = document.getElementById("spaceCanvas");
+    const graphCanvas = document.getElementById("graphCanvas");
+    const sCtx = spaceCanvas.getContext("2d");
+    const gCtx = graphCanvas.getContext("2d");
+
+    const I_PT = { x: 1, y: 3, z: 5 };
+    const H_PT = { x: 3, y: 1, z: 6 };
+    function flycamAt(t) {
+      return { x: 1 + t, y: -3 + 2 * t, z: 2 + 2 * t };
+    }
+    function distToI(t) {
+      return 3 * Math.sqrt((t - 2) * (t - 2) + 1);
+    }
+
+    function project3D(pt, yawDeg, pitchDeg, centerX, centerY, scale) {
+      const yaw = (yawDeg * Math.PI) / 180;
+      const pitch = (pitchDeg * Math.PI) / 180;
+      // Dịch về quanh tâm mặt cầu I(1,3,5) để xoay cân đối
+      const dx = pt.x - 2.0;
+      const dy = pt.y - 1.5;
+      const dz = pt.z - 4.0;
+
+      const x1 = dx * Math.cos(yaw) - dy * Math.sin(yaw);
+      const y1 = dx * Math.sin(yaw) + dy * Math.cos(yaw);
+      const z1 = dz;
+
+      const y2 = y1 * Math.cos(pitch) - z1 * Math.sin(pitch);
+      const z2 = y1 * Math.sin(pitch) + z1 * Math.cos(pitch);
+
+      return {
+        x: centerX + x1 * scale,
+        y: centerY - z2 * scale,
+        depth: y2
+      };
+    }
+
+    function draw3DSpace(t, R, yaw, pitch) {
+      const W = spaceCanvas.width;
+      const H = spaceCanvas.height;
+      sCtx.clearRect(0, 0, W, H);
+
+      const cx = W / 2;
+      const cy = H / 2 + 12;
+      const scale = 23;
+      const P = (pt) => project3D(pt, yaw, pitch, cx, cy, scale);
+
+      // Lưới mặt phẳng z = 0
+      sCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      sCtx.lineWidth = 1;
+      for (let g = -4; g <= 8; g += 2) {
+        const a = P({ x: g, y: -4, z: 0 }), b = P({ x: g, y: 8, z: 0 });
+        sCtx.beginPath(); sCtx.moveTo(a.x, a.y); sCtx.lineTo(b.x, b.y); sCtx.stroke();
+        const c = P({ x: -4, y: g, z: 0 }), d = P({ x: 8, y: g, z: 0 });
+        sCtx.beginPath(); sCtx.moveTo(c.x, c.y); sCtx.lineTo(d.x, d.y); sCtx.stroke();
+      }
+
+      // Trục Ox, Oy, Oz tại gốc O(0,0,0)
+      const O = P({ x: 0, y: 0, z: 0 });
+      const axes = [
+        { to: P({ x: 7, y: 0, z: 0 }), label: "x", col: "#f87171" },
+        { to: P({ x: 0, y: 7, z: 0 }), label: "y", col: "#4ade80" },
+        { to: P({ x: 0, y: 0, z: 9 }), label: "z", col: "#60a5fa" }
+      ];
+      axes.forEach((ax) => {
+        sCtx.strokeStyle = ax.col;
+        sCtx.lineWidth = 1.6;
+        sCtx.beginPath(); sCtx.moveTo(O.x, O.y); sCtx.lineTo(ax.to.x, ax.to.y); sCtx.stroke();
+        sCtx.fillStyle = ax.col; sCtx.font = "bold 12px Segoe UI";
+        sCtx.fillText(ax.label, ax.to.x + 4, ax.to.y);
+      });
+
+      // Vẽ mặt cầu (S) tâm I bán kính R
+      const pI = P(I_PT);
+      const rPx = R * scale;
+      const grad = sCtx.createRadialGradient(pI.x - rPx * 0.25, pI.y - rPx * 0.25, rPx * 0.1, pI.x, pI.y, rPx);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.28)");
+      grad.addColorStop(1, "rgba(14, 165, 233, 0.08)");
+      sCtx.fillStyle = grad;
+      sCtx.beginPath(); sCtx.arc(pI.x, pI.y, rPx, 0, Math.PI * 2); sCtx.fill();
+      sCtx.strokeStyle = "#38bdf8"; sCtx.lineWidth = 2; sCtx.stroke();
+
+      // Vòng xích đạo 3D của mặt cầu
+      sCtx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      sCtx.lineWidth = 1.2;
+      sCtx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const ang = (i / 60) * Math.PI * 2;
+        const ep = P({ x: I_PT.x + R * Math.cos(ang), y: I_PT.y + R * Math.sin(ang), z: I_PT.z });
+        if (i === 0) sCtx.moveTo(ep.x, ep.y);
+        else sCtx.lineTo(ep.x, ep.y);
+      }
+      sCtx.stroke();
+
+      // Toàn bộ đường bay d (từ t = -0.3 đến 4.5)
+      const pStart = P(flycamAt(-0.3));
+      const pEnd = P(flycamAt(4.5));
+      sCtx.save();
+      sCtx.setLineDash([6, 5]);
+      sCtx.strokeStyle = "#94a3b8";
+      sCtx.lineWidth = 2;
+      sCtx.beginPath(); sCtx.moveTo(pStart.x, pStart.y); sCtx.lineTo(pEnd.x, pEnd.y); sCtx.stroke();
+      sCtx.restore();
+
+      // Đoạn dây cung MN bên trong mặt cầu nếu R > 3
+      if (R > 3.0) {
+        const dtHalf = Math.sqrt(R * R - 9) / 3.0;
+        const pM = P(flycamAt(2 - dtHalf));
+        const pN = P(flycamAt(2 + dtHalf));
+        sCtx.strokeStyle = "#10b981";
+        sCtx.lineWidth = 4.5;
+        sCtx.beginPath(); sCtx.moveTo(pM.x, pM.y); sCtx.lineTo(pN.x, pN.y); sCtx.stroke();
+      }
+
+      // Đoạn vuông góc IH
+      const pH = P(H_PT);
+      sCtx.save();
+      sCtx.setLineDash([4, 4]);
+      sCtx.strokeStyle = "#fde047";
+      sCtx.lineWidth = 1.8;
+      sCtx.beginPath(); sCtx.moveTo(pI.x, pI.y); sCtx.lineTo(pH.x, pH.y); sCtx.stroke();
+      sCtx.restore();
+
+      // Đoạn nối I -> Flycam M(t)
+      const pCur = P(flycamAt(t));
+      sCtx.strokeStyle = "#f97316";
+      sCtx.lineWidth = 2;
+      sCtx.beginPath(); sCtx.moveTo(pI.x, pI.y); sCtx.lineTo(pCur.x, pCur.y); sCtx.stroke();
+
+      // Các điểm I, H, A, M(t)
+      const drawDot = (pt2d, col, label, dx, dy) => {
+        sCtx.fillStyle = col;
+        sCtx.beginPath(); sCtx.arc(pt2d.x, pt2d.y, 5.5, 0, Math.PI * 2); sCtx.fill();
+        sCtx.strokeStyle = "#0f172a"; sCtx.lineWidth = 1.4; sCtx.stroke();
+        sCtx.fillStyle = "#ffffff"; sCtx.font = "bold 12px Segoe UI";
+        sCtx.fillText(label, pt2d.x + dx, pt2d.y + dy);
+      };
+
+      drawDot(pI, "#38bdf8", "I(1;3;5)", 8, -6);
+      drawDot(pH, "#fde047", "H(3;1;6)", 8, 14);
+      drawDot(P(flycamAt(0)), "#cbd5e1", "A(t=0)", -44, 14);
+      drawDot(pCur, "#f97316", `Flycam (t=${t.toFixed(2)})`, 8, -8);
+    }
+
+    function drawGraph(t, R) {
+      const W = graphCanvas.width;
+      const H = graphCanvas.height;
+      gCtx.clearRect(0, 0, W, H);
+
+      const padL = 54, padR = 24, padT = 20, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const tMax = 4.5;
+      const yMax = 9.0;
+
+      const toX = (tv) => padL + (tv / tMax) * plotW;
+      const toY = (dv) => padT + plotH - (dv / yMax) * plotH;
+
+      // Lưới
+      gCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      gCtx.lineWidth = 1;
+      [0, 3, 5, 7, 9].forEach((yv) => {
+        const py = toY(yv);
+        gCtx.beginPath(); gCtx.moveTo(padL, py); gCtx.lineTo(W - padR, py); gCtx.stroke();
+        gCtx.fillStyle = "#94a3b8"; gCtx.font = "11px Segoe UI";
+        gCtx.fillText(`${yv} km`, 8, py + 4);
+      });
+
+      // Trục
+      gCtx.strokeStyle = "#64748b"; gCtx.lineWidth = 1.8;
+      gCtx.beginPath();
+      gCtx.moveTo(padL, padT); gCtx.lineTo(padL, padT + plotH); gCtx.lineTo(W - padR, padT + plotH);
+      gCtx.stroke();
+
+      // Ngưỡng R
+      const rPy = toY(R);
+      gCtx.save();
+      gCtx.setLineDash([5, 4]);
+      gCtx.strokeStyle = "#10b981"; gCtx.lineWidth = 1.8;
+      gCtx.beginPath(); gCtx.moveTo(padL, rPy); gCtx.lineTo(W - padR, rPy); gCtx.stroke();
+      gCtx.restore();
+      gCtx.fillStyle = "#6ee7b7"; gCtx.font = "bold 11px Segoe UI";
+      gCtx.fillText(`R = ${R.toFixed(1)} km`, W - padR - 66, rPy - 6);
+
+      // Đường cong IM(t)
+      gCtx.strokeStyle = "#38bdf8"; gCtx.lineWidth = 3;
+      gCtx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const tv = (tMax * i) / 120;
+        const px = toX(tv);
+        const py = toY(distToI(tv));
+        if (i === 0) gCtx.moveTo(px, py);
+        else gCtx.lineTo(px, py);
+      }
+      gCtx.stroke();
+
+      // Điểm hiện tại
+      const curD = distToI(t);
+      const cx = toX(t);
+      const cy = toY(curD);
+      gCtx.fillStyle = curD <= R ? "#10b981" : "#f97316";
+      gCtx.beginPath(); gCtx.arc(cx, cy, 6.5, 0, Math.PI * 2); gCtx.fill();
+
+      gCtx.fillStyle = "#cbd5e1"; gCtx.font = "11px Segoe UI";
+      gCtx.fillText("0", padL - 3, padT + plotH + 15);
+      gCtx.fillText("2 phút", toX(2) - 16, padT + plotH + 15);
+      gCtx.fillText("4.5 phút", W - padR - 42, padT + plotH + 15);
+    }
+
+    function updateSim() {
+      const t = parseFloat(sliderT.value);
+      const R = parseFloat(sliderR.value);
+      const yaw = parseFloat(sliderYaw.value);
+      const pitch = parseFloat(sliderPitch.value);
+
+      document.getElementById("val-t").textContent = `${t.toFixed(2)} phút`;
+      document.getElementById("val-r").textContent = `${R.toFixed(1)} km`;
+      document.getElementById("val-yaw").textContent = `${yaw}°`;
+      document.getElementById("val-pitch").textContent = `${pitch}°`;
+
+      const m = flycamAt(t);
+      const d = distToI(t);
+      const inside = d <= R + 1e-6;
+      const chord = R > 3.0 ? 2 * Math.sqrt(R * R - 9) : 0;
+      const dtTotal = chord / 3.0;
+
+      document.getElementById("out-coords").textContent = `(${m.x.toFixed(1)}; ${m.y.toFixed(1)}; ${m.z.toFixed(1)})`;
+      document.getElementById("out-dist").textContent = `${d.toFixed(2)} km`;
+      const stEl = document.getElementById("out-status");
+      stEl.textContent = inside ? "TRONG RADAR" : "NGOÀI RADAR";
+      stEl.style.color = inside ? "#6ee7b7" : "#fb923c";
+      document.getElementById("out-chord").textContent = `${chord.toFixed(2)} km`;
+
+      const noticeEl = document.getElementById("sim-notice");
+      if (R > 3.0) {
+        const dtHalf = dtTotal / 2;
+        noticeEl.textContent = `Với R = ${R.toFixed(1)} km > IH = 3 km, flycam nằm trong vùng quét ${dtTotal.toFixed(2)} phút (t ∈ [${Math.max(0, 2 - dtHalf).toFixed(2)}; ${(2 + dtHalf).toFixed(2)}]).`;
+      } else {
+        noticeEl.textContent = `Với R = ${R.toFixed(1)} km ≤ IH = 3 km, đường bay không đi vào bên trong mặt cầu phủ sóng.`;
+      }
+
+      draw3DSpace(t, R, yaw, pitch);
+      drawGraph(t, R);
+    }
+
+    let animId = null;
+    document.getElementById("btn-animate").addEventListener("click", () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+        document.getElementById("btn-animate").textContent = "Chạy Flycam";
+        return;
+      }
+      sliderT.value = 0;
+      document.getElementById("btn-animate").textContent = "Dừng";
+      const step = () => {
+        let next = parseFloat(sliderT.value) + 0.025;
+        if (next > 4.5) next = 0;
+        sliderT.value = next.toFixed(2);
+        updateSim();
+        animId = requestAnimationFrame(step);
+      };
+      animId = requestAnimationFrame(step);
+    });
+
+    document.getElementById("btn-closest").addEventListener("click", () => {
+      sliderT.value = 2.0;
+      updateSim();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      sliderT.value = 2.0;
+      sliderR.value = 5.0;
+      sliderYaw.value = 35;
+      sliderPitch.value = 24;
+      updateSim();
+    });
+
+    [sliderT, sliderR, sliderYaw, sliderPitch].forEach((el) => el.addEventListener("input", updateSim));
+    updateSim();
+
+    // ==================== CHẤM ĐIỂM TỰ ĐỘNG & GỬI GOOGLE FORM ====================
+    function scoreTrueFalse(correctCount) {
+      if (correctCount === 4) return 4.0;
+      if (correctCount === 3) return 2.0;
+      if (correctCount === 2) return 1.0;
+      if (correctCount === 1) return 0.4;
+      return 0.0;
+    }
+
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const gradingPanel = document.getElementById("gradingPanel");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang chấm điểm & gửi bài...";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      const ans = {
+        q1: formData.get("entry.963995213") || "",
+        q2: formData.get("entry.630697823") || "",
+        q3: formData.get("entry.1812337632") || "",
+        q4: formData.get("entry.386971324") || "",
+        q5a: formData.get("entry.242055718") || "",
+        q5b: formData.get("entry.1875323159") || "",
+        q5c: formData.get("entry.337845801") || "",
+        q5d: formData.get("entry.1886196735") || "",
+        q6Raw: (formData.get("entry.296083013") || "").trim()
+      };
+
+      let part1Score = 0;
+      const part1Results = ["q1", "q2", "q3", "q4"].map((key, idx) => {
+        const ok = ans[key] === ANSWER_KEY[key];
+        if (ok) part1Score += 1.0;
+        const card = document.getElementById(`card-${key}`);
+        card.classList.remove("graded-ok", "graded-bad");
+        card.classList.add(ok ? "graded-ok" : "graded-bad");
+        return {
+          label: `Câu ${idx + 1}`,
+          ok,
+          detail: ok ? `Đúng (${ans[key]})` : `Sai (Chọn ${ans[key] || "—"} | Đáp án: ${ANSWER_KEY[key]})`
+        };
+      });
+
+      let tfCorrectCount = 0;
+      const tfResults = ["q5a", "q5b", "q5c", "q5d"].map((key) => {
+        const ok = ans[key] === ANSWER_KEY[key];
+        if (ok) tfCorrectCount += 1;
+        return {
+          label: `Câu 5${key.slice(-1)}`,
+          ok,
+          detail: ok ? `Đúng (${ans[key]})` : `Sai (Chọn ${ans[key] || "—"} | Đáp án: ${ANSWER_KEY[key]})`
+        };
+      });
+      const part2Score = scoreTrueFalse(tfCorrectCount);
+      const cardQ5 = document.getElementById("card-q5");
+      cardQ5.classList.remove("graded-ok", "graded-bad");
+      cardQ5.classList.add(tfCorrectCount === 4 ? "graded-ok" : "graded-bad");
+
+      const q6Num = parseFloat(ans.q6Raw.replace(",", "."));
+      const q6Ok = !Number.isNaN(q6Num) && Math.abs(q6Num - ANSWER_KEY.q6) < 1e-6;
+      const part3Score = q6Ok ? 2.0 : 0.0;
+      const cardQ6 = document.getElementById("card-q6");
+      cardQ6.classList.remove("graded-ok", "graded-bad");
+      cardQ6.classList.add(q6Ok ? "graded-ok" : "graded-bad");
+      const q6Result = {
+        label: "Câu 6 (Trả lời ngắn)",
+        ok: q6Ok,
+        detail: q6Ok ? `Đúng (${ans.q6Raw} giây)` : `Sai (Nhập "${ans.q6Raw}" | Đáp án: 160)`
+      };
+
+      const totalScore = part1Score + part2Score + part3Score;
+
+      document.getElementById("studentSummary").textContent =
+        `${formData.get("entry.36965356")} — Lớp ${formData.get("entry.100231852")}`;
+      document.getElementById("totalScoreText").textContent = `${totalScore.toFixed(1)} / 10`;
+
+      document.getElementById("partScores").innerHTML = `
+        <span class="part-pill">Phần I (Trắc nghiệm): <strong>${part1Score.toFixed(1)} / 4.0 đ</strong></span>
+        <span class="part-pill">Phần II (Đúng/Sai - ${tfCorrectCount}/4 ý): <strong>${part2Score.toFixed(1)} / 4.0 đ</strong></span>
+        <span class="part-pill">Phần III (Trả lời ngắn): <strong>${part3Score.toFixed(1)} / 2.0 đ</strong></span>
+      `;
+
+      document.getElementById("detailList").innerHTML = [...part1Results, ...tfResults, q6Result]
+        .map((item) => `<div class="detail-item ${item.ok ? "ok" : "bad"}"><strong>${item.label}:</strong> ${item.detail}</div>`)
+        .join("");
+
+      gradingPanel.classList.add("visible");
+
+      const syncNote = document.getElementById("syncNote");
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        });
+        syncNote.textContent = `✓ Đã gửi dữ liệu bài làm lên Google Form cho chủ đề ${CURRENT_TOPIC_NAME}.`;
+        syncNote.style.color = "#6ee7b7";
+      } catch (err) {
+        syncNote.textContent = "⚠ Đã chấm điểm xong, nhưng gửi Google Form gặp lỗi kết nối mạng.";
+        syncNote.style.color = "#fca5a5";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp lại bài";
+        gradingPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  </script>
+</body>
+</html>

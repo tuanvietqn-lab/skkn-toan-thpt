@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau",
+    "title": "Ứng dụng Oxyz: Đường bay Flycam và vùng phủ sóng Radar",
+    "date": "2026-12-08",
+    "summary": "Bài toán thực tế viết phương trình đường thẳng, mặt cầu, tìm khoảng cách ngắn nhất và độ dài dây cung cắt vùng quét radar.",
+    "path": "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/index.html",
+    "pdf": "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau",
     "title": "Bài toán tối ưu chi phí đường ống dẫn dầu",
     "date": "2026-12-08",

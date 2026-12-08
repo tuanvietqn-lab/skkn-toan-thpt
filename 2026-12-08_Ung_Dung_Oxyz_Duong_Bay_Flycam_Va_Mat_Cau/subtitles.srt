@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:06,782
+Chào mừng các em đến với bài toán thực tế O ích y zét: đường bay flycam và vùng phủ sóng radar.
+
+2
+00:00:06,782 --> 00:00:14,020
+Trạm radar tại I tọa độ 1, 3, 5 có vùng phủ sóng hình cầu bán kính R bằng 5 kilômét.
+
+3
+00:00:14,020 --> 00:00:21,210
+Flycam xuất phát tại A và bay thẳng đều theo tham số t, ta lập được bình phương khoảng cách I M bình.
+
+4
+00:00:21,210 --> 00:00:29,096
+Biến đổi thành hằng đẳng thức 9 nhân t trừ 2 tất cả bình cộng 9, ta thấy khoảng cách nhỏ nhất bằng 3 tại t bằng 2 phút.
+
+5
+00:00:29,096 --> 00:00:37,174
+Giải bất phương trình I M bình nhỏ hơn hoặc bằng 25, flycam vào vùng phủ sóng từ 2 phần 3 đến 10 phần 3 phút.
+
+6
+00:00:37,174 --> 00:00:43,956
+Như vậy tổng thời gian trong vùng quét là 8 phần 3 phút và quãng đường bay bên trong mặt cầu dài 8 kilômét.

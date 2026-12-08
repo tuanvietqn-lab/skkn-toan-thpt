@@ -1,0 +1,212 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.7cm, bottom=1.7cm, left=1.8cm, right=1.8cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Ứng dụng $Oxyz$: Đường bay Flycam \& Mặt cầu Radar}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ & MÃ QR ====================
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries ĐƯỜNG BAY FLYCAM \& VÙNG PHỦ SÓNG RADAR}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng phương trình đường thẳng, mặt phẳng, mặt cầu trong $Oxyz$}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{VIDEO}{Video bài giảng Manim}{PrimaryBlue}
+\hspace{4pt}
+\qrbox{WEB}{Web mô phỏng \& Chấm điểm}{AccentTeal}
+\end{minipage}
+
+\vspace{6pt}
+
+% ==================== I. TÓM TẮT LÝ THUYẾT ====================
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\textbf{1. Phương trình mặt cầu tâm $I(a; b; c)$, bán kính $R$:}
+\[
+  (S):\ (x - a)^2 + (y - b)^2 + (z - c)^2 = R^2.
+\]
+\textbf{2. Chuyển động thẳng đều trong không gian $Oxyz$:}
+Vật xuất phát tại $A(x_0; y_0; z_0)$ với vectơ vận tốc không đổi $\vec{u} = (u_1; u_2; u_3)$ có vị trí ở thời điểm $t \ge 0$ là:
+\[
+  M(t) = (x_0 + u_1 t;\; y_0 + u_2 t;\; z_0 + u_3 t), \qquad \text{tốc độ } v = |\vec{u}| = \sqrt{u_1^2 + u_2^2 + u_3^2}.
+\]
+\textbf{3. Tương giao đường bay $d$ và mặt cầu phủ sóng $(S)$:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Cách 1 (Hàm khoảng cách theo $t$):} Xét $IM^2(t) = f(t)$ (tam thức bậc hai theo $t$). Điểm gần $I$ nhất ứng với đỉnh parabol $f(t)$, và vùng nằm trong phủ sóng thỏa mãn $IM^2(t) \le R^2$.
+  \item \textbf{Cách 2 (Hình học không gian):} Gọi $H$ là hình chiếu vuông góc của $I$ lên $d$. Khi đó $d(I, d) = IH = \dfrac{|\overrightarrow{IA} \times \vec{u}|}{|\vec{u}|}$. Nếu $IH < R$ thì đường thẳng $d$ cắt mặt cầu $(S)$ theo dây cung dài $MN = 2\sqrt{R^2 - IH^2}$.
+\end{itemize}
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.6pt, arc=2pt, top=3pt, bottom=3pt]
+\small\textbf{Công thức bổ trợ hay gặp:} Khoảng cách từ $M(x_M;y_M;z_M)$ đến $(P): Ax+By+Cz+D=0$ là $d(M,(P))=\dfrac{|Ax_M+By_M+Cz_M+D|}{\sqrt{A^2+B^2+C^2}}$; góc $\alpha$ giữa đường thẳng có VTCP $\vec{u}$ và mặt phẳng có VTPT $\vec{n}$ thỏa $\sin\alpha = \dfrac{|\vec{u}\cdot\vec{n}|}{|\vec{u}|\cdot|\vec{n}|}$.
+\end{tcolorbox}
+\end{tcolorbox}
+
+% ==================== II. BÀI TOÁN MẪU ====================
+\section*{\color{PrimaryBlue}\large II. BÀI TOÁN MẪU CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\begin{minipage}[t]{0.57\textwidth}
+\textbf{Đề bài:} Trong không gian $Oxyz$ (đơn vị trên mỗi trục là kilômét), một trạm kiểm soát radar đặt tại $I(1; 3; 5)$ có phạm vi phủ sóng là hình cầu bán kính $R = 5\text{ km}$. Một flycam xuất phát tại $A(1; -3; 2)$ lúc $t = 0$ (phút) và bay thẳng đều theo phương trình tham số:
+\[
+  \begin{cases} x = 1 + t \\ y = -3 + 2t \\ z = 2 + 2t \end{cases} \quad (t \ge 0,\; t\text{ tính bằng phút}).
+\]
+\begin{enumerate}[leftmargin=15pt, itemsep=2pt, topsep=2pt]
+  \item Tìm thời điểm flycam ở gần trạm radar $I$ nhất và khoảng cách ngắn nhất đó.
+  \item Tính độ dài đoạn đường bay và khoảng thời gian flycam nằm trong vùng phủ sóng radar.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{-4pt}
+\centering
+\begin{tikzpicture}[scale=0.58]
+  % Vùng phủ sóng mặt cầu
+  \fill[cyan!12] (0,0) circle (2.5);
+  \draw[thick, PrimaryBlue] (0,0) circle (2.5);
+  \draw[dashed, PrimaryBlue!50] (-2.5,0) arc (180:360:2.5 and 0.75);
+  \draw[dotted, PrimaryBlue!50] (2.5,0) arc (0:180:2.5 and 0.75);
+  % Đường bay d
+  \draw[thick, red!75!black, -{Latex}] (-4.1,-0.9) -- (3.8,2.2) node[above right, font=\scriptsize] {$d$};
+  % Các điểm trên d: H = hình chiếu của I(0,0) lên đường thẳng
+  \coordinate (I) at (0,0);
+  \coordinate (A) at (-3.3,-0.59);
+  \coordinate (M) at (-1.53,0.11);
+  \coordinate (H) at (-0.54,0.50);
+  \coordinate (N) at (1.58,1.33);
+  % Đoạn vuông góc IH và bán kính IM
+  \draw[dashed, SlateGray] (I) -- (H) node[midway, left, font=\scriptsize] {$IH=3$};
+  \draw[thick, AccentTeal] (I) -- (N) node[midway, below right, font=\scriptsize] {$R=5$};
+  \draw[ultra thick, orange!90!black] (M) -- (N);
+  % Điểm
+  \fill[PrimaryBlue] (I) circle (3.5pt) node[below, font=\scriptsize\bfseries] {$I(1;3;5)$};
+  \fill[black] (A) circle (3pt) node[below, font=\scriptsize] {$A(t=0)$};
+  \fill[orange!90!black] (M) circle (3.5pt) node[above left, font=\scriptsize\bfseries] {$M$};
+  \fill[red!80!black] (H) circle (3.5pt) node[above, font=\scriptsize\bfseries] {$H$};
+  \fill[orange!90!black] (N) circle (3.5pt) node[above left, font=\scriptsize\bfseries] {$N$};
+  \node[font=\tiny\bfseries, AccentTeal] at (0.3, -1.9) {Vùng phủ sóng $(S)$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\noindent\textbf{Hướng dẫn tư duy giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Bước 1 (Biểu diễn khoảng cách theo $t$):} Tại thời điểm $t$, vị trí flycam là $M(1 + t;\; -3 + 2t;\; 2 + 2t)$. Vectơ $\overrightarrow{IM} = (t;\; 2t - 6;\; 2t - 3)$, suy ra bình phương khoảng cách:
+  \[
+    IM^2(t) = t^2 + (2t - 6)^2 + (2t - 3)^2 = 9t^2 - 36t + 45 = 9(t - 2)^2 + 9.
+  \]
+  \item \textbf{Bước 2 (Tìm vị trí gần nhất):} Vì $9(t - 2)^2 + 9 \ge 9$, nên $IM_{\min} = \sqrt{9} = \mathbf{3\text{ km}}$ đạt được tại $\mathbf{t = 2\text{ phút}}$ (tại điểm $H(3; 1; 6)$).
+  \item \textbf{Bước 3 (Vào và ra khỏi vùng phủ sóng):} Flycam nằm trong vùng phủ sóng khi $IM^2(t) \le 5^2 = 25$:
+  \[
+    9(t - 2)^2 + 9 \le 25 \iff (t - 2)^2 \le \frac{16}{9} \iff -\frac{4}{3} \le t - 2 \le \frac{4}{3} \iff \frac{2}{3} \le t \le \frac{10}{3}.
+  \]
+  Thời gian trong vùng phủ sóng là $\Delta t = \dfrac{10}{3} - \dfrac{2}{3} = \dfrac{8}{3}\text{ phút}$. Tốc độ bay $v = |\vec{u}| = \sqrt{1^2 + 2^2 + 2^2} = 3\text{ km/phút}$, nên quãng đường trong vùng phủ sóng là $MN = v\cdot \Delta t = 3 \cdot \dfrac{8}{3} = \mathbf{8\text{ km}}$ (trùng với $2\sqrt{R^2 - IH^2} = 2\sqrt{25-9} = 8$).
+\end{itemize}
+
+% ==================== III. HỆ THỐNG BÀI TẬP ====================
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP (CẤU TRÚC ĐỀ THI MỚI)}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).} \textit{Mỗi câu đúng được 1,0 điểm.}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Trong không gian $Oxyz$ (đơn vị km), một trạm radar đặt tại $I(1; 3; 5)$ có bán kính phủ sóng $R = 5\text{ km}$. Phương trình mặt cầu mô tả ranh giới vùng phủ sóng của trạm radar là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $(x + 1)^2 + (y + 3)^2 + (z + 5)^2 = 25$.
+    \item $(x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 5$.
+    \item $(x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 25$.
+    \item $(x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 10$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Một máy bay không người lái bay theo đường thẳng $d$ đi qua $A(1; -3; 2)$ và có vectơ chỉ phương $\vec{u} = (1; 2; 2)$. Khoảng cách ngắn nhất từ trạm radar $I(1; 3; 5)$ đến đường bay $d$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $3\text{ km}$. \hspace{1.2cm} \textbf{B.} $4\text{ km}$. \hspace{1.2cm} \textbf{C.} $5\text{ km}$. \hspace{1.2cm} \textbf{D.} $3\sqrt{2}\text{ km}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Trong không gian $Oxyz$, một flycam xuất phát từ điểm $M(2; -1; 4)$. Gọi $(P)$ là mặt phẳng vùng kiểm soát có phương trình $2x + y - 2z + 11 = 0$. Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $1\text{ km}$. \hspace{1.2cm} \textbf{B.} $2\text{ km}$. \hspace{1.2cm} \textbf{C.} $3\text{ km}$. \hspace{1.2cm} \textbf{D.} $6\text{ km}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Một drone cất cánh từ điểm $B(2; 1; 0)$ trên mặt đất $(Oxy)$ và bay thẳng qua điểm $C(5; 5; 5)$. Góc nâng giữa đường bay $BC$ và mặt đất $(Oxy)$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $30^\circ$. \hspace{1.2cm} \textbf{B.} $45^\circ$. \hspace{1.2cm} \textbf{C.} $60^\circ$. \hspace{1.2cm} \textbf{D.} $75^\circ$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).} \textit{Đúng 1 ý: 0,4đ; 2 ý: 1,0đ; 3 ý: 2,0đ; 4 ý: 4,0đ.}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Trong không gian $Oxyz$ (đơn vị km), trạm kiểm soát radar đặt tại $I(1; 3; 5)$ có bán kính phủ sóng $R = 5\text{ km}$. Một flycam xuất phát tại $A(1; -3; 2)$ lúc $t = 0$ (phút) và chuyển động thẳng đều với phương trình tham số $\begin{cases} x = 1 + t \\ y = -3 + 2t \\ z = 2 + 2t \end{cases}$ ($t \ge 0$). Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Tốc độ bay của flycam bằng $3\text{ km/phút}$.
+    \item Tại thời điểm xuất phát $t = 0$, flycam đã nằm bên trong vùng phủ sóng của trạm radar.
+    \item Thời điểm flycam ở gần trạm radar $I$ nhất là $t = 2\text{ phút}$, khi đó khoảng cách tới $I$ bằng $3\text{ km}$.
+    \item Tổng độ dài đoạn đường bay của flycam nằm bên trong vùng phủ sóng radar bằng $8\text{ km}$.
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Một thiết bị bay không người lái chuyển động thẳng đều trong không gian $Oxyz$ (đơn vị km) theo phương trình tham số $\begin{cases} x = 2t \\ y = t \\ z = 1 + 2t \end{cases}$ với $t \ge 0$ (tính bằng phút). Một trạm thu phát tín hiệu đặt tại $I(3; 0; 7)$ có bán kính phủ sóng $R = 5\text{ km}$. Hỏi thiết bị bay nằm trong vùng phủ sóng của trạm trong khoảng thời gian bao nhiêu \textbf{giây}?
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{(giây)}
+  \end{flushright}
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=gray!8, colframe=gray!40, boxrule=0.5pt, arc=2pt, top=4pt, bottom=4pt]
+\footnotesize\textbf{ĐÁP ÁN CHUẨN:}
+\textbf{Phần I:} 1.C \quad 2.A \quad 3.B \quad 4.B. \quad
+\textbf{Phần II:} 5a) Đúng, 5b) Sai ($IA = \sqrt{45} > 5$), 5c) Đúng, 5d) Đúng. \quad
+\textbf{Phần III:} Câu 6: \textbf{160} ($IM^2 = 9(t-2)^2 + 9 \le 25 \Rightarrow \Delta t = \frac{8}{3}\text{ phút} = 160\text{ giây}$).
+\end{tcolorbox}
+
+\end{document}
