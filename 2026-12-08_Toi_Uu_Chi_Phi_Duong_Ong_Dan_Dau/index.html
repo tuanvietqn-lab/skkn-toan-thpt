@@ -46,7 +46,7 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: var(--radius);
       padding: 22px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -101,6 +101,35 @@
     .nav-pill:hover {
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    /* === KHUNG ĐỀ BÀI TOÁN THỰC TẾ === */
+    .problem-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .problem-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .problem-text {
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.65;
     }
 
     section.card {
@@ -546,6 +575,14 @@
         <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
       </nav>
     </header>
+
+    <!-- KHUNG ĐỀ BÀI TOÁN THỰC TẾ -->
+    <div class="problem-box">
+      <div class="problem-title">📌 Đề bài toán thực tế</div>
+      <p class="problem-text">
+        Một giàn khoan <em>A</em> ở ngoài biển cách bờ biển thẳng <em>BC</em> một khoảng <em>AB</em> = 6 km. Nhà máy lọc dầu <em>C</em> nằm trên bờ biển cách hình chiếu <em>B</em> một khoảng <em>BC</em> = 12 km. Người ta cần lắp đặt một đường ống dẫn dầu từ giàn khoan <em>A</em> đi thẳng dưới đáy biển tới điểm tiếp bờ <em>M</em> (nằm giữa <em>B</em> và <em>C</em>, đặt <em>BM</em> = <em>x</em> km với 0 &le; <em>x</em> &le; 12), sau đó chạy dọc theo bờ biển từ <em>M</em> đến nhà máy <em>C</em>. Biết chi phí lắp đặt mỗi kilômét đường ống dưới biển là 5 tỷ đồng và trên bờ biển là 3 tỷ đồng. Tìm vị trí điểm <em>M</em> (giá trị <em>x</em>) để tổng chi phí lắp đặt đường ống là nhỏ nhất và tính chi phí tối thiểu đó.
+      </p>
+    </div>
 
     <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
     <section id="khu-vuc-1" class="card">
