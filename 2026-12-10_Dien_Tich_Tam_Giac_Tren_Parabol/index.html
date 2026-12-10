@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Diện tích tam giác trên Parabol</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 8px;
+    }
+
+    header.hero h1 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); color: #fff; margin-bottom: 6px; }
+    header.hero p { color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-pill {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .problem-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .problem-title {
+      color: var(--primary); font-weight: 700; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px;
+    }
+
+    .problem-text { color: #e2e8f0; font-size: 0.96rem; }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
+
+    .sim-grid { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
+    .controls-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .control-item { margin-bottom: 14px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    .control-label span.val { color: var(--yellow); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+    .btn-accent { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-box { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat-box.highlight { border-color: rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.28); }
+    .stat-box.highlight .v { color: #6ee7b7; }
+
+    .notice-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+    }
+
+    .canvas-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .canvas-title {
+      font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #090f1d; }
+
+    .video-box { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #020617; }
+    .video-note { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    .worksheet-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+      padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .form-grid-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    .field-group input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.95rem;
+    }
+
+    .quiz-part-title { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    .question-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 15px 16px; margin-bottom: 14px; }
+    .question-stem { font-size: 0.95rem; margin-bottom: 10px; color: #f8fafc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.55); cursor: pointer; font-size: 0.9rem;
+    }
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(51, 65, 85, 0.7); }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+    .tf-choices { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-choices label {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.7); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+
+    .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-banner { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; }
+    .status-banner.success { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .status-banner.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    @media (max-width: 900px) {
+      .sim-grid, .options-grid, .form-grid-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Diện tích tam giác bất biến trên Parabol</h1>
+        <p>Khám phá tính bất biến diện tích tam giác <em>ABC</em> có 3 đỉnh lập thành cấp số cộng hoành độ trên parabol (<em>P</em>): <em>y</em> = <em>kx</em><sup>2</sup>.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video minh họa</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
+      </nav>
+    </header>
+
+    <div class="problem-box">
+      <div class="problem-title">📌 ĐỀ BÀI TOÁN THỰC TẾ</div>
+      <p class="problem-text">
+        Trong mặt phẳng với hệ tọa độ <em>Oxy</em>, lấy 3 điểm <em>A</em>, <em>B</em>, <em>C</em> thuộc parabol (<em>P</em>): <em>y</em> = <em>x</em><sup>2</sup> có hoành độ tương ứng là 3 số nguyên liên tiếp nhau <em>a</em> &minus; 1, <em>a</em>, <em>a</em> + 1 và đều lớn hơn 2026 (tức <em>a</em> &ge; 2028). Hỏi diện tích của tam giác <em>ABC</em> bằng bao nhiêu?
+      </p>
+    </div>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Phòng thí nghiệm Mô phỏng Tương tác trên Parabol</h2>
+        <span class="section-sub">Trượt hoành độ tâm <em>a</em>, bước nhảy <em>d</em> và hệ số <em>k</em> để kiểm chứng tính bất biến</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Hoành độ điểm giữa <em>B</em> (<em>a</em>)</span>
+              <span class="val" id="val-a">2028</span>
+            </div>
+            <input type="range" id="slider-a" min="1" max="2040" step="1" value="2028" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Bước nhảy hoành độ <em>d</em></span>
+              <span class="val" id="val-d">1.0</span>
+            </div>
+            <input type="range" id="slider-d" min="0.5" max="3.0" step="0.5" value="1.0" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Hệ số Parabol <em>k</em> (<em>y</em> = <em>kx</em><sup>2</sup>)</span>
+              <span class="val" id="val-k">1.0</span>
+            </div>
+            <input type="range" id="slider-k" min="0.5" max="3.0" step="0.5" value="1.0" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-small-a">Xem tại a = 2</button>
+            <button type="button" class="btn btn-primary" id="btn-reset">Bài mẫu (a = 2028)</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k">Vectơ <em>AB</em></div>
+              <div class="v" id="out-ab">(1; 4055)</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Vectơ <em>AC</em></div>
+              <div class="v" id="out-ac">(2; 8112)</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k">Diện tích <em>S</em><sub>ABC</sub> = <em>k</em>&middot;<em>d</em><sup>3</sup></div>
+              <div class="v" id="out-area">1.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Độ dài <em>BM</em> = <em>k</em>&middot;<em>d</em><sup>2</sup></div>
+              <div class="v" id="out-bm" style="color: var(--yellow);">1.00</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Dù <em>a</em> = 2028 rất lớn, diện tích tam giác <em>ABC</em> vẫn đúng bằng 1.00 (không phụ thuộc <em>a</em>)!
+          </div>
+        </div>
+
+        <div class="canvas-card">
+          <div class="canvas-title">
+            <span>Khung phóng đại quanh tam giác <em>ABC</em> (khử độ dốc tiếp tuyến tại <em>B</em>)</span>
+            <span style="color: var(--accent);">Đoạn vàng <em>BM</em> = <em>k</em>&middot;<em>d</em><sup>2</sup> bất biến</span>
+          </div>
+          <canvas id="parabolCanvas" width="760" height="400"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa</h2>
+        <span class="section-sub">Theo dõi phân tích trực quan và chứng minh công thức tổng quát</span>
+      </div>
+
+      <div class="video-box">
+        <video controls preload="metadata" style="width:100%; border-radius:12px; background:#020617;" poster="">
+          <source src="./video_hoan_chinh.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+        <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Cho 3 điểm <em>A</em>(<em>a</em> &minus; 1; (<em>a</em> &minus; 1)<sup>2</sup>), <em>B</em>(<em>a</em>; <em>a</em><sup>2</sup>), <em>C</em>(<em>a</em> + 1; (<em>a</em> + 1)<sup>2</sup>) trên parabol (<em>P</em>): <em>y</em> = <em>x</em><sup>2</sup>. Tọa độ vectơ <em>AB</em> là:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> (1; 2<em>a</em> + 1)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> (1; 2<em>a</em> &minus; 1)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> (2; 4<em>a</em>)</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> (1; 1)</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Trong mặt phẳng <em>Oxy</em>, lấy 3 điểm <em>A</em>, <em>B</em>, <em>C</em> thuộc parabol (<em>P</em>): <em>y</em> = <em>x</em><sup>2</sup> có hoành độ tương ứng là 3 số nguyên liên tiếp đều lớn hơn 2026. Diện tích tam giác <em>ABC</em> bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> 1</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> 2</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> 2027</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> 4054</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Cho 3 điểm <em>A</em>, <em>B</em>, <em>C</em> thuộc parabol (<em>P</em>): <em>y</em> = 2<em>x</em><sup>2</sup> có hoành độ lần lượt là <em>a</em> &minus; 2, <em>a</em>, <em>a</em> + 2 (<em>a</em> &isin; &Ropf;). Diện tích tam giác <em>ABC</em> bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> 4</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> 8</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> 16</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> 32</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Gọi <em>S</em><sub>1</sub> là diện tích tam giác <em>ABC</em> có 3 đỉnh <em>A</em>(<em>a</em> &minus; 1; (<em>a</em> &minus; 1)<sup>2</sup>), <em>B</em>(<em>a</em>; <em>a</em><sup>2</sup>), <em>C</em>(<em>a</em> + 1; (<em>a</em> + 1)<sup>2</sup>) trên (<em>P</em>): <em>y</em> = <em>x</em><sup>2</sup> và <em>S</em><sub>2</sub> là diện tích hình phẳng giới hạn bởi (<em>P</em>) và đường thẳng <em>AC</em>. Tỉ số <em>S</em><sub>1</sub>/<em>S</em><sub>2</sub> bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> 2/3</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> 3/4</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> 4/3</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> 1/2</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 2. Trắc nghiệm Đúng / Sai (Câu 5 gồm 4 ý a, b, c, d)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Cho 3 điểm <em>A</em>, <em>B</em>, <em>C</em> thuộc parabol (<em>P</em>): <em>y</em> = <em>x</em><sup>2</sup> có hoành độ lần lượt là <em>a</em> &minus; 1, <em>a</em>, <em>a</em> + 1 (với <em>a</em> &isin; &Zopf;, <em>a</em> &gt; 2027). Xét tính đúng sai của các mệnh đề sau:
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Vectơ <em>AC</em> có tọa độ là (2; 4<em>a</em>).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Diện tích tam giác <em>ABC</em> phụ thuộc vào giá trị của <em>a</em> và tăng dần khi <em>a</em> tăng.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Trung điểm <em>M</em> của đoạn <em>AC</em> có tọa độ là (<em>a</em>; <em>a</em><sup>2</sup> + 1), nằm phía trên điểm <em>B</em>(<em>a</em>; <em>a</em><sup>2</sup>) một đoạn <em>BM</em> = 1.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Nếu thay parabol thành (<em>P'</em>): <em>y</em> = 3<em>x</em><sup>2</sup> &minus; 5<em>x</em> + 2 thì diện tích tam giác <em>ABC</em> luôn bằng 3 (không phụ thuộc <em>a</em>).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 3. Trắc nghiệm trả lời ngắn (Câu 6)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Cho parabol (<em>P</em>): <em>y</em> = (1/2)<em>x</em><sup>2</sup>. Lấy 3 điểm <em>A</em>, <em>B</em>, <em>C</em> thuộc (<em>P</em>) có hoành độ lần lượt là 2024, 2026, 2028. Diện tích tam giác <em>ABC</em> bằng bao nhiêu?
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 4" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài lên hệ thống</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Dữ liệu được gửi trực tiếp về Google Form của giáo viên mà không chuyển trang.</span>
+        </div>
+
+        <div id="submitStatus" class="status-banner" role="status"></div>
+
+        <!-- KHUNG MỞ KHÓA PHIẾU BÀI GIẢI (CHỈ HIỆN SAU KHI NỘP BÀI) -->
+        <div id="solutionUnlockBox" style="display: none; margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
+            🔓 Đã mở khóa Phiếu bài giải chi tiết!
+          </div>
+          <p style="font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px;">
+            Em hãy tải hoặc xem trực tiếp hướng dẫn giải chi tiết từng bước cho cả 6 câu hỏi để đối chiếu phương pháp làm bài:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">
+              📖 Xem Phiếu bài giải (.pdf)
+            </a>
+            <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" download="loi_giai_chi_tiet.pdf">
+              ⬇ Tải về máy (.pdf)
+            </a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const CURRENT_TOPIC_NAME = "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    // ==================== MÔ PHỎNG TAM GIÁC ABC TRÊN PARABOL ====================
+    const sliderA = document.getElementById("slider-a");
+    const sliderD = document.getElementById("slider-d");
+    const sliderK = document.getElementById("slider-k");
+    const canvas = document.getElementById("parabolCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawParabolTriangle(a, d, k) {
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Dùng tọa độ địa phương u = x - a, v = k*u^2 (phép biến đổi cắt bảo toàn diện tích)
+      const uMax = Math.max(d * 1.45, 2.5);
+      const vMax = Math.max(k * uMax * uMax * 1.12, 3.0);
+
+      const padL = 64, padR = 40, padT = 36, padB = 52;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const toX = (u) => padL + ((u + uMax) / (2 * uMax)) * plotW;
+      const toY = (v) => padT + plotH - (v / vMax) * plotH;
+
+      // Lưới
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const py = padT + (plotH * i) / 4;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+      }
+
+      // Parabol
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const u = -uMax + (2 * uMax * i) / 140;
+        const px = toX(u), py = toY(k * u * u);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      const pA = { x: toX(-d), y: toY(k * d * d) };
+      const pB = { x: toX(0), y: toY(0) };
+      const pC = { x: toX(d), y: toY(k * d * d) };
+      const pM = { x: toX(0), y: toY(k * d * d) };
+
+      // Tô tam giác ABC
+      ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(pA.x, pA.y);
+      ctx.lineTo(pB.x, pB.y);
+      ctx.lineTo(pC.x, pC.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Đường cao BM (nét đứt vàng)
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pM.x, pM.y); ctx.stroke();
+      ctx.restore();
+
+      const drawPt = (pt, col, lbl, dx, dy) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px Segoe UI";
+        ctx.fillText(lbl, pt.x + dx, pt.y + dy);
+      };
+
+      drawPt(pA, "#38bdf8", `A(x=${(a - d).toFixed(1)})`, -48, -12);
+      drawPt(pB, "#f97316", `B(x=${a.toFixed(0)})`, -24, 22);
+      drawPt(pC, "#38bdf8", `C(x=${(a + d).toFixed(1)})`, 8, -12);
+      drawPt(pM, "#fde047", `M`, 8, -8);
+
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 13px Segoe UI";
+      ctx.fillText(`BM = ${(k * d * d).toFixed(2)}`, pB.x + 8, (pB.y + pM.y) / 2 + 4);
+
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = "bold 14px Segoe UI";
+      ctx.fillText(`Diện tích S_ABC = ½ × (2d) × BM = ${(k * d * d * d).toFixed(2)} (Bất biến theo a)`, 20, 26);
+    }
+
+    function updateSim() {
+      const a = parseFloat(sliderA.value);
+      const d = parseFloat(sliderD.value);
+      const k = parseFloat(sliderK.value);
+
+      const abY = k * (a * a - (a - d) * (a - d));
+      const acY = k * ((a + d) * (a + d) - (a - d) * (a - d));
+      const area = k * d * d * d;
+      const bm = k * d * d;
+
+      document.getElementById("val-a").textContent = a.toFixed(0);
+      document.getElementById("val-d").textContent = d.toFixed(1);
+      document.getElementById("val-k").textContent = k.toFixed(1);
+
+      document.getElementById("out-ab").textContent = `(${d}; ${abY.toFixed(1)})`;
+      document.getElementById("out-ac").textContent = `(${2 * d}; ${acY.toFixed(1)})`;
+      document.getElementById("out-area").textContent = area.toFixed(2);
+      document.getElementById("out-bm").textContent = bm.toFixed(2);
+
+      document.getElementById("sim-notice").textContent =
+        `Với y = ${k}x², bước nhảy d = ${d} tại a = ${a}: diện tích tam giác ABC luôn bằng ${area.toFixed(2)} (không phụ thuộc a).`;
+
+      drawParabolTriangle(a, d, k);
+    }
+
+    [sliderA, sliderD, sliderK].forEach((el) => el.addEventListener("input", updateSim));
+    document.getElementById("btn-small-a").addEventListener("click", () => {
+      sliderA.value = 2;
+      updateSim();
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      sliderA.value = 2028;
+      sliderD.value = 1.0;
+      sliderK.value = 1.0;
+      updateSim();
+    });
+    updateSim();
+
+    // ==================== GỬI FORM GOOGLE FORMS & MỞ KHÓA BÀI GIẢI ====================
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitStatus = document.getElementById("submitStatus");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi bài...";
+      submitStatus.className = "status-banner";
+      submitStatus.textContent = "";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+
+        const q1 = formData.get("entry.963995213");
+        const q2 = formData.get("entry.630697823");
+        const q3 = formData.get("entry.1812337632");
+        const q4 = formData.get("entry.386971324");
+        const q5a = formData.get("entry.242055718");
+        const q5b = formData.get("entry.1875323159");
+        const q5c = formData.get("entry.337845801");
+        const q5d = formData.get("entry.1886196735");
+        const q6Raw = (formData.get("entry.296083013") || "").trim().replace(",", ".");
+
+        let mcCorrect = 0;
+        if (q1 === "B") mcCorrect++;
+        if (q2 === "A") mcCorrect++;
+        if (q3 === "C") mcCorrect++;
+        if (q4 === "B") mcCorrect++;
+
+        let tfCorrect = 0;
+        if (q5a === "Đúng") tfCorrect++;
+        if (q5b === "Sai") tfCorrect++;
+        if (q5c === "Đúng") tfCorrect++;
+        if (q5d === "Đúng") tfCorrect++;
+
+        const q6Ok = parseFloat(q6Raw) === 4;
+
+        document.getElementById("solutionUnlockBox").style.display = "block";
+        submitStatus.className = "status-banner success";
+        submitStatus.innerHTML =
+          `<strong>Nộp bài thành công!</strong> Kết quả của <strong>${formData.get("entry.36965356")}</strong> (Lớp ${formData.get("entry.100231852")}) đã được gửi cho chủ đề <code>${CURRENT_TOPIC_NAME}</code>.<br>` +
+          `Đối chiếu nhanh: Trắc nghiệm đúng <strong>${mcCorrect}/4</strong> câu • Đúng/Sai đúng <strong>${tfCorrect}/4</strong> ý • Câu trả lời ngắn: <strong>${q6Ok ? "Chính xác (4)" : "Chưa khớp (Đáp án: 4)"}</strong>.`;
+      } catch (err) {
+        submitStatus.className = "status-banner error";
+        submitStatus.textContent = "Có lỗi mạng khi gửi bài. Vui lòng kiểm tra kết nối Internet và thử lại.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp bài lại";
+      }
+    });
+  </script>
+</body>
+</html>

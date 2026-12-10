@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol",
+    "title": "Diện tích tam giác trên Parabol",
+    "date": "2026-12-10",
+    "summary": "Khám phá tính bất biến diện tích tam giác có ba đỉnh lập thành cấp số cộng hoành độ trên parabol bằng vectơ và tích phân.",
+    "path": "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/index.html",
+    "pdf": "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes",
     "title": "Xác suất có điều kiện và Công thức Bayes",
     "date": "2026-12-10",

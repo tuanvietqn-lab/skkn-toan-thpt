@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Diện tích tam giác bất biến trên Parabol}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries DIỆN TÍCH TAM GIÁC TRÊN PARABOL}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Tính bất biến diện tích bằng tọa độ vectơ \& tích phân}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{WEB}{Trang web bài học}{AccentTeal}
+\hspace{4pt}
+\qrbox{VIDEO}{Video bài giảng}{PrimaryBlue}
+\end{minipage}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Diện tích tam giác $ABC$ bằng tọa độ vectơ:} Với $\overrightarrow{AB} = (x_1; y_1)$ và $\overrightarrow{AC} = (x_2; y_2)$:
+  \[
+    S_{ABC} = \frac{1}{2}\big|x_1 y_2 - y_1 x_2\big|.
+  \]
+  \item \textbf{Tính chất bất biến trên Parabol $y = k x^2 + b x + c$ ($k \ne 0$):} Nếu 3 điểm $A, B, C$ thuộc parabol có hoành độ lập thành cấp số cộng $a - d,\; a,\; a + d$ ($d > 0$) thì diện tích tam giác $ABC$ luôn không phụ thuộc vào $a$ và bằng:
+  \[
+    S_{ABC} = |k|\,d^3.
+  \]
+  \item \textbf{Liên hệ định lý Archimedes (Tích phân):} Diện tích hình phẳng giới hạn bởi parabol và dây cung $AC$ bằng $\dfrac{4}{3} S_{ABC} = \dfrac{4}{3}|k|\,d^3$.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{\color{PrimaryBlue}\large II. VÍ DỤ MINH HỌA CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\textbf{Đề bài:} Trong mặt phẳng với hệ tọa độ $Oxy$, lấy $3$ điểm $A, B, C$ thuộc parabol $(P): y = x^2$ có hoành độ tương ứng là $3$ số nguyên liên tiếp nhau và đều lớn hơn $2026$. Hỏi diện tích của tam giác $ABC$ bằng bao nhiêu?
+
+\vspace{3pt}
+\noindent\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Gọi hoành độ của $3$ điểm $A, B, C$ lần lượt là $a - 1$, $a$ và $a + 1$ (với $a \in \mathbb{Z}$ và $a > 2027$).
+  \item Vì $A, B, C \in (P): y = x^2$ nên $A\big(a - 1; (a - 1)^2\big)$, $B(a; a^2)$, $C\big(a + 1; (a + 1)^2\big)$.
+  \item Tọa độ hai vectơ:
+  \[
+    \overrightarrow{AB} = (1;\; 2a - 1), \qquad \overrightarrow{AC} = (2;\; 4a).
+  \]
+  \item Diện tích tam giác $ABC$:
+  \[
+    S_{ABC} = \frac{1}{2}\big|1 \cdot 4a - (2a - 1)\cdot 2\big| = \frac{1}{2}\big|4a - 4a + 2\big| = \mathbf{1}\text{ (đvdt)}.
+  \]
+\end{itemize}
+
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Cho $3$ điểm $A(a-1; (a-1)^2)$, $B(a; a^2)$, $C(a+1; (a+1)^2)$ trên parabol $(P): y = x^2$. Tọa độ vectơ $\overrightarrow{AB}$ là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $(1;\; 2a + 1)$.
+    \item $(1;\; 2a - 1)$.
+    \item $(2;\; 4a)$.
+    \item $(1;\; 1)$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Trong mặt phẳng $Oxy$, lấy $3$ điểm $A, B, C$ thuộc parabol $(P): y = x^2$ có hoành độ tương ứng là $3$ số nguyên liên tiếp đều lớn hơn $2026$. Diện tích tam giác $ABC$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $1$.
+    \item $2$.
+    \item $2027$.
+    \item $4054$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Cho $3$ điểm $A, B, C$ thuộc parabol $(P): y = 2x^2$ có hoành độ lần lượt là $a - 2$, $a$, $a + 2$ ($a \in \mathbb{R}$). Diện tích tam giác $ABC$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $4$.
+    \item $8$.
+    \item $16$.
+    \item $32$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Gọi $S_1$ là diện tích tam giác $ABC$ có $3$ đỉnh $A(a-1; (a-1)^2)$, $B(a; a^2)$, $C(a+1; (a+1)^2)$ trên $(P): y = x^2$ và $S_2$ là diện tích hình phẳng giới hạn bởi $(P)$ và đường thẳng $AC$. Tỉ số $\dfrac{S_1}{S_2}$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{2}{3}$.
+    \item $\dfrac{3}{4}$.
+    \item $\dfrac{4}{3}$.
+    \item $\dfrac{1}{2}$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Cho $3$ điểm $A, B, C$ thuộc parabol $(P): y = x^2$ có hoành độ lần lượt là $a - 1$, $a$, $a + 1$ (với $a \in \mathbb{Z},\; a > 2027$). Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Vectơ $\overrightarrow{AC}$ có tọa độ là $(2;\; 4a)$.
+    \item Diện tích tam giác $ABC$ phụ thuộc vào giá trị của $a$ và tăng dần khi $a$ tăng.
+    \item Trung điểm $M$ của đoạn $AC$ có tọa độ là $(a;\; a^2 + 1)$, nằm phía trên điểm $B(a; a^2)$ một đoạn $BM = 1$.
+    \item Nếu thay parabol thành $(P'): y = 3x^2 - 5x + 2$ thì diện tích tam giác $ABC$ luôn bằng $3$ (không phụ thuộc $a$).
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Cho parabol $(P): y = \dfrac{1}{2}x^2$. Lấy $3$ điểm $A, B, C$ thuộc $(P)$ có hoành độ lần lượt là $2024$, $2026$, $2028$. Diện tích tam giác $ABC$ bằng bao nhiêu?
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}}
+  \end{flushright}
+\end{itemize}
+
+\end{document}
