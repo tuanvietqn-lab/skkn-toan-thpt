@@ -1,0 +1,220 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Ứng dụng đạo hàm: Tối ưu thể tích khối nón}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ & MÃ QR ====================
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries TỐI ƯU THỂ TÍCH KHỐI NÓN TỪ QUẠT TRÒN}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng đạo hàm giải bài toán tối ưu hình học không gian}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{WEB}{Trang web bài học}{AccentTeal}
+\hspace{4pt}
+\qrbox{VIDEO}{Video bài giảng Manim}{PrimaryBlue}
+\end{minipage}
+
+\vspace{6pt}
+
+% ==================== I. TÓM TẮT LÝ THUYẾT ====================
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\textbf{1. Các công thức khối nón} (bán kính đáy $r$, chiều cao $h$, đường sinh $\ell$):
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Liên hệ hình học:} $\ell^2 = r^2 + h^2 \implies h = \sqrt{\ell^2 - r^2}$ (với $0 < r < \ell$).
+  \item \textbf{Thể tích khối nón:} $V = \dfrac{1}{3}\pi r^2 h = \dfrac{1}{3}\pi r^2\sqrt{\ell^2 - r^2}$.
+  \item \textbf{Diện tích xung quanh:} $S_{\text{xq}} = \pi r \ell$.
+\end{itemize}
+
+\textbf{2. Quá trình cuộn hình quạt tròn bán kính $R$ thành mặt xung quanh hình nón:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Độ dài đường sinh của nón chính bằng bán kính tấm tròn: $\ell = R$.
+  \item Độ dài cung tròn của hình quạt (góc ở tâm $\alpha$ rad) bằng chu vi đáy hình nón:
+  \[
+    R\alpha = 2\pi r \implies \alpha = \frac{2\pi r}{R}\text{ (rad)}.
+  \]
+\end{itemize}
+
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.6pt, arc=2pt, top=3pt, bottom=3pt]
+\small\textbf{Mẹo khảo sát hàm chứa căn thức:} Để tìm cực đại của $V(r) = \frac{1}{3}\pi r^2\sqrt{R^2 - r^2}$, có thể bình phương hoặc xét hàm dưới căn $f(r) = r^4(R^2 - r^2) = R^2 r^4 - r^6$ (hoặc đặt $t = r^2$) để đạo hàm đơn giản và tránh sai sót.
+\end{tcolorbox}
+\end{tcolorbox}
+
+% ==================== II. BÀI TOÁN MẪU ====================
+\section*{\color{PrimaryBlue}\large II. BÀI TOÁN MẪU CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{Đề bài:} Từ một tấm tôn hình tròn tâm $O$ bán kính $R = 6\text{ dm}$, người ta cắt bỏ đi một hình quạt tròn rồi cuộn phần hình quạt còn lại thành mặt xung quanh của một chiếc phễu hình nón (không nắp, giữ nguyên đường sinh $\ell = 6\text{ dm}$) có bán kính đáy $r\text{ (dm)}$ với $0 < r < 6$. Tìm bán kính đáy $r$, chiều cao $h$ và góc ở tâm $\alpha$ của phần quạt sử dụng để thể tích chiếc phễu thu được là lớn nhất.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{-6pt}
+\centering
+\begin{tikzpicture}[scale=0.58]
+  % Tấm tôn hình quạt bên trái
+  \fill[cyan!16] (-3.2,1.2) -- (-3.2+1.3,1.2) arc (0:294:1.3) -- cycle;
+  \draw[thick, PrimaryBlue] (-3.2,1.2) -- (-3.2+1.3,1.2) arc (0:294:1.3) -- cycle;
+  \draw[dashed, SlateGray] (-3.2,1.2) -- +({1.3*cos(294)},{1.3*sin(294)}) arc (294:360:1.3);
+  \fill[PrimaryBlue] (-3.2,1.2) circle (2pt);
+  \node[above left, font=\tiny\bfseries, PrimaryBlue] at (-3.2,1.25) {$O$};
+  \node[above, font=\tiny] at (-2.55,1.25) {$R=6$};
+  \node[below, font=\tiny, SlateGray] at (-3.2,-0.25) {Quạt giữ lại};
+
+  % Mũi tên chuyển đổi
+  \draw[-{Latex}, thick, red!80!black] (-1.55,1.2) -- (-0.65,1.2);
+
+  % Hình nón bên phải chuẩn nét khuất
+  \coordinate (S) at (1.5,2.7);
+  \coordinate (C) at (1.5,0.2);
+  \coordinate (L) at (0.0,0.2);
+  \coordinate (R) at (3.0,0.2);
+  \fill[cyan!12] (S) -- (L) arc (180:360:1.5 and 0.42) -- cycle;
+  % Nửa sau đáy nón khuất (nét đứt)
+  \draw[dashed, PrimaryBlue!75] (R) arc (0:180:1.5 and 0.42);
+  % Nửa trước đáy nón nhìn thấy (nét liền)
+  \draw[thick, PrimaryBlue] (L) arc (180:360:1.5 and 0.42);
+  % Hai đường sinh biên (nét liền)
+  \draw[thick, PrimaryBlue] (S) -- (L);
+  \draw[thick, PrimaryBlue] (S) -- (R);
+  % Đường cao và bán kính bên trong (nét đứt)
+  \draw[dashed, SlateGray] (S) -- (C);
+  \draw[dashed, red!80!black] (C) -- (R);
+  \fill[PrimaryBlue] (S) circle (2pt) node[above, font=\scriptsize\bfseries] {$S$};
+  \fill[PrimaryBlue] (C) circle (2pt) node[below left, font=\scriptsize] {$O'$};
+  \node[left, font=\scriptsize\bfseries, SlateGray] at (1.45,1.45) {$h$};
+  \node[below, font=\scriptsize\bfseries, red!80!black] at (2.25,0.18) {$r$};
+  \node[right, font=\scriptsize\bfseries, PrimaryBlue] at (2.32,1.6) {$\ell=6$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\noindent\textbf{Hướng dẫn tư duy giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Bước 1 (Biểu diễn $h$ theo $r$):} Hình nón có đường sinh $\ell = R = 6\text{ dm}$, bán kính đáy $r \in (0; 6)$, nên chiều cao là $h = \sqrt{\ell^2 - r^2} = \sqrt{36 - r^2}\text{ (dm)}$.
+  \item \textbf{Bước 2 (Hàm thể tích $V(r)$):} Ta có $V(r) = \dfrac{1}{3}\pi r^2\sqrt{36 - r^2} = \dfrac{\pi}{3}\sqrt{36r^4 - r^6}$ với $r \in (0; 6)$.
+  \item \textbf{Bước 3 (Tìm cực đại):} Xét $f(r) = 36r^4 - r^6$ trên $(0; 6)$. Ta có:
+  \[
+    f'(r) = 144r^3 - 6r^5 = 6r^3(24 - r^2) = 0 \iff r^2 = 24 \iff r = 2\sqrt{6} \approx 4{,}90\text{ dm}.
+  \]
+  Do $f'(r) > 0$ trên $(0; 2\sqrt{6})$ và $f'(r) < 0$ trên $(2\sqrt{6}; 6)$, $V(r)$ đạt cực đại duy nhất tại $r = 2\sqrt{6}\text{ dm}$.
+  \item \textbf{Kết luận:} Chiều cao $h = \sqrt{36 - 24} = 2\sqrt{3}\text{ dm}$, góc ở tâm $\alpha = \dfrac{2\pi \cdot 2\sqrt{6}}{6} = \dfrac{2\pi\sqrt{6}}{3}\text{ rad}$ ($\approx 293{,}9^\circ$), và thể tích lớn nhất $V_{\max} = \dfrac{1}{3}\pi \cdot 24 \cdot 2\sqrt{3} = \mathbf{16\sqrt{3}\pi\text{ dm}^3} \approx 87{,}06\text{ dm}^3$.
+\end{itemize}
+
+% ==================== III. HỆ THỐNG BÀI TẬP (KHÔNG KÈM LỜI GIẢI) ====================
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI TỰ LUYỆN (CẤU TRÚC ĐỀ THI MỚI)}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).} \textit{Mỗi câu đúng được 1,0 điểm.}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Từ một tấm bìa hình tròn bán kính $R = 6\text{ dm}$, cắt bỏ một phần hình quạt rồi cuộn phần còn lại thành mặt xung quanh của một hình nón có bán kính đáy $r\text{ (dm)}$ ($0 < r < 6$). Công thức tính thể tích $V(r)$ ($\text{dm}^3$) của khối nón theo $r$ là:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $V(r) = \pi r^2\sqrt{36 - r^2}$.
+    \item $V(r) = \dfrac{1}{3}\pi r^2\sqrt{36 - r^2}$.
+    \item $V(r) = \dfrac{1}{3}\pi r\sqrt{36 - r^2}$.
+    \item $V(r) = \dfrac{1}{3}\pi r^2\sqrt{36 + r^2}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Một hình nón có độ dài đường sinh $\ell = 9\text{ cm}$. Chiều cao $h$ của hình nón bằng bao nhiêu để thể tích khối nón đạt giá trị lớn nhất?
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $h = 3\text{ cm}$.
+    \item $h = 3\sqrt{2}\text{ cm}$.
+    \item $h = 3\sqrt{3}\text{ cm}$.
+    \item $h = 6\text{ cm}$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Người ta cắt bỏ một hình quạt tròn có góc ở tâm $\varphi$ (radian) từ một tấm tôn hình tròn bán kính $R$ và gò phần còn lại thành một chiếc phễu hình nón có thể tích lớn nhất. Tỉ số giữa chiều cao $h$ và bán kính đáy $r$ của hình nón tối ưu đó bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{\sqrt{2}}{2}$.
+    \item $\dfrac{\sqrt{3}}{3}$.
+    \item $\sqrt{2}$.
+    \item $1$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Một khối nón có đỉnh và đường tròn đáy cùng nằm trên một mặt cầu bán kính $R = 6\text{ cm}$. Thể tích lớn nhất của khối nón đó bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{128\pi}{3}\text{ cm}^3$.
+    \item $\dfrac{256\pi}{3}\text{ cm}^3$.
+    \item $64\pi\text{ cm}^3$.
+    \item $96\pi\text{ cm}^3$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).} \textit{Đúng 1 ý: 0,4đ; 2 ý: 1,0đ; 3 ý: 2,0đ; 4 ý: 4,0đ.}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Từ một tấm tôn hình tròn tâm $O$ bán kính $R = 6\text{ dm}$, người ta cắt bỏ một hình quạt tròn và cuộn phần còn lại thành mặt xung quanh của một chiếc phễu hình nón (không nắp, giữ nguyên đường sinh $\ell = 6\text{ dm}$) có bán kính đáy $r\text{ (dm)}$ ($0 < r < 6$). Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Chu vi đáy của hình nón bằng $2\pi r$, do đó góc ở tâm của phần hình quạt được dùng để cuộn hình nón là $\alpha = \dfrac{\pi r}{3}\text{ (rad)}$.
+    \item Chiều cao của hình nón biểu diễn theo $r$ là $h = \sqrt{36 - r^2}\text{ (dm)}$.
+    \item Khi bán kính đáy $r = 3\text{ dm}$ thì thể tích của khối nón đạt giá trị lớn nhất.
+    \item Thể tích lớn nhất của chiếc phễu hình nón thu được bằng $16\sqrt{3}\pi\text{ dm}^3$.
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Một nhà thiết kế dùng một tấm bạt hình tròn bán kính $R = 3\sqrt{3}\text{ m}$ cắt bỏ đi một hình quạt tròn rồi uốn phần còn lại thành mái lều hình nón (bỏ qua phần mép nối). Hỏi thể tích lớn nhất của không gian bên dưới mái lều bằng bao nhiêu mét khối? \textit{(Làm tròn kết quả đến hàng phần mười).}
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{($\text{m}^3$)}
+  \end{flushright}
+\end{itemize}
+
+\vfill
+\begin{center}
+  \small\itshape\color{SlateGray}(Học sinh nộp bài trên trang web để tự động chấm điểm và mở khóa Phiếu bài giải chi tiết)
+\end{center}
+
+\end{document}

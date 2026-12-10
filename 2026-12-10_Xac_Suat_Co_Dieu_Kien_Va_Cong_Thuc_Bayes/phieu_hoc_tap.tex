@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Xác suất có điều kiện \& Công thức Bayes}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries XÁC SUẤT CÓ ĐIỀU KIỆN \& CÔNG THỨC BAYES}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng sơ đồ cây xác suất trong y khoa và kiểm định}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{WEB}{Trang web bài học}{AccentTeal}
+\hspace{4pt}
+\qrbox{VIDEO}{Video bài giảng}{PrimaryBlue}
+\end{minipage}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Xác suất có điều kiện:} Với $P(B) > 0$, xác suất của biến cố $A$ khi biết $B$ đã xảy ra là $P(A|B) = \dfrac{P(AB)}{P(B)}$.
+  \item \textbf{Công thức nhân xác suất:} $P(AB) = P(A) \cdot P(B|A) = P(B) \cdot P(A|B)$.
+  \item \textbf{Công thức xác suất toàn phần:} $P(B) = P(A)\cdot P(B|A) + P(\overline{A})\cdot P(B|\overline{A})$.
+  \item \textbf{Công thức Bayes:} Khi $P(B) > 0$:
+  \[
+    P(A|B) = \frac{P(A)\cdot P(B|A)}{P(A)\cdot P(B|A) + P(\overline{A})\cdot P(B|\overline{A})}.
+  \]
+\end{itemize}
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.6pt, arc=2pt, top=3pt, bottom=3pt]
+\small\textbf{Mẹo vẽ sơ đồ cây:} Nhánh 1 chia $A$ và $\overline{A}$; nhánh 2 chia $B$ và $\overline{B}$ theo xác suất có điều kiện. Nhân dọc theo mỗi nhánh để lấy $P(AB)$, $P(\overline{A}B)$ rồi cộng lại ra $P(B)$.
+\end{tcolorbox}
+\end{tcolorbox}
+
+\section*{\color{PrimaryBlue}\large II. VÍ DỤ MINH HỌA CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\textbf{Đề bài:} Trong một cộng đồng dân cư, tỉ lệ người mắc bệnh $X$ là $2\%$. Một bộ kit xét nghiệm nhanh có độ nhạy $95\%$ (xác suất cho kết quả dương tính nếu người đó thực sự mắc bệnh) và tỉ lệ dương tính giả $5\%$ (xác suất dương tính nếu người đó không mắc bệnh). Tính xác suất để một người có kết quả xét nghiệm dương tính thực sự bị mắc bệnh $X$.
+
+\vspace{3pt}
+\noindent\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Gọi $A$ là biến cố ``người được chọn mắc bệnh $X$'' và $B$ là biến cố ``kết quả xét nghiệm dương tính''.
+  \item Ta có $P(A) = 0{,}02 \implies P(\overline{A}) = 0{,}98$; \quad $P(B|A) = 0{,}95$; \quad $P(B|\overline{A}) = 0{,}05$.
+  \item Theo công thức xác suất toàn phần:
+  \[
+    P(B) = 0{,}02 \cdot 0{,}95 + 0{,}98 \cdot 0{,}05 = 0{,}019 + 0{,}049 = 0{,}068.
+  \]
+  \item Theo công thức Bayes:
+  \[
+    P(A|B) = \frac{P(AB)}{P(B)} = \frac{0{,}019}{0{,}068} = \frac{19}{68} \approx 27{,}94\%.
+  \]
+\end{itemize}
+
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Cho hai biến cố $A$ và $B$ với $P(B) = 0{,}4$ và $P(AB) = 0{,}12$. Xác suất có điều kiện $P(A|B)$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0{,}12$.
+    \item $0{,}30$.
+    \item $0{,}48$.
+    \item $0{,}52$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Một nhà máy có hai phân xưởng I và II. Phân xưởng I sản xuất $60\%$ tổng sản phẩm với tỉ lệ phế phẩm $2\%$; phân xưởng II sản xuất $40\%$ tổng sản phẩm với tỉ lệ phế phẩm $3\%$. Chọn ngẫu nhiên $1$ sản phẩm của nhà máy, xác suất chọn được phế phẩm bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0{,}020$.
+    \item $0{,}024$.
+    \item $0{,}025$.
+    \item $0{,}050$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Với dữ kiện ở Câu 2, giả sử sản phẩm lấy ra là phế phẩm. Xác suất để phế phẩm đó do phân xưởng I sản xuất bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0{,}40$.
+    \item $0{,}50$.
+    \item $0{,}60$.
+    \item $0{,}75$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Một hộp có $6$ bi đỏ và $4$ bi xanh. Lấy ngẫu nhiên lần lượt $2$ viên bi không hoàn lại. Biết rằng viên bi thứ hai lấy ra có màu xanh, xác suất để viên bi thứ nhất cũng có màu xanh bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{1}{3}$.
+    \item $\dfrac{2}{5}$.
+    \item $\dfrac{4}{9}$.
+    \item $\dfrac{1}{2}$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Trong một cộng đồng dân cư, tỉ lệ người mắc bệnh $X$ là $P(A) = 0{,}02$. Một bộ kit xét nghiệm nhanh có độ nhạy $P(B|A) = 0{,}95$ và tỉ lệ dương tính giả $P(B|\overline{A}) = 0{,}05$ (với $B$ là biến cố kết quả dương tính). Xét tính đúng sai của các mệnh đề sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Tỉ lệ người không mắc bệnh trong cộng đồng là $P(\overline{A}) = 0{,}98$.
+    \item Xác suất chọn ngẫu nhiên một người vừa mắc bệnh vừa có kết quả dương tính là $P(AB) = 0{,}019$.
+    \item Xác suất một người bất kỳ có kết quả xét nghiệm dương tính là $P(B) = 0{,}049$.
+    \item Nếu một người có kết quả dương tính thì xác suất người đó thực sự mắc bệnh nhỏ hơn $30\%$.
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Một trạm kiểm soát giao thông ước tính có $10\%$ số xe tải đi qua bị quá tải. Camera AI nhận diện đúng xe quá tải với xác suất $90\%$, nhưng báo nhầm xe không quá tải thành quá tải với xác suất $5\%$. Khi camera báo một xe bị quá tải, xác suất để xe đó thực sự bị quá tải bằng bao nhiêu phần trăm? \textit{(Làm tròn kết quả đến hàng phần mười).}
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{(\%)}
+  \end{flushright}
+\end{itemize}
+
+\end{document}

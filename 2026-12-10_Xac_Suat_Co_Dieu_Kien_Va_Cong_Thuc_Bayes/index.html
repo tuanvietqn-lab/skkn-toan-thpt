@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Xác suất có điều kiện &amp; Công thức Bayes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); color: #fff; margin-bottom: 6px; }
+    header.hero p { color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .problem-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .problem-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .problem-text { color: #e2e8f0; font-size: 0.96rem; }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
+
+    .sim-grid { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
+    .controls-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .control-item { margin-bottom: 14px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    .control-label span.val { color: var(--yellow); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+    .btn-accent { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-box { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat-box.highlight { border-color: rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.28); }
+    .stat-box.highlight .v { color: #6ee7b7; }
+
+    .notice-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+    }
+
+    .canvas-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .canvas-title {
+      font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #090f1d; }
+
+    .video-box { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #020617; }
+    .video-note { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    .worksheet-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+      padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .form-grid-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    .field-group input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.95rem;
+    }
+
+    .quiz-part-title { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    .question-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 15px 16px; margin-bottom: 14px; }
+    .question-stem { font-size: 0.95rem; margin-bottom: 10px; color: #f8fafc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.55); cursor: pointer; font-size: 0.9rem;
+    }
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(51, 65, 85, 0.7); }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+    .tf-choices { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-choices label {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.7); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+
+    .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-banner { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; }
+    .status-banner.success { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .status-banner.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    @media (max-width: 900px) {
+      .sim-grid, .options-grid, .form-grid-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Xác suất có điều kiện &amp; Công thức Bayes</h1>
+        <p>Khám phá trực quan sơ đồ cây xác suất và nghịch lý dương tính giả trong xét nghiệm y khoa qua mô phỏng tương tác.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video minh họa</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
+      </nav>
+    </header>
+
+    <div class="problem-box">
+      <div class="problem-title">📌 ĐỀ BÀI TOÁN THỰC TẾ</div>
+      <p class="problem-text">
+        Trong một cộng đồng dân cư, tỉ lệ người mắc bệnh <em>X</em> là <em>P</em>(<em>A</em>) = 2%. Một bộ kit xét nghiệm nhanh có độ nhạy <em>P</em>(<em>B</em>|<em>A</em>) = 95% (xác suất dương tính khi thực sự mắc bệnh) và tỉ lệ dương tính giả <em>P</em>(<em>B</em>|<em>A&#772;</em>) = 5% (xác suất dương tính khi không mắc bệnh). Chọn ngẫu nhiên một người trong cộng đồng đi xét nghiệm và nhận kết quả dương tính. Tính xác suất người đó thực sự mắc bệnh <em>X</em>.
+      </p>
+    </div>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Phòng thí nghiệm Mô phỏng Sơ đồ Cây &amp; Bayes</h2>
+        <span class="section-sub">Điều chỉnh tỉ lệ mắc bệnh, độ nhạy và tỉ lệ dương tính giả</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Tỉ lệ mắc bệnh <em>P</em>(<em>A</em>)</span>
+              <span class="val" id="val-pa">2.0%</span>
+            </div>
+            <input type="range" id="slider-pa" min="0.5" max="30" step="0.5" value="2.0" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Độ nhạy <em>P</em>(<em>B</em>|<em>A</em>)</span>
+              <span class="val" id="val-pba">95.0%</span>
+            </div>
+            <input type="range" id="slider-pba" min="50" max="99.5" step="0.5" value="95.0" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Dương tính giả <em>P</em>(<em>B</em>|<em>A&#772;</em>)</span>
+              <span class="val" id="val-pba2">5.0%</span>
+            </div>
+            <input type="range" id="slider-pba2" min="0.5" max="25" step="0.5" value="5.0" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-high-prev">Thử tỉ lệ bệnh 15%</button>
+            <button type="button" class="btn btn-primary" id="btn-reset">Khôi phục bài mẫu</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k">Dương tính thật <em>P</em>(<em>AB</em>)</div>
+              <div class="v" id="out-pab" style="color: var(--accent);">1.90%</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Dương tính giả <em>P</em>(<em>A&#772;B</em>)</div>
+              <div class="v" id="out-pa2b" style="color: var(--orange);">4.90%</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Tổng dương tính <em>P</em>(<em>B</em>)</div>
+              <div class="v" id="out-pb" style="color: var(--primary);">6.80%</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k">Xác suất Bayes <em>P</em>(<em>A</em>|<em>B</em>)</div>
+              <div class="v" id="out-bayes">27.94%</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Trong 1.000 người xét nghiệm: có 19 người dương tính thật và 49 người dương tính giả.
+          </div>
+        </div>
+
+        <div class="canvas-card">
+          <div class="canvas-title">
+            <span>Sơ đồ cây xác suất &amp; Tỉ lệ thực chất trong nhóm dương tính</span>
+            <span style="color: var(--yellow);">Cập nhật theo thời gian thực</span>
+          </div>
+          <canvas id="bayesCanvas" width="760" height="440"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa</h2>
+        <span class="section-sub">Quan sát trực quan sơ đồ cây và cách áp dụng công thức Bayes</span>
+      </div>
+
+      <div class="video-box">
+        <video controls preload="metadata" style="width:100%; border-radius:12px; background:#020617;" poster="">
+          <source src="./video_hoan_chinh.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+        <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Cho hai biến cố <em>A</em> và <em>B</em> với <em>P</em>(<em>B</em>) = 0,4 và <em>P</em>(<em>AB</em>) = 0,12. Xác suất có điều kiện <em>P</em>(<em>A</em>|<em>B</em>) bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> 0,12</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> 0,30</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> 0,48</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> 0,52</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Một nhà máy có hai phân xưởng I và II. Phân xưởng I sản xuất 60% tổng sản phẩm với tỉ lệ phế phẩm 2%; phân xưởng II sản xuất 40% tổng sản phẩm với tỉ lệ phế phẩm 3%. Chọn ngẫu nhiên 1 sản phẩm của nhà máy, xác suất chọn được phế phẩm bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> 0,020</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> 0,024</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> 0,025</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> 0,050</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Với dữ kiện ở Câu 2, giả sử sản phẩm lấy ra là phế phẩm. Xác suất để phế phẩm đó do phân xưởng I sản xuất bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> 0,40</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> 0,50</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> 0,60</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> 0,75</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Một hộp có 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên lần lượt 2 viên bi không hoàn lại. Biết rằng viên bi thứ hai lấy ra có màu xanh, xác suất để viên bi thứ nhất cũng có màu xanh bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> 1/3</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> 2/5</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> 4/9</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> 1/2</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 2. Trắc nghiệm Đúng / Sai (Câu 5 gồm 4 ý a, b, c, d)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Trong một cộng đồng dân cư, tỉ lệ người mắc bệnh <em>X</em> là <em>P</em>(<em>A</em>) = 0,02. Một bộ kit xét nghiệm nhanh có độ nhạy <em>P</em>(<em>B</em>|<em>A</em>) = 0,95 và tỉ lệ dương tính giả <em>P</em>(<em>B</em>|<em>A&#772;</em>) = 0,05 (với <em>B</em> là biến cố kết quả dương tính). Xét tính đúng sai của các mệnh đề sau:
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Tỉ lệ người không mắc bệnh trong cộng đồng là <em>P</em>(<em>A&#772;</em>) = 0,98.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Xác suất chọn ngẫu nhiên một người vừa mắc bệnh vừa có kết quả dương tính là <em>P</em>(<em>AB</em>) = 0,019.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Xác suất một người bất kỳ có kết quả xét nghiệm dương tính là <em>P</em>(<em>B</em>) = 0,049.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Nếu một người có kết quả dương tính thì xác suất người đó thực sự mắc bệnh nhỏ hơn 30%.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 3. Trắc nghiệm trả lời ngắn (Câu 6)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Một trạm kiểm soát giao thông ước tính có 10% số xe tải đi qua bị quá tải. Camera AI nhận diện đúng xe quá tải với xác suất 90%, nhưng báo nhầm xe không quá tải thành quá tải với xác suất 5%. Khi camera báo một xe bị quá tải, xác suất để xe đó thực sự bị quá tải bằng bao nhiêu phần trăm? <em>(Làm tròn kết quả đến hàng phần mười).</em>
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số (%) *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 66.7" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài lên hệ thống</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Dữ liệu được gửi trực tiếp về Google Form của giáo viên mà không chuyển trang.</span>
+        </div>
+
+        <div id="submitStatus" class="status-banner" role="status"></div>
+
+        <!-- KHUNG MỞ KHÓA PHIẾU BÀI GIẢI (CHỈ HIỆN SAU KHI NỘP BÀI) -->
+        <div id="solutionUnlockBox" style="display: none; margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
+            🔓 Đã mở khóa Phiếu bài giải chi tiết!
+          </div>
+          <p style="font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px;">
+            Em hãy tải hoặc xem trực tiếp hướng dẫn giải chi tiết từng bước cho cả 6 câu hỏi để đối chiếu phương pháp làm bài:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">
+              📖 Xem Phiếu bài giải (.pdf)
+            </a>
+            <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" download="loi_giai_chi_tiet.pdf">
+              ⬇ Tải về máy (.pdf)
+            </a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const CURRENT_TOPIC_NAME = "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    // ==================== MÔ PHỎNG SƠ ĐỒ CÂY XÁC SUẤT & BAYES ====================
+    const sliderPa = document.getElementById("slider-pa");
+    const sliderPba = document.getElementById("slider-pba");
+    const sliderPba2 = document.getElementById("slider-pba2");
+    const canvas = document.getElementById("bayesCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawTree(pa, pba, pba2) {
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pa2 = 1 - pa;
+      const pab = pa * pba;
+      const pa2b = pa2 * pba2;
+      const pb = pab + pa2b;
+      const bayes = pb > 0 ? pab / pb : 0;
+
+      const root = { x: 68, y: 180 };
+      const nodeA = { x: 260, y: 95 };
+      const nodeA2 = { x: 260, y: 265 };
+      const leafAB = { x: 500, y: 50 };
+      const leafAB2 = { x: 500, y: 140 };
+      const leafA2B = { x: 500, y: 220 };
+      const leafA2B2 = { x: 500, y: 310 };
+
+      const line = (p1, p2, col, w) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      };
+
+      line(root, nodeA, "#10b981", 2.8);
+      line(root, nodeA2, "#64748b", 2.4);
+      line(nodeA, leafAB, "#10b981", 3.0);
+      line(nodeA, leafAB2, "#475569", 1.8);
+      line(nodeA2, leafA2B, "#f97316", 3.0);
+      line(nodeA2, leafA2B2, "#475569", 1.8);
+
+      ctx.font = "bold 12px Segoe UI";
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText(`P(A) = ${(pa * 100).toFixed(1)}%`, 125, 118);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`P(Ā) = ${(pa2 * 100).toFixed(1)}%`, 125, 250);
+
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText(`P(B|A) = ${(pba * 100).toFixed(1)}%`, 335, 58);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`P(B̄|A) = ${((1 - pba) * 100).toFixed(1)}%`, 335, 134);
+      ctx.fillStyle = "#fdba74";
+      ctx.fillText(`P(B|Ā) = ${(pba2 * 100).toFixed(1)}%`, 335, 228);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`P(B̄|Ā) = ${((1 - pba2) * 100).toFixed(1)}%`, 335, 304);
+
+      const drawNode = (pt, col, txt) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 12px Segoe UI";
+        ctx.fillText(txt, pt.x + 12, pt.y + 4);
+      };
+
+      drawNode(root, "#38bdf8", "Mẫu");
+      drawNode(nodeA, "#10b981", "Mắc bệnh (A)");
+      drawNode(nodeA2, "#64748b", "Không bệnh (Ā)");
+      drawNode(leafAB, "#10b981", `Dương tính thật: ${(pab * 100).toFixed(2)}%`);
+      drawNode(leafAB2, "#475569", `Âm tính giả: ${(pa * (1 - pba) * 100).toFixed(2)}%`);
+      drawNode(leafA2B, "#f97316", `Dương tính giả: ${(pa2b * 100).toFixed(2)}%`);
+      drawNode(leafA2B2, "#475569", `Âm tính thật: ${(pa2 * (1 - pba2) * 100).toFixed(2)}%`);
+
+      // Thanh tỉ lệ Bayes P(A|B) phía dưới
+      const barX = 48, barY = 365, barW = W - 96, barH = 34;
+      const wTrue = pb > 0 ? (pab / pb) * barW : 0;
+      ctx.fillStyle = "#10b981";
+      ctx.fillRect(barX, barY, wTrue, barH);
+      ctx.fillStyle = "#f97316";
+      ctx.fillRect(barX + wTrue, barY, barW - wTrue, barH);
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(barX, barY, barW, barH);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 13px Segoe UI";
+      ctx.fillText(`Cơ cấu nhóm Dương tính (B): Thực sự mắc bệnh P(A|B) = ${(bayes * 100).toFixed(2)}% | Dương tính giả = ${((1 - bayes) * 100).toFixed(2)}%`, barX, barY - 10);
+    }
+
+    function updateSim() {
+      const pa = parseFloat(sliderPa.value) / 100;
+      const pba = parseFloat(sliderPba.value) / 100;
+      const pba2 = parseFloat(sliderPba2.value) / 100;
+
+      const pab = pa * pba;
+      const pa2b = (1 - pa) * pba2;
+      const pb = pab + pa2b;
+      const bayes = pb > 0 ? pab / pb : 0;
+
+      document.getElementById("val-pa").textContent = `${(pa * 100).toFixed(1)}%`;
+      document.getElementById("val-pba").textContent = `${(pba * 100).toFixed(1)}%`;
+      document.getElementById("val-pba2").textContent = `${(pba2 * 100).toFixed(1)}%`;
+
+      document.getElementById("out-pab").textContent = `${(pab * 100).toFixed(2)}%`;
+      document.getElementById("out-pa2b").textContent = `${(pa2b * 100).toFixed(2)}%`;
+      document.getElementById("out-pb").textContent = `${(pb * 100).toFixed(2)}%`;
+      document.getElementById("out-bayes").textContent = `${(bayes * 100).toFixed(2)}%`;
+
+      document.getElementById("sim-notice").textContent =
+        `Trong 1.000 người xét nghiệm: có ${Math.round(pab * 1000)} người dương tính thật và ${Math.round(pa2b * 1000)} người dương tính giả.`;
+
+      drawTree(pa, pba, pba2);
+    }
+
+    [sliderPa, sliderPba, sliderPba2].forEach((el) => el.addEventListener("input", updateSim));
+    document.getElementById("btn-high-prev").addEventListener("click", () => {
+      sliderPa.value = 15.0;
+      updateSim();
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      sliderPa.value = 2.0;
+      sliderPba.value = 95.0;
+      sliderPba2.value = 5.0;
+      updateSim();
+    });
+    updateSim();
+
+    // ==================== GỬI FORM GOOGLE FORMS & MỞ KHÓA BÀI GIẢI ====================
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitStatus = document.getElementById("submitStatus");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi bài...";
+      submitStatus.className = "status-banner";
+      submitStatus.textContent = "";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+
+        const q1 = formData.get("entry.963995213");
+        const q2 = formData.get("entry.630697823");
+        const q3 = formData.get("entry.1812337632");
+        const q4 = formData.get("entry.386971324");
+        const q5a = formData.get("entry.242055718");
+        const q5b = formData.get("entry.1875323159");
+        const q5c = formData.get("entry.337845801");
+        const q5d = formData.get("entry.1886196735");
+        const q6Raw = (formData.get("entry.296083013") || "").trim().replace(",", ".");
+
+        let mcCorrect = 0;
+        if (q1 === "B") mcCorrect++;
+        if (q2 === "B") mcCorrect++;
+        if (q3 === "B") mcCorrect++;
+        if (q4 === "A") mcCorrect++;
+
+        let tfCorrect = 0;
+        if (q5a === "Đúng") tfCorrect++;
+        if (q5b === "Đúng") tfCorrect++;
+        if (q5c === "Sai") tfCorrect++;
+        if (q5d === "Đúng") tfCorrect++;
+
+        const q6Ok = Math.abs(parseFloat(q6Raw) - 66.7) < 0.05;
+
+        document.getElementById("solutionUnlockBox").style.display = "block";
+        submitStatus.className = "status-banner success";
+        submitStatus.innerHTML =
+          `<strong>Nộp bài thành công!</strong> Kết quả của <strong>${formData.get("entry.36965356")}</strong> (Lớp ${formData.get("entry.100231852")}) đã được gửi cho chủ đề <code>${CURRENT_TOPIC_NAME}</code>.<br>` +
+          `Đối chiếu nhanh: Trắc nghiệm đúng <strong>${mcCorrect}/4</strong> câu • Đúng/Sai đúng <strong>${tfCorrect}/4</strong> ý • Câu trả lời ngắn: <strong>${q6Ok ? "Chính xác (66.7)" : "Chưa khớp (Đáp án: 66.7)"}</strong>.`;
+      } catch (err) {
+        submitStatus.className = "status-banner error";
+        submitStatus.textContent = "Có lỗi mạng khi gửi bài. Vui lòng kiểm tra kết nối Internet và thử lại.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp bài lại";
+      }
+    });
+  </script>
+</body>
+</html>

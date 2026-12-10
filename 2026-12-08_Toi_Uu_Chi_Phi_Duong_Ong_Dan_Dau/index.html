@@ -709,9 +709,7 @@
         ></iframe>
       </div>
 
-      <div class="teacher-tip">
-        <strong>Ghi chú dành cho giáo viên:</strong> Sau khi render file <code>manim_simulation.py</code> (lệnh <code>python -m manim -pqh manim_simulation.py OilPipelineOptimization</code>) và tải lên YouTube, hãy thay chuỗi <code>PASTE_YOUTUBE_VIDEO_ID_HERE</code> trong thẻ <code>&lt;iframe&gt;</code> bằng ID video YouTube của bạn.
-      </div>
+
     </section>
 
     <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
@@ -721,17 +719,14 @@
         <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
       </div>
 
-      <div class="worksheet-actions">
-        <a class="btn btn-primary" href="./phieu_hoc_tap.tex" download="phieu_hoc_tap.tex">
-          ⬇ Tải Phiếu học tập (.tex)
-        </a>
-        <a class="btn btn-ghost" href="./phieu_hoc_tap.tex" target="_blank" rel="noopener">
-          📄 Xem mã nguồn Phiếu học tập
-        </a>
-        <span style="font-size: 0.85rem; color: var(--muted);">
-          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
-        </span>
-      </div>
+<div class="worksheet-actions">
+  <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">
+    📄 Xem &amp; Tải Phiếu học tập (.pdf)
+  </a>
+  <span style="font-size: 0.85rem; color: var(--muted);">
+    Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+  </span>
+</div>
 
       <form id="homeworkForm">
         <!-- Trường ẩn tự động gán tên thư mục bài học -->
@@ -860,6 +855,23 @@
         </div>
 
         <div id="submitStatus" class="status-banner" role="status"></div>
+<!-- KHUNG MỞ KHÓA PHIẾU BÀI GIẢI (CHỈ HIỆN SAU KHI NỘP BÀI) -->
+        <div id="solutionUnlockBox" style="display: none; margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
+            🔓 Đã mở khóa Phiếu bài giải chi tiết!
+          </div>
+          <p style="font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px;">
+            Em hãy tải hoặc xem trực tiếp hướng dẫn giải chi tiết từng bước cho cả 6 câu hỏi để đối chiếu phương pháp làm bài:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">
+              📖 Xem Phiếu bài giải (.pdf)
+            </a>
+            <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" download="loi_giai_chi_tiet.pdf">
+              ⬇ Tải về máy (.pdf)
+            </a>
+          </div>
+        </div>
       </form>
     </section>
   </div>
@@ -1288,6 +1300,9 @@
         if (q5d === "Sai") tfCorrect++;
 
         const q6Ok = parseFloat(q6Raw) === 720;
+
+document.getElementById("solutionUnlockBox").style.display = "block";
+        submitStatus.className = "status-banner success";
 
         submitStatus.className = "status-banner success";
         submitStatus.innerHTML =

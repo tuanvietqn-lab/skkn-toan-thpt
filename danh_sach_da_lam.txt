@@ -2,3 +2,5 @@
 2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay
 2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau
 2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru
+2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron
+2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes

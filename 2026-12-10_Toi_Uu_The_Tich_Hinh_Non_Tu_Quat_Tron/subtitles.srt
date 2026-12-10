@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,500
+Chào mừng các em đến với bài toán tối ưu thể tích khối nón gò từ tấm tôn hình quạt tròn.
+
+2
+00:00:05,500 --> 00:00:13,100
+Tấm tôn tròn bán kính R = 6 dm cuộn thành mặt xung quanh hình nón nên đường sinh l = 6 dm.
+
+3
+00:00:13,100 --> 00:00:21,500
+Chiều cao nón h = √(36 − r²), suy ra thể tích V(r) = (1/3)πr²√(36 − r²).
+
+4
+00:00:21,500 --> 00:00:29,700
+Khi tăng bán kính r từ 1,5 đến 5,7 dm, góc quạt mở rộng, nón thấp dần và thể tích V(r) đạt một đỉnh cực đại.
+
+5
+00:00:29,700 --> 00:00:38,700
+Xét hàm f(r) = 36r⁴ − r⁶, đạo hàm f'(r) = 6r³(24 − r²) = 0 cho r = 2√6 ≈ 4,90 dm.
+
+6
+00:00:38,700 --> 00:00:47,100
+Khi r = 2√6 dm và h = 2√3 dm, thể tích lớn nhất đạt V_max = 16√3π ≈ 87,06 dm³.

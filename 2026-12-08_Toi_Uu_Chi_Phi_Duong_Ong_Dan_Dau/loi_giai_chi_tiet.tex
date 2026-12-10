@@ -1,0 +1,191 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\geometry{left=1.8cm,right=1.8cm,top=2.0cm,bottom=2.0cm}
+
+\definecolor{primaryBlue}{RGB}{2,132,199}
+\definecolor{darkSlate}{RGB}{15,23,42}
+\definecolor{accentGreen}{RGB}{16,185,129}
+\definecolor{softBg}{RGB}{241,245,249}
+\definecolor{warnAmber}{RGB}{217,119,6}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{gray} Toán 12 (GDPT 2018) -- Ứng dụng Đạo hàm giải bài toán Tối ưu}
+\rhead{\small\color{gray} Phiếu bài giải chi tiết}
+\cfoot{\small\thepage}
+
+\newtcolorbox{solutionbox}[1]{
+  colback=softBg,
+  colframe=primaryBlue,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=3mm,
+  boxrule=0.8pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{trapbox}{
+  colback=amber!5!white,
+  colframe=warnAmber,
+  fonttitle=\bfseries\small,
+  title={Lưu ý phân tích \& Bẫy thường gặp},
+  arc=2mm,
+  boxrule=0.6pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt
+}
+
+\begin{document}
+
+% TIÊU ĐỀ PHIẾU BÀI GIẢI
+\begin{center}
+  {\Large\bfseries\color{darkSlate} HƯỚNG DẪN GIẢI CHI TIẾT PHIẾU HỌC TẬP}\\[4pt]
+  {\large\bfseries\color{primaryBlue} Chuyên đề: Tối ưu chi phí đường ống dẫn dầu (Lộ trình hai môi trường)}\\[4pt]
+  {\small\itshape (Tài liệu đối chiếu sau khi học sinh hoàn thành bài luyện tập trực tuyến)}
+\end{center}
+
+\vspace{4pt}
+
+% BẢNG ĐÁP ÁN NHANH
+\begin{tcolorbox}[colback=white,colframe=accentGreen,title=\textbf{BẢNG ĐÁP ÁN TỔNG HỢP},arc=3mm]
+  \begin{tabularx}{\textwidth}{|c|c|c|c|X|c|}
+    \hline
+    \textbf{Câu 1} & \textbf{Câu 2} & \textbf{Câu 3} & \textbf{Câu 4} & \multicolumn{1}{c|}{\textbf{Câu 5 (Đúng / Sai)}} & \textbf{Câu 6} \\
+    \hline
+    \textbf{A} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{a) Đúng \quad b) Đúng \quad c) Sai \quad d) Sai} & \textbf{720} \\
+    \hline
+  \end{tabularx}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+% =========================================================================
+% PHẦN 1
+% =========================================================================
+\section*{\color{primaryBlue} PHẦN 1. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN}
+
+\begin{solutionbox}{Câu 1 -- Chọn đáp án A}
+  \textbf{Phân tích dữ kiện:}
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Tam giác $ABM$ vuông tại $B$ với $AB = 4\text{ km}$ và $BM = x\text{ km}$ ($0 \le x \le 10$).
+    \item Theo định lí Pythagore, độ dài đoạn cáp dưới biển là: $AM = \sqrt{BM^2 + AB^2} = \sqrt{x^2 + 16}\text{ (km)}$.
+    \item Vì $M$ thuộc đoạn $BC = 10\text{ km}$ nên độ dài đoạn cáp trên bờ là: $MC = BC - BM = 10 - x\text{ (km)}$.
+  \end{itemize}
+  \textbf{Thiết lập hàm chi phí:}
+  \[
+    T(x) = 120 \cdot AM + 80 \cdot MC = 120\sqrt{x^2 + 16} + 80(10 - x) \quad \text{với } x \in [0; 10].
+  \]
+\end{solutionbox}
+
+\begin{solutionbox}{Câu 2 -- Chọn đáp án B}
+  Xét hàm số $C(x) = 10\sqrt{x^2 + 9} + 6(7 - x)$ liên tục trên đoạn $[0; 7]$.\\
+  Tính đạo hàm:
+  \[
+    C'(x) = 10 \cdot \frac{2x}{2\sqrt{x^2 + 9}} - 6 = \frac{10x}{\sqrt{x^2 + 9}} - 6.
+  \]
+  Giải phương trình $C'(x) = 0$:
+  \[
+    \frac{10x}{\sqrt{x^2 + 9}} = 6 \Leftrightarrow 5x = 3\sqrt{x^2 + 9} \Leftrightarrow \begin{cases} x \ge 0 \\ 25x^2 = 9(x^2 + 9) \end{cases} \Leftrightarrow 16x^2 = 81 \Leftrightarrow x = \frac{9}{4} = 2,25 \in [0; 7].
+  \]
+  So sánh giá trị tại điểm dừng và hai đầu mút:
+  \[
+    C(0) = 72; \qquad C(2,25) = 10 \cdot \frac{15}{4} + 6 \cdot \frac{19}{4} = 66; \qquad C(7) = 10\sqrt{58} \approx 76,16.
+  \]
+  Vậy chi phí đạt giá trị nhỏ nhất tại $x = 2,25$.
+\end{solutionbox}
+
+\begin{solutionbox}{Câu 3 -- Chọn đáp án C}
+  Đặt $BM = x\text{ (km)}$ với $x \in [0; 5]$. Khi đó quãng đường bơi là $AM = \sqrt{x^2 + 9}\text{ (km)}$ và quãng đường chạy bộ là $MC = 5 - x\text{ (km)}$.\\
+  Hàm tổng thời gian di chuyển (tính theo giờ) là:
+  \[
+    t(x) = \frac{\sqrt{x^2 + 9}}{3} + \frac{5 - x}{5}, \quad x \in [0; 5].
+  \]
+  Đạo hàm:
+  \[
+    t'(x) = \frac{x}{3\sqrt{x^2 + 9}} - \frac{1}{5} = 0 \Leftrightarrow 5x = 3\sqrt{x^2 + 9} \Leftrightarrow 16x^2 = 81 \Leftrightarrow x = 2,25 \in [0; 5].
+  \]
+  Tính giá trị:
+  \[
+    t(0) = 2\text{ giờ}; \qquad t(2,25) = \frac{\sqrt{2,25^2 + 9}}{3} + \frac{5 - 2,25}{5} = \frac{3,75}{3} + \frac{2,75}{5} = 1,25 + 0,55 = 1,8\text{ giờ}; \qquad t(5) = \frac{\sqrt{34}}{3} \approx 1,94\text{ giờ}.
+  \]
+  Vậy thời gian ngắn nhất là $1,8\text{ giờ}$.
+\end{solutionbox}
+
+\begin{solutionbox}{Câu 4 -- Chọn đáp án A}
+  Hàm chi phí lắp đặt với $BM = x \in [0; d]$ là:
+  \[
+    C(x) = 5\sqrt{x^2 + 64} + 4(d - x).
+  \]
+  Đạo hàm: $C'(x) = \dfrac{5x}{\sqrt{x^2 + 64}} - 4$.\\
+  Phương trình $C'(x) = 0 \Leftrightarrow 5x = 4\sqrt{x^2 + 64} \Leftrightarrow 25x^2 = 16x^2 + 1024 \Leftrightarrow 9x^2 = 1024 \Leftrightarrow x_0 = \dfrac{32}{3}$.\\
+  Để phương án đi thẳng dưới biển từ $A$ đến $C$ ($M \equiv C$, tức $x = d$) là tiết kiệm nhất trên đoạn $[0; d]$ thì hàm số $C(x)$ phải nghịch biến trên toàn bộ đoạn $[0; d]$:
+  \[
+    C'(x) \le 0, \ \forall x \in [0; d] \Leftrightarrow 0 < d \le x_0 = \frac{32}{3}.
+  \]
+\end{solutionbox}
+
+% =========================================================================
+% PHẦN 2
+% =========================================================================
+\section*{\color{primaryBlue} PHẦN 2. TRẮC NGHIỆM ĐÚNG / SAI (CÂU 5)}
+
+\begin{solutionbox}{Câu 5 -- Phân tích chi tiết từng mệnh đề a, b, c, d}
+  \begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.6em,itemsep=4pt]
+    \item \textbf{Đúng.} Với $AB = 6\text{ km}$, $BM = x\text{ km}$ ($x \in [0; 12]$), ta có $AM = \sqrt{x^2 + 36}$ và $MC = 12 - x$. Tổng chi phí là $C(x) = 5\sqrt{x^2 + 36} + 3(12 - x)$ (triệu USD).
+    \item \textbf{Đúng.} Ta có:
+    \[
+      C'(x) = \frac{5x}{\sqrt{x^2 + 36}} - 3 = 0 \Leftrightarrow 5x = 3\sqrt{x^2 + 36} \Leftrightarrow 16x^2 = 324 \Leftrightarrow x = \frac{18}{4} = 4,5 \in [0; 12].
+    \]
+    \item \textbf{Sai.} Nếu xây cầu vượt biển thẳng từ $A$ đến $C$ ($x = 12$), độ dài cầu là $AC = \sqrt{6^2 + 12^2} = 6\sqrt{5}\text{ km}$. Tổng chi phí khi đó là:
+    \[
+      C(12) = 5 \cdot 6\sqrt{5} = 30\sqrt{5} \approx 67,08\text{ triệu USD} > 65\text{ triệu USD}.
+    \]
+    \item \textbf{Sai.} Khi $BC = 4\text{ km}$, miền xét của biến là $x \in [0; 4]$. Vì nghiệm $x_0 = 4,5 > 4$ nên với mọi $x \in [0; 4]$ ta luôn có $C'(x) < 0$. Do đó hàm số $C(x)$ nghịch biến trên $[0; 4]$, đạt giá trị nhỏ nhất tại đầu mút phải $x = 4$, tức điểm $M$ trùng với thị trấn $C$ (không phải trùng với $B$).
+  \end{enumerate}
+\end{solutionbox}
+
+\begin{trapbox}
+  Ở ý \textbf{5d}, học sinh rất dễ mắc bẫy khi thấy nghiệm $x_0 = 4,5$ nằm ngoài đoạn $[0; 4]$ rồi kết luận $M \equiv B$ ($x = 0$). Cần lưu ý dấu của $C'(x)$ trên $[0; 4]$ là âm ($C'(x) < 0$), hàm số giảm dần từ $x = 0$ đến $x = 4$ nên điểm cực tiểu nằm ở biên phải $M \equiv C$ ($x = 4$).
+\end{trapbox}
+
+% =========================================================================
+% PHẦN 3
+% =========================================================================
+\section*{\color{primaryBlue} PHẦN 3. TRẮC NGHIỆM TRẢ LỜI NGẮN (CÂU 6)}
+
+\begin{solutionbox}{Câu 6 -- Đáp số: 720}
+  Đặt $BM = x\text{ (km)}$ với $x \in [0; 8]$.\\
+  Độ dài đường ống ngầm dưới đáy sông là $AM = \sqrt{x^2 + 3^2} = \sqrt{x^2 + 9}\text{ (km)}$.\\
+  Độ dài đường ống lắp đặt trên bờ là $MC = 8 - x\text{ (km)}$.\\[4pt]
+  Hàm tổng chi phí lắp đặt (tính theo đơn vị triệu đồng) là:
+  \[
+    C(x) = 100\sqrt{x^2 + 9} + 60(8 - x), \quad x \in [0; 8].
+  \]
+  Tính đạo hàm:
+  \[
+    C'(x) = \frac{100x}{\sqrt{x^2 + 9}} - 60.
+  \]
+  Giải phương trình $C'(x) = 0$:
+  \[
+    \frac{100x}{\sqrt{x^2 + 9}} = 60 \Leftrightarrow 5x = 3\sqrt{x^2 + 9} \Leftrightarrow \begin{cases} x \ge 0 \\ 25x^2 = 9(x^2 + 9) \end{cases} \Leftrightarrow 16x^2 = 81 \Leftrightarrow x = 2,25 \in [0; 8].
+  \]
+  Tính các giá trị tại hai đầu mút và điểm dừng:
+  \begin{align*}
+    C(0) &= 100\sqrt{9} + 60 \cdot 8 = 300 + 480 = 780\text{ (triệu đồng)},\\
+    C(2,25) &= 100\sqrt{2,25^2 + 9} + 60(8 - 2,25) = 100 \cdot 3,75 + 60 \cdot 5,75 = 375 + 345 = 720\text{ (triệu đồng)},\\
+    C(8) &= 100\sqrt{73} \approx 854,40\text{ (triệu đồng)}.
+  \end{align*}
+  Vậy tổng chi phí nhỏ nhất để dẫn nước từ $A$ về $C$ là \textbf{720} triệu đồng.
+\end{solutionbox}
+
+\end{document}

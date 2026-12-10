@@ -1,0 +1,141 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\geometry{left=1.8cm,right=1.8cm,top=1.9cm,bottom=1.9cm}
+
+\definecolor{primaryBlue}{RGB}{2,132,199}
+\definecolor{darkSlate}{RGB}{15,23,42}
+\definecolor{accentGreen}{RGB}{16,185,129}
+\definecolor{softBg}{RGB}{241,245,249}
+\definecolor{warnAmber}{RGB}{217,119,6}
+\definecolor{softAmber}{RGB}{255,251,235}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{gray} Toán 12 (GDPT 2018) -- Tối ưu thể tích khối nón từ quạt tròn}
+\rhead{\small\color{gray} Phiếu bài giải chi tiết}
+\cfoot{\small\thepage}
+
+\newtcolorbox{solutionbox}[1]{
+  colback=softBg,
+  colframe=primaryBlue,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=3mm,
+  boxrule=0.8pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{trapbox}{
+  colback=softAmber,
+  colframe=warnAmber,
+  fonttitle=\bfseries\small,
+  title={Lưu ý phân tích \& Bẫy thường gặp},
+  arc=2mm,
+  boxrule=0.6pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{darkSlate} HƯỚNG DẪN GIẢI CHI TIẾT PHIẾU HỌC TẬP}\\[4pt]
+  {\large\bfseries\color{primaryBlue} Chuyên đề: Tối ưu thể tích khối nón gò từ hình quạt tròn}\\[4pt]
+  {\small\itshape (Tài liệu đối chiếu sau khi học sinh hoàn thành bài luyện tập trực tuyến)}
+\end{center}
+
+\vspace{4pt}
+
+\begin{tcolorbox}[colback=white,colframe=accentGreen,title=\textbf{BẢNG ĐÁP ÁN TỔNG HỢP},arc=3mm]
+  \begin{tabularx}{\textwidth}{|c|c|c|c|X|c|}
+    \hline
+    \textbf{Câu 1} & \textbf{Câu 2} & \textbf{Câu 3} & \textbf{Câu 4} & \multicolumn{1}{c|}{\textbf{Câu 5 (Đúng / Sai)}} & \textbf{Câu 6} \\
+    \hline
+    \textbf{B} & \textbf{C} & \textbf{A} & \textbf{B} & \textbf{a) Đúng \quad b) Đúng \quad c) Sai \quad d) Đúng} & \textbf{56,5} \\
+    \hline
+  \end{tabularx}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\section*{\color{primaryBlue} PHẦN 1. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN}
+
+\begin{solutionbox}{Câu 1 -- Chọn đáp án B}
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Khi cuộn hình quạt có bán kính $R = 6\text{ dm}$ thành mặt xung quanh hình nón thì đường sinh của hình nón bằng $\ell = R = 6\text{ dm}$.
+    \item Chiều cao hình nón: $h = \sqrt{\ell^2 - r^2} = \sqrt{36 - r^2}\text{ (dm)}$ ($0 < r < 6$).
+    \item Thể tích khối nón là: $V(r) = \dfrac{1}{3}\pi r^2 h = \dfrac{1}{3}\pi r^2\sqrt{36 - r^2}$.
+  \end{itemize}
+\end{solutionbox}
+
+\begin{solutionbox}{Câu 2 -- Chọn đáp án C}
+  Ta có $r^2 = \ell^2 - h^2 = 81 - h^2$ với $0 < h < 9$. Thể tích khối nón theo $h$ là:
+  \[
+    V(h) = \frac{1}{3}\pi r^2 h = \frac{\pi}{3}(81h - h^3), \qquad h \in (0; 9).
+  \]
+  Tính đạo hàm: $V'(h) = \dfrac{\pi}{3}(81 - 3h^2) = 0 \iff h^2 = 27 \iff h = 3\sqrt{3}\text{ cm} \in (0; 9)$.\\
+  Vì $V'(h)$ đổi dấu từ dương sang âm qua $h = 3\sqrt{3}$, thể tích đạt cực đại tại $h = 3\sqrt{3}\text{ cm}$.
+\end{solutionbox}
+
+\begin{solutionbox}{Câu 3 -- Chọn đáp án A}
+  Khối nón gò từ tấm tôn bán kính $R$ có $\ell = R$, nên $r^2 + h^2 = R^2 \implies r^2 = R^2 - h^2$ ($0 < h < R$).\\
+  Thể tích $V(h) = \dfrac{\pi}{3}(R^2 h - h^3)$ có đạo hàm $V'(h) = \dfrac{\pi}{3}(R^2 - 3h^2) = 0 \iff h = \dfrac{R}{\sqrt{3}}$.\\
+  Khi đó $r = \sqrt{R^2 - \dfrac{R^2}{3}} = \dfrac{R\sqrt{2}}{\sqrt{3}}$, suy ra tỉ số:
+  \[
+    \frac{h}{r} = \frac{R/\sqrt{3}}{R\sqrt{2}/\sqrt{3}} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}.
+  \]
+\end{solutionbox}
+
+\begin{solutionbox}{Câu 4 -- Chọn đáp án B}
+  Gọi $O$ là tâm mặt cầu bán kính $R = 6\text{ cm}$, $H$ là tâm đường tròn đáy hình nón và $h = SH$ ($0 < h < 12$) là chiều cao khối nón. Ta có $OH = |h - 6|$, nên bán kính đáy $r$ thỏa:
+  \[
+    r^2 = R^2 - OH^2 = 36 - (h - 6)^2 = 12h - h^2.
+  \]
+  Thể tích khối nón: $V(h) = \dfrac{1}{3}\pi r^2 h = \dfrac{\pi}{3}(12h^2 - h^3)$, với $h \in (0; 12)$.\\
+  Đạo hàm: $V'(h) = \dfrac{\pi}{3}(24h - 3h^2) = 0 \iff h = 8\text{ cm}$ (vì $h > 0$).\\
+  Khi $h = 8$, ta được $r^2 = 12\cdot 8 - 64 = 32$ và $V_{\max} = \dfrac{1}{3}\pi \cdot 32 \cdot 8 = \dfrac{256\pi}{3}\text{ cm}^3$.
+\end{solutionbox}
+
+\section*{\color{primaryBlue} PHẦN 2. TRẮC NGHIỆM ĐÚNG / SAI (CÂU 5)}
+
+\begin{solutionbox}{Câu 5 -- Phân tích chi tiết từng mệnh đề a, b, c, d}
+  \begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.6em,itemsep=4pt]
+    \item \textbf{Đúng.} Độ dài cung tròn của hình quạt sử dụng là $L = R\alpha = 6\alpha$. Vì cung này gò thành đường tròn đáy bán kính $r$ nên $6\alpha = 2\pi r \implies \alpha = \dfrac{\pi r}{3}\text{ (rad)}$.
+    \item \textbf{Đúng.} Đường sinh của nón là $\ell = 6\text{ dm}$, nên chiều cao là $h = \sqrt{\ell^2 - r^2} = \sqrt{36 - r^2}$.
+    \item \textbf{Sai.} Xét hàm $f(r) = r^4(36 - r^2) = 36r^4 - r^6$ trên $(0; 6)$, có $f'(r) = 6r^3(24 - r^2) = 0 \iff r = 2\sqrt{6} \approx 4{,}90\text{ dm}$, không phải tại $r = 3\text{ dm}$.
+    \item \textbf{Đúng.} Tại $r = 2\sqrt{6}\text{ dm}$, ta có $h = \sqrt{36 - 24} = 2\sqrt{3}\text{ dm}$, suy ra:
+    \[
+      V_{\max} = \frac{1}{3}\pi (2\sqrt{6})^2 \cdot 2\sqrt{3} = \frac{1}{3}\pi \cdot 24 \cdot 2\sqrt{3} = 16\sqrt{3}\pi\text{ dm}^3.
+    \]
+  \end{enumerate}
+\end{solutionbox}
+
+\begin{trapbox}
+  Ở ý \textbf{5c}, nhiều học sinh nhầm rằng chọn $r = \dfrac{R}{2} = 3\text{ dm}$ (cắt nửa hình tròn) sẽ cho thể tích lớn nhất. Thực tế, nếu lấy nửa hình tròn ($\alpha = \pi$), nón chỉ có $V = \frac{1}{3}\pi \cdot 9 \cdot 3\sqrt{3} = 9\sqrt{3}\pi \approx 48{,}97\text{ dm}^3$, nhỏ hơn nhiều so với $V_{\max} = 16\sqrt{3}\pi \approx 87{,}06\text{ dm}^3$ tại $r = 2\sqrt{6}\text{ dm}$!
+\end{trapbox}
+
+\section*{\color{primaryBlue} PHẦN 3. TRẮC NGHIỆM TRẢ LỜI NGẮN (CÂU 6)}
+
+\begin{solutionbox}{Câu 6 -- Đáp án: 56,5 (hoặc 56.5)}
+  Mái lều hình nón có đường sinh $\ell = R = 3\sqrt{3}\text{ m}$. Theo công thức thể tích theo chiều cao $h \in (0; 3\sqrt{3})$:
+  \[
+    V(h) = \frac{1}{3}\pi (\ell^2 - h^2)h = \frac{\pi}{3}(27h - h^3).
+  \]
+  Đạo hàm: $V'(h) = \dfrac{\pi}{3}(27 - 3h^2) = 0 \iff h^2 = 9 \iff h = 3\text{ m} \in (0; 3\sqrt{3})$.\\
+  Thay $h = 3\text{ m}$ vào $V(h)$, ta được $r^2 = 27 - 9 = 18$ và thể tích lớn nhất là:
+  \[
+    V_{\max} = \frac{1}{3}\pi \cdot 18 \cdot 3 = 18\pi \approx 56{,}5487\text{ m}^3 \approx \mathbf{56{,}5}\text{ m}^3.
+  \]
+\end{solutionbox}
+
+\end{document}

@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes",
+    "title": "Xác suất có điều kiện và Công thức Bayes",
+    "date": "2026-12-10",
+    "summary": "Ứng dụng sơ đồ cây xác suất và công thức Bayes giải bài toán xét nghiệm y khoa và kiểm soát chất lượng.",
+    "path": "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/index.html",
+    "pdf": "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/phieu_hoc_tap.pdf"
+  },
+  {
+    "id": "2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron",
+    "title": "Tối ưu thể tích khối nón từ quạt tròn",
+    "date": "2026-12-10",
+    "summary": "Ứng dụng đạo hàm tìm bán kính đáy, chiều cao và góc ở tâm quạt tròn để khối nón gò từ tấm tôn tròn đạt thể tích lớn nhất.",
+    "path": "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/index.html",
+    "pdf": "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru",
     "title": "Tối ưu thiết kế bể chứa hình trụ",
     "date": "2026-12-09",
