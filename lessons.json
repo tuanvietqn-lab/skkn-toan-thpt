@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te",
+    "title": "Bảng thống kê 2x2 & Xác suất AI Y tế",
+    "date": "2026-12-15",
+    "summary": "Lập bảng phân loại 2x2 từ 10.000 hồ sơ y tế để tính xác suất có điều kiện trong tầm soát bệnh bằng AI.",
+    "path": "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/index.html",
+    "pdf": "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi",
     "title": "Ứng dụng tích phân: Hệ thống Pin năng lượng mặt trời",
     "date": "2026-12-15",

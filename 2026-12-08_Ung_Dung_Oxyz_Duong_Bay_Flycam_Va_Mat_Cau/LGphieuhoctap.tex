@@ -1,0 +1,151 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{SlateGray}{HTML}{475569}
+
+\setlist[itemize]{label=-}
+
+\begin{document}
+	
+	\begin{center}
+		{\small\color{SlateGray}\textbf{TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2027}}\\[4pt]
+		{\Large\color{PrimaryBlue}\textbf{HƯỚNG DẪN GIẢI CHI TIẾT PHIẾU HỌC TẬP}}\\[4pt]
+		{\normalsize\color{AccentTeal}\textbf{Chủ đề: Đường bay Flycam \& Vùng phủ sóng Radar trong không gian $Oxyz$}}
+	\end{center}
+	
+	\vspace{6pt}
+	\hrule
+	\vspace{12pt}
+	
+	\section*{\color{PrimaryBlue}I. BẢNG ĐÁP ÁN TỔNG HỢP}
+	
+	\subsection*{\color{AccentTeal}1. Phần I: Trắc nghiệm nhiều phương án lựa chọn (4,0 điểm -- Mỗi câu 1,0 điểm)}
+	
+	\begin{center}
+		\begin{tabular}{>{\bfseries}l c c c c}
+			\toprule
+			\rowcolor{SoftBg}
+			Câu hỏi & Câu 1 & Câu 2 & Câu 3 & Câu 4 \\
+			\midrule
+			Đáp án & \textbf{C} & \textbf{A} & \textbf{B} & \textbf{B} \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\subsection*{\color{AccentTeal}2. Phần II: Trắc nghiệm đúng sai (4,0 điểm)}
+	
+	\begin{center}
+		\begin{tabular}{>{\bfseries}l c c c c}
+			\toprule
+			\rowcolor{SoftBg}
+			Mệnh đề & Câu 5a) & Câu 5b) & Câu 5c) & Câu 5d) \\
+			\midrule
+			Đáp án & \textbf{Đúng} & \textbf{Sai} & \textbf{Đúng} & \textbf{Đúng} \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\subsection*{\color{AccentTeal}3. Phần III: Trắc nghiệm trả lời ngắn (2,0 điểm)}
+	
+	\begin{center}
+		\begin{tabular}{>{\bfseries}l c}
+			\toprule
+			\rowcolor{SoftBg}
+			Câu hỏi & Câu 6 \\
+			\midrule
+			Đáp án & \textbf{160} \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	
+	\vspace{8pt}
+	\section*{\color{PrimaryBlue}II. LỜI GIẢI CHI TIẾT}
+	
+	\subsection*{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+	
+	\begin{itemize}[leftmargin=14pt, itemsep=8pt]
+		\item \textbf{Câu 1: Chọn C.} \\
+		Mặt cầu tâm $I(1; 3; 5)$ và bán kính $R = 5$ có phương trình chuẩn là:
+		\[
+		(x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 5^2 \iff (x - 1)^2 + (y - 3)^2 + (z - 5)^2 = 25.
+		\]
+		
+		\item \textbf{Câu 2: Chọn A.} \\
+		Đường thẳng $d$ đi qua $A(1; -3; 2)$ và có vectơ chỉ phương $\vec{u} = (1; 2; 2)$. Ta có $\overrightarrow{IA} = (0; -6; -3)$. \\
+		Tích có hướng: $\left[\overrightarrow{IA}, \vec{u}\right] = \left( (-6)\cdot 2 - (-3)\cdot 2;\; (-3)\cdot 1 - 0\cdot 2;\; 0\cdot 2 - (-6)\cdot 1 \right) = (-6; -3; 6)$. \\
+		Khoảng cách ngắn nhất từ $I$ đến đường bay $d$ là:
+		\[
+		d(I, d) = \frac{\left|\left[\overrightarrow{IA}, \vec{u}\right]\right|}{|\vec{u}|} = \frac{\sqrt{(-6)^2 + (-3)^2 + 6^2}}{\sqrt{1^2 + 2^2 + 2^2}} = \frac{\sqrt{81}}{\sqrt{9}} = \frac{9}{3} = 3\text{ km}.
+		\]
+		
+		\item \textbf{Câu 3: Chọn B.} \\
+		Khoảng cách từ điểm $M(2; -1; 4)$ đến mặt phẳng $(P): 2x + y - 2z + 11 = 0$ là:
+		\[
+		d(M, (P)) = \frac{|2\cdot 2 + 1\cdot (-1) - 2\cdot 4 + 11|}{\sqrt{2^2 + 1^2 + (-2)^2}} = \frac{|4 - 1 - 8 + 11|}{\sqrt{9}} = \frac{6}{3} = 2\text{ km}.
+		\]
+		
+		\item \textbf{Câu 4: Chọn B.} \\
+		Vectơ chỉ phương của đường bay $BC$ là $\overrightarrow{BC} = (3; 4; 5)$. \\
+		Mặt đất $(Oxy)$ có phương trình $z = 0$, nhận vectơ pháp tuyến là $\vec{k} = (0; 0; 1)$. \\
+		Gọi $\alpha$ là góc nâng giữa đường bay $BC$ và mặt đất $(Oxy)$, ta có:
+		\[
+		\sin\alpha = \frac{\left|\overrightarrow{BC} \cdot \vec{k}\right|}{\left|\overrightarrow{BC}\right| \cdot |\vec{k}|} = \frac{|3\cdot 0 + 4\cdot 0 + 5\cdot 1|}{\sqrt{3^2 + 4^2 + 5^2} \cdot 1} = \frac{5}{\sqrt{50}} = \frac{5}{5\sqrt{2}} = \frac{1}{\sqrt{2}} \implies \alpha = 45^\circ.
+		\]
+	\end{itemize}
+	
+	\subsection*{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai}
+	
+	\begin{itemize}[leftmargin=14pt, itemsep=8pt]
+		\item \textbf{Câu 5:}
+		\begin{enumerate}[label=\textbf{\alph*)}, itemsep=4pt]
+			\item \textbf{Đúng.} Đường bay có vectơ vận tốc $\vec{u} = (1; 2; 2)$, nên tốc độ bay của flycam là:
+			\[
+			v = |\vec{u}| = \sqrt{1^2 + 2^2 + 2^2} = \sqrt{9} = 3\text{ km/phút}.
+			\]
+			\item \textbf{Sai.} Tại $t = 0$, flycam ở vị trí $A(1; -3; 2)$. Khoảng cách tới trạm radar $I(1; 3; 5)$ là:
+			\[
+			IA = \sqrt{(1 - 1)^2 + (-3 - 3)^2 + (2 - 5)^2} = \sqrt{0 + 36 + 9} = \sqrt{45} \approx 6{,}71\text{ km} > R = 5\text{ km}.
+			\]
+			Vậy tại thời điểm xuất phát, flycam nằm ngoài vùng phủ sóng của trạm radar.
+			\item \textbf{Đúng.} Tại thời điểm $t$, vị trí flycam là $M(1 + t; -3 + 2t; 2 + 2t)$, suy ra $\overrightarrow{IM} = (t; 2t - 6; 2t - 3)$. \\
+			Bình phương khoảng cách $IM^2 = t^2 + (2t - 6)^2 + (2t - 3)^2 = 9t^2 - 36t + 45 = 9(t - 2)^2 + 9 \ge 9$. \\
+			Dấu bằng xảy ra khi $t = 2\text{ phút}$, khi đó khoảng cách ngắn nhất $IM_{\min} = \sqrt{9} = 3\text{ km}$.
+			\item \textbf{Đúng.} Đường bay $d$ cắt mặt cầu $(S)$ theo một dây cung có độ dài:
+			\[
+			L = 2\sqrt{R^2 - IH^2} = 2\sqrt{5^2 - 3^2} = 2\sqrt{16} = 8\text{ km}.
+			\]
+		\end{enumerate}
+	\end{itemize}
+	
+	\subsection*{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn}
+	
+	\begin{itemize}[leftmargin=14pt, itemsep=6pt]
+		\item \textbf{Câu 6: Đáp án: 160.} \\
+		Tại thời điểm $t$ (phút), vị trí của thiết bị bay là $M(2t;\; t;\; 1 + 2t)$. \\
+		Ta có vectơ $\overrightarrow{IM} = (2t - 3;\; t;\; 2t - 6)$. \\
+		Thiết bị nằm trong vùng phủ sóng của trạm radar khi và chỉ khi $IM \le R \iff IM^2 \le 25$:
+		\begin{align*}
+			(2t - 3)^2 + t^2 + (2t - 6)^2 &\le 25 \\
+			\iff (4t^2 - 12t + 9) + t^2 + (4t^2 - 24t + 36) &\le 25 \\
+			\iff 9t^2 - 36t + 45 &\le 25 \\
+			\iff 9(t - 2)^2 + 9 &\le 25 \\
+			\iff (t - 2)^2 &\le \frac{16}{9} \iff -\frac{4}{3} \le t - 2 \le \frac{4}{3} \iff \frac{2}{3} \le t \le \frac{10}{3}.
+		\end{align*}
+		Khoảng thời gian thiết bị nằm trong vùng phủ sóng là:
+		\[
+		\Delta t = \frac{10}{3} - \frac{2}{3} = \frac{8}{3}\text{ (phút)} = \frac{8}{3} \times 60 = 160\text{ (giây)}.
+		\]
+	\end{itemize}
+	
+\end{document}

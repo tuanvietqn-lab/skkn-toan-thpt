@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Bảng thống kê $2\times 2$ \&amp; Xác suất có điều kiện}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\qrbox}[3]{%
+\begin{tikzpicture}
+  \draw[rounded corners=4pt, draw=#3, thick, fill=white] (0,0) rectangle (2.25,2.25);
+  \draw[dashed, color=#3!60] (0.18,0.18) rectangle (2.07,2.07);
+  \draw[fill=#3] (0.28,1.67) rectangle (0.62,2.01);
+  \draw[fill=white] (0.36,1.75) rectangle (0.54,1.93);
+  \draw[fill=#3] (1.63,1.67) rectangle (1.97,2.01);
+  \draw[fill=white] (1.71,1.75) rectangle (1.89,1.93);
+  \draw[fill=#3] (0.28,0.28) rectangle (0.62,0.62);
+  \draw[fill=white] (0.36,0.36) rectangle (0.54,0.54);
+  \node[align=center, font=\scriptsize\bfseries, text=#3] at (1.125,1.125) {CHÈN MÃ QR\\#1};
+  \node[align=center, font=\tiny, text=SlateGray, below] at (1.125,-0.04) {#2};
+\end{tikzpicture}%
+}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries PHIẾU HỌC TẬP TOÁN 12 -- ĐỊNH HƯỚNG THI THPT 2025+}\\
+  {\color{white}\Large\bfseries BẢNG THỐNG KÊ $2\times 2$ \&amp; XÁC SUẤT AI Y TẾ}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Xác suất có điều kiện từ bảng tần số phân loại dữ liệu}
+\end{tcolorbox}
+\vspace{4pt}
+\noindent
+\textbf{Họ và tên:} \dotfill \hspace{8pt} \textbf{Lớp:} \underline{\hspace{2.2cm}} \hspace{8pt} \textbf{Ngày:} \underline{\hspace{2.3cm}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\qrbox{WEB}{Trang web bài học}{AccentTeal}
+\hspace{4pt}
+\qrbox{VIDEO}{Video bài giảng}{PrimaryBlue}
+\end{minipage}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt, breakable]
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Tính xác suất có điều kiện trực tiếp từ bảng tần số $2\times 2$:}
+  \[
+    P(A \mid B) = \frac{P(AB)}{P(B)} = \frac{n(AB)}{n(B)} \qquad (n(B) > 0).
+  \]
+  \item \textbf{Phương pháp giải nhanh:} Khi đề bài cho số lượng phần tử từng nhóm (như kết quả tầm soát $N$ người), hãy lập ngay \textbf{bảng $2\times 2$ gồm 2 hàng, 2 cột và hàng/cột Tổng cộng} để đọc trực tiếp $n(A), n(\overline{A}), n(B), n(\overline{B}), n(AB)$ mà không bị nhầm không gian mẫu thu hẹp!
+\end{itemize}
+\end{tcolorbox}
+
+\section*{\color{PrimaryBlue}\large II. VÍ DỤ MINH HỌA CÓ HƯỚNG DẪN TƯ DUY}
+
+\noindent
+\textbf{Đề bài:} Quét hồ sơ y tế của $10\,000$ người bằng AI: có $1\,000$ người nhận cảnh báo ($600$ có bệnh, $400$ không bệnh) và $9\,000$ người không nhận cảnh báo ($200$ có bệnh, $8\,800$ không bệnh). Chọn ngẫu nhiên $1$ người, tính xác suất người đó không có bệnh biết rằng người đó không nhận cảnh báo, và xác suất không nhận cảnh báo biết rằng người đó không có bệnh.
+
+\vspace{3pt}
+\noindent\textbf{Lời giải chi tiết:}
+\begin{center}
+\small
+\begin{tabular}{|l|c|c|c|}
+  \hline
+  \textbf{Trạng thái} &amp; \textbf{Có bệnh ($B$)} &amp; \textbf{Không có bệnh ($\overline{B}$)} &amp; \textbf{Tổng cộng} \\
+  \hline
+  \textbf{Nhận cảnh báo ($A$)} &amp; $600$ &amp; $400$ &amp; $1\,000$ \\
+  \hline
+  \textbf{Không nhận cảnh báo ($\overline{A}$)} &amp; $200$ &amp; $8\,800$ &amp; $9\,000$ \\
+  \hline
+  \textbf{Tổng cộng} &amp; $\mathbf{800}$ &amp; $\mathbf{9\,200}$ &amp; $\mathbf{10\,000}$ \\
+  \hline
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item $P(\overline{B} \mid \overline{A}) = \dfrac{n(\overline{A}\overline{B})}{n(\overline{A})} = \dfrac{8\,800}{9\,000} = \dfrac{44}{45} \approx 0{,}9778$.
+  \item $P(\overline{A} \mid \overline{B}) = \dfrac{n(\overline{A}\overline{B})}{n(\overline{B})} = \dfrac{8\,800}{9\,200} = \dfrac{22}{23} \approx 0{,}9565$.
+\end{itemize}
+
+\section*{\color{PrimaryBlue}\large III. HỆ THỐNG CÂU HỎI LUYỆN TẬP}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm).}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=5pt, topsep=4pt]
+  \item \textbf{Câu 1.} Với dữ liệu tầm soát $10\,000$ người trên ($1\,000$ người nhận cảnh báo gồm $600$ người có bệnh và $400$ người không có bệnh), xác suất để một người có bệnh biết rằng người đó đã nhận được cảnh báo từ ứng dụng bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0{,}06$.
+    \item $0{,}40$.
+    \item $0{,}60$.
+    \item $0{,}75$.
+  \end{enumerate}
+
+  \item \textbf{Câu 2.} Tổng số người không có bệnh trong $10\,000$ hồ sơ trên là $9\,200$ người. Xác suất để chọn ngẫu nhiên một người thực sự có bệnh trong cộng đồng khảo sát bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0{,}06$.
+    \item $0{,}08$.
+    \item $0{,}10$.
+    \item $0{,}20$.
+  \end{enumerate}
+
+  \item \textbf{Câu 3.} Trong số những người thực sự có bệnh ($B$), xác suất để ứng dụng AI phát hiện đúng và gửi cảnh báo ($P(A \mid B)$) bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $0{,}60$.
+    \item $0{,}67$.
+    \item $0{,}75$.
+    \item $0{,}90$.
+  \end{enumerate}
+
+  \item \textbf{Câu 4.} Một dây chuyền kiểm tra tự động $5\,000$ linh kiện, loại bỏ $500$ linh kiện (gồm $420$ linh kiện lỗi thật và $80$ linh kiện tốt bị loại nhầm) và cho qua $4\,500$ linh kiện (gồm $30$ linh kiện lỗi bị lọt và $4\,470$ linh kiện tốt). Xác suất một linh kiện thực sự bị lỗi biết rằng nó đã được hệ thống cho qua bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{1}{150}$.
+    \item $\dfrac{1}{15}$.
+    \item $\dfrac{2}{25}$.
+    \item $\dfrac{3}{500}$.
+  \end{enumerate}
+\end{enumerate}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai (4,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 5.}] Kết quả quét thử nghiệm hồ sơ y tế của $10\,000$ người bằng AI: có $1\,000$ người nhận cảnh báo ($600$ người có bệnh, $400$ người không có bệnh) và $9\,000$ người không nhận cảnh báo ($200$ người có bệnh, $8\,800$ người không có bệnh). Chọn ngẫu nhiên một người trong số $10\,000$ người đó. Xét tính đúng sai của các phát biểu sau:
+  \begin{enumerate}[label=\textbf{\alph*)}, itemsep=2pt, topsep=3pt]
+    \item Xác suất để người đó không nhận được cảnh báo từ ứng dụng bằng $0{,}9$.
+    \item Xác suất để người đó không có bệnh, biết rằng người đó không nhận được cảnh báo từ ứng dụng, lớn hơn $0{,}97$.
+    \item Xác suất để người đó không có bệnh bằng $0{,}9$.
+    \item Xác suất để người đó không nhận được cảnh báo từ ứng dụng, biết rằng người đó không có bệnh, lớn hơn $0{,}95$.
+  \end{enumerate}
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm).}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt, topsep=3pt]
+  \item[\textbf{Câu 6.}] Trong bài toán tầm soát $10\,000$ người trên, gọi $A$ là biến cố người được chọn nhận cảnh báo và $B$ là biến cố người đó có bệnh. Số phần tử của biến cố $A \cup B$ (nhận được cảnh báo hoặc thực sự có bệnh) bằng bao nhiêu người?
+  \begin{flushright}
+    \textbf{Đáp án:} \fbox{\rule{0pt}{14pt}\hspace{2.5cm}} \textit{(người)}
+  \end{flushright}
+\end{itemize}
+
+\end{document}

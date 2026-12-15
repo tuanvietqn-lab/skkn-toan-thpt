@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Bảng thống kê 2x2 &amp; Xác suất AI Y tế</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 8px;
+    }
+
+    header.hero h1 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); color: #fff; margin-bottom: 6px; }
+    header.hero p { color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-pill {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .problem-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .problem-title {
+      color: var(--primary); font-weight: 700; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px;
+    }
+
+    .problem-text { color: #e2e8f0; font-size: 0.96rem; }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
+
+    .sim-grid { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
+    .controls-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .control-item { margin-bottom: 14px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    .control-label span.val { color: var(--yellow); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+    .btn-accent { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-box { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat-box.highlight { border-color: rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.28); }
+    .stat-box.highlight .v { color: #6ee7b7; }
+
+    .notice-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+    }
+
+    .canvas-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .canvas-title {
+      font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #090f1d; }
+
+    .video-box { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #020617; }
+    .video-note { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    .worksheet-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+      padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .form-grid-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    .field-group input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.95rem;
+    }
+
+    .quiz-part-title { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    .question-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 15px 16px; margin-bottom: 14px; }
+    .question-stem { font-size: 0.95rem; margin-bottom: 10px; color: #f8fafc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.55); cursor: pointer; font-size: 0.9rem;
+    }
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(51, 65, 85, 0.7); }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+    .tf-choices { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-choices label {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.7); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+
+    .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-banner { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; }
+    .status-banner.success { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .status-banner.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    @media (max-width: 900px) {
+      .sim-grid, .options-grid, .form-grid-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Bảng thống kê 2&times;2 &amp; Xác suất có điều kiện AI Y tế</h1>
+        <p>Trực quan hóa bảng phân loại dữ liệu tầm soát bệnh của 10.000 hồ sơ y tế và tính xác suất có điều kiện <em>P</em>(<em>B</em>|<em>A</em>), <em>P</em>(<em>A</em>|<em>B</em>).</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video minh họa</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
+      </nav>
+    </header>
+
+    <div class="problem-box">
+      <div class="problem-title">📌 ĐỀ BÀI TOÁN THỰC TẾ</div>
+      <p class="problem-text">
+        Một ứng dụng AI sàng lọc nguy cơ mắc bệnh trên 10.000 hồ sơ y tế thu được kết quả: Có 1.000 người nhận được cảnh báo (trong đó 600 người có bệnh và 400 người không có bệnh) và 9.000 người còn lại không nhận được cảnh báo (trong đó 200 người có bệnh và 8.800 người không có bệnh). Chọn ngẫu nhiên một người trong số 10.000 người nói trên, hãy xác định các xác suất không nhận cảnh báo, xác suất không có bệnh và các xác suất có điều kiện tương ứng.
+      </p>
+    </div>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Phòng thí nghiệm Bảng phân loại 2&times;2 (10.000 hồ sơ)</h2>
+        <span class="section-sub">Điều chỉnh số liệu từng nhóm để xem bảng tần số và xác suất có điều kiện cập nhật</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Số người nhận cảnh báo <em>n</em>(<em>A</em>)</span>
+              <span class="val" id="val-na">1000</span>
+            </div>
+            <input type="range" id="slider-na" min="200" max="4000" step="100" value="1000" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Có bệnh trong nhóm cảnh báo <em>n</em>(<em>AB</em>)</span>
+              <span class="val" id="val-nab">600</span>
+            </div>
+            <input type="range" id="slider-nab" min="50" max="1000" step="50" value="600" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Bỏ sót có bệnh <em>n</em>(<em>A&#772;B</em>)</span>
+              <span class="val" id="val-na2b">200</span>
+            </div>
+            <input type="range" id="slider-na2b" min="0" max="1000" step="50" value="200" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-ideal">AI chính xác cao</button>
+            <button type="button" class="btn btn-primary" id="btn-reset">Khôi phục bài mẫu</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k"><em>P</em>(<em>A&#772;</em>) Không cảnh báo</div>
+              <div class="v" id="out-pa2">0.9000</div>
+            </div>
+            <div class="stat-box">
+              <div class="k"><em>P</em>(<em>B&#772;</em>) Không có bệnh</div>
+              <div class="v" id="out-pb2">0.9200</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k"><em>P</em>(<em>B&#772;</em>|<em>A&#772;</em>)</div>
+              <div class="v" id="out-pb2a2">0.9778</div>
+            </div>
+            <div class="stat-box">
+              <div class="k"><em>P</em>(<em>A&#772;</em>|<em>B&#772;</em>)</div>
+              <div class="v" id="out-pa2b2" style="color: var(--yellow);">0.9565</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Độ nhạy của AI: P(A|B) = 600 / 800 = 75.0%. Tỉ lệ bỏ sót: 200 / 9000 = 2.22%.
+          </div>
+        </div>
+
+        <div class="canvas-card">
+          <div class="canvas-title">
+            <span>Ma trận 2&times;2 trực quan &amp; Thanh phân bố 10.000 người</span>
+            <span style="color: var(--accent);">Cập nhật theo thời gian thực</span>
+          </div>
+          <canvas id="matrixCanvas" width="760" height="410"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa</h2>
+        <span class="section-sub">Theo dõi cách lập bảng 2&times;2 và đọc xác suất có điều kiện</span>
+      </div>
+
+      <div class="video-box">
+        <video controls preload="metadata" style="width:100%; border-radius:12px; background:#020617;" poster="">
+          <source src="./video_hoan_chinh.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+        <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Với dữ liệu tầm soát 10.000 người trên (1.000 người nhận cảnh báo gồm 600 người có bệnh và 400 người không có bệnh), xác suất để một người có bệnh biết rằng người đó đã nhận được cảnh báo từ ứng dụng bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> 0,06</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> 0,40</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> 0,60</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> 0,75</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Tổng số người không có bệnh trong 10.000 hồ sơ trên là 9.200 người. Xác suất để chọn ngẫu nhiên một người thực sự có bệnh trong cộng đồng khảo sát bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> 0,06</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> 0,08</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> 0,10</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> 0,20</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Trong số những người thực sự có bệnh (<em>B</em>), xác suất để ứng dụng AI phát hiện đúng và gửi cảnh báo <em>P</em>(<em>A</em>|<em>B</em>) bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> 0,60</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> 0,67</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> 0,75</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> 0,90</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Một dây chuyền kiểm tra tự động 5.000 linh kiện, loại bỏ 500 linh kiện (gồm 420 linh kiện lỗi thật và 80 linh kiện tốt bị loại nhầm) và cho qua 4.500 linh kiện (gồm 30 linh kiện lỗi bị lọt và 4.470 linh kiện tốt). Xác suất một linh kiện thực sự bị lỗi biết rằng nó đã được hệ thống cho qua bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> 1/150</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> 1/15</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> 2/25</span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> 3/500</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 2. Trắc nghiệm Đúng / Sai (Câu 5 gồm 4 ý a, b, c, d)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Kết quả quét thử nghiệm hồ sơ y tế của 10.000 người bằng AI: có 1.000 người nhận cảnh báo (600 người có bệnh, 400 người không có bệnh) và 9.000 người không nhận cảnh báo (200 người có bệnh, 8.800 người không có bệnh). Chọn ngẫu nhiên một người trong số 10.000 người nói trên. Xét tính đúng sai của các phát biểu sau:
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Xác suất để người đó không nhận được cảnh báo từ ứng dụng bằng 0,9.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Xác suất để người đó không có bệnh, biết rằng người đó không nhận được cảnh báo từ ứng dụng, lớn hơn 0,97.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Xác suất để người đó không có bệnh bằng 0,9.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Xác suất để người đó không nhận được cảnh báo từ ứng dụng, biết rằng người đó không có bệnh, lớn hơn 0,95.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 3. Trắc nghiệm trả lời ngắn (Câu 6)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Trong bài toán tầm soát 10.000 người trên, gọi <em>A</em> là biến cố người được chọn nhận cảnh báo và <em>B</em> là biến cố người đó có bệnh. Số phần tử của biến cố <em>A</em> &cup; <em>B</em> (nhận được cảnh báo hoặc thực sự có bệnh) bằng bao nhiêu người?
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số (người) *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 1200" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài lên hệ thống</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Dữ liệu được gửi trực tiếp về Google Form của giáo viên mà không chuyển trang.</span>
+        </div>
+
+        <div id="submitStatus" class="status-banner" role="status"></div>
+
+        <div id="solutionUnlockBox" style="display: none; margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
+            🔓 Đã mở khóa Phiếu bài giải chi tiết!
+          </div>
+          <p style="font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px;">
+            Em hãy tải hoặc xem trực tiếp hướng dẫn giải chi tiết từng bước cho cả 6 câu hỏi để đối chiếu phương pháp làm bài:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">
+              📖 Xem Phiếu bài giải (.pdf)
+            </a>
+            <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" download="loi_giai_chi_tiet.pdf">
+              ⬇ Tải về máy (.pdf)
+            </a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const CURRENT_TOPIC_NAME = "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    const sliderNa = document.getElementById("slider-na");
+    const sliderNab = document.getElementById("slider-nab");
+    const sliderNa2b = document.getElementById("slider-na2b");
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawMatrix(na, nab, na2b) {
+      const N = 10000;
+      const na2 = N - na;
+      const nab2 = na - nab;
+      const na2b2 = na2 - na2b;
+      const nb = nab + na2b;
+      const nb2 = nab2 + na2b2;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const x0 = 36, y0 = 32;
+      const colW = [220, 155, 155, 155];
+      const rowH = 58;
+
+      const rows = [
+        ["Trạng thái", "Có bệnh (B)", "Không bệnh (B̄)", "Tổng cộng"],
+        ["Nhận cảnh báo (A)", `${nab}`, `${nab2}`, `${na}`],
+        ["Không cảnh báo (Ā)", `${na2b}`, `${na2b2}`, `${na2}`],
+        ["Tổng cộng", `${nb}`, `${nb2}`, `${N}`]
+      ];
+
+      rows.forEach((r, ri) => {
+        let cx = x0;
+        r.forEach((cell, ci) => {
+          const w = colW[ci];
+          const cy = y0 + ri * rowH;
+
+          if (ri === 0) ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+          else if (ri === 1 && ci === 1) ctx.fillStyle = "rgba(16, 185, 129, 0.20)";
+          else if (ri === 1 && ci === 2) ctx.fillStyle = "rgba(249, 115, 22, 0.20)";
+          else if (ri === 2 && ci === 1) ctx.fillStyle = "rgba(239, 68, 68, 0.20)";
+          else if (ri === 2 && ci === 2) ctx.fillStyle = "rgba(56, 189, 248, 0.10)";
+          else ctx.fillStyle = "rgba(30, 41, 59, 0.7)";
+
+          ctx.fillRect(cx, cy, w, rowH);
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(cx, cy, w, rowH);
+
+          ctx.fillStyle = (ri === 0 || ci === 3 || ri === 3) ? "#e2e8f0" : "#ffffff";
+          ctx.font = (ri === 0 || ci === 0 || ri === 3 || ci === 3) ? "bold 13px Segoe UI" : "bold 15px Segoe UI";
+          ctx.fillText(cell, cx + 14, cy + 35);
+          cx += w;
+        });
+      });
+
+      // Thanh tỉ lệ 10.000 người bên dưới
+      const barX = 36, barY = 305, barW = 685, barH = 38;
+      const segs = [
+        { val: nab, col: "#10b981", lbl: `AB: ${nab}` },
+        { val: nab2, col: "#f97316", lbl: `AB̄: ${nab2}` },
+        { val: na2b, col: "#ef4444", lbl: `ĀB: ${na2b}` },
+        { val: na2b2, col: "#0284c7", lbl: `ĀB̄: ${na2b2}` }
+      ];
+
+      let bx = barX;
+      segs.forEach((s) => {
+        const sw = (s.val / N) * barW;
+        ctx.fillStyle = s.col;
+        ctx.fillRect(bx, barY, sw, barH);
+        bx += sw;
+      });
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(barX, barY, barW, barH);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 13px Segoe UI";
+      ctx.fillText("Phân bố 10.000 người theo 4 ô dữ liệu:", barX, barY - 12);
+
+      let lx = barX;
+      segs.forEach((s) => {
+        ctx.fillStyle = s.col;
+        ctx.fillRect(lx, barY + 54, 14, 14);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "12px Segoe UI";
+        ctx.fillText(s.lbl, lx + 20, barY + 66);
+        lx += 165;
+      });
+    }
+
+    function updateSim() {
+      const N = 10000;
+      const na = parseInt(sliderNa.value, 10);
+      sliderNab.max = na;
+      if (parseInt(sliderNab.value, 10) > na) sliderNab.value = na;
+      const nab = parseInt(sliderNab.value, 10);
+      const na2 = N - na;
+      sliderNa2b.max = Math.min(2000, na2);
+      if (parseInt(sliderNa2b.value, 10) > na2) sliderNa2b.value = na2;
+      const na2b = parseInt(sliderNa2b.value, 10);
+
+      const nab2 = na - nab;
+      const na2b2 = na2 - na2b;
+      const nb = nab + na2b;
+      const nb2 = nab2 + na2b2;
+
+      const pa2 = na2 / N;
+      const pb2 = nb2 / N;
+      const pb2a2 = na2 > 0 ? na2b2 / na2 : 0;
+      const pa2b2 = nb2 > 0 ? na2b2 / nb2 : 0;
+      const sens = nb > 0 ? (nab / nb) * 100 : 0;
+
+      document.getElementById("val-na").textContent = na;
+      document.getElementById("val-nab").textContent = nab;
+      document.getElementById("val-na2b").textContent = na2b;
+
+      document.getElementById("out-pa2").textContent = pa2.toFixed(4);
+      document.getElementById("out-pb2").textContent = pb2.toFixed(4);
+      document.getElementById("out-pb2a2").textContent = pb2a2.toFixed(4);
+      document.getElementById("out-pa2b2").textContent = pa2b2.toFixed(4);
+      document.getElementById("sim-notice").textContent =
+        `Độ nhạy của AI: P(A|B) = ${nab} / ${nb} = ${sens.toFixed(1)}%. Tỉ lệ bỏ sót: ${na2b} / ${na2} = ${((na2b / na2) * 100).toFixed(2)}%.`;
+
+      drawMatrix(na, nab, na2b);
+    }
+
+    [sliderNa, sliderNab, sliderNa2b].forEach((el) => el.addEventListener("input", updateSim));
+    document.getElementById("btn-ideal").addEventListener("click", () => {
+      sliderNa.value = 900;
+      sliderNab.max = 900;
+      sliderNab.value = 750;
+      sliderNa2b.value = 50;
+      updateSim();
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      sliderNa.value = 1000;
+      sliderNab.max = 1000;
+      sliderNab.value = 600;
+      sliderNa2b.value = 200;
+      updateSim();
+    });
+    updateSim();
+
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitStatus = document.getElementById("submitStatus");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi bài...";
+      submitStatus.className = "status-banner";
+      submitStatus.textContent = "";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+
+        const q1 = formData.get("entry.963995213");
+        const q2 = formData.get("entry.630697823");
+        const q3 = formData.get("entry.1812337632");
+        const q4 = formData.get("entry.386971324");
+        const q5a = formData.get("entry.242055718");
+        const q5b = formData.get("entry.1875323159");
+        const q5c = formData.get("entry.337845801");
+        const q5d = formData.get("entry.1886196735");
+        const q6Raw = (formData.get("entry.296083013") || "").trim().replace(",", ".");
+
+        let mcCorrect = 0;
+        if (q1 === "C") mcCorrect++;
+        if (q2 === "B") mcCorrect++;
+        if (q3 === "C") mcCorrect++;
+        if (q4 === "A") mcCorrect++;
+
+        let tfCorrect = 0;
+        if (q5a === "Đúng") tfCorrect++;
+        if (q5b === "Đúng") tfCorrect++;
+        if (q5c === "Sai") tfCorrect++;
+        if (q5d === "Đúng") tfCorrect++;
+
+        const q6Ok = parseFloat(q6Raw) === 1200;
+
+        document.getElementById("solutionUnlockBox").style.display = "block";
+        submitStatus.className = "status-banner success";
+        submitStatus.innerHTML =
+          `<strong>Nộp bài thành công!</strong> Kết quả của <strong>${formData.get("entry.36965356")}</strong> (Lớp ${formData.get("entry.100231852")}) đã được gửi cho chủ đề <code>${CURRENT_TOPIC_NAME}</code>.<br>` +
+          `Đối chiếu nhanh: Trắc nghiệm đúng <strong>${mcCorrect}/4</strong> câu • Đúng/Sai đúng <strong>${tfCorrect}/4</strong> ý • Câu trả lời ngắn: <strong>${q6Ok ? "Chính xác (1200)" : "Chưa khớp (Đáp án: 1200)"}</strong>.`;
+      } catch (err) {
+        submitStatus.className = "status-banner error";
+        submitStatus.textContent = "Có lỗi mạng khi gửi bài. Vui lòng kiểm tra kết nối Internet và thử lại.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp bài lại";
+      }
+    });
+  </script>
+</body>
+</html>

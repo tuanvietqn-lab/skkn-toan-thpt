@@ -6,3 +6,4 @@
 2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes
 2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol
 2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi
+2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te
