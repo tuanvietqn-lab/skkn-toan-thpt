@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Tích phân &amp; Pin năng lượng mặt trời</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 8px;
+    }
+
+    header.hero h1 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); color: #fff; margin-bottom: 6px; }
+    header.hero p { color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-pill {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .problem-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .problem-title {
+      color: var(--primary); font-weight: 700; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px;
+    }
+
+    .problem-text { color: #e2e8f0; font-size: 0.96rem; }
+
+    section.card {
+      background: rgba(30, 41, 59, 0.88); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 { font-size: 1.25rem; color: var(--primary); }
+    .section-sub { color: var(--muted); font-size: 0.9rem; }
+
+    .sim-grid { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
+    .controls-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .control-item { margin-bottom: 14px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    .control-label span.val { color: var(--yellow); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+    .btn-accent { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    .stat-box { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat-box.highlight { border-color: rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.28); }
+    .stat-box.highlight .v { color: #6ee7b7; }
+
+    .notice-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.83rem;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+    }
+
+    .canvas-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .canvas-title {
+      font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #090f1d; }
+
+    .video-box { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #020617; }
+    .video-note { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    .worksheet-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+      padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .form-grid-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+    .field-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    .field-group input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.95rem;
+    }
+
+    .quiz-part-title { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+    .question-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 15px 16px; margin-bottom: 14px; }
+    .question-stem { font-size: 0.95rem; margin-bottom: 10px; color: #f8fafc; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .option-label {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.55); cursor: pointer; font-size: 0.9rem;
+    }
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(51, 65, 85, 0.7); }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+    .tf-choices { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-choices label {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(30, 41, 59, 0.7); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+
+    .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-banner { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; }
+    .status-banner.success { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+    .status-banner.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    @media (max-width: 900px) {
+      .sim-grid, .options-grid, .form-grid-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Chương trình GDPT 2018</span>
+        <h1>Tích phân &amp; Hệ thống Pin năng lượng mặt trời</h1>
+        <p>Khám phá trực quan mối liên hệ giữa tốc độ lưu trữ điện năng <em>f</em>(<em>t</em>) = <em>F'</em>(<em>t</em>) và diện tích tích phân năng lượng tích lũy.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video minh họa</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
+      </nav>
+    </header>
+
+    <div class="problem-box">
+      <div class="problem-title">📌 ĐỀ BÀI TOÁN THỰC TẾ</div>
+      <p class="problem-text">
+        Một hệ thống pin năng lượng mặt trời có năng lượng điện lưu trữ được kể từ thời điểm hệ thống bắt đầu hoạt động (<em>t</em> = 0) đến thời điểm <em>t</em> giờ (0 &le; <em>t</em> &le; 12) là <em>F</em>(<em>t</em>) kWh, biết <em>F</em>(0) = 0. Tốc độ lưu trữ năng lượng điện (kW) của hệ thống là hàm số <em>f</em>(<em>t</em>) = <em>F'</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>2</sup> + 1,8<em>t</em> với 0 &le; <em>t</em> &le; 12. Hãy khảo sát công thức <em>F</em>(<em>t</em>) và lượng điện năng lưu trữ được trong các khoảng thời gian [<em>a</em>; <em>b</em>], chẳng hạn [1; 5] và [1; 9].
+      </p>
+    </div>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Phòng thí nghiệm Mô phỏng Tích phân Tích lũy Điện năng</h2>
+        <span class="section-sub">Kéo thanh trượt thời điểm đầu <em>a</em> và thời điểm cuối <em>b</em> để tính diện tích tích phân</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Thời điểm bắt đầu <em>a</em></span>
+              <span class="val" id="val-a">1.0 giờ</span>
+            </div>
+            <input type="range" id="slider-a" min="0" max="11.5" step="0.5" value="1.0" />
+          </div>
+
+          <div class="control-item">
+            <div class="control-label">
+              <span>Thời điểm kết thúc <em>b</em></span>
+              <span class="val" id="val-b">5.0 giờ</span>
+            </div>
+            <input type="range" id="slider-b" min="0.5" max="12" step="0.5" value="5.0" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-15">Khoảng [1; 5]</button>
+            <button type="button" class="btn btn-accent" id="btn-19">Khoảng [1; 9]</button>
+            <button type="button" class="btn btn-primary" id="btn-full">Cả ngày [0; 12]</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="k">Tại <em>a</em>: <em>F</em>(<em>a</em>)</div>
+              <div class="v" id="out-fa">0.85 kWh</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Tại <em>b</em>: <em>F</em>(<em>b</em>)</div>
+              <div class="v" id="out-fb">16.25 kWh</div>
+            </div>
+            <div class="stat-box highlight">
+              <div class="k">Điện năng tích lũy <em>W</em></div>
+              <div class="v" id="out-w">15.40 kWh</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Công suất đỉnh (<em>t</em> = 6)</div>
+              <div class="v" id="out-peak" style="color: var(--yellow);">5.40 kW</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="sim-notice">
+            Tích phân trên [1.0; 5.0] bằng F(5.0) &minus; F(1.0) = 15.40 kWh (chiếm 35.6% tổng điện năng cả ngày).
+          </div>
+        </div>
+
+        <div class="canvas-card">
+          <div class="canvas-title">
+            <span>Đồ thị công suất <em>f</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>2</sup> + 1,8<em>t</em> &amp; Vùng tích phân năng lượng</span>
+            <span style="color: var(--accent);">Vùng tô xanh: Điện năng thu được</span>
+          </div>
+          <canvas id="solarCanvas" width="760" height="390"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO BÀI GIẢNG -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa</h2>
+        <span class="section-sub">Theo dõi trực quan quá trình thiết lập nguyên hàm và tích phân</span>
+      </div>
+
+      <div class="video-box">
+        <video controls preload="metadata" style="width:100%; border-radius:12px; background:#020617;" poster="">
+          <source src="./video_hoan_chinh.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+        <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
+
+      <form id="homeworkForm">
+        <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
+
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 1.</strong> Cho tốc độ lưu trữ năng lượng điện <em>f</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>2</sup> + 1,8<em>t</em> (kW) với <em>F'</em>(<em>t</em>) = <em>f</em>(<em>t</em>) và <em>F</em>(0) = 0. Công thức của <em>F</em>(<em>t</em>) là:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.963995213" value="A" required /> <span><strong>A.</strong> <em>F</em>(<em>t</em>) = &minus;0,30<em>t</em> + 1,8</span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="B" /> <span><strong>B.</strong> <em>F</em>(<em>t</em>) = &minus;0,05<em>t</em><sup>3</sup> + 0,9<em>t</em><sup>2</sup></span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="C" /> <span><strong>C.</strong> <em>F</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>3</sup> + 1,8<em>t</em><sup>2</sup></span></label>
+            <label class="option-label"><input type="radio" name="entry.963995213" value="D" /> <span><strong>D.</strong> <em>F</em>(<em>t</em>) = &minus;0,05<em>t</em><sup>3</sup> + 1,8<em>t</em><sup>2</sup></span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 2.</strong> Công suất lưu trữ điện <em>f</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>2</sup> + 1,8<em>t</em> (0 &le; <em>t</em> &le; 12) đạt giá trị lớn nhất tại thời điểm <em>t</em> bằng bao nhiêu giờ?
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.630697823" value="A" required /> <span><strong>A.</strong> <em>t</em> = 4 giờ</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="B" /> <span><strong>B.</strong> <em>t</em> = 5 giờ</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="C" /> <span><strong>C.</strong> <em>t</em> = 6 giờ</span></label>
+            <label class="option-label"><input type="radio" name="entry.630697823" value="D" /> <span><strong>D.</strong> <em>t</em> = 8 giờ</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 3.</strong> Tổng lượng điện năng (kWh) mà hệ thống pin lưu trữ được trong cả khoảng thời gian từ <em>t</em> = 0 đến <em>t</em> = 12 giờ bằng:
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="A" required /> <span><strong>A.</strong> 21,6 kWh</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="B" /> <span><strong>B.</strong> 36,45 kWh</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="C" /> <span><strong>C.</strong> 43,2 kWh</span></label>
+            <label class="option-label"><input type="radio" name="entry.1812337632" value="D" /> <span><strong>D.</strong> 54,0 kWh</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 4.</strong> Một bể chứa nhận nước với tốc độ <em>v</em>(<em>t</em>) = &minus;0,3<em>t</em><sup>2</sup> + 3,6<em>t</em> (m<sup>3</sup>/giờ) (0 &le; <em>t</em> &le; 12). Lượng nước chảy vào bể trong khoảng thời gian từ <em>t</em> = 2 giờ đến <em>t</em> = 6 giờ bằng bao nhiêu m<sup>3</sup>?
+          </div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="entry.386971324" value="A" required /> <span><strong>A.</strong> 32,4 m<sup>3</sup></span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="B" /> <span><strong>B.</strong> 36,8 m<sup>3</sup></span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="C" /> <span><strong>C.</strong> 43,2 m<sup>3</sup></span></label>
+            <label class="option-label"><input type="radio" name="entry.386971324" value="D" /> <span><strong>D.</strong> 48,0 m<sup>3</sup></span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 2. Trắc nghiệm Đúng / Sai (Câu 5 gồm 4 ý a, b, c, d)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 5.</strong> Một hệ thống pin năng lượng mặt trời có năng lượng điện lưu trữ được kể từ <em>t</em> = 0 đến <em>t</em> giờ (0 &le; <em>t</em> &le; 12) là <em>F</em>(<em>t</em>) (kWh) với <em>F</em>(0) = 0. Tốc độ lưu trữ năng lượng điện (kW) là hàm số <em>f</em>(<em>t</em>) = <em>F'</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>2</sup> + 1,8<em>t</em> với 0 &le; <em>t</em> &le; 12. Xét tính đúng sai của các mệnh đề sau:
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> <em>F</em>(<em>t</em>) = &minus;0,05<em>t</em><sup>3</sup> + 0,9<em>t</em><sup>2</sup> với 0 &le; <em>t</em> &le; 12.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Năng lượng điện (kWh) lưu trữ được kể từ thời điểm <em>t</em> = <em>a</em> đến <em>t</em> = <em>b</em> (0 &le; <em>a</em> &lt; <em>b</em> &le; 12) là tích phân xác định của <em>f</em>(<em>t</em>) trên [<em>a</em>; <em>b</em>].</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Năng lượng điện lưu trữ được kể từ thời điểm <em>t</em> = 1 đến <em>t</em> = 5 nhỏ hơn 15,3 kWh.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Năng lượng điện lưu trữ được kể từ thời điểm <em>t</em> = 1 đến <em>t</em> = 9 gấp hai lần năng lượng điện lưu trữ được kể từ thời điểm <em>t</em> = 1 đến <em>t</em> = 5.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 3. Trắc nghiệm trả lời ngắn (Câu 6)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Với hệ thống pin năng lượng mặt trời trên (<em>f</em>(<em>t</em>) = &minus;0,15<em>t</em><sup>2</sup> + 1,8<em>t</em> kW), lượng điện năng tích lũy được trong 4 giờ có công suất cao nhất (từ <em>t</em> = 4 đến <em>t</em> = 8 giờ) bằng bao nhiêu kWh? <em>(Làm tròn kết quả đến hàng phần mười).</em>
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6Answer">Nhập đáp án số (kWh) *</label>
+            <input type="text" id="q6Answer" name="entry.296083013" placeholder="Ví dụ: 20.8" required />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="submit-btn" id="submitBtn">Nộp bài lên hệ thống</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Dữ liệu được gửi trực tiếp về Google Form của giáo viên mà không chuyển trang.</span>
+        </div>
+
+        <div id="submitStatus" class="status-banner" role="status"></div>
+
+        <div id="solutionUnlockBox" style="display: none; margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
+            🔓 Đã mở khóa Phiếu bài giải chi tiết!
+          </div>
+          <p style="font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px;">
+            Em hãy tải hoặc xem trực tiếp hướng dẫn giải chi tiết từng bước cho cả 6 câu hỏi để đối chiếu phương pháp làm bài:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">
+              📖 Xem Phiếu bài giải (.pdf)
+            </a>
+            <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" download="loi_giai_chi_tiet.pdf">
+              ⬇ Tải về máy (.pdf)
+            </a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const CURRENT_TOPIC_NAME = "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi";
+    const GOOGLE_FORM_ACTION_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+    document.getElementById("entryTopic").value = CURRENT_TOPIC_NAME;
+    document.getElementById("topic-badge").textContent = CURRENT_TOPIC_NAME;
+
+    const sliderA = document.getElementById("slider-a");
+    const sliderB = document.getElementById("slider-b");
+    const canvas = document.getElementById("solarCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function fPower(t) {
+      return -0.15 * t * t + 1.8 * t;
+    }
+
+    function fEnergy(t) {
+      return -0.05 * t * t * t + 0.9 * t * t;
+    }
+
+    function drawSolarGraph(a, b) {
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 60, padR = 30, padT = 32, padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const toX = (t) => padL + (t / 12) * plotW;
+      const toY = (p) => padT + plotH - (p / 6.2) * plotH;
+
+      // Lưới
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (let p = 0; p <= 6; p += 1.5) {
+        const py = toY(p);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "11px Segoe UI";
+        ctx.fillText(`${p.toFixed(1)} kW`, 6, py + 4);
+      }
+
+      // Tô vùng tích phân trên [a, b]
+      ctx.fillStyle = "rgba(16, 185, 129, 0.28)";
+      ctx.beginPath();
+      ctx.moveTo(toX(a), toY(0));
+      for (let i = 0; i <= 80; i++) {
+        const tv = a + ((b - a) * i) / 80;
+        ctx.lineTo(toX(tv), toY(fPower(tv)));
+      }
+      ctx.lineTo(toX(b), toY(0));
+      ctx.closePath();
+      ctx.fill();
+
+      // Trục tọa độ
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(W - padR, padT + plotH);
+      ctx.stroke();
+
+      // Đường cong công suất f(t)
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const tv = (12 * i) / 120;
+        const px = toX(tv), py = toY(fPower(tv));
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Điểm cực đại (6, 5.4)
+      const peakX = toX(6), peakY = toY(5.4);
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath(); ctx.arc(peakX, peakY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "bold 12px Segoe UI";
+      ctx.fillText("Đỉnh công suất (6h; 5.4 kW)", peakX - 75, peakY - 12);
+
+      // Nhãn trục t
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "11px Segoe UI";
+      [0, 2, 4, 6, 8, 10, 12].forEach((tv) => {
+        ctx.fillText(`${tv}h`, toX(tv) - 8, padT + plotH + 18);
+      });
+
+      const wVal = fEnergy(b) - fEnergy(a);
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = "bold 14px Segoe UI";
+      ctx.fillText(`W = ∫[${a.toFixed(1)} → ${b.toFixed(1)}] f(t)dt = ${wVal.toFixed(2)} kWh`, padL + 14, padT + 22);
+    }
+
+    function updateSim() {
+      let a = parseFloat(sliderA.value);
+      let b = parseFloat(sliderB.value);
+      if (a >= b) {
+        b = Math.min(12, a + 0.5);
+        sliderB.value = b;
+      }
+
+      const fa = fEnergy(a);
+      const fb = fEnergy(b);
+      const w = fb - fa;
+      const pct = (w / 43.2) * 100;
+
+      document.getElementById("val-a").textContent = `${a.toFixed(1)} giờ`;
+      document.getElementById("val-b").textContent = `${b.toFixed(1)} giờ`;
+      document.getElementById("out-fa").textContent = `${fa.toFixed(2)} kWh`;
+      document.getElementById("out-fb").textContent = `${fb.toFixed(2)} kWh`;
+      document.getElementById("out-w").textContent = `${w.toFixed(2)} kWh`;
+      document.getElementById("sim-notice").textContent =
+        `Tích phân trên [${a.toFixed(1)}; ${b.toFixed(1)}] bằng F(${b.toFixed(1)}) − F(${a.toFixed(1)}) = ${w.toFixed(2)} kWh (${pct.toFixed(1)}% tổng cả ngày).`;
+
+      drawSolarGraph(a, b);
+    }
+
+    sliderA.addEventListener("input", updateSim);
+    sliderB.addEventListener("input", updateSim);
+    document.getElementById("btn-15").addEventListener("click", () => { sliderA.value = 1; sliderB.value = 5; updateSim(); });
+    document.getElementById("btn-19").addEventListener("click", () => { sliderA.value = 1; sliderB.value = 9; updateSim(); });
+    document.getElementById("btn-full").addEventListener("click", () => { sliderA.value = 0; sliderB.value = 12; updateSim(); });
+    updateSim();
+
+    const homeworkForm = document.getElementById("homeworkForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitStatus = document.getElementById("submitStatus");
+
+    homeworkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi bài...";
+      submitStatus.className = "status-banner";
+      submitStatus.textContent = "";
+
+      const formData = new FormData(homeworkForm);
+      formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+
+        const q1 = formData.get("entry.963995213");
+        const q2 = formData.get("entry.630697823");
+        const q3 = formData.get("entry.1812337632");
+        const q4 = formData.get("entry.386971324");
+        const q5a = formData.get("entry.242055718");
+        const q5b = formData.get("entry.1875323159");
+        const q5c = formData.get("entry.337845801");
+        const q5d = formData.get("entry.1886196735");
+        const q6Raw = (formData.get("entry.296083013") || "").trim().replace(",", ".");
+
+        let mcCorrect = 0;
+        if (q1 === "B") mcCorrect++;
+        if (q2 === "C") mcCorrect++;
+        if (q3 === "C") mcCorrect++;
+        if (q4 === "B") mcCorrect++;
+
+        let tfCorrect = 0;
+        if (q5a === "Đúng") tfCorrect++;
+        if (q5b === "Đúng") tfCorrect++;
+        if (q5c === "Sai") tfCorrect++;
+        if (q5d === "Sai") tfCorrect++;
+
+        const q6Ok = Math.abs(parseFloat(q6Raw) - 20.8) < 0.05;
+
+        document.getElementById("solutionUnlockBox").style.display = "block";
+        submitStatus.className = "status-banner success";
+        submitStatus.innerHTML =
+          `<strong>Nộp bài thành công!</strong> Kết quả của <strong>${formData.get("entry.36965356")}</strong> (Lớp ${formData.get("entry.100231852")}) đã được gửi cho chủ đề <code>${CURRENT_TOPIC_NAME}</code>.<br>` +
+          `Đối chiếu nhanh: Trắc nghiệm đúng <strong>${mcCorrect}/4</strong> câu • Đúng/Sai đúng <strong>${tfCorrect}/4</strong> ý • Câu trả lời ngắn: <strong>${q6Ok ? "Chính xác (20.8)" : "Chưa khớp (Đáp án: 20.8)"}</strong>.`;
+      } catch (err) {
+        submitStatus.className = "status-banner error";
+        submitStatus.textContent = "Có lỗi mạng khi gửi bài. Vui lòng kiểm tra kết nối Internet và thử lại.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Nộp bài lại";
+      }
+    });
+  </script>
+</body>
+</html>

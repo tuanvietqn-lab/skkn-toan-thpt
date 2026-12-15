@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi",
+    "title": "Ứng dụng tích phân: Hệ thống Pin năng lượng mặt trời",
+    "date": "2026-12-15",
+    "summary": "Khảo sát nguyên hàm năng lượng lưu trữ và tính tích phân điện năng tích lũy của pin mặt trời theo tốc độ công suất.",
+    "path": "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/index.html",
+    "pdf": "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol",
     "title": "Diện tích tam giác trên Parabol",
     "date": "2026-12-10",
