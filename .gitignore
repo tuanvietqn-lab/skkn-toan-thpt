@@ -1,2 +1,7 @@
 **/media/
 **/tts_audio/
+*.aux
+*.log
+*.synctex.gz
+*.out
+*.toc

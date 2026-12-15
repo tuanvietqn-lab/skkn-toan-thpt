@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{array}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{TealBg}{HTML}{F0FDFA}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+\definecolor{SuccessGreen}{HTML}{15803D}
+\definecolor{WrongRed}{HTML}{B91C1C}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Phiếu lời giải chi tiết: Tối ưu thể tích khối nón}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ PHIẾU LỜI GIẢI ====================
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=8pt, bottom=8pt, left=12pt, right=12pt]
+  {\color{white}\small\bfseries ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT -- TOÁN 12 (THPT 2025+)}\\
+  {\color{white}\Large\bfseries TỐI ƯU THỂ TÍCH KHỐI NÓN TỪ QUẠT TRÒN}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng đạo hàm giải bài toán tối ưu hình học không gian}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== BẢNG ĐÁP ÁN NHANH ====================
+\begin{tcolorbox}[title=\textbf{I. BẢNG ĐÁP ÁN NHANH (TRA CỨU KẾT QUẢ)}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{PrimaryBlue}PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (4,0 điểm)}} \\
+\hline
+\textbf{Câu 1:} {\color{SuccessGreen}\textbf{B}} &
+\textbf{Câu 2:} {\color{SuccessGreen}\textbf{C}} &
+\textbf{Câu 3:} {\color{SuccessGreen}\textbf{A}} &
+\textbf{Câu 4:} {\color{SuccessGreen}\textbf{B}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{AccentTeal}PHẦN II. TRẮC NGHIỆM ĐÚNG SAI (4,0 điểm)}} \\
+\hline
+\textbf{Câu 5a:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5b:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5c:} {\color{WrongRed}\textbf{Sai}} &
+\textbf{Câu 5d:} {\color{SuccessGreen}\textbf{Đúng}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{WarmBorder}PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN (2,0 điểm)}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Câu 6:} \quad {\color{SuccessGreen}\textbf{56,6}} \textit{($\text{m}^3$)}} \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== HƯỚNG DẪN GIẢI CHI TIẾT ====================
+\section*{\color{PrimaryBlue}\large II. HƯỚNG DẪN GIẢI CHI TIẾT TỪNG CÂU}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+
+% --- Câu 1 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 1.} \textbf{Chọn đáp án B.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Khi cuộn hình quạt tròn bán kính $R = 6\text{ dm}$ thành mặt xung quanh của hình nón, độ dài đường sinh của hình nón bằng bán kính tấm bìa: $\ell = R = 6\text{ dm}$.
+  \item Chiều cao của hình nón là: $h = \sqrt{\ell^2 - r^2} = \sqrt{6^2 - r^2} = \sqrt{36 - r^2}\text{ (dm)}$ (với $0 < r < 6$).
+  \item Thể tích của khối nón theo $r$ là:
+  \[
+    V(r) = \dfrac{1}{3}\pi r^2 h = \dfrac{1}{3}\pi r^2\sqrt{36 - r^2}\text{ (dm}^3\text{)}.
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 2 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 2.} \textbf{Chọn đáp án C.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Điều kiện của chiều cao $h$: $0 < h < \ell = 9\text{ cm}$.
+  \item Ta có hệ thức $r^2 + h^2 = \ell^2 \implies r^2 = 81 - h^2$.
+  \item Thể tích khối nón biểu diễn theo chiều cao $h$ là:
+  \[
+    V(h) = \dfrac{1}{3}\pi r^2 h = \dfrac{\pi}{3}(81 - h^2)h = \dfrac{\pi}{3}(81h - h^3), \quad h \in (0; 9).
+  \]
+  \item Đạo hàm: $V'(h) = \dfrac{\pi}{3}(81 - 3h^2)$. Cho $V'(h) = 0 \iff 81 - 3h^2 = 0 \iff h^2 = 27 \iff h = 3\sqrt{3}\text{ cm}$ (vì $h > 0$).
+  \item Bảng xét dấu: Trên $(0; 3\sqrt{3})$, $V'(h) > 0$; trên $(3\sqrt{3}; 9)$, $V'(h) < 0$. Vậy thể tích khối nón đạt giá trị lớn nhất khi $h = 3\sqrt{3}\text{ cm}$.
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 3 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 3.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Hình nón tạo thành có đường sinh $\ell = R$, bán kính đáy $r \in (0; R)$, chiều cao $h = \sqrt{R^2 - r^2}$.
+  \item Thể tích khối nón: $V(r) = \dfrac{1}{3}\pi r^2\sqrt{R^2 - r^2} = \dfrac{\pi}{3}\sqrt{R^2 r^4 - r^6}$.
+  \item Xét hàm $f(r) = R^2 r^4 - r^6$ trên $(0; R)$. Ta có:
+  \[
+    f'(r) = 4R^2 r^3 - 6r^5 = 2r^3(2R^2 - 3r^2) = 0 \iff r^2 = \dfrac{2}{3}R^2 \iff r = R\sqrt{\dfrac{2}{3}}.
+  \]
+  \item Khi đó chiều cao tối ưu là: $h = \sqrt{R^2 - \dfrac{2}{3}R^2} = R\sqrt{\dfrac{1}{3}}$.
+  \item Tỉ số giữa chiều cao $h$ và bán kính đáy $r$ của hình nón tối ưu là:
+  \[
+    \dfrac{h}{r} = \dfrac{R\sqrt{\frac{1}{3}}}{R\sqrt{\frac{2}{3}}} = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}.
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 4 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 4.} \textbf{Chọn đáp án B.}
+
+\noindent
+\begin{minipage}[t]{0.66\textwidth}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Gọi $O$ là tâm mặt cầu bán kính $R = 6\text{ cm}$, $S$ là đỉnh nón, $H$ là tâm đường tròn đáy nón, $A$ là một điểm thuộc đường tròn đáy.
+  \item Để thể tích khối nón lớn nhất thì chiều cao $h = SH > R = 6\text{ cm}$ (tâm $O$ nằm giữa $S$ và $H$).
+  \item Đặt $OH = x$ ($0 < x < 6$). Khi đó chiều cao khối nón là $h = SO + OH = 6 + x\text{ (cm)}$.
+  \item Tam giác $OHA$ vuông tại $H$ nên bán kính đáy nón thỏa mãn:
+  \[
+    r^2 = HA^2 = OA^2 - OH^2 = 36 - x^2.
+  \]
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\vspace{-4pt}
+\centering
+\begin{tikzpicture}[scale=0.68]
+  \coordinate (O) at (0,0);
+  \coordinate (S) at (0,2.2);
+  \coordinate (H) at (0,-1.1);
+  \coordinate (A) at (1.905,-1.1);
+  \coordinate (B) at (-1.905,-1.1);
+  % Mặt cầu
+  \draw[thick, PrimaryBlue!70] (O) circle (2.2);
+  % Đáy nón
+  \draw[dashed, AccentTeal] (A) arc (0:180:1.905 and 0.42);
+  \draw[thick, AccentTeal] (B) arc (180:360:1.905 and 0.42);
+  % Đường sinh
+  \draw[thick, AccentTeal] (S) -- (A);
+  \draw[thick, AccentTeal] (S) -- (B);
+  % Trục & bán kính
+  \draw[dashed, SlateGray] (S) -- (H);
+  \draw[dashed, red!80!black] (H) -- (A);
+  \draw[dashed, PrimaryBlue] (O) -- (A);
+  % Điểm
+  \fill[PrimaryBlue] (O) circle (1.8pt) node[left, font=\scriptsize\bfseries] {$O$};
+  \fill[PrimaryBlue] (S) circle (1.8pt) node[above, font=\scriptsize\bfseries] {$S$};
+  \fill[PrimaryBlue] (H) circle (1.8pt) node[below, font=\scriptsize\bfseries] {$H$};
+  \fill[PrimaryBlue] (A) circle (1.8pt) node[right, font=\scriptsize\bfseries] {$A$};
+  \node[right, font=\tiny, SlateGray] at (0,-0.55) {$x$};
+  \node[below, font=\tiny, red!80!black] at (0.95,-1.1) {$r$};
+  \node[above right, font=\tiny, PrimaryBlue] at (0.85,-0.5) {$R$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]
+  \item Thể tích khối nón theo $x \in (0; 6)$:
+  \[
+    V(x) = \dfrac{1}{3}\pi r^2 h = \dfrac{\pi}{3}(36 - x^2)(6 + x) = \dfrac{\pi}{3}(216 + 36x - 6x^2 - x^3).
+  \]
+  \item Đạo hàm: $V'(x) = \dfrac{\pi}{3}(36 - 12x - 3x^2) = -\pi(x^2 + 4x - 12)$.
+  \item Giải $V'(x) = 0 \iff x^2 + 4x - 12 = 0 \iff \left[\begin{array}{l} x = 2 \in (0; 6) \\ x = -6 \notin (0; 6) \end{array}\right.$.
+  \item Lập bảng biến thiên trên $(0; 6)$: $V'(x) > 0$ trên $(0; 2)$ và $V'(x) < 0$ trên $(2; 6)$.
+  \item Vậy thể tích lớn nhất của khối nón đạt được tại $x = 2\text{ cm}$:
+  \[
+    V_{\max} = V(2) = \dfrac{\pi}{3}(36 - 4)(6 + 2) = \dfrac{\pi}{3} \cdot 32 \cdot 8 = \dfrac{256\pi}{3}\text{ (cm}^3\text{)}.
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai}
+
+% --- Câu 5 ---
+\begin{tcolorbox}[colback=TealBg, colframe=AccentTeal, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{AccentTeal}Câu 5.} Phân tích chi tiết từng mệnh đề:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Độ dài cung tròn của hình quạt có bán kính $R = 6\text{ dm}$, góc ở tâm $\alpha$ (rad) bằng chu vi đáy của hình nón:
+  \[
+    R\alpha = 2\pi r \iff 6\alpha = 2\pi r \iff \alpha = \dfrac{2\pi r}{6} = \dfrac{\pi r}{3}\text{ (rad)}.
+  \]
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Do hình nón giữ nguyên đường sinh $\ell = R = 6\text{ dm}$ và bán kính đáy $r \in (0; 6)$ nên chiều cao của hình nón là:
+  \[
+    h = \sqrt{\ell^2 - r^2} = \sqrt{36 - r^2}\text{ (dm)}.
+  \]
+
+  \item \textbf{\color{WrongRed}Mệnh đề Sai.} Thể tích khối nón là $V(r) = \dfrac{1}{3}\pi r^2\sqrt{36 - r^2} = \dfrac{\pi}{3}\sqrt{36r^4 - r^6}$ với $r \in (0; 6)$.
+  Xét hàm $f(r) = 36r^4 - r^6$ trên $(0; 6)$, ta có:
+  \[
+    f'(r) = 144r^3 - 6r^5 = 6r^3(24 - r^2) = 0 \iff r^2 = 24 \iff r = 2\sqrt{6}\text{ dm} \neq 3\text{ dm}.
+  \]
+  (Tại $r = 3\text{ dm}$, thể tích bằng $V(3) = \dfrac{1}{3}\pi \cdot 9 \cdot \sqrt{27} = 9\sqrt{3}\pi\text{ dm}^3$, nhỏ hơn giá trị cực đại).
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Vì $f'(r) > 0$ trên $(0; 2\sqrt{6})$ và $f'(r) < 0$ trên $(2\sqrt{6}; 6)$, thể tích khối nón đạt giá trị lớn nhất tại $r = 2\sqrt{6}\text{ dm}$. Khi đó:
+  \[
+    V_{\max} = V(2\sqrt{6}) = \dfrac{1}{3}\pi \cdot (2\sqrt{6})^2 \cdot \sqrt{36 - 24} = \dfrac{1}{3}\pi \cdot 24 \cdot 2\sqrt{3} = 16\sqrt{3}\pi\text{ (dm}^3\text{)}.
+  \]
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn}
+
+% --- Câu 6 ---
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{WarmBorder}Câu 6.} \textbf{Đáp án điền ô: 56,6}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Mái lều hình nón có đường sinh bằng bán kính tấm bạt tròn: $\ell = R = 3\sqrt{3}\text{ m}$.
+  \item Gọi $r$ ($\text{m}$) là bán kính đáy của mái lều ($0 < r < 3\sqrt{3}$). Chiều cao của mái lều là:
+  \[
+    h = \sqrt{\ell^2 - r^2} = \sqrt{27 - r^2}\text{ (m)}.
+  \]
+  \item Thể tích của không gian bên dưới mái lều là:
+  \[
+    V(r) = \dfrac{1}{3}\pi r^2\sqrt{27 - r^2} = \dfrac{\pi}{3}\sqrt{27r^4 - r^6}, \quad r \in (0; 3\sqrt{3}).
+  \]
+  \item Xét hàm $g(r) = 27r^4 - r^6$ trên $(0; 3\sqrt{3})$. Đạo hàm:
+  \[
+    g'(r) = 108r^3 - 6r^5 = 6r^3(18 - r^2) = 0 \iff r^2 = 18 \iff r = 3\sqrt{2}\text{ m}.
+  \]
+  \item Lập bảng biến thiên: $g'(r) > 0$ trên $(0; 3\sqrt{2})$ và $g'(r) < 0$ trên $(3\sqrt{2}; 3\sqrt{3})$, suy ra $V(r)$ đạt giá trị lớn nhất tại $r = 3\sqrt{2}\text{ m}$.
+  \item Thể tích lớn nhất của không gian bên dưới mái lều là:
+  \[
+    V_{\max} = \dfrac{1}{3}\pi \cdot (3\sqrt{2})^2 \cdot \sqrt{27 - 18} = \dfrac{1}{3}\pi \cdot 18 \cdot 3 = 18\pi \approx 56{,}5486...\text{ (m}^3\text{)}.
+  \]
+  \item Làm tròn kết quả đến hàng phần mười, ta được đáp án là \textbf{56,6}.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
