@@ -1,0 +1,127 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Đáp án \& Lời giải chi tiết}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+	
+	\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+		{\color{white}\small\bfseries HƯỚNG DẪN GIẢI CHI TIẾT -- PHIẾU HỌC TẬP TOÁN 12}\\
+		{\color{white}\Large\bfseries XÁC SUẤT CÓ ĐIỀU KIỆN \& CÔNG THỨC BAYES}
+	\end{tcolorbox}
+	
+	\vspace{6pt}
+	
+	% ==================== PHẦN I ====================
+	\noindent\textbf{\color{AccentTeal}\large Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+	
+	\vspace{4pt}
+	\noindent\textbf{Câu 1. Chọn B.}
+	
+	Áp dụng công thức định nghĩa xác suất có điều kiện:
+	\[
+	P(A|B) = \frac{P(AB)}{P(B)} = \frac{0{,}12}{0{,}4} = 0{,}30.
+	\]
+	
+	\noindent\textbf{Câu 2. Chọn B.}
+	
+	Gọi $A_1, A_2$ lần lượt là biến cố chọn được sản phẩm do phân xưởng I, phân xưởng II sản xuất, và $B$ là biến cố chọn được phế phẩm.
+	\begin{itemize}[leftmargin=18pt, itemsep=2pt, topsep=2pt]
+		\item Ta có: $P(A_1) = 0{,}60$; $P(A_2) = 0{,}40$; $P(B|A_1) = 0{,}02$; $P(B|A_2) = 0{,}03$.
+		\item Theo công thức xác suất toàn phần, xác suất chọn được phế phẩm là:
+		\[
+		P(B) = P(A_1)\cdot P(B|A_1) + P(A_2)\cdot P(B|A_2) = 0{,}60 \cdot 0{,}02 + 0{,}40 \cdot 0{,}03 = 0{,}012 + 0{,}012 = 0{,}024.
+		\]
+	\end{itemize}
+	
+	\noindent\textbf{Câu 3. Chọn B.}
+	
+	Sử dụng kết quả Câu 2 và công thức Bayes, xác suất để phế phẩm lấy ra do phân xưởng I sản xuất là:
+	\[
+	P(A_1|B) = \frac{P(A_1)\cdot P(B|A_1)}{P(B)} = \frac{0{,}60 \cdot 0{,}02}{0{,}024} = \frac{0{,}012}{0{,}024} = 0{,}50.
+	\]
+	
+	\noindent\textbf{Câu 4. Chọn A.}
+	
+	Gọi $A$ là biến cố ``viên bi thứ nhất có màu xanh'' và $B$ là biến cố ``viên bi thứ hai có màu xanh''.
+	\begin{itemize}[leftmargin=18pt, itemsep=2pt, topsep=2pt]
+		\item Ta có $P(A) = \dfrac{4}{10} = \dfrac{2}{5}$ và $P(\overline{A}) = \dfrac{6}{10} = \dfrac{3}{5}$.
+		\item Khi đã lấy $1$ bi xanh ở lần đầu, trong hộp còn $9$ bi gồm $3$ bi xanh nên $P(B|A) = \dfrac{3}{9} = \dfrac{1}{3}$.
+		\item Khi đã lấy $1$ bi đỏ ở lần đầu, trong hộp còn $9$ bi gồm $4$ bi xanh nên $P(B|\overline{A}) = \dfrac{4}{9}$.
+		\item Xác suất để bi thứ hai màu xanh là:
+		\[
+		P(B) = \frac{2}{5}\cdot\frac{1}{3} + \frac{3}{5}\cdot\frac{4}{9} = \frac{2}{15} + \frac{4}{15} = \frac{6}{15} = \frac{2}{5}.
+		\]
+		\item Theo công thức Bayes, xác suất cần tìm là:
+		\[
+		P(A|B) = \frac{P(AB)}{P(B)} = \frac{\frac{2}{15}}{\frac{6}{15}} = \frac{1}{3}.
+		\]
+	\end{itemize}
+	
+	\vspace{6pt}
+	
+	% ==================== PHẦN II ====================
+	\noindent\textbf{\color{AccentTeal}\large Phần II. Câu trắc nghiệm đúng sai}
+	
+	\vspace{4pt}
+	\noindent\textbf{Câu 5.}
+	\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=20pt, itemsep=4pt, topsep=3pt]
+		\item \textbf{Đúng.} Tỉ lệ người không mắc bệnh trong cộng đồng là $P(\overline{A}) = 1 - P(A) = 1 - 0{,}02 = 0{,}98$.
+		
+		\item \textbf{Đúng.} Áp dụng công thức nhân xác suất:
+		\[
+		P(AB) = P(A) \cdot P(B|A) = 0{,}02 \cdot 0{,}95 = 0{,}019.
+		\]
+		
+		\item \textbf{Sai.} Theo công thức xác suất toàn phần:
+		\[
+		P(B) = P(A)\cdot P(B|A) + P(\overline{A})\cdot P(B|\overline{A}) = 0{,}02 \cdot 0{,}95 + 0{,}98 \cdot 0{,}05 = 0{,}019 + 0{,}049 = 0{,}068.
+		\]
+		
+		\item \textbf{Đúng.} Khi một người có kết quả dương tính, xác suất người đó thực sự mắc bệnh là:
+		\[
+		P(A|B) = \frac{P(AB)}{P(B)} = \frac{0{,}019}{0{,}068} = \frac{19}{68} \approx 27{,}94\% < 30\%.
+		\]
+	\end{enumerate}
+	
+	\vspace{6pt}
+	
+	% ==================== PHẦN III ====================
+	\noindent\textbf{\color{AccentTeal}\large Phần III. Câu trắc nghiệm trả lời ngắn}
+	
+	\vspace{4pt}
+	\noindent\textbf{Câu 6. Đáp án: 66,7.}
+	\begin{itemize}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+		\item Gọi $A$ là biến cố ``xe tải đi qua trạm bị quá tải'' và $B$ là biến cố ``camera AI báo xe bị quá tải''.
+		\item Theo giả thiết: $P(A) = 0{,}10 \implies P(\overline{A}) = 0{,}90$; \quad $P(B|A) = 0{,}90$; \quad $P(B|\overline{A}) = 0{,}05$.
+		\item Xác suất để camera AI báo một xe bị quá tải là:
+		\[
+		P(B) = P(A)\cdot P(B|A) + P(\overline{A})\cdot P(B|\overline{A}) = 0{,}10 \cdot 0{,}90 + 0{,}90 \cdot 0{,}05 = 0{,}09 + 0{,}045 = 0{,}135.
+		\]
+		\item Khi camera báo một xe bị quá tải, xác suất để xe đó thực sự bị quá tải là:
+		\[
+		P(A|B) = \frac{P(A)\cdot P(B|A)}{P(B)} = \frac{0{,}09}{0{,}135} = \frac{2}{3} \approx 66{,}67\%.
+		\]
+		Làm tròn kết quả đến hàng phần mười ta được \textbf{66,7}.
+	\end{itemize}
+	
+\end{document}

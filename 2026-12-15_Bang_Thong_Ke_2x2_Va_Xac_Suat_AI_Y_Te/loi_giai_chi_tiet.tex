@@ -1,0 +1,123 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Đáp án \& Lời giải chi tiết}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries HƯỚNG DẪN GIẢI CHI TIẾT -- PHIẾU HỌC TẬP TOÁN 12}\\
+  {\color{white}\Large\bfseries BẢNG THỐNG KÊ $2\times 2$ \& XÁC SUẤT AI Y TẾ}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+% ==================== PHẦN I ====================
+\noindent\textbf{\color{AccentTeal}\large Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+
+\vspace{4pt}
+\noindent\textbf{Câu 1. Chọn C.}
+
+Từ bảng thống kê $2\times 2$, số người nhận cảnh báo từ ứng dụng là $n(A) = 1\,000$, trong đó số người vừa nhận cảnh báo vừa có bệnh là $n(AB) = 600$.
+
+Xác suất để một người có bệnh biết rằng người đó đã nhận được cảnh báo là:
+\[
+  P(B \mid A) = \frac{n(AB)}{n(A)} = \frac{600}{1\,000} = 0{,}60.
+\]
+
+\noindent\textbf{Câu 2. Chọn B.}
+
+Tổng số người thực sự có bệnh trong $10\,000$ hồ sơ là:
+\[
+  n(B) = 10\,000 - 9\,200 = 800\text{ (người)} \quad (\text{hoặc } 600 + 200 = 800).
+\]
+Xác suất chọn ngẫu nhiên một người thực sự có bệnh trong cộng đồng khảo sát là:
+\[
+  P(B) = \frac{n(B)}{n(\Omega)} = \frac{800}{10\,000} = 0{,}08.
+\]
+
+\noindent\textbf{Câu 3. Chọn C.}
+
+Tổng số người thực sự có bệnh là $n(B) = 800$, trong đó số người được AI phát hiện đúng và gửi cảnh báo là $n(AB) = 600$.
+
+Xác suất cần tìm là:
+\[
+  P(A \mid B) = \frac{n(AB)}{n(B)} = \frac{600}{800} = 0{,}75.
+\]
+
+\noindent\textbf{Câu 4. Chọn A.}
+
+Gọi $E$ là biến cố ``linh kiện thực sự bị lỗi'' và $F$ là biến cố ``linh kiện được hệ thống cho qua''.
+\begin{itemize}[leftmargin=18pt, itemsep=2pt, topsep=2pt]
+  \item Theo giả thiết, số linh kiện được hệ thống cho qua là $n(F) = 4\,500$, trong đó số linh kiện thực sự bị lỗi bị lọt qua là $n(EF) = 30$.
+  \item Xác suất một linh kiện thực sự bị lỗi biết rằng nó đã được hệ thống cho qua là:
+  \[
+    P(E \mid F) = \frac{n(EF)}{n(F)} = \frac{30}{4\,500} = \frac{1}{150}.
+  \]
+\end{itemize}
+
+\vspace{6pt}
+
+% ==================== PHẦN II ====================
+\noindent\textbf{\color{AccentTeal}\large Phần II. Câu trắc nghiệm đúng sai}
+
+\vspace{4pt}
+\noindent\textbf{Câu 5.}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=20pt, itemsep=4pt, topsep=3pt]
+  \item \textbf{Đúng.} Số người không nhận được cảnh báo từ ứng dụng là $n(\overline{A}) = 9\,000$, nên xác suất tương ứng là:
+  \[
+    P(\overline{A}) = \frac{9\,000}{10\,000} = 0{,}9.
+  \]
+  
+  \item \textbf{Đúng.} Trong số $9\,000$ người không nhận được cảnh báo, có $8\,800$ người không có bệnh. Do đó:
+  \[
+    P(\overline{B} \mid \overline{A}) = \frac{n(\overline{A}\overline{B})}{n(\overline{A})} = \frac{8\,800}{9\,000} = \frac{44}{45} \approx 0{,}9778 > 0{,}97.
+  \]
+
+  \item \textbf{Sai.} Tổng số người không có bệnh là $n(\overline{B}) = 400 + 8\,800 = 9\,200$, nên xác suất để người đó không có bệnh là:
+  \[
+    P(\overline{B}) = \frac{9\,200}{10\,000} = 0{,}92 \ne 0{,}9.
+  \]
+
+  \item \textbf{Đúng.} Trong số $9\,200$ người không có bệnh, có $8\,800$ người không nhận được cảnh báo. Do đó:
+  \[
+    P(\overline{A} \mid \overline{B}) = \frac{n(\overline{A}\overline{B})}{n(\overline{B})} = \frac{8\,800}{9\,200} = \frac{22}{23} \approx 0{,}9565 > 0{,}95.
+  \]
+\end{enumerate}
+
+\vspace{6pt}
+
+% ==================== PHẦN III ====================
+\noindent\textbf{\color{AccentTeal}\large Phần III. Câu trắc nghiệm trả lời ngắn}
+
+\vspace{4pt}
+\noindent\textbf{Câu 6. Đáp án: 1200.}
+\begin{itemize}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item Ta có số người nhận cảnh báo là $n(A) = 1\,000$; số người thực sự có bệnh là $n(B) = 600 + 200 = 800$; số người vừa nhận cảnh báo vừa có bệnh là $n(A \cap B) = 600$.
+  \item Số phần tử của biến cố $A \cup B$ (nhận được cảnh báo hoặc thực sự có bệnh) là:
+  \[
+    n(A \cup B) = n(A) + n(B) - n(A \cap B) = 1\,000 + 800 - 600 = 1\,200\text{ (người)}.
+  \]
+  \textit{(Cách khác: Lấy tổng số người trừ đi số người vừa không nhận cảnh báo vừa không có bệnh: $10\,000 - 8\,800 = 1\,200$ người).}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{SlateGray}{HTML}{475569}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Đáp án \& Lời giải chi tiết}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=7pt, bottom=7pt, left=10pt, right=10pt]
+  {\color{white}\small\bfseries HƯỚNG DẪN GIẢI CHI TIẾT -- PHIẾU HỌC TẬP TOÁN 12}\\
+  {\color{white}\Large\bfseries TỐI ƯU THIẾT KẾ BỂ CHỨA HÌNH TRỤ}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+% ==================== PHẦN I ====================
+\noindent\textbf{\color{AccentTeal}\large Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+
+\vspace{4pt}
+\noindent\textbf{Câu 1. Chọn B.}
+
+Từ thể tích hình trụ $V = \pi r^2 h = 16\pi \implies h = \dfrac{16}{r^2}\text{ (cm)}$.
+
+Diện tích toàn phần của lon nước hình trụ có nắp gồm hai đáy và mặt xung quanh là:
+\[
+  S(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + 2\pi r \cdot \frac{16}{r^2} = 2\pi r^2 + \frac{32\pi}{r}\text{ (cm}^2\text{)}.
+\]
+
+\noindent\textbf{Câu 2. Chọn C.}
+
+Từ $V = \pi r^2 h = 8\pi \implies h = \dfrac{8}{r^2}\text{ (m)}$ ($r > 0$).
+
+Vì bể chứa nước hình trụ không có nắp nên diện tích vật liệu làm bể là:
+\[
+  S(r) = \pi r^2 + 2\pi r h = \pi r^2 + 2\pi r \cdot \frac{8}{r^2} = \pi r^2 + \frac{16\pi}{r}.
+\]
+Đạo hàm: $S'(r) = 2\pi r - \dfrac{16\pi}{r^2} = 0 \iff r^3 = 8 \iff r = 2\text{ m}$.
+
+\noindent\textbf{Câu 3. Chọn C.}
+
+Diện tích tấm tôn làm thùng hình trụ không nắp là $S = \pi r^2 + 2\pi r h = 27\pi \implies h = \dfrac{27 - r^2}{2r}$ (điều kiện $0 < r < 3\sqrt{3}$).
+
+Thể tích của thùng hình trụ là:
+\[
+  V(r) = \pi r^2 h = \pi r^2 \cdot \frac{27 - r^2}{2r} = \frac{\pi}{2}(27r - r^3), \quad r \in (0; 3\sqrt{3}).
+\]
+Đạo hàm: $V'(r) = \dfrac{\pi}{2}(27 - 3r^2) = 0 \iff r^2 = 9 \iff r = 3\text{ dm} \in (0; 3\sqrt{3})$.
+
+Lập bảng biến thiên suy ra thể tích lớn nhất đạt tại $r = 3\text{ dm}$:
+\[
+  V_{\max} = V(3) = \frac{\pi}{2}(27 \cdot 3 - 3^3) = 27\pi\text{ dm}^3.
+\]
+
+\noindent\textbf{Câu 4. Chọn A.}
+\begin{itemize}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item Từ thể tích bể $V = \pi r^2 h = 128\pi \implies h = \dfrac{128}{r^2}\text{ (m)}$ ($r > 0$).
+  \item Đổi đơn vị giá: $400\text{ nghìn đồng} = 0{,}4\text{ triệu đồng}$; $200\text{ nghìn đồng} = 0{,}2\text{ triệu đồng}$.
+  \item Vì bể không nắp (chỉ có 1 đáy), hàm tổng chi phí làm bể (triệu đồng) là:
+  \[
+    T(r) = 0{,}4 \cdot \pi r^2 + 0{,}2 \cdot 2\pi r h = 0{,}4\pi r^2 + 0{,}4\pi r \cdot \frac{128}{r^2} = 0{,}4\pi r^2 + \frac{51{,}2\pi}{r}.
+  \]
+  \item Đạo hàm: $T'(r) = 0{,}8\pi r - \dfrac{51{,}2\pi}{r^2} = 0 \iff r^3 = \dfrac{51{,}2}{0{,}8} = 64 \iff r = 4\text{ m}$.
+  \item Chi phí nhỏ nhất để làm bể là:
+  \[
+    T_{\min} = T(4) = 0{,}4\pi \cdot 4^2 + \frac{51{,}2\pi}{4} = 6{,}4\pi + 12{,}8\pi = 19{,}2\pi\text{ triệu đồng}.
+  \]
+\end{itemize}
+
+\vspace{6pt}
+
+% ==================== PHẦN II ====================
+\noindent\textbf{\color{AccentTeal}\large Phần II. Câu trắc nghiệm đúng sai}
+
+\vspace{4pt}
+\noindent\textbf{Câu 5.}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=20pt, itemsep=4pt, topsep=3pt]
+  \item \textbf{Đúng.} Ta có thể tích hình trụ $V = \pi r^2 h = 54\pi \implies h = \dfrac{54}{r^2}\text{ (m)}$.
+  
+  \item \textbf{Đúng.} Bồn chứa có nắp (2 đáy) nên diện tích toàn phần là:
+  \[
+    S(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + 2\pi r \cdot \frac{54}{r^2} = 2\pi r^2 + \frac{108\pi}{r}\text{ (m}^2\text{)}.
+  \]
+
+  \item \textbf{Sai.} Xét hàm số $S(r) = 2\pi r^2 + \dfrac{108\pi}{r}$ trên $(0; +\infty)$.
+  
+  Ta có $S'(r) = 4\pi r - \dfrac{108\pi}{r^2} = 0 \iff r^3 = 27 \iff r = 3\text{ m}$.
+  
+  Khi đó chiều cao tối ưu là $h = \dfrac{54}{3^2} = 6\text{ m} = 2r$ (chứ không phải $h = r$).
+
+  \item \textbf{Đúng.} Với $r = 3\text{ m}$, diện tích vật liệu tối thiểu cần dùng là:
+  \[
+    S_{\min} = S(3) = 2\pi \cdot 3^2 + \frac{108\pi}{3} = 18\pi + 36\pi = 54\pi\text{ m}^2.
+  \]
+\end{enumerate}
+
+\vspace{6pt}
+
+% ==================== PHẦN III ====================
+\noindent\textbf{\color{AccentTeal}\large Phần III. Câu trắc nghiệm trả lời ngắn}
+
+\vspace{4pt}
+\noindent\textbf{Câu 6. Đáp án: 150,8.}
+\begin{itemize}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item Từ thể tích thùng $V = \pi r^2 h = 32\pi \implies h = \dfrac{32}{r^2}\text{ (m)}$ với $r > 0$.
+  \item Thùng chứa có nắp nên có 2 mặt đáy với tổng diện tích $2\pi r^2$, diện tích xung quanh là $2\pi r h$. Hàm tổng chi phí vật liệu (triệu đồng) theo $r$ là:
+  \[
+    T(r) = 2 \cdot (2\pi r^2) + 1 \cdot (2\pi r h) = 4\pi r^2 + 2\pi r \cdot \frac{32}{r^2} = 4\pi r^2 + \frac{64\pi}{r}.
+  \]
+  \item Đạo hàm: $T'(r) = 8\pi r - \dfrac{64\pi}{r^2} = \dfrac{8\pi(r^3 - 8)}{r^2}$. Giải $T'(r) = 0 \iff r^3 = 8 \iff r = 2\text{ m}$.
+  \item Vì $T'(r) < 0$ trên $(0; 2)$ và $T'(r) > 0$ trên $(2; +\infty)$ nên $T(r)$ đạt giá trị nhỏ nhất tại $r = 2\text{ m}$.
+  \item Chi phí vật liệu nhỏ nhất là:
+  \[
+    T_{\min} = T(2) = 4\pi \cdot 2^2 + \frac{64\pi}{2} = 16\pi + 32\pi = 48\pi \approx 150{,}796\text{ (triệu đồng)}.
+  \]
+  Làm tròn đến hàng phần mười ta được kết quả là \textbf{150,8}.
+\end{itemize}
+
+\end{document}
