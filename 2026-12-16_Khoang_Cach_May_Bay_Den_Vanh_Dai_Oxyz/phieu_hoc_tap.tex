@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2cm}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}} \\
+    \vspace{0.2cm}
+    {\large \textbf{Chuyên đề: Khoảng cách từ máy bay đến vành đai bảo vệ trong Oxyz}}
+\end{center}
+
+\section*{1. Tóm tắt lý thuyết}
+\begin{itemize}
+    \item Vectơ chỉ phương của đường thẳng đi qua $M(x_M;y_M;z_M)$ và $N(x_N;y_N;z_N)$ là $\overrightarrow{MN} = (x_N-x_M; y_N-y_M; z_N-z_M)$.
+    \item Đường thẳng đi qua $M(x_0;y_0;z_0)$ có vectơ chỉ phương $\vec{u}=(a;b;c)$ có phương trình tham số: $\begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases}$ ($t \in \mathbb{R}$).
+    \item Khoảng cách từ điểm $P(x;y;z)$ đến đường tròn tâm $O(0;0;0)$ bán kính $R$ nằm trong mặt phẳng $(Oxy)$:
+    \[
+        d(P, (C)) = \sqrt{z^2 + (OP' - R)^2} \quad \text{với } P'(x;y;0) \text{ và } OP' = \sqrt{x^2+y^2}.
+    \]
+\end{itemize}
+
+\section*{2. Ví dụ minh họa}
+\textbf{Đề bài:} Trong không gian $Oxyz$ ($1\text{ đơn vị} = 10\text{ m}$), mục tiêu ở $O(0;0;0)$ được bảo vệ bởi vành đai tròn tâm $O$, bán kính $R=6$ nằm trong $(Oxy)$. Máy bay bay thẳng từ $M(2;11;3)$ đến $N(14;2;3)$. Tính khoảng cách ngắn nhất từ máy bay đến vành đai.
+
+\textbf{Lời giải:}
+Ta có $\overrightarrow{MN} = (12;-9;0) = 3(4;-3;0)$. Phương trình tham số $MN$: $P(2+4t; 11-3t; 3)$ với $t \in [0;3]$.
+Hình chiếu $P'(2+4t; 11-3t; 0)$ lên $(Oxy)$ có:
+\[
+    OP' = \sqrt{(2+4t)^2 + (11-3t)^2} = \sqrt{25(t-1)^2 + 100} = 5\sqrt{(t-1)^2 + 4} \ge 10.
+\]
+Suy ra $d(P,(C)) = \sqrt{3^2 + (OP'-6)^2} \ge \sqrt{9 + (10-6)^2} = 5\text{ đơn vị} = 50\text{ m}$, đạt tại $t=1$, tức $P_0(6;8;3)$.
+
+\section*{3. Bài tập luyện tập}
+\textbf{Câu 1.} Vectơ $\overrightarrow{MN}$ có tọa độ là bao nhiêu? \\
+A. $(12; -9; 0)$ \qquad B. $(-12; 9; 0)$ \qquad C. $(16; 13; 6)$ \qquad D. $(4; -3; 3)$
+
+\textbf{Câu 2.} Phương trình tham số của đường thẳng $MN$ đi qua $M(2; 11; 3)$ với vectơ chỉ phương $\vec{u} = (4; -3; 0)$ là: \\
+A. $\begin{cases} x=2+4t \\ y=11-3t \\ z=3 \end{cases}$ \qquad B. $\begin{cases} x=2+4t \\ y=11-3t \\ z=0 \end{cases}$ \qquad C. $\begin{cases} x=4+2t \\ y=-3+11t \\ z=3 \end{cases}$ \qquad D. $\begin{cases} x=2-4t \\ y=11-3t \\ z=3 \end{cases}$
+
+\textbf{Câu 3.} Hình chiếu vuông góc $P'$ của điểm $P(2+4t; 11-3t; 3)$ lên mặt phẳng $(Oxy)$ có khoảng cách đến gốc $O$ nhỏ nhất bằng bao nhiêu đơn vị? \\
+A. $10$ \qquad B. $6$ \qquad C. $5$ \qquad D. $4$
+
+\textbf{Câu 4.} Khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ trong quá trình bay từ $M$ đến $N$ bằng bao nhiêu mét? \\
+A. $50\text{ m}$ \qquad B. $10\text{ m}$ \qquad C. $40\text{ m}$ \qquad D. $30\text{ m}$
+
+\textbf{Câu 5 (Đúng/Sai).} Xét tính đúng sai của các mệnh đề sau:
+\begin{itemize}
+    \item[a)] $\overrightarrow{MN} = (12; -9; 0)$.
+    \item[b)] Phương trình tham số của đường thẳng $MN$ là $x = 2 + 4t$, $y = 11 - 3t$, $z = 0$ ($t \in \mathbb{R}$).
+    \item[c)] Trong quá trình bay từ $M$ đến $N$, khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ là $10\text{ mét}$.
+    \item[d)] Khoảng cách từ máy bay đến vành đai bảo vệ là ngắn nhất khi máy bay ở vị trí có tọa độ $(6; 8; 3)$.
+\end{itemize}
+
+\textbf{Câu 6 (Trả lời ngắn).} Khi khoảng cách từ máy bay đến vành đai bảo vệ là ngắn nhất, giá trị của tham số $t$ (với $P(2+4t; 11-3t; 3)$) bằng bao nhiêu?
+
+\end{document}
