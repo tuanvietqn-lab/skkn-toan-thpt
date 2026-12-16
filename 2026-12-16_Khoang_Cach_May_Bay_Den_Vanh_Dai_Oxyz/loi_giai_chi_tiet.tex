@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{TealBg}{HTML}{F0FDFA}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+\definecolor{SuccessGreen}{HTML}{15803D}
+\definecolor{WrongRed}{HTML}{B91C1C}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Phiếu lời giải chi tiết: Khoảng cách máy bay đến vành đai $Oxyz$}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ PHIẾU LỜI GIẢI ====================
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=8pt, bottom=8pt, left=12pt, right=12pt]
+  {\color{white}\small\bfseries ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT -- TOÁN 12 (GDPT 2018)}\\
+  {\color{white}\Large\bfseries KHOẢNG CÁCH TỪ MÁY BAY ĐẾN VÀNH ĐAI BẢO VỆ TRONG $Oxyz$}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng phương pháp tọa độ trong không gian giải bài toán thực tế}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== I. BẢNG ĐÁP ÁN NHANH ====================
+\begin{tcolorbox}[title=\textbf{I. BẢNG ĐÁP ÁN NHANH (TRA CỨU KẾT QUẢ)}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{PrimaryBlue}PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN}} \\
+\hline
+\textbf{Câu 1:} {\color{SuccessGreen}\textbf{A}} &
+\textbf{Câu 2:} {\color{SuccessGreen}\textbf{A}} &
+\textbf{Câu 3:} {\color{SuccessGreen}\textbf{A}} &
+\textbf{Câu 4:} {\color{SuccessGreen}\textbf{A}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{AccentTeal}PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI}} \\
+\hline
+\textbf{Câu 5a:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5b:} {\color{WrongRed}\textbf{Sai}} &
+\textbf{Câu 5c:} {\color{WrongRed}\textbf{Sai}} &
+\textbf{Câu 5d:} {\color{SuccessGreen}\textbf{Đúng}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{WarmBorder}PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Câu 6:} \quad {\color{SuccessGreen}\textbf{1}}} \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== II. HƯỚNG DẪN GIẢI CHI TIẾT ====================
+\section*{\color{PrimaryBlue}\large II. HƯỚNG DẪN GIẢI CHI TIẾT TỪNG CÂU}
+
+\noindent\textbf{\color{AccentTeal}Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+
+% --- Câu 1 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 1.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Với hai điểm $M(2; 11; 3)$ và $N(14; 2; 3)$, tọa độ vectơ $\overrightarrow{MN}$ được tính bằng hiệu tọa độ điểm cuối $N$ trừ tọa độ điểm đầu $M$:
+  \[
+    \overrightarrow{MN} = (14 - 2;\; 2 - 11;\; 3 - 3) = (12; -9; 0).
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 2 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 2.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Đường thẳng $MN$ đi qua điểm $M(2; 11; 3)$ và nhận $\vec{u} = (4; -3; 0)$ làm một vectơ chỉ phương nên có phương trình tham số:
+  \[
+    \begin{cases}
+      x = 2 + 4t \\
+      y = 11 - 3t \\
+      z = 3 + 0\cdot t = 3
+    \end{cases} \quad (t \in \mathbb{R}).
+  \]
+  \item Lưu ý: Do máy bay bay ở độ cao không đổi $z = 3$, phương án B có $z = 0$ là sai.
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 3 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 3.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Hình chiếu vuông góc của $P(2+4t; 11-3t; 3)$ lên mặt phẳng $(Oxy)$ là $P'(2+4t; 11-3t; 0)$.
+  \item Khoảng cách từ $P'$ đến gốc tọa độ $O(0; 0; 0)$ là:
+  \[
+    OP' = \sqrt{(2+4t)^2 + (11-3t)^2} = \sqrt{(4 + 16t + 16t^2) + (121 - 66t + 9t^2)} = \sqrt{25t^2 - 50t + 125}.
+  \]
+  \item Biến đổi hằng đẳng thức biểu thức dưới dấu căn:
+  \[
+    25t^2 - 50t + 125 = 25(t^2 - 2t + 1) + 100 = 25(t - 1)^2 + 100 \ge 100 \quad \forall t \in [0; 3].
+  \]
+  \item Suy ra $OP' = \sqrt{25(t-1)^2 + 100} = 5\sqrt{(t-1)^2 + 4} \ge 5\sqrt{4} = 10$ (đơn vị). Dấu bằng xảy ra khi $t = 1 \in [0; 3]$.
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 4 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 4.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Áp dụng công thức khoảng cách từ điểm $P(x; y; z)$ đến đường tròn tâm $O(0; 0; 0)$ bán kính $R = 6$ trong mặt phẳng $(Oxy)$:
+  \[
+    d(P, (C)) = \sqrt{z^2 + (OP' - R)^2} = \sqrt{3^2 + (OP' - 6)^2} = \sqrt{9 + (OP' - 6)^2}.
+  \]
+  \item Vì $OP' \ge 10 > 6$ với mọi $t \in [0; 3]$ nên $OP' - 6 \ge 10 - 6 = 4 > 0$, suy ra $(OP' - 6)^2 \ge 16$.
+  \item Do đó:
+  \[
+    d(P, (C)) \ge \sqrt{9 + 16} = \sqrt{25} = 5 \text{ (đơn vị)}.
+  \]
+  \item Quy đổi theo tỉ lệ $1\text{ đơn vị} = 10\text{ m}$, khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ là: $5 \times 10 = 50\text{ m}$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần II. Câu trắc nghiệm đúng sai}
+
+% --- Câu 5 ---
+\begin{tcolorbox}[colback=TealBg, colframe=AccentTeal, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{AccentTeal}Câu 5.} Phân tích chi tiết từng mệnh đề:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Ta có $\overrightarrow{MN} = (14 - 2;\; 2 - 11;\; 3 - 3) = (12; -9; 0)$.
+
+  \item \textbf{\color{WrongRed}Mệnh đề Sai.} Đường thẳng $MN$ đi qua điểm $M(2; 11; 3)$ nên cao độ phải là $z = 3$ (không phải $z = 0$). Phương trình tham số đúng của đường thẳng $MN$ là:
+  \[
+    \begin{cases}
+      x = 2 + 4t \\
+      y = 11 - 3t \\
+      z = 3
+    \end{cases} \quad (t \in \mathbb{R}).
+  \]
+
+  \item \textbf{\color{WrongRed}Mệnh đề Sai.} Như đã chứng minh ở Câu 4, khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ là $5\text{ đơn vị} = 50\text{ mét}$ (không phải $10\text{ mét}$).
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Khoảng cách $d(P, (C))$ đạt giá trị nhỏ nhất bằng $5\text{ đơn vị}$ khi và chỉ khi $OP'$ đạt giá trị nhỏ nhất bằng $10$, tức là $t - 1 = 0 \iff t = 1$. Thay $t = 1$ vào tọa độ $P(2+4t; 11-3t; 3)$ ta được vị trí máy bay là:
+  \[
+    P_0(2 + 4\cdot 1;\; 11 - 3\cdot 1;\; 3) = (6; 8; 3).
+  \]
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần III. Câu trắc nghiệm trả lời ngắn}
+
+% --- Câu 6 ---
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{WarmBorder}Câu 6.} \textbf{Đáp án điền ô: 1}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Máy bay chuyển động trên đoạn thẳng $MN$ ứng với $t \in [0; 3]$ (vì tại $t = 0$ ta được $M(2; 11; 3)$, tại $t = 3$ ta được $N(14; 2; 3)$).
+  \item Khoảng cách từ máy bay đến vành đai bảo vệ là:
+  \[
+    d(P, (C)) = \sqrt{9 + \left(5\sqrt{(t-1)^2 + 4} - 6\right)^2}.
+  \]
+  \item Hàm số $d(P, (C))$ đạt giá trị nhỏ nhất khi $\sqrt{(t-1)^2 + 4}$ nhỏ nhất, tức là $(t-1)^2 = 0 \iff t = 1$ (thỏa mãn $t \in [0; 3]$).
+  \item Vậy giá trị cần tìm của tham số $t$ là \textbf{1}.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
