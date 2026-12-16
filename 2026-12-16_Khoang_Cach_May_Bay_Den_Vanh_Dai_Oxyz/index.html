@@ -1,228 +1,1140 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)</title>
-<style>
-  :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --bad: #ef4444; --border: #334155; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
-  .container { max-width: 920px; margin: 0 auto; }
-  header { text-align: center; padding: 18px 12px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
-  header h1 { margin: 0; font-size: 1.55rem; color: var(--accent); }
-  .problem-box { background: #172554; border: 1px solid #1d4ed8; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
-  .problem-box h2 { margin: 0 0 8px; font-size: 1.1rem; color: #93c5fd; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
-  .card h2 { margin-top: 0; font-size: 1.2rem; color: var(--accent); }
-  canvas { width: 100%; max-width: 860px; height: auto; background: #020617; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 0 auto 12px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
-  .controls input[type="range"] { flex: 1; min-width: 200px; }
-  .btn { display: inline-block; background: var(--accent); color: #0f172a; font-weight: 700; padding: 10px 16px; border-radius: 8px; text-decoration: none; border: none; cursor: pointer; font-size: 0.95rem; }
-  .btn:hover { opacity: 0.9; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-  .stat { background: #0f172a; padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
-  .stat span { display: block; font-size: 0.82rem; color: var(--muted); }
-  .stat strong { font-size: 1.05rem; color: var(--accent); }
-  .q-block { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
-  .q-block label { display: block; margin: 4px 0; cursor: pointer; }
-  input[type="text"], select { width: 100%; max-width: 320px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: #0f172a; color: var(--text); margin-top: 4px; }
-  .tf-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 0; flex-wrap: wrap; }
-  .msg { margin-top: 12px; padding: 12px; border-radius: 8px; display: none; }
-  .msg.ok { display: block; background: rgba(34,197,94,0.15); border: 1px solid var(--ok); }
-  #solutionUnlockBox { display: none; margin-top: 14px; padding: 14px; background: #064e3b; border: 1px solid var(--ok); border-radius: 10px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 (GDPT 2018) | Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --orange: #f97316;
+      --yellow: #fde047;
+      --rose: #f43f5e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* === HEADER === */
+    header.hero {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    header.hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* === KHUNG ĐỀ BÀI === */
+    .problem-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .problem-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .problem-text {
+      color: var(--text);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+
+    /* === CARD CHUNG === */
+    section.card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* === KHU VỰC 1: MÔ PHỎNG 3D === */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .controls-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .control-item { margin-bottom: 14px; }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .control-label span.val {
+      color: var(--yellow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button.btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); color: #0f172a; }
+
+    .btn-accent {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .btn-accent:hover { background: var(--accent); color: #06281e; }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    .view-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .view-pills button {
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .view-pills button:hover, .view-pills button.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+
+    .stat-box.full { grid-column: span 2; }
+    .stat-box .k { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .v {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .stat-box.highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(6, 95, 70, 0.28);
+    }
+    .stat-box.highlight .v { color: #6ee7b7; font-size: 1.08rem; }
+
+    .notice-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .canvas-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .canvas-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .canvas-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background: #060b16;
+    }
+
+    #simCanvas { cursor: grab; }
+    #simCanvas:active { cursor: grabbing; }
+
+    /* === KHU VỰC 3: PHIẾU & FORM NỘP BÀI === */
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .form-grid-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .field-group input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    .field-group input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .quiz-part-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .question-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .question-stem {
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55);
+      cursor: pointer;
+      font-size: 0.91rem;
+      transition: 0.15s;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .option-label:has(input:checked) {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .option-label input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 460px; font-size: 0.92rem; }
+
+    .tf-choices {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .tf-choices label:hover { border-color: var(--primary); }
+    .tf-choices label:has(input:checked) {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.2);
+      color: #fff;
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .submit-btn:hover { transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    #solutionUnlockBox {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    @media (max-width: 900px) {
+      .sim-grid, .options-grid, .form-grid-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)</h1>
-  </header>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div>
+        <span class="badge">Toán 12 • Hình học Oxyz (GDPT 2018)</span>
+        <h1>Khoảng cách từ máy bay đến vành đai bảo vệ</h1>
+        <p>Khám phá trực quan vị trí máy bay <strong>P(t)</strong> trong không gian <strong>Oxyz</strong>, hình chiếu <strong>P'</strong> trên mặt phẳng <strong>(Oxy)</strong> và khoảng cách ngắn nhất đến đường tròn vành đai.</p>
+      </div>
+      <nav class="hero-nav">
+        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng 3D</a>
+        <a class="nav-pill" href="#khu-vuc-2">2. Video</a>
+        <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
+      </nav>
+    </header>
 
-  <div class="problem-box">
-    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
-    <p>Trong không gian xét hệ tọa độ <em>Oxyz</em> có một đơn vị dài trên các trục tương ứng với 10 mét trên thực tế. Một mục tiêu cần được bảo vệ có vị trí ở gốc tọa độ <em>O</em>. Người ta thiết lập một vành đai bảo vệ quanh mục tiêu theo một đường tròn tâm <em>O</em> có bán kính bằng 6 đơn vị (tương ứng 60 mét trên thực tế) nằm trong mặt phẳng (<em>Oxy</em>). Một máy bay không người lái (được coi như một hạt) bay theo một đường thẳng từ vị trí <em>M</em>(2; 11; 3) đến vị trí <em>N</em>(14; 2; 3). Tại mỗi vị trí của máy bay, khoảng cách từ máy bay đến vành đai bảo vệ là độ dài ngắn nhất của các đoạn thẳng nối từ vị trí đó đến một điểm bất kì trên vành đai.</p>
-  </div>
-
-  <div class="card">
-    <h2>1. Mô phỏng tương tác hình chiếu trên (Oxy) &amp; khoảng cách 3D</h2>
-    <canvas id="simCanvas" width="800" height="420"></canvas>
-    <div class="controls">
-      <label for="tSlider">Tham số <em>t</em> &isin; [0; 3]: <strong id="tVal">1.00</strong></label>
-      <input type="range" id="tSlider" min="0" max="3" step="0.05" value="1">
-      <button class="btn" type="button" onclick="setOptimal()">Đặt giá trị tối ưu (t = 1)</button>
+    <!-- KHUNG ĐỀ BÀI TOÁN THỰC TẾ -->
+    <div class="problem-box">
+      <div class="problem-title">📌 Đề bài toán thực tế</div>
+      <p class="problem-text">
+        Trong không gian xét hệ tọa độ <em>Oxyz</em> có một đơn vị dài trên các trục tương ứng với 10 mét trên thực tế. Một mục tiêu cần được bảo vệ có vị trí ở gốc tọa độ <em>O</em>. Người ta thiết lập một vành đai bảo vệ quanh mục tiêu theo một đường tròn tâm <em>O</em> có bán kính bằng 6 đơn vị (tương ứng 60 mét trên thực tế) nằm trong mặt phẳng (<em>Oxy</em>). Một máy bay không người lái (được coi như một hạt) bay theo một đường thẳng từ vị trí <em>M</em>(2; 11; 3) đến vị trí <em>N</em>(14; 2; 3). Tại mỗi vị trí của máy bay, khoảng cách từ máy bay đến vành đai bảo vệ là độ dài ngắn nhất của các đoạn thẳng nối từ vị trí đó đến một điểm bất kì trên vành đai. Tìm khoảng cách ngắn nhất đó trong suốt hành trình bay.
+      </p>
     </div>
-    <div class="stats">
-      <div class="stat"><span>Tọa độ P(x; y; z)</span><strong id="posVal">(6.00; 8.00; 3)</strong></div>
-      <div class="stat"><span>Khoảng cách OP'</span><strong id="opVal">10.00 đv</strong></div>
-      <div class="stat"><span>Khoảng cách đến vành đai</span><strong id="distVal">5.00 đv (50.0 m)</strong></div>
-    </div>
+
+    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC 3D -->
+    <section id="khu-vuc-1" class="card">
+      <div class="section-header">
+        <h2>1. Phòng thí nghiệm Mô phỏng Không gian Oxyz</h2>
+        <span class="section-sub">Kéo chuột trên hình để xoay góc nhìn 3D • Kéo thanh trượt <em>t</em> hoặc bấm Chạy tự động</span>
+      </div>
+
+      <div class="sim-grid">
+        <div class="controls-panel">
+          <div class="control-item">
+            <div class="control-label">
+              <span>Tham số hành trình t &isin; [0; 3]</span>
+              <span class="val" id="tVal">1.00</span>
+            </div>
+            <input type="range" id="tSlider" min="0" max="3" step="0.02" value="1" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnPlay">▶ Chạy tự động</button>
+            <button type="button" class="btn btn-accent" id="btnOptimal">🎯 Tối ưu (t = 1)</button>
+          </div>
+
+          <div class="view-pills">
+            <button type="button" class="active" id="view3D">Phối cảnh 3D</button>
+            <button type="button" id="viewTop">Chiếu bằng (Oxy)</button>
+            <button type="button" id="viewSide">Chiếu cạnh</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box full">
+              <div class="k">Tọa độ máy bay P(2 + 4t; 11 − 3t; 3)</div>
+              <div class="v" id="posVal" style="color: var(--primary);">(6.00; 8.00; 3.00)</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Khoảng cách OP'</div>
+              <div class="v" id="opVal">10.00 đv</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Đoạn P'Q = OP' − 6</div>
+              <div class="v" id="pqProjVal">4.00 đv</div>
+            </div>
+            <div class="stat-box full highlight">
+              <div class="k">Khoảng cách đến vành đai PQ = √(3² + P'Q²)</div>
+              <div class="v" id="distVal">5.00 đv (50.0 m)</div>
+            </div>
+          </div>
+
+          <div class="notice-box" id="simNotice">
+            💡 Tại <strong>t = 1</strong>: P'(6; 8; 0) có OP' = 10 đạt nhỏ nhất ⇒ Khoảng cách ngắn nhất <strong>PQ = 5 đv (50 m)</strong>.
+          </div>
+        </div>
+
+        <div class="canvas-stack">
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Mô hình không gian Oxyz (Kéo chuột để xoay góc nhìn)</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">
+                <span style="color: var(--accent);">● Vành đai R=6</span> &nbsp;|&nbsp;
+                <span style="color: var(--primary);">● Quỹ đạo MN</span> &nbsp;|&nbsp;
+                <span style="color: var(--orange);">● Khoảng cách PQ</span>
+              </span>
+            </div>
+            <canvas id="simCanvas" width="760" height="360"></canvas>
+          </div>
+
+          <div class="canvas-card">
+            <div class="canvas-title">
+              <span>Đồ thị biến thiên khoảng cách d(t) (mét) theo tham số t &isin; [0; 3]</span>
+              <span style="color: var(--accent);">Min = 50.0 m tại t = 1</span>
+            </div>
+            <canvas id="graphCanvas" width="760" height="210"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: VIDEO MINH HỌA -->
+    <section id="khu-vuc-2" class="card">
+      <div class="section-header">
+        <h2>2. Video Bài giảng Minh họa</h2>
+        <span class="section-sub">Xem lại diễn biến hình học không gian và các bước tính khoảng cách</span>
+      </div>
+      <video controls preload="metadata" style="width:100%; border-radius:12px; background:#020617;">
+        <source src="./video_hoan_chinh.mp4" type="video/mp4" />
+      </video>
+      <p style="color: var(--muted); font-size: 0.86rem; margin-top: 8px;">Video minh họa trực quan đang được cập nhật.</p>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
+    <section id="khu-vuc-3" class="card">
+      <div class="section-header">
+        <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+        <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài để mở khóa lời giải</span>
+      </div>
+
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">
+          📄 Xem &amp; Tải Phiếu học tập (.pdf)
+        </a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Chủ đề: <strong style="color: var(--yellow);">2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz</strong>
+        </span>
+      </div>
+
+      <form id="quizForm">
+        <div class="form-grid-info">
+          <div class="field-group">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" required placeholder="Ví dụ: Nguyễn Văn An" />
+          </div>
+          <div class="field-group">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" required placeholder="Ví dụ: 12A1" />
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</div>
+
+        <div class="question-card">
+          <div class="question-stem"><strong>Câu 1.</strong> Vectơ <em>MN</em> có tọa độ là bao nhiêu?</div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="q1" value="A" required /> <span><strong>A.</strong> (12; −9; 0)</span></label>
+            <label class="option-label"><input type="radio" name="q1" value="B" /> <span><strong>B.</strong> (−12; 9; 0)</span></label>
+            <label class="option-label"><input type="radio" name="q1" value="C" /> <span><strong>C.</strong> (16; 13; 6)</span></label>
+            <label class="option-label"><input type="radio" name="q1" value="D" /> <span><strong>D.</strong> (4; −3; 3)</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem"><strong>Câu 2.</strong> Phương trình tham số của đường thẳng <em>MN</em> đi qua <em>M</em>(2; 11; 3) với vectơ chỉ phương <em>u</em> = (4; −3; 0) là:</div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="q2" value="A" required /> <span><strong>A.</strong> x = 2 + 4t, y = 11 − 3t, z = 3</span></label>
+            <label class="option-label"><input type="radio" name="q2" value="B" /> <span><strong>B.</strong> x = 2 + 4t, y = 11 − 3t, z = 0</span></label>
+            <label class="option-label"><input type="radio" name="q2" value="C" /> <span><strong>C.</strong> x = 4 + 2t, y = −3 + 11t, z = 3</span></label>
+            <label class="option-label"><input type="radio" name="q2" value="D" /> <span><strong>D.</strong> x = 2 − 4t, y = 11 − 3t, z = 3</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem"><strong>Câu 3.</strong> Hình chiếu vuông góc <em>P'</em> của điểm <em>P</em>(2 + 4t; 11 − 3t; 3) lên mặt phẳng (<em>Oxy</em>) có khoảng cách đến gốc <em>O</em> nhỏ nhất bằng bao nhiêu đơn vị?</div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="q3" value="A" required /> <span><strong>A.</strong> 10</span></label>
+            <label class="option-label"><input type="radio" name="q3" value="B" /> <span><strong>B.</strong> 6</span></label>
+            <label class="option-label"><input type="radio" name="q3" value="C" /> <span><strong>C.</strong> 5</span></label>
+            <label class="option-label"><input type="radio" name="q3" value="D" /> <span><strong>D.</strong> 4</span></label>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-stem"><strong>Câu 4.</strong> Khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ trong quá trình bay từ <em>M</em> đến <em>N</em> bằng bao nhiêu mét?</div>
+          <div class="options-grid">
+            <label class="option-label"><input type="radio" name="q4" value="A" required /> <span><strong>A.</strong> 50 m</span></label>
+            <label class="option-label"><input type="radio" name="q4" value="B" /> <span><strong>B.</strong> 10 m</span></label>
+            <label class="option-label"><input type="radio" name="q4" value="C" /> <span><strong>C.</strong> 40 m</span></label>
+            <label class="option-label"><input type="radio" name="q4" value="D" /> <span><strong>D.</strong> 30 m</span></label>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 2. Trắc nghiệm Đúng / Sai (Câu 5 gồm 4 ý a, b, c, d)</div>
+
+        <div class="question-card">
+          <div class="question-stem"><strong>Câu 5.</strong> Xét tính đúng sai của các mệnh đề sau:</div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Vectơ <em>MN</em> = (12; −9; 0).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5a" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5a" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Phương trình tham số của <em>MN</em> là <em>x</em> = 2 + 4<em>t</em>, <em>y</em> = 11 − 3<em>t</em>, <em>z</em> = 0 (<em>t</em> &isin; ℝ).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5b" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5b" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ là 10 mét.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5c" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5c" value="Sai" /> Sai</label>
+            </div>
+          </div>
+
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Khoảng cách ngắn nhất đạt được khi máy bay ở vị trí (6; 8; 3).</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5d" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5d" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-part-title">Phần 3. Trắc nghiệm trả lời ngắn (Câu 6)</div>
+
+        <div class="question-card">
+          <div class="question-stem">
+            <strong>Câu 6.</strong> Khi khoảng cách từ máy bay đến vành đai bảo vệ là ngắn nhất, giá trị của tham số <em>t</em> (với <em>P</em>(2 + 4t; 11 − 3t; 3)) bằng bao nhiêu?
+          </div>
+          <div class="field-group" style="max-width: 280px;">
+            <label for="q6">Nhập đáp án số *</label>
+            <input type="text" id="q6" required placeholder="Ví dụ: 1" />
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button class="submit-btn" type="submit" id="submitBtn">Nộp bài lên hệ thống</button>
+          <span style="font-size: 0.84rem; color: var(--muted);">Kết quả được gửi trực tiếp về Google Form của giáo viên.</span>
+        </div>
+
+        <div id="submitMsg" class="status-banner" role="status"></div>
+
+        <div id="solutionUnlockBox">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
+            🔓 Đã mở khóa Phiếu bài giải chi tiết!
+          </div>
+          <p style="font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px;">
+            Em hãy xem hoặc tải bản hướng dẫn giải chi tiết từng bước cho cả 6 câu hỏi để đối chiếu:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📖 Xem Phiếu bài giải (.pdf)</a>
+            <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" download="loi_giai_chi_tiet.pdf">⬇ Tải về máy (.pdf)</a>
+          </div>
+        </div>
+      </form>
+    </section>
   </div>
 
-  <div class="card">
-    <h2>2. Video minh họa</h2>
-    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
-    <p style="color:var(--muted); margin-top:8px;">Video minh họa trực quan đang được cập nhật</p>
-  </div>
+  <script>
+    // ==================== MÔ PHỎNG 3D OXYZ & ĐỒ THỊ ====================
+    const simCanvas = document.getElementById("simCanvas");
+    const ctx = simCanvas.getContext("2d");
+    const graphCanvas = document.getElementById("graphCanvas");
+    const gCtx = graphCanvas.getContext("2d");
+    const slider = document.getElementById("tSlider");
 
-  <div class="card">
-    <h2>3. Phiếu học tập &amp; Nộp bài</h2>
-    <p><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
-    <form id="quizForm">
-      <div class="q-block">
-        <label>Họ và tên: <input type="text" id="studentName" required placeholder="Nhập họ và tên"></label>
-        <label>Lớp: <input type="text" id="studentClass" required placeholder="Ví dụ: 12A1"></label>
-      </div>
-      <div class="q-block">
-        <p><strong>Câu 1.</strong> Vectơ <em>MN</em> có tọa độ là bao nhiêu?</p>
-        <label><input type="radio" name="q1" value="A" required> A. (12; -9; 0)</label>
-        <label><input type="radio" name="q1" value="B"> B. (-12; 9; 0)</label>
-        <label><input type="radio" name="q1" value="C"> C. (16; 13; 6)</label>
-        <label><input type="radio" name="q1" value="D"> D. (4; -3; 3)</label>
-      </div>
-      <div class="q-block">
-        <p><strong>Câu 2.</strong> Phương trình tham số của đường thẳng <em>MN</em> đi qua <em>M</em>(2; 11; 3) với vectơ chỉ phương <em>u</em> = (4; -3; 0) là:</p>
-        <label><input type="radio" name="q2" value="A" required> A. x = 2 + 4t, y = 11 - 3t, z = 3</label>
-        <label><input type="radio" name="q2" value="B"> B. x = 2 + 4t, y = 11 - 3t, z = 0</label>
-        <label><input type="radio" name="q2" value="C"> C. x = 4 + 2t, y = -3 + 11t, z = 3</label>
-        <label><input type="radio" name="q2" value="D"> D. x = 2 - 4t, y = 11 - 3t, z = 3</label>
-      </div>
-      <div class="q-block">
-        <p><strong>Câu 3.</strong> Hình chiếu vuông góc <em>P'</em> của điểm <em>P</em>(2+4t; 11-3t; 3) lên mặt phẳng (<em>Oxy</em>) có khoảng cách đến gốc <em>O</em> nhỏ nhất bằng bao nhiêu đơn vị?</p>
-        <label><input type="radio" name="q3" value="A" required> A. 10</label>
-        <label><input type="radio" name="q3" value="B"> B. 6</label>
-        <label><input type="radio" name="q3" value="C"> C. 5</label>
-        <label><input type="radio" name="q3" value="D"> D. 4</label>
-      </div>
-      <div class="q-block">
-        <p><strong>Câu 4.</strong> Khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ trong quá trình bay từ <em>M</em> đến <em>N</em> bằng bao nhiêu mét?</p>
-        <label><input type="radio" name="q4" value="A" required> A. 50 m</label>
-        <label><input type="radio" name="q4" value="B"> B. 10 m</label>
-        <label><input type="radio" name="q4" value="C"> C. 40 m</label>
-        <label><input type="radio" name="q4" value="D"> D. 30 m</label>
-      </div>
-      <div class="q-block">
-        <p><strong>Câu 5 (Đúng/Sai).</strong> Xét tính đúng sai của các mệnh đề sau:</p>
-        <div class="tf-row"><span>a) Vectơ <em>MN</em> = (12; -9; 0).</span>
-          <select id="q5a" required><option value="">--Chọn--</option><option value="Đúng">Đúng</option><option value="Sai">Sai</option></select></div>
-        <div class="tf-row"><span>b) Phương trình tham số của <em>MN</em> là x = 2 + 4t, y = 11 - 3t, z = 0 (t &isin; R).</span>
-          <select id="q5b" required><option value="">--Chọn--</option><option value="Đúng">Đúng</option><option value="Sai">Sai</option></select></div>
-        <div class="tf-row"><span>c) Khoảng cách ngắn nhất từ máy bay đến vành đai bảo vệ là 10 mét.</span>
-          <select id="q5c" required><option value="">--Chọn--</option><option value="Đúng">Đúng</option><option value="Sai">Sai</option></select></div>
-        <div class="tf-row"><span>d) Khoảng cách ngắn nhất đạt được khi máy bay ở vị trí (6; 8; 3).</span>
-          <select id="q5d" required><option value="">--Chọn--</option><option value="Đúng">Đúng</option><option value="Sai">Sai</option></select></div>
-      </div>
-      <div class="q-block">
-        <p><strong>Câu 6 (Trả lời ngắn).</strong> Khi khoảng cách từ máy bay đến vành đai bảo vệ là ngắn nhất, giá trị của tham số <em>t</em> (với <em>P</em>(2+4t; 11-3t; 3)) bằng bao nhiêu?</p>
-        <input type="text" id="q6" required placeholder="Nhập đáp án số">
-      </div>
-      <button class="btn" type="submit">Nộp bài &amp; Chấm nhanh</button>
-    </form>
-    <div id="submitMsg" class="msg"></div>
-    <div id="solutionUnlockBox">
-      <p style="margin:0 0 10px;"><strong>🎉 Đã mở khóa bài giải chi tiết!</strong></p>
-      <a class="btn" href="./loi_giai_chi_tiet.pdf" target="_blank">🔓 Tải Lời giải chi tiết (.pdf)</a>
-    </div>
-  </div>
-</div>
+    let yaw = -0.68;   // góc xoay ngang
+    let pitch = 0.52;  // góc nghiêng
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+    let animId = null;
 
-<script>
-const canvas = document.getElementById('simCanvas');
-const ctx = canvas.getContext('2d');
-const slider = document.getElementById('tSlider');
+    function project3D(x, y, z) {
+      // Dịch tâm nhẹ về (4, 4, 0) để cả hình nằm cân đối giữa khung
+      const cx = x - 4.5;
+      const cy = y - 4.0;
+      const cz = z - 1.0;
 
-function toCanvas(x, y) {
-  return [180 + x * 28, 340 - y * 24];
-}
+      // Xoay quanh trục Z (yaw)
+      const x1 = cx * Math.cos(yaw) - cy * Math.sin(yaw);
+      const y1 = cx * Math.sin(yaw) + cy * Math.cos(yaw);
+      // Xoay nghiêng (pitch)
+      const y2 = y1 * Math.sin(pitch) - cz * Math.cos(pitch);
+      const scale = 21;
+      return [simCanvas.width * 0.5 + x1 * scale, simCanvas.height * 0.56 + y2 * scale];
+    }
 
-function draw() {
-  const t = parseFloat(slider.value);
-  const x = 2 + 4 * t, y = 11 - 3 * t, z = 3;
-  const op = Math.hypot(x, y);
-  const d = Math.hypot(z, op - 6);
+    function getState(t) {
+      const x = 2 + 4 * t;
+      const y = 11 - 3 * t;
+      const z = 3;
+      const op = Math.hypot(x, y);
+      const pqProj = op - 6;
+      const dist = Math.hypot(z, pqProj);
+      const qx = (6 / op) * x;
+      const qy = (6 / op) * y;
+      return { t, x, y, z, op, pqProj, dist, qx, qy };
+    }
 
-  document.getElementById('tVal').textContent = t.toFixed(2);
-  document.getElementById('posVal').textContent = `(${x.toFixed(2)}; ${y.toFixed(2)}; 3)`;
-  document.getElementById('opVal').textContent = `${op.toFixed(2)} đv`;
-  document.getElementById('distVal').textContent = `${d.toFixed(2)} đv (${(d * 10).toFixed(1)} m)`;
+    function draw3D(s) {
+      const w = simCanvas.width, h = simCanvas.height;
+      ctx.clearRect(0, 0, w, h);
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const [ox, oy] = toCanvas(0, 0);
+      // 1. Lưới mặt phẳng (Oxy)
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (let i = -6; i <= 16; i += 2) {
+        let [x1, y1] = project3D(i, -6, 0);
+        let [x2, y2] = project3D(i, 14, 0);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      for (let j = -6; j <= 14; j += 2) {
+        let [x1, y1] = project3D(-6, j, 0);
+        let [x2, y2] = project3D(16, j, 0);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
 
-  // Axes
-  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(canvas.width, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, canvas.height); ctx.stroke();
+      // 2. Hệ trục Oxyz
+      const [ox, oy] = project3D(0, 0, 0);
+      const drawAxis = (tx, ty, tz, label, color) => {
+        const [ex, ey] = project3D(tx, ty, tz);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = "bold 12px Segoe UI";
+        ctx.fillText(label, ex + 5, ey + 4);
+      };
+      drawAxis(16, 0, 0, "x", "#94a3b8");
+      drawAxis(0, 14, 0, "y", "#94a3b8");
+      drawAxis(0, 0, 7, "z", "#94a3b8");
 
-  // Protection ring R=6
-  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.ellipse(ox, oy, 6 * 28, 6 * 24, 0, 0, Math.PI * 2); ctx.stroke();
+      // 3. Vành đai bảo vệ (Đường tròn tâm O, R = 6 trên Oxy)
+      ctx.beginPath();
+      for (let a = 0; a <= 72; a++) {
+        const rad = (a / 72) * Math.PI * 2;
+        const [rx, ry] = project3D(6 * Math.cos(rad), 6 * Math.sin(rad), 0);
+        if (a === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+      }
+      ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
+      ctx.fill();
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
 
-  // Flight path M -> N
-  const [mx, my] = toCanvas(2, 11);
-  const [nx, ny] = toCanvas(14, 2);
-  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
-  ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(nx, ny); ctx.stroke(); ctx.setLineDash([]);
+      // 4. Hình chiếu quỹ đạo M'N' trên (Oxy) (nét đứt)
+      const [mpx, mpy] = project3D(2, 11, 0);
+      const [npx, npy] = project3D(14, 2, 0);
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(mpx, mpy); ctx.lineTo(npx, npy); ctx.stroke();
+      ctx.restore();
 
-  // Current P' and nearest point Q on ring
-  const [px, py] = toCanvas(x, y);
-  const qxVal = (6 / op) * x, qyVal = (6 / op) * y;
-  const [qx, qy] = toCanvas(qxVal, qyVal);
+      // 5. Quỹ đạo bay thực tế MN ở độ cao z = 3
+      const [mx, my] = project3D(2, 11, 3);
+      const [nx, ny] = project3D(14, 2, 3);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(nx, ny); ctx.stroke();
 
-  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
+      // 6. Điểm hiện tại P, hình chiếu P', điểm gần nhất Q trên vành đai
+      const [px, py] = project3D(s.x, s.y, s.z);
+      const [ppx, ppy] = project3D(s.x, s.y, 0);
+      const [qx, qy] = project3D(s.qx, s.qy, 0);
 
-  // Points
-  [[ox, oy, 'O(0;0)', '#e2e8f0'], [mx, my, 'M(2;11)', '#38bdf8'], [nx, ny, 'N(14;2)', '#38bdf8'], [qx, qy, 'Q', '#22c55e'], [px, py, "P'", '#f43f5e']].forEach(([cx, cy, label, col]) => {
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillText(label, cx + 8, cy - 6);
-  });
-}
+      // Đoạn O -> P' (mờ) và Q -> P'
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(253, 224, 71, 0.5)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ppx, ppy); ctx.stroke();
+      // Đoạn thẳng đứng P -> P' (độ cao z = 3)
+      ctx.strokeStyle = "#f43f5e";
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ppx, ppy); ctx.stroke();
+      ctx.restore();
 
-function setOptimal() { slider.value = 1; draw(); }
-slider.addEventListener('input', draw);
-draw();
+      // Đoạn khoảng cách thực tế 3D: P -> Q (nổi bật màu cam)
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
 
-document.getElementById('quizForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const q1 = document.querySelector('input[name="q1"]:checked').value;
-  const q2 = document.querySelector('input[name="q2"]:checked').value;
-  const q3 = document.querySelector('input[name="q3"]:checked').value;
-  const q4 = document.querySelector('input[name="q4"]:checked').value;
-  const q5a = document.getElementById('q5a').value;
-  const q5b = document.getElementById('q5b').value;
-  const q5c = document.getElementById('q5c').value;
-  const q5d = document.getElementById('q5d').value;
-  const q6 = document.getElementById('q6').value.trim();
+      // Nhãn độ dài PQ
+      ctx.fillStyle = "#fed7aa";
+      ctx.font = "bold 12px Segoe UI";
+      ctx.fillText(`PQ = ${s.dist.toFixed(2)} đv`, (px + qx) / 2 + 8, (py + qy) / 2 - 4);
 
-  let score = 0;
-  if (q1 === 'A') score++;
-  if (q2 === 'A') score++;
-  if (q3 === 'A') score++;
-  if (q4 === 'A') score++;
-  if (q5a === 'Đúng' && q5b === 'Sai' && q5c === 'Sai' && q5d === 'Đúng') score++;
-  if (q6 === '1') score++;
+      // Vẽ các điểm nổi bật
+      const drawDot = (dx, dy, color, label, oxL = 8, oyL = -6) => {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(dx, dy, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 12px Segoe UI";
+        ctx.fillText(label, dx + oxL, dy + oyL);
+      };
 
-  const fd = new FormData();
-  fd.append('entry.980969918', '2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz');
-  fd.append('entry.36965356', document.getElementById('studentName').value);
-  fd.append('entry.100231852', document.getElementById('studentClass').value);
-  fd.append('entry.963995213', q1);
-  fd.append('entry.630697823', q2);
-  fd.append('entry.1812337632', q3);
-  fd.append('entry.386971324', q4);
-  fd.append('entry.242055718', q5a);
-  fd.append('entry.1875323159', q5b);
-  fd.append('entry.337845801', q5c);
-  fd.append('entry.1886196735', q5d);
-  fd.append('entry.296083013', q6);
+      drawDot(ox, oy, "#e2e8f0", "O(0;0;0)", -18, 18);
+      drawDot(mx, my, "#38bdf8", "M(2;11;3)", -64, -8);
+      drawDot(nx, ny, "#38bdf8", "N(14;2;3)", 8, 4);
+      drawDot(qx, qy, "#10b981", "Q", -16, 14);
+      drawDot(ppx, ppy, "#fde047", "P'", 8, 14);
+      drawDot(px, py, "#f43f5e", "P (Máy bay)", 10, -8);
+    }
 
-  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', { method: 'POST', mode: 'no-cors', body: fd });
+    function drawGraph(s) {
+      const w = graphCanvas.width, h = graphCanvas.height;
+      gCtx.clearRect(0, 0, w, h);
 
-  const msg = document.getElementById('submitMsg');
-  msg.className = 'msg ok';
-  msg.innerHTML = `✅ Đã nộp bài thành công! Kết quả chấm nhanh: <strong>${score}/6 câu đúng</strong> (Đáp án: 1A, 2A, 3A, 4A, 5: Đ-S-S-Đ, 6: 1).`;
-  document.getElementById('solutionUnlockBox').style.display = 'block';
-});
-</script>
+      const padL = 56, padR = 24, padT = 22, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yLow = 40, yHigh = 95; // mét
+
+      const toX = (tv) => padL + (tv / 3) * plotW;
+      const toY = (yv) => padT + plotH - ((yv - yLow) / (yHigh - yLow)) * plotH;
+
+      // Lưới ngang
+      gCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      gCtx.lineWidth = 1;
+      for (let m = 50; m <= 90; m += 10) {
+        const py = toY(m);
+        gCtx.beginPath(); gCtx.moveTo(padL, py); gCtx.lineTo(w - padR, py); gCtx.stroke();
+        gCtx.fillStyle = "#94a3b8"; gCtx.font = "11px Segoe UI";
+        gCtx.fillText(`${m}m`, 12, py + 4);
+      }
+
+      // Trục
+      gCtx.strokeStyle = "#64748b"; gCtx.lineWidth = 1.6;
+      gCtx.beginPath();
+      gCtx.moveTo(padL, padT); gCtx.lineTo(padL, padT + plotH); gCtx.lineTo(w - padR, padT + plotH);
+      gCtx.stroke();
+
+      // Đường cong d(t)
+      gCtx.strokeStyle = "#38bdf8"; gCtx.lineWidth = 2.8;
+      gCtx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const tv = (3 * i) / 120;
+        const dm = getState(tv).dist * 10;
+        const px = toX(tv), py = toY(dm);
+        if (i === 0) gCtx.moveTo(px, py); else gCtx.lineTo(px, py);
+      }
+      gCtx.stroke();
+
+      // Điểm cực tiểu (1, 50m)
+      const minX = toX(1), minY = toY(50);
+      gCtx.save();
+      gCtx.setLineDash([4, 4]);
+      gCtx.strokeStyle = "#10b981";
+      gCtx.beginPath(); gCtx.moveTo(minX, padT + plotH); gCtx.lineTo(minX, minY); gCtx.lineTo(padL, minY); gCtx.stroke();
+      gCtx.restore();
+      gCtx.fillStyle = "#10b981";
+      gCtx.beginPath(); gCtx.arc(minX, minY, 5.5, 0, Math.PI * 2); gCtx.fill();
+      gCtx.fillStyle = "#6ee7b7"; gCtx.font = "bold 11px Segoe UI";
+      gCtx.fillText("Min (t=1; 50m)", minX + 8, minY + 14);
+
+      // Điểm hiện tại
+      const curX = toX(s.t), curY = toY(s.dist * 10);
+      gCtx.save();
+      gCtx.setLineDash([4, 4]);
+      gCtx.strokeStyle = "#fde047";
+      gCtx.beginPath(); gCtx.moveTo(curX, padT + plotH); gCtx.lineTo(curX, curY); gCtx.stroke();
+      gCtx.restore();
+      gCtx.fillStyle = "#fde047";
+      gCtx.beginPath(); gCtx.arc(curX, curY, 6, 0, Math.PI * 2); gCtx.fill();
+
+      // Nhãn trục t
+      gCtx.fillStyle = "#cbd5e1"; gCtx.font = "11px Segoe UI";
+      gCtx.fillText("t = 0 (M)", padL - 6, padT + plotH + 16);
+      gCtx.fillText("t = 1", minX - 12, padT + plotH + 16);
+      gCtx.fillText("t = 3 (N)", w - padR - 42, padT + plotH + 16);
+    }
+
+    function updateAll() {
+      const s = getState(parseFloat(slider.value));
+      document.getElementById("tVal").textContent = s.t.toFixed(2);
+      document.getElementById("posVal").textContent = `(${s.x.toFixed(2)}; ${s.y.toFixed(2)}; 3.00)`;
+      document.getElementById("opVal").textContent = `${s.op.toFixed(2)} đv`;
+      document.getElementById("pqProjVal").textContent = `${s.pqProj.toFixed(2)} đv`;
+      document.getElementById("distVal").textContent = `${s.dist.toFixed(2)} đv (${(s.dist * 10).toFixed(1)} m)`;
+      draw3D(s);
+      drawGraph(s);
+    }
+
+    // Xoay 3D bằng chuột
+    simCanvas.addEventListener("mousedown", (e) => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("mouseup", () => { isDragging = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      yaw += (e.clientX - lastX) * 0.01;
+      pitch = Math.max(0.05, Math.min(Math.PI / 2, pitch + (e.clientY - lastY) * 0.01));
+      lastX = e.clientX; lastY = e.clientY;
+      updateAll();
+    });
+
+    // Nút chuyển góc nhìn
+    const setView = (y, p, activeId) => {
+      yaw = y; pitch = p;
+      ["view3D", "viewTop", "viewSide"].forEach(id => document.getElementById(id).classList.toggle("active", id === activeId));
+      updateAll();
+    };
+    document.getElementById("view3D").onclick = () => setView(-0.68, 0.52, "view3D");
+    document.getElementById("viewTop").onclick = () => setView(0, Math.PI / 2, "viewTop");
+    document.getElementById("viewSide").onclick = () => setView(-0.92, 0.08, "viewSide");
+
+    // Nút tối ưu & Play/Pause
+    document.getElementById("btnOptimal").onclick = () => {
+      if (animId) { cancelAnimationFrame(animId); animId = null; document.getElementById("btnPlay").textContent = "▶ Chạy tự động"; }
+      slider.value = 1;
+      updateAll();
+    };
+
+    document.getElementById("btnPlay").onclick = () => {
+      const btn = document.getElementById("btnPlay");
+      if (animId) {
+        cancelAnimationFrame(animId); animId = null;
+        btn.textContent = "▶ Chạy tự động";
+        return;
+      }
+      btn.textContent = "⏸ Tạm dừng";
+      if (parseFloat(slider.value) >= 3) slider.value = 0;
+      const step = () => {
+        let v = parseFloat(slider.value) + 0.012;
+        if (v > 3) v = 0;
+        slider.value = v;
+        updateAll();
+        animId = requestAnimationFrame(step);
+      };
+      animId = requestAnimationFrame(step);
+    };
+
+    slider.addEventListener("input", updateAll);
+    updateAll();
+
+    // ==================== GỬI FORM GOOGLE FORMS ====================
+    document.getElementById("quizForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi bài...";
+
+      const q1 = document.querySelector('input[name="q1"]:checked').value;
+      const q2 = document.querySelector('input[name="q2"]:checked').value;
+      const q3 = document.querySelector('input[name="q3"]:checked').value;
+      const q4 = document.querySelector('input[name="q4"]:checked').value;
+      const q5a = document.querySelector('input[name="q5a"]:checked').value;
+      const q5b = document.querySelector('input[name="q5b"]:checked').value;
+      const q5c = document.querySelector('input[name="q5c"]:checked').value;
+      const q5d = document.querySelector('input[name="q5d"]:checked').value;
+      const q6 = document.getElementById("q6").value.trim().replace(",", ".");
+
+      let mcOk = 0;
+      if (q1 === "A") mcOk++;
+      if (q2 === "A") mcOk++;
+      if (q3 === "A") mcOk++;
+      if (q4 === "A") mcOk++;
+
+      let tfOk = 0;
+      if (q5a === "Đúng") tfOk++;
+      if (q5b === "Sai") tfOk++;
+      if (q5c === "Sai") tfOk++;
+      if (q5d === "Đúng") tfOk++;
+
+      const q6Ok = parseFloat(q6) === 1;
+
+      const fd = new FormData();
+      fd.append("entry.980969918", "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz");
+      fd.append("entry.36965356", document.getElementById("studentName").value);
+      fd.append("entry.100231852", document.getElementById("studentClass").value);
+      fd.append("entry.963995213", q1);
+      fd.append("entry.630697823", q2);
+      fd.append("entry.1812337632", q3);
+      fd.append("entry.386971324", q4);
+      fd.append("entry.242055718", q5a);
+      fd.append("entry.1875323159", q5b);
+      fd.append("entry.337845801", q5c);
+      fd.append("entry.1886196735", q5d);
+      fd.append("entry.296083013", q6);
+
+      const msg = document.getElementById("submitMsg");
+      try {
+        await fetch(
+          "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse",
+          { method: "POST", mode: "no-cors", body: fd }
+        );
+        msg.className = "status-banner success";
+        msg.innerHTML =
+          `<strong>✅ Nộp bài thành công!</strong> Kết quả của <strong>${document.getElementById("studentName").value}</strong> (Lớp ${document.getElementById("studentClass").value}) đã được ghi nhận.<br>` +
+          `Đối chiếu nhanh: Trắc nghiệm <strong>${mcOk}/4</strong> câu • Đúng/Sai <strong>${tfOk}/4</strong> ý • Trả lời ngắn: <strong>${q6Ok ? "Chính xác (1)" : "Chưa khớp (Đáp án: 1)"}</strong>.`;
+        document.getElementById("solutionUnlockBox").style.display = "block";
+      } catch (err) {
+        msg.className = "status-banner error";
+        msg.textContent = "Có lỗi mạng khi gửi bài. Vui lòng kiểm tra kết nối Internet và thử lại.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Nộp bài lại";
+      }
+    });
+  </script>
 </body>
 </html>
