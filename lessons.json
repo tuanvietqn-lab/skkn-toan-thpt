@@ -1,98 +1,98 @@
-﻿[
+[
     {
-        "id":  "2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang",
-        "title":  "Tối ưu hóa lưu lượng máng dẫn nước hình thang cân",
-        "date":  "2026-12-18",
-        "summary":  "Xác định góc nghiêng thành máng để tối đa hóa diện tích mặt cắt ngang và lưu lượng nước của máng tôn gập hình thang cân.",
-        "path":  "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/index.html",
-        "pdf":  "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/phieu_hoc_tap.pdf"
+        "id": "2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang",
+        "title": "Tối ưu hóa lưu lượng máng dẫn nước hình thang cân",
+        "date": "2026-12-18",
+        "summary": "Xác định góc nghiêng thành máng để tối đa hóa diện tích mặt cắt ngang và lưu lượng nước của máng tôn gập hình thang cân.",
+        "path": "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/index.html",
+        "pdf": "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap",
-        "title":  "Tối ưu hóa thể tích hộp chữ nhật không nắp",
-        "date":  "2026-12-17",
-        "summary":  "Tìm cạnh hình vuông cắt bỏ ở bốn góc tấm nhôm để gập thành hộp chữ nhật không nắp có thể tích lớn nhất.",
-        "path":  "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/index.html",
-        "pdf":  "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/phieu_hoc_tap.pdf"
+        "id": "2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap",
+        "title": "Tối ưu hóa thể tích hộp chữ nhật không nắp",
+        "date": "2026-12-17",
+        "summary": "Tìm cạnh hình vuông cắt bỏ ở bốn góc tấm nhôm để gập thành hộp chữ nhật không nắp có thể tích lớn nhất.",
+        "path": "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/index.html",
+        "pdf": "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz",
-        "title":  "Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)",
-        "date":  "2026-12-16",
-        "summary":  "Tìm khoảng cách ngắn nhất từ máy bay bay thẳng đến vành đai tròn bảo vệ trong không gian Oxyz.",
-        "path":  "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/index.html",
-        "pdf":  "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/phieu_hoc_tap.pdf"
+        "id": "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz",
+        "title": "Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)",
+        "date": "2026-12-16",
+        "summary": "Tìm khoảng cách ngắn nhất từ máy bay bay thẳng đến vành đai tròn bảo vệ trong không gian Oxyz.",
+        "path": "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/index.html",
+        "pdf": "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te",
-        "title":  "Báº£ng thá»‘ng kÃª 2x2 \u0026 XÃ¡c suáº¥t AI Y táº¿",
-        "date":  "2026-12-15",
-        "summary":  "Láº­p báº£ng phÃ¢n loáº¡i 2x2 tá»« 10.000 há»“ sÆ¡ y táº¿ Ä‘á»ƒ tÃ­nh xÃ¡c suáº¥t cÃ³ Ä‘iá»u kiá»‡n trong táº§m soÃ¡t bá»‡nh báº±ng AI.",
-        "path":  "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/index.html",
-        "pdf":  "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/phieu_hoc_tap.pdf"
+        "id": "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te",
+        "title": "Bảng thống kê 2x2 & Xác suất AI Y tế",
+        "date": "2026-12-15",
+        "summary": "Lập bảng phân loại 2x2 từ 10.000 hồ sơ y tế để tính xác suất có điều kiện trong tầm soát bệnh bằng AI.",
+        "path": "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/index.html",
+        "pdf": "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi",
-        "title":  "á»¨ng dá»¥ng tÃ­ch phÃ¢n: Há»‡ thá»‘ng Pin nÄƒng lÆ°á»£ng máº·t trá»i",
-        "date":  "2026-12-15",
-        "summary":  "Kháº£o sÃ¡t nguyÃªn hÃ m nÄƒng lÆ°á»£ng lÆ°u trá»¯ vÃ  tÃ­nh tÃ­ch phÃ¢n Ä‘iá»‡n nÄƒng tÃ­ch lÅ©y cá»§a pin máº·t trá»i theo tá»‘c Ä‘á»™ cÃ´ng suáº¥t.",
-        "path":  "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/index.html",
-        "pdf":  "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/phieu_hoc_tap.pdf"
+        "id": "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi",
+        "title": "Ứng dụng tích phân: Hệ thống Pin năng lượng mặt trời",
+        "date": "2026-12-15",
+        "summary": "Khảo sát nguyên hàm năng lượng lưu trữ và tính tích phân điện năng tích lũy của pin mặt trời theo tốc độ công suất.",
+        "path": "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/index.html",
+        "pdf": "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol",
-        "title":  "Diá»‡n tÃ­ch tam giÃ¡c trÃªn Parabol",
-        "date":  "2026-12-10",
-        "summary":  "KhÃ¡m phÃ¡ tÃ­nh báº¥t biáº¿n diá»‡n tÃ­ch tam giÃ¡c cÃ³ ba Ä‘á»‰nh láº­p thÃ nh cáº¥p sá»‘ cá»™ng hoÃ nh Ä‘á»™ trÃªn parabol báº±ng vectÆ¡ vÃ  tÃ­ch phÃ¢n.",
-        "path":  "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/index.html",
-        "pdf":  "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/phieu_hoc_tap.pdf"
+        "id": "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol",
+        "title": "Diện tích tam giác trên Parabol",
+        "date": "2026-12-10",
+        "summary": "Khám phá tính bất biến diện tích tam giác có ba đỉnh lập thành cấp số cộng hoành độ trên parabol bằng vectơ và tích phân.",
+        "path": "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/index.html",
+        "pdf": "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes",
-        "title":  "XÃ¡c suáº¥t cÃ³ Ä‘iá»u kiá»‡n vÃ  CÃ´ng thá»©c Bayes",
-        "date":  "2026-12-10",
-        "summary":  "á»¨ng dá»¥ng sÆ¡ Ä‘á»“ cÃ¢y xÃ¡c suáº¥t vÃ  cÃ´ng thá»©c Bayes giáº£i bÃ i toÃ¡n xÃ©t nghiá»‡m y khoa vÃ  kiá»ƒm soÃ¡t cháº¥t lÆ°á»£ng.",
-        "path":  "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/index.html",
-        "pdf":  "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/phieu_hoc_tap.pdf"
+        "id": "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes",
+        "title": "Xác suất có điều kiện và Công thức Bayes",
+        "date": "2026-12-10",
+        "summary": "Ứng dụng sơ đồ cây xác suất và công thức Bayes giải bài toán xét nghiệm y khoa và kiểm soát chất lượng.",
+        "path": "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/index.html",
+        "pdf": "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron",
-        "title":  "Tá»‘i Æ°u thá»ƒ tÃ­ch khá»‘i nÃ³n tá»« quáº¡t trÃ²n",
-        "date":  "2026-12-10",
-        "summary":  "á»¨ng dá»¥ng Ä‘áº¡o hÃ m tÃ¬m bÃ¡n kÃ­nh Ä‘Ã¡y, chiá»u cao vÃ  gÃ³c á»Ÿ tÃ¢m quáº¡t trÃ²n Ä‘á»ƒ khá»‘i nÃ³n gÃ² tá»« táº¥m tÃ´n trÃ²n Ä‘áº¡t thá»ƒ tÃ­ch lá»›n nháº¥t.",
-        "path":  "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/index.html",
-        "pdf":  "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/phieu_hoc_tap.pdf"
+        "id": "2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron",
+        "title": "Tối ưu thể tích khối nón từ quạt tròn",
+        "date": "2026-12-10",
+        "summary": "Ứng dụng đạo hàm tìm bán kính đáy, chiều cao và góc ở tâm quạt tròn để khối nón gò từ tấm tôn tròn đạt thể tích lớn nhất.",
+        "path": "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/index.html",
+        "pdf": "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru",
-        "title":  "Tá»‘i Æ°u thiáº¿t káº¿ bá»ƒ chá»©a hÃ¬nh trá»¥",
-        "date":  "2026-12-09",
-        "summary":  "á»¨ng dá»¥ng Ä‘áº¡o hÃ m tá»‘i Æ°u chi phÃ­ váº­t liá»‡u cháº¿ táº¡o bá»ƒ chá»©a hÃ¬nh trá»¥ cÃ³ náº¯p vÃ  khÃ´ng náº¯p vá»›i thá»ƒ tÃ­ch cá»‘ Ä‘á»‹nh.",
-        "path":  "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/index.html",
-        "pdf":  "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/phieu_hoc_tap.pdf"
+        "id": "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru",
+        "title": "Tối ưu thiết kế bể chứa hình trụ",
+        "date": "2026-12-09",
+        "summary": "Ứng dụng đạo hàm tối ưu chi phí vật liệu chế tạo bể chứa hình trụ có nắp và không nắp với thể tích cố định.",
+        "path": "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/index.html",
+        "pdf": "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau",
-        "title":  "á»¨ng dá»¥ng Oxyz: ÄÆ°á»ng bay Flycam vÃ  vÃ¹ng phá»§ sÃ³ng Radar",
-        "date":  "2026-12-08",
-        "summary":  "BÃ i toÃ¡n thá»±c táº¿ viáº¿t phÆ°Æ¡ng trÃ¬nh Ä‘Æ°á»ng tháº³ng, máº·t cáº§u, tÃ¬m khoáº£ng cÃ¡ch ngáº¯n nháº¥t vÃ  Ä‘á»™ dÃ i dÃ¢y cung cáº¯t vÃ¹ng quÃ©t radar.",
-        "path":  "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/index.html",
-        "pdf":  "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/phieu_hoc_tap.pdf"
+        "id": "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau",
+        "title": "Ứng dụng Oxyz: Đường bay Flycam và vùng phủ sóng Radar",
+        "date": "2026-12-08",
+        "summary": "Bài toán thực tế viết phương trình đường thẳng, mặt cầu, tìm khoảng cách ngắn nhất và độ dài dây cung cắt vùng quét radar.",
+        "path": "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/index.html",
+        "pdf": "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau",
-        "title":  "BÃ i toÃ¡n tá»‘i Æ°u chi phÃ­ Ä‘Æ°á»ng á»‘ng dáº«n dáº§u",
-        "date":  "2026-12-08",
-        "summary":  "á»¨ng dá»¥ng Ä‘áº¡o hÃ m giáº£i quyáº¿t bÃ i toÃ¡n tá»‘i Æ°u chi phÃ­ xÃ¢y dá»±ng Ä‘Æ°á»ng á»‘ng thá»±c táº¿, kÃ¨m mÃ´ phá»ng trá»±c quan vÃ  phiáº¿u luyá»‡n táº­p.",
-        "path":  "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html",
-        "pdf":  "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/phieu_hoc_tap.pdf"
+        "id": "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau",
+        "title": "Bài toán tối ưu chi phí đường ống dẫn dầu",
+        "date": "2026-12-08",
+        "summary": "Ứng dụng đạo hàm giải quyết bài toán tối ưu chi phí xây dựng đường ống thực tế, kèm mô phỏng trực quan và phiếu luyện tập.",
+        "path": "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html",
+        "pdf": "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/phieu_hoc_tap.pdf"
     },
     {
-        "id":  "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay",
-        "title":  "á»¨ng dá»¥ng tÃ­ch phÃ¢n: Cá»•ng Parabol vÃ  Khá»‘i trÃ²n xoay",
-        "date":  "2026-12-08",
-        "summary":  "BÃ i toÃ¡n thiáº¿t káº¿ cá»•ng chÃ o Parabol vÃ  tÃ­nh thá»ƒ tÃ­ch khá»‘i trÃ²n xoay, mÃ´ phá»ng trá»±c quan vÃ  bÃ i táº­p chuáº©n cáº¥u trÃºc TN THPT.",
-        "path":  "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/index.html",
-        "pdf":  "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/phieu_hoc_tap.pdf"
+        "id": "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay",
+        "title": "Ứng dụng tích phân: Cổng Parabol và Khối tròn xoay",
+        "date": "2026-12-08",
+        "summary": "Bài toán thiết kế cổng chào Parabol và tính thể tích khối tròn xoay, mô phỏng trực quan và bài tập chuẩn cấu trúc TN THPT.",
+        "path": "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/index.html",
+        "pdf": "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/phieu_hoc_tap.pdf"
     }
 ]
