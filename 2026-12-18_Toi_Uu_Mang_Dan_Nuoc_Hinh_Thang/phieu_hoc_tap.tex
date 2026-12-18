@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,enumitem,geometry}
+\geometry{margin=2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}}\\[4pt]
+    {\large \textbf{Chuyên đề: Tối ưu hóa lưu lượng máng dẫn nước hình thang cân}}
+\end{center}
+
+\hrule
+\vspace{8pt}
+
+\section*{I. Tóm tắt lý thuyết}
+Để giải bài toán tối ưu hóa thực tế bằng đạo hàm:
+\begin{enumerate}[leftmargin=20pt]
+    \item Chọn biến số thích hợp (độ dài $x$, góc $\alpha$,\dots) và xác định tập xác định $D$ theo điều kiện thực tế.
+    \item Thiết lập hàm mục tiêu $f(t)$ biểu diễn đại lượng cần tìm GTLN hoặc GTNN.
+    \item Tính đạo hàm $f'(t)$, tìm các điểm tới hạn thuộc $D$ và lập bảng biến thiên (hoặc xét dấu $f'(t)$) để kết luận.
+\end{enumerate}
+
+\section*{II. Ví dụ minh họa}
+\textbf{Đề bài:} Một cơ sở gia công cơ khí dùng một tấm tôn phẳng có bề rộng $30\text{ cm}$ và chiều dài $4\text{ m}$ gập thành một máng dẫn nước mưa dài $4\text{ m}$ có mặt cắt ngang là hình thang cân (không nắp). Đáy nhỏ và hai thành bên của mặt cắt đều có độ dài $10\text{ cm}$, mỗi thành bên tạo với phương nằm ngang một góc $\alpha$ ($0^\circ < \alpha < 90^\circ$). Để máng dẫn được nhiều nước nhất (diện tích mặt cắt ngang lớn nhất), góc nghiêng $\alpha$ phải bằng bao nhiêu độ và lưu lượng nước tối đa máng chứa được là bao nhiêu lít?
+
+\textbf{Lời giải:}
+\begin{itemize}[leftmargin=18pt]
+    \item Chiều cao mặt cắt hình thang cân: $h = 10\sin\alpha$ (cm).
+    \item Độ rộng miệng trên của máng: $B = 10 + 2 \cdot 10\cos\alpha = 10(1 + 2\cos\alpha)$ (cm).
+    \item Diện tích mặt cắt ngang:
+    \[
+        S(\alpha) = \frac{10 + 10(1 + 2\cos\alpha)}{2} \cdot 10\sin\alpha = 100\sin\alpha(1 + \cos\alpha) \quad (\text{cm}^2).
+    \]
+    \item Đạo hàm theo $\alpha \in \left(0; \frac{\pi}{2}\right)$ (rad):
+    \[
+        S'(\alpha) = 100\big[\cos\alpha(1+\cos\alpha) - \sin^2\alpha\big] = 100(2\cos^2\alpha + \cos\alpha - 1) = 100(2\cos\alpha - 1)(\cos\alpha + 1).
+    \]
+    \item Giải $S'(\alpha) = 0$ trên $\left(0; \frac{\pi}{2}\right)$: $\cos\alpha = \frac{1}{2} \Rightarrow \alpha = \frac{\pi}{3} = 60^\circ$.
+    \item Với $\alpha \in (0^\circ; 60^\circ)$ thì $S'(\alpha) > 0$; với $\alpha \in (60^\circ; 90^\circ)$ thì $S'(\alpha) < 0$. Vậy $S(\alpha)$ đạt cực đại tại $\alpha = 60^\circ$:
+    \[
+        S_{\max} = S(60^\circ) = 100 \cdot \frac{\sqrt{3}}{2}\left(1 + \frac{1}{2}\right) = 75\sqrt{3}\text{ cm}^2 \approx 129{,}9\text{ cm}^2.
+    \]
+    \item Thể tích nước tối đa máng dài $4\text{ m} = 400\text{ cm}$ chứa được:
+    \[
+        V_{\max} = 75\sqrt{3} \cdot 400 = 30000\sqrt{3}\text{ cm}^3 = 30\sqrt{3}\text{ lít} \approx 52\text{ lít}.
+    \]
+\end{itemize}
+
+\section*{III. Câu hỏi luyện tập}
+
+\textbf{Phần 1. Trắc nghiệm nhiều lựa chọn}
+
+\textbf{Câu 1.} Cho góc nghiêng của thành máng so với phương nằm ngang là $\alpha$ ($0^\circ < \alpha < 90^\circ$). Chiều cao $h$ của mặt cắt hình thang cân được tính theo $\alpha$ là:
+\begin{enumerate}[label=\Alph*.]
+    \item $h = 10\sin\alpha$ (cm)
+    \item $h = 10\cos\alpha$ (cm)
+    \item $h = 10\tan\alpha$ (cm)
+    \item $h = 20\sin\alpha$ (cm)
+\end{enumerate}
+
+\textbf{Câu 2.} Công thức biểu diễn diện tích mặt cắt ngang $S$ (đơn vị $\text{cm}^2$) của máng dẫn nước theo góc $\alpha$ ($0^\circ < \alpha < 90^\circ$) là:
+\begin{enumerate}[label=\Alph*.]
+    \item $S(\alpha) = 100\cos\alpha(1 + \sin\alpha)$
+    \item $S(\alpha) = 100\sin\alpha(1 + \cos\alpha)$
+    \item $S(\alpha) = 100\sin\alpha(1 + 2\cos\alpha)$
+    \item $S(\alpha) = 50\sin\alpha(2 + \cos\alpha)$
+\end{enumerate}
+
+\textbf{Câu 3.} Giá trị góc nghiêng $\alpha$ để diện tích mặt cắt ngang của máng đạt giá trị lớn nhất là:
+\begin{enumerate}[label=\Alph*.]
+    \item $\alpha = 30^\circ$
+    \item $\alpha = 45^\circ$
+    \item $\alpha = 60^\circ$
+    \item $\alpha = 75^\circ$
+\end{enumerate}
+
+\textbf{Câu 4.} Nếu uốn thành máng vuông góc với đáy ($\alpha = 90^\circ$) tạo mặt cắt hình vuông $10\text{ cm} \times 10\text{ cm}$ thay vì góc tối ưu $\alpha = 60^\circ$, thì diện tích mặt cắt ngang giảm đi xấp xỉ bao nhiêu $\text{cm}^2$?
+\begin{enumerate}[label=\Alph*.]
+    \item $29{,}9\text{ cm}^2$
+    \item $20{,}7\text{ cm}^2$
+    \item $15{,}5\text{ cm}^2$
+    \item $35{,}2\text{ cm}^2$
+\end{enumerate}
+
+\textbf{Phần 2. Trắc nghiệm Đúng / Sai}
+
+\textbf{Câu 5.} Xét mô hình máng dẫn nước từ tấm tôn rộng $30\text{ cm}$ dài $4\text{ m}$ nói trên (gồm đáy $10\text{ cm}$ và hai thành bên dài $10\text{ cm}$ nghiêng góc $\alpha \in (0^\circ; 90^\circ)$ so với phương ngang). Các khẳng định sau đúng hay sai?
+\begin{enumerate}[label=\alph*)]
+    \item Độ rộng miệng trên của máng dẫn nước là $10 + 20\cos\alpha$ (cm).
+    \item Đạo hàm của hàm số $S(\alpha) = 100\sin\alpha(1 + \cos\alpha)$ (theo radian) là $S'(\alpha) = 100(2\cos^2\alpha + \cos\alpha - 1)$.
+    \item Khi $\alpha$ tăng từ $30^\circ$ lên $75^\circ$, diện tích mặt cắt ngang $S(\alpha)$ luôn đồng biến.
+    \item Diện tích mặt cắt ngang lớn nhất của máng đạt $75\sqrt{3}\text{ cm}^2$.
+\end{enumerate}
+
+\textbf{Phần 3. Trả lời ngắn}
+
+\textbf{Câu 6.} Với thiết kế tối ưu ($\alpha = 60^\circ$), thể tích nước tối đa mà đoạn máng dài $4\text{ m}$ có thể chứa được là bao nhiêu lít? (Làm tròn kết quả đến hàng đơn vị).
+
+\vspace{6pt}
+\textbf{Đáp án tham khảo:} 1A, 2B, 3C, 4A; 5a) Đúng, 5b) Đúng, 5c) Sai, 5d) Đúng; 6) 52.
+
+\end{document}

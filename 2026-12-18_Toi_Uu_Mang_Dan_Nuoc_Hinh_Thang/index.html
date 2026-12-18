@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu hóa lưu lượng máng dẫn nước hình thang cân</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --err: #f85149; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { text-align: center; padding: 12px 0 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+  header h1 { margin: 0 0 6px; font-size: 1.55rem; color: var(--accent); }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .problem-box { background: #131d2b; border: 1px solid #2b4c7e; border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
+  .problem-box h2 { margin: 0 0 8px; font-size: 1.05rem; color: #79c0ff; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  h3 { margin: 0 0 12px; font-size: 1.15rem; color: #f0f6fc; }
+  .sim-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+  @media (max-width: 780px) { .sim-grid { grid-template-columns: 1fr; } }
+  canvas { width: 100%; height: 290px; background: #0a0e14; border: 1px solid var(--border); border-radius: 10px; display: block; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; }
+  .controls label { font-weight: 600; font-size: 0.95rem; }
+  input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--accent); }
+  .btn { display: inline-block; background: #21262d; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn-primary { background: #1f6feb; border-color: #388bfd; color: #fff; }
+  .btn-opt { background: #238636; border-color: #2ea043; color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .stat { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .stat small { display: block; color: var(--muted); font-size: 0.8rem; }
+  .stat strong { font-size: 1.12rem; color: #79c0ff; }
+  .q-card { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .q-title { font-weight: 600; margin-bottom: 8px; }
+  .opts label { display: block; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+  .opts label:hover { background: #161b22; }
+  .tf-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px dashed #21262d; }
+  .tf-row:first-child { border-top: none; }
+  .tf-btns { display: flex; gap: 12px; white-space: nowrap; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  input[type="text"], input[type="number"] { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0d1117; color: var(--text); font-size: 0.95rem; }
+  .fb { margin-top: 6px; font-size: 0.9rem; font-weight: 600; }
+  .ok { color: var(--ok); } .err { color: var(--err); } .muted { color: var(--muted); font-size: 0.9rem; }
+  #submitStatus { margin-top: 12px; padding: 10px 12px; border-radius: 8px; display: none; background: #12261e; border: 1px solid var(--ok); color: #aff5b4; }
+  #solutionUnlockBox { display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: #122136; border: 1px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tối ưu hóa lưu lượng máng dẫn nước hình thang cân</h1>
+    <p>Toán 12 (GDPT 2018) &bull; Ứng dụng đạo hàm giải quyết bài toán thực tiễn</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p style="margin:0;">Một cơ sở gia công cơ khí dùng một tấm tôn phẳng có bề rộng 30 cm và chiều dài 4 m gập thành một máng dẫn nước mưa dài 4 m có mặt cắt ngang là hình thang cân (không nắp). Đáy nhỏ và hai thành bên của mặt cắt đều có độ dài 10 cm, mỗi thành bên tạo với phương nằm ngang một góc <em>&alpha;</em> (0&deg; &lt; <em>&alpha;</em> &lt; 90&deg;). Để máng dẫn được nhiều nước nhất (diện tích mặt cắt ngang lớn nhất), góc nghiêng <em>&alpha;</em> phải bằng bao nhiêu độ và lưu lượng nước tối đa máng chứa được là bao nhiêu lít?</p>
+  </div>
+
+  <section>
+    <h3>1. Mô phỏng tương tác &amp; Đồ thị biến thiên</h3>
+    <div class="sim-grid">
+      <canvas id="geoCanvas" width="480" height="290"></canvas>
+      <canvas id="graphCanvas" width="450" height="290"></canvas>
+    </div>
+    <div class="controls">
+      <label for="alphaRange">Góc nghiêng <em>&alpha;</em>: <span id="alphaVal">45.0</span>&deg;</label>
+      <input id="alphaRange" type="range" min="5" max="90" step="0.5" value="45">
+      <button type="button" class="btn btn-primary" id="playBtn">▶ Play</button>
+      <button type="button" class="btn btn-opt" id="optBtn">⭐ Giá trị tối ưu (60&deg;)</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Chiều cao <em>h</em></small><strong id="statH">7.07 cm</strong></div>
+      <div class="stat"><small>Độ rộng miệng <em>B</em></small><strong id="statB">24.14 cm</strong></div>
+      <div class="stat"><small>Diện tích mặt cắt <em>S</em></small><strong id="statS">120.71 cm<sup>2</sup></strong></div>
+      <div class="stat"><small>Thể tích tối đa (dài 4 m)</small><strong id="statV">48.28 lít</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. Video minh họa trực quan</h3>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;">
+      <source src="./video_hoan_chinh.mp4" type="video/mp4">
+    </video>
+    <p class="muted" style="margin:8px 0 0;">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section>
+    <h3>3. Phiếu học tập &amp; Nộp bài</h3>
+    <p><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
+    <form id="quizForm">
+      <div class="form-row">
+        <div><label>Họ và tên học sinh *</label><input type="text" id="studentName" required placeholder="Nguyễn Văn A"></div>
+        <div><label>Lớp *</label><input type="text" id="studentClass" required placeholder="12A1"></div>
+      </div>
+
+      <div class="q-card" id="qc1">
+        <div class="q-title">Câu 1. Cho góc nghiêng của thành máng so với phương nằm ngang là <em>&alpha;</em> (0&deg; &lt; <em>&alpha;</em> &lt; 90&deg;). Chiều cao <em>h</em> của mặt cắt hình thang cân được tính theo <em>&alpha;</em> là:</div>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="A"> A. <em>h</em> = 10 sin<em>&alpha;</em> (cm)</label>
+          <label><input type="radio" name="q1" value="B"> B. <em>h</em> = 10 cos<em>&alpha;</em> (cm)</label>
+          <label><input type="radio" name="q1" value="C"> C. <em>h</em> = 10 tan<em>&alpha;</em> (cm)</label>
+          <label><input type="radio" name="q1" value="D"> D. <em>h</em> = 20 sin<em>&alpha;</em> (cm)</label>
+        </div><div class="fb" id="fb1"></div>
+      </div>
+
+      <div class="q-card" id="qc2">
+        <div class="q-title">Câu 2. Công thức biểu diễn diện tích mặt cắt ngang <em>S</em> (đơn vị cm<sup>2</sup>) của máng dẫn nước theo góc <em>&alpha;</em> (0&deg; &lt; <em>&alpha;</em> &lt; 90&deg;) là:</div>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="A"> A. <em>S</em>(<em>&alpha;</em>) = 100 cos<em>&alpha;</em>(1 + sin<em>&alpha;</em>)</label>
+          <label><input type="radio" name="q2" value="B"> B. <em>S</em>(<em>&alpha;</em>) = 100 sin<em>&alpha;</em>(1 + cos<em>&alpha;</em>)</label>
+          <label><input type="radio" name="q2" value="C"> C. <em>S</em>(<em>&alpha;</em>) = 100 sin<em>&alpha;</em>(1 + 2cos<em>&alpha;</em>)</label>
+          <label><input type="radio" name="q2" value="D"> D. <em>S</em>(<em>&alpha;</em>) = 50 sin<em>&alpha;</em>(2 + cos<em>&alpha;</em>)</label>
+        </div><div class="fb" id="fb2"></div>
+      </div>
+
+      <div class="q-card" id="qc3">
+        <div class="q-title">Câu 3. Giá trị góc nghiêng <em>&alpha;</em> để diện tích mặt cắt ngang của máng đạt giá trị lớn nhất là:</div>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="A"> A. <em>&alpha;</em> = 30&deg;</label>
+          <label><input type="radio" name="q3" value="B"> B. <em>&alpha;</em> = 45&deg;</label>
+          <label><input type="radio" name="q3" value="C"> C. <em>&alpha;</em> = 60&deg;</label>
+          <label><input type="radio" name="q3" value="D"> D. <em>&alpha;</em> = 75&deg;</label>
+        </div><div class="fb" id="fb3"></div>
+      </div>
+
+      <div class="q-card" id="qc4">
+        <div class="q-title">Câu 4. Nếu uốn thành máng vuông góc với đáy (<em>&alpha;</em> = 90&deg;) tạo mặt cắt hình vuông 10 cm &times; 10 cm thay vì góc tối ưu <em>&alpha;</em> = 60&deg;, thì diện tích mặt cắt ngang giảm đi xấp xỉ bao nhiêu cm<sup>2</sup>?</div>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="A"> A. 29,9 cm<sup>2</sup></label>
+          <label><input type="radio" name="q4" value="B"> B. 20,7 cm<sup>2</sup></label>
+          <label><input type="radio" name="q4" value="C"> C. 15,5 cm<sup>2</sup></label>
+          <label><input type="radio" name="q4" value="D"> D. 35,2 cm<sup>2</sup></label>
+        </div><div class="fb" id="fb4"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-title">Câu 5. Xét mô hình máng dẫn nước từ tấm tôn rộng 30 cm dài 4 m nói trên (đáy 10 cm, hai thành bên 10 cm nghiêng góc <em>&alpha;</em> &isin; (0&deg;; 90&deg;)). Các khẳng định sau đúng hay sai?</div>
+        <div class="tf-row"><span>a) Độ rộng miệng trên của máng dẫn nước là 10 + 20 cos<em>&alpha;</em> (cm).</span><div class="tf-btns"><label><input type="radio" name="q5a" value="Đúng"> Đúng</label><label><input type="radio" name="q5a" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><span>b) Đạo hàm của hàm số <em>S</em>(<em>&alpha;</em>) = 100 sin<em>&alpha;</em>(1 + cos<em>&alpha;</em>) (theo radian) là <em>S</em>'(<em>&alpha;</em>) = 100(2cos<sup>2</sup><em>&alpha;</em> + cos<em>&alpha;</em> &minus; 1).</span><div class="tf-btns"><label><input type="radio" name="q5b" value="Đúng"> Đúng</label><label><input type="radio" name="q5b" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><span>c) Khi <em>&alpha;</em> tăng từ 30&deg; lên 75&deg;, diện tích mặt cắt ngang <em>S</em>(<em>&alpha;</em>) luôn đồng biến.</span><div class="tf-btns"><label><input type="radio" name="q5c" value="Đúng"> Đúng</label><label><input type="radio" name="q5c" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><span>d) Diện tích mặt cắt ngang lớn nhất của máng đạt 75&radic;3 cm<sup>2</sup>.</span><div class="tf-btns"><label><input type="radio" name="q5d" value="Đúng"> Đúng</label><label><input type="radio" name="q5d" value="Sai"> Sai</label></div></div>
+        <div class="fb" id="fb5"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-title">Câu 6. Với thiết kế tối ưu (<em>&alpha;</em> = 60&deg;), thể tích nước tối đa mà đoạn máng dài 4 m có thể chứa được là bao nhiêu lít? (Làm tròn kết quả đến hàng đơn vị).</div>
+        <input type="text" id="q6" placeholder="Nhập đáp án số (ví dụ: 52)">
+        <div class="fb" id="fb6"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">📤 Nộp bài &amp; Chấm điểm</button>
+    </form>
+    <div id="submitStatus"></div>
+    <div id="solutionUnlockBox">
+      <strong>🔓 Đã mở khóa bài giải chi tiết!</strong>
+      <p style="margin:6px 0 10px;">Bạn có thể tải tệp hướng dẫn giải chi tiết từng bước dưới đây:</p>
+      <a class="btn btn-opt" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const slider = document.getElementById('alphaRange');
+const playBtn = document.getElementById('playBtn');
+const optBtn = document.getElementById('optBtn');
+const geoC = document.getElementById('geoCanvas'), gCtx = geoC.getContext('2d');
+const grC = document.getElementById('graphCanvas'), rCtx = grC.getContext('2d');
+let playing = false, dir = 1, rafId = null;
+
+function areaOf(deg) {
+  const a = deg * Math.PI / 180;
+  return 100 * Math.sin(a) * (1 + Math.cos(a));
+}
+
+function drawAll() {
+  const deg = parseFloat(slider.value), a = deg * Math.PI / 180;
+  const h = 10 * Math.sin(a), dx = 10 * Math.cos(a), B = 10 + 2 * dx, S = areaOf(deg), V = S * 0.4;
+  document.getElementById('alphaVal').textContent = deg.toFixed(1);
+  document.getElementById('statH').textContent = h.toFixed(2) + ' cm';
+  document.getElementById('statB').textContent = B.toFixed(2) + ' cm';
+  document.getElementById('statS').innerHTML = S.toFixed(2) + ' cm<sup>2</sup>';
+  document.getElementById('statV').textContent = V.toFixed(2) + ' lít';
+
+  // Left: Trapezoid cross-section
+  gCtx.clearRect(0, 0, geoC.width, geoC.height);
+  const sc = 11.5, cx = geoC.width / 2, by = 235;
+  const bHalf = 5 * sc, topHalf = (5 + dx) * sc, ty = by - h * sc;
+  gCtx.strokeStyle = '#30363d'; gCtx.setLineDash([4, 4]);
+  gCtx.beginPath(); gCtx.moveTo(40, by); gCtx.lineTo(geoC.width - 40, by); gCtx.stroke();
+  gCtx.setLineDash([]);
+  // Water fill
+  gCtx.fillStyle = Math.abs(deg - 60) < 0.8 ? 'rgba(63,185,80,0.34)' : 'rgba(88,166,255,0.28)';
+  gCtx.beginPath();
+  gCtx.moveTo(cx - bHalf, by); gCtx.lineTo(cx + bHalf, by);
+  gCtx.lineTo(cx + topHalf, ty); gCtx.lineTo(cx - topHalf, ty); gCtx.closePath(); gCtx.fill();
+  // Gutter walls
+  gCtx.strokeStyle = Math.abs(deg - 60) < 0.8 ? '#3fb950' : '#58a6ff';
+  gCtx.lineWidth = 4; gCtx.beginPath();
+  gCtx.moveTo(cx - topHalf, ty); gCtx.lineTo(cx - bHalf, by);
+  gCtx.lineTo(cx + bHalf, by); gCtx.lineTo(cx + topHalf, ty); gCtx.stroke();
+  // Angle arc
+  gCtx.strokeStyle = '#d29922'; gCtx.lineWidth = 2;
+  gCtx.beginPath(); gCtx.arc(cx + bHalf, by, 26, -a, 0); gCtx.stroke();
+  gCtx.fillStyle = '#e6edf3'; gCtx.font = '13px sans-serif';
+  gCtx.fillText('10 cm', cx - 18, by + 18);
+  gCtx.fillText('α = ' + deg.toFixed(1) + '°', cx + bHalf + 30, by - 8);
+  gCtx.fillText('B = ' + B.toFixed(1) + ' cm', cx - 35, Math.max(22, ty - 10));
+  gCtx.fillStyle = '#79c0ff'; gCtx.fillText('S = ' + S.toFixed(1) + ' cm²', 16, 24);
+
+  // Right: Graph S(alpha)
+  rCtx.clearRect(0, 0, grC.width, grC.height);
+  const pad = { l: 48, r: 18, t: 24, b: 36 }, pw = grC.width - pad.l - pad.r, ph = grC.height - pad.t - pad.b;
+  const maxS = 140;
+  const gx = d => pad.l + (d / 90) * pw, gy = s => pad.t + ph - (s / maxS) * ph;
+  rCtx.strokeStyle = '#30363d'; rCtx.lineWidth = 1;
+  rCtx.beginPath(); rCtx.moveTo(pad.l, pad.t); rCtx.lineTo(pad.l, pad.t + ph); rCtx.lineTo(pad.l + pw, pad.t + ph); rCtx.stroke();
+  rCtx.strokeStyle = '#58a6ff'; rCtx.lineWidth = 2.5; rCtx.beginPath();
+  for (let d = 0; d <= 90; d += 1) {
+    const x = gx(d), y = gy(areaOf(d));
+    d === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
+  }
+  rCtx.stroke();
+  // Peak (60, 75*sqrt(3))
+  const optS = 75 * Math.sqrt(3), ox = gx(60), oy = gy(optS);
+  rCtx.setLineDash([4, 4]); rCtx.strokeStyle = '#3fb950';
+  rCtx.beginPath(); rCtx.moveTo(ox, pad.t + ph); rCtx.lineTo(ox, oy); rCtx.lineTo(pad.l, oy); rCtx.stroke();
+  rCtx.setLineDash([]);
+  rCtx.fillStyle = '#3fb950'; rCtx.beginPath(); rCtx.arc(ox, oy, 5, 0, 7); rCtx.fill();
+  // Current point
+  const px = gx(deg), py = gy(S);
+  rCtx.fillStyle = '#f85149'; rCtx.beginPath(); rCtx.arc(px, py, 6, 0, 7); rCtx.fill();
+  rCtx.fillStyle = '#e6edf3'; rCtx.font = '12px sans-serif';
+  rCtx.fillText('Đồ thị S(α)', pad.l + 8, pad.t + 12);
+  rCtx.fillText('60°', ox - 10, pad.t + ph + 16);
+  rCtx.fillText('90°', gx(90) - 16, pad.t + ph + 16);
+  rCtx.fillText('130', 14, oy + 4);
+}
+
+function step() {
+  if (!playing) return;
+  let v = parseFloat(slider.value) + dir * 0.6;
+  if (v >= 90) { v = 90; dir = -1; } else if (v <= 5) { v = 5; dir = 1; }
+  slider.value = v; drawAll();
+  rafId = requestAnimationFrame(step);
+}
+slider.addEventListener('input', drawAll);
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (playing) step(); else cancelAnimationFrame(rafId);
+});
+optBtn.addEventListener('click', () => {
+  playing = false; playBtn.textContent = '▶ Play'; cancelAnimationFrame(rafId);
+  slider.value = 60; drawAll();
+});
+drawAll();
+
+document.getElementById('quizForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const val = n => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
+  const q1 = val('q1'), q2 = val('q2'), q3 = val('q3'), q4 = val('q4');
+  const q5a = val('q5a'), q5b = val('q5b'), q5c = val('q5c'), q5d = val('q5d');
+  const q6 = document.getElementById('q6').value.trim();
+  const ans = { q1: 'A', q2: 'B', q3: 'C', q4: 'A', q5a: 'Đúng', q5b: 'Đúng', q5c: 'Sai', q5d: 'Đúng', q6: '52' };
+  let score = 0;
+  [['q1','fb1',q1],['q2','fb2',q2],['q3','fb3',q3],['q4','fb4',q4]].forEach(([k, fb, u]) => {
+    const ok = u === ans[k]; if (ok) score++;
+    const el = document.getElementById(fb);
+    el.className = 'fb ' + (ok ? 'ok' : 'err');
+    el.textContent = ok ? '✓ Chính xác!' : '✗ Chưa đúng (Đáp án: ' + ans[k] + ')';
+  });
+  const ok5 = q5a===ans.q5a && q5b===ans.q5b && q5c===ans.q5c && q5d===ans.q5d;
+  if (ok5) score++;
+  const fb5 = document.getElementById('fb5');
+  fb5.className = 'fb ' + (ok5 ? 'ok' : 'err');
+  fb5.textContent = ok5 ? '✓ Chính xác cả 4 ý!' : '✗ Đáp án đúng: a) Đúng, b) Đúng, c) Sai, d) Đúng';
+  const ok6 = q6.replace(',', '.') === ans.q6;
+  if (ok6) score++;
+  const fb6 = document.getElementById('fb6');
+  fb6.className = 'fb ' + (ok6 ? 'ok' : 'err');
+  fb6.textContent = ok6 ? '✓ Chính xác (52 lít)!' : '✗ Chưa đúng (Đáp án: 52)';
+
+  const fd = new FormData();
+  fd.append('entry.980969918', '2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang');
+  fd.append('entry.36965356', document.getElementById('studentName').value.trim());
+  fd.append('entry.100231852', document.getElementById('studentClass').value.trim());
+  fd.append('entry.963995213', q1); fd.append('entry.630697823', q2);
+  fd.append('entry.1812337632', q3); fd.append('entry.386971324', q4);
+  fd.append('entry.242055718', q5a); fd.append('entry.1875323159', q5b);
+  fd.append('entry.337845801', q5c); fd.append('entry.1886196735', q5d);
+  fd.append('entry.296083013', q6);
+
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', {
+    method: 'POST', mode: 'no-cors', body: fd
+  }).catch(() => {});
+
+  const st = document.getElementById('submitStatus');
+  st.style.display = 'block';
+  st.textContent = '✅ Đã gửi bài thành công! Kết quả đối chiếu nhanh: ' + score + '/6 câu đúng.';
+  document.getElementById('solutionUnlockBox').style.display = 'block';
+});
+</script>
+</body>
+</html>

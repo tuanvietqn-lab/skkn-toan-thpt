@@ -1,5 +1,21 @@
 ﻿[
     {
+        "id":  "2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang",
+        "title":  "Tối ưu hóa lưu lượng máng dẫn nước hình thang cân",
+        "date":  "2026-12-18",
+        "summary":  "Xác định góc nghiêng thành máng để tối đa hóa diện tích mặt cắt ngang và lưu lượng nước của máng tôn gập hình thang cân.",
+        "path":  "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/index.html",
+        "pdf":  "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap",
+        "title":  "Tối ưu hóa thể tích hộp chữ nhật không nắp",
+        "date":  "2026-12-17",
+        "summary":  "Tìm cạnh hình vuông cắt bỏ ở bốn góc tấm nhôm để gập thành hộp chữ nhật không nắp có thể tích lớn nhất.",
+        "path":  "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/index.html",
+        "pdf":  "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz",
         "title":  "Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)",
         "date":  "2026-12-16",
