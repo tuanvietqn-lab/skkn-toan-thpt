@@ -1,0 +1,179 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{TealBg}{HTML}{F0FDFA}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+\definecolor{SuccessGreen}{HTML}{15803D}
+\definecolor{WrongRed}{HTML}{B91C1C}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Phiếu trả lời: Tối ưu hóa lưu lượng máng dẫn nước}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ (KHÔNG CÓ MÃ QR) ====================
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=8pt, bottom=8pt, left=12pt, right=12pt]
+  {\color{white}\small\bfseries ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT -- TOÁN 12 (GDPT 2018)}\\
+  {\color{white}\Large\bfseries TỐI ƯU HÓA LƯU LƯỢNG MÁNG DẪN NƯỚC HÌNH THANG CÂN}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng đạo hàm giải bài toán tối ưu hóa thực tế}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== I. BẢNG ĐÁP ÁN NHANH ====================
+\begin{tcolorbox}[title=\textbf{I. BẢNG ĐÁP ÁN NHANH (TRA CỨU KẾT QUẢ)}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{PrimaryBlue}PHẦN 1. TRẮC NGHIỆM NHIỀU LỰA CHỌN}} \\
+\hline
+\textbf{Câu 1:} {\color{SuccessGreen}\textbf{A}} &
+\textbf{Câu 2:} {\color{SuccessGreen}\textbf{B}} &
+\textbf{Câu 3:} {\color{SuccessGreen}\textbf{C}} &
+\textbf{Câu 4:} {\color{SuccessGreen}\textbf{A}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{AccentTeal}PHẦN 2. TRẮC NGHIỆM ĐÚNG / SAI}} \\
+\hline
+\textbf{Câu 5a:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5b:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5c:} {\color{WrongRed}\textbf{Sai}} &
+\textbf{Câu 5d:} {\color{SuccessGreen}\textbf{Đúng}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{WarmBorder}PHẦN 3. TRẢ LỜI NGẮN}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Câu 6:} \quad {\color{SuccessGreen}\textbf{52}} \textit{(lít)}} \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== II. HƯỚNG DẪN GIẢI CHI TIẾT ====================
+\section*{\color{PrimaryBlue}\large II. HƯỚNG DẪN GIẢI CHI TIẾT TỪNG CÂU}
+
+\noindent\textbf{\color{AccentTeal}Phần 1. Trắc nghiệm nhiều lựa chọn}
+
+% --- Câu 1 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 1.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Mỗi thành bên của máng có độ dài $10\text{ cm}$ và tạo với phương nằm ngang một góc $\alpha$ ($0^\circ < \alpha < 90^\circ$).
+  \item Trong tam giác vuông tạo bởi thành bên, chiều cao $h$ (cạnh đối) và hình chiếu của thành bên lên phương ngang (cạnh kề), ta có:
+  \[
+    \sin\alpha = \dfrac{h}{10} \implies h = 10\sin\alpha\text{ (cm)}.
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 2 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 2.} \textbf{Chọn đáp án B.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Hình chiếu của mỗi thành bên lên phương nằm ngang là $10\cos\alpha\text{ (cm)}$.
+  \item Độ rộng miệng trên (đáy lớn) của hình thang cân là:
+  \[
+    B = 10 + 2 \cdot 10\cos\alpha = 10(1 + 2\cos\alpha)\text{ (cm)}.
+  \]
+  \item Diện tích mặt cắt ngang hình thang cân (đáy nhỏ $b = 10\text{ cm}$, đáy lớn $B$, chiều cao $h = 10\sin\alpha$):
+  \[
+    S(\alpha) = \dfrac{b + B}{2} \cdot h = \dfrac{10 + 10(1 + 2\cos\alpha)}{2} \cdot 10\sin\alpha = 100\sin\alpha(1 + \cos\alpha)\text{ (cm}^2\text{)}.
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 3 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 3.} \textbf{Chọn đáp án C.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Xét hàm số $S(\alpha) = 100\sin\alpha(1 + \cos\alpha)$ trên $\left(0; \dfrac{\pi}{2}\right)$ (đơn vị radian).
+  \item Đạo hàm:
+  \[
+    S'(\alpha) = 100\big[\cos\alpha(1 + \cos\alpha) - \sin^2\alpha\big] = 100(2\cos^2\alpha + \cos\alpha - 1) = 100(2\cos\alpha - 1)(\cos\alpha + 1).
+  \]
+  \item Trên $\left(0; \dfrac{\pi}{2}\right)$, vì $\cos\alpha + 1 > 0$ nên $S'(\alpha) = 0 \iff 2\cos\alpha - 1 = 0 \iff \cos\alpha = \dfrac{1}{2} \iff \alpha = \dfrac{\pi}{3} = 60^\circ$.
+  \item Vì $S'(\alpha) > 0$ trên $(0^\circ; 60^\circ)$ và $S'(\alpha) < 0$ trên $(60^\circ; 90^\circ)$ nên $S(\alpha)$ đạt giá trị lớn nhất tại $\alpha = 60^\circ$.
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 4 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 4.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Khi uốn góc tối ưu $\alpha = 60^\circ$, diện tích mặt cắt ngang lớn nhất là:
+  \[
+    S_{\max} = S(60^\circ) = 100 \cdot \dfrac{\sqrt{3}}{2}\left(1 + \dfrac{1}{2}\right) = 75\sqrt{3} \approx 129{,}9\text{ cm}^2.
+  \]
+  \item Khi uốn thành máng vuông góc với đáy ($\alpha = 90^\circ$), mặt cắt là hình vuông $10\text{ cm} \times 10\text{ cm}$ có diện tích:
+  \[
+    S(90^\circ) = 10 \cdot 10 = 100\text{ cm}^2.
+  \]
+  \item Độ giảm diện tích mặt cắt ngang là: $\Delta S = S_{\max} - S(90^\circ) = 75\sqrt{3} - 100 \approx 29{,}9\text{ cm}^2$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần 2. Trắc nghiệm Đúng / Sai}
+
+% --- Câu 5 ---
+\begin{tcolorbox}[colback=TealBg, colframe=AccentTeal, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{AccentTeal}Câu 5.} Phân tích chi tiết từng mệnh đề:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Độ rộng miệng trên của máng gồm đáy nhỏ $10\text{ cm}$ cộng thêm hai phần hình chiếu của thành bên ($2 \times 10\cos\alpha = 20\cos\alpha$), tức là $B = 10 + 20\cos\alpha\text{ (cm)}$.
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Sử dụng quy tắc đạo hàm của tích và hằng đẳng thức $\sin^2\alpha = 1 - \cos^2\alpha$:
+  \[
+    S'(\alpha) = 100\big[\cos\alpha(1 + \cos\alpha) + \sin\alpha(-\sin\alpha)\big] = 100(\cos\alpha + \cos^2\alpha - 1 + \cos^2\alpha) = 100(2\cos^2\alpha + \cos\alpha - 1).
+  \]
+
+  \item \textbf{\color{WrongRed}Mệnh đề Sai.} Hàm số $S(\alpha)$ chỉ đồng biến trên khoảng $(0^\circ; 60^\circ)$ và **nghịch biến** trên khoảng $(60^\circ; 90^\circ)$. Do đó khi $\alpha$ tăng từ $30^\circ$ lên $75^\circ$, $S(\alpha)$ tăng trên $(30^\circ; 60^\circ)$ rồi giảm trên $(60^\circ; 75^\circ)$, không phải luôn đồng biến.
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Như đã chứng minh ở Câu 3 và Câu 4, $S(\alpha)$ đạt cực đại tại $\alpha = 60^\circ$ với giá trị:
+  \[
+    S_{\max} = 100\sin 60^\circ(1 + \cos 60^\circ) = 100 \cdot \dfrac{\sqrt{3}}{2} \cdot \dfrac{3}{2} = 75\sqrt{3}\text{ cm}^2.
+  \]
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần 3. Trả lời ngắn}
+
+% --- Câu 6 ---
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{WarmBorder}Câu 6.} \textbf{Đáp án điền ô: 52}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Đổi chiều dài đoạn máng sang đơn vị cm: $L = 4\text{ m} = 400\text{ cm}$.
+  \item Với thiết kế tối ưu ($\alpha = 60^\circ$), diện tích mặt cắt ngang là $S_{\max} = 75\sqrt{3}\text{ cm}^2$.
+  \item Thể tích nước tối đa mà đoạn máng chứa được là:
+  \[
+    V_{\max} = S_{\max} \cdot L = 75\sqrt{3} \cdot 400 = 30\,000\sqrt{3}\text{ cm}^3.
+  \]
+  \item Quy đổi sang đơn vị lít ($1\text{ lít} = 1000\text{ cm}^3$):
+  \[
+    V_{\max} = \dfrac{30\,000\sqrt{3}}{1000} = 30\sqrt{3} \approx 51{,}96\text{ lít}.
+  \]
+  \item Làm tròn kết quả đến hàng đơn vị, ta được đáp án là \textbf{52}.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

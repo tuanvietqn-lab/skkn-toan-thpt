@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=1.65cm, bottom=1.65cm, left=1.75cm, right=1.75cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{SoftBg}{HTML}{EFF6FF}
+\definecolor{TealBg}{HTML}{F0FDFA}
+\definecolor{WarmBg}{HTML}{FFFBEB}
+\definecolor{WarmBorder}{HTML}{D97706}
+\definecolor{SlateGray}{HTML}{475569}
+\definecolor{SuccessGreen}{HTML}{15803D}
+\definecolor{WrongRed}{HTML}{B91C1C}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SlateGray}\textbf{TOÁN 12 -- GDPT 2018} | Phiếu trả lời: Tối ưu hóa thể tích hộp không nắp}
+\rhead{\small\color{SlateGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ (KHÔNG CÓ MÃ QR) ====================
+\begin{tcolorbox}[colback=PrimaryBlue, colframe=PrimaryBlue, arc=4pt, boxrule=0pt, top=8pt, bottom=8pt, left=12pt, right=12pt]
+  {\color{white}\small\bfseries ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT -- TOÁN 12 (GDPT 2018)}\\
+  {\color{white}\Large\bfseries TỐI ƯU HÓA THỂ TÍCH HỘP CHỮ NHẬT KHÔNG NẮP}\\[3pt]
+  {\color{SoftBg}\small\itshape Chủ đề: Ứng dụng đạo hàm giải bài toán giá trị lớn nhất, giá trị nhỏ nhất}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== I. BẢNG ĐÁP ÁN NHANH ====================
+\begin{tcolorbox}[title=\textbf{I. BẢNG ĐÁP ÁN NHANH (TRA CỨU KẾT QUẢ)}, colback=SoftBg, colframe=PrimaryBlue, fonttitle=\bfseries, arc=3pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.8cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{PrimaryBlue}PHẦN 1. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN}} \\
+\hline
+\textbf{Câu 1:} {\color{SuccessGreen}\textbf{A}} &
+\textbf{Câu 2:} {\color{SuccessGreen}\textbf{B}} &
+\textbf{Câu 3:} {\color{SuccessGreen}\textbf{C}} &
+\textbf{Câu 4:} {\color{SuccessGreen}\textbf{D}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{AccentTeal}PHẦN 2. TRẮC NGHIỆM ĐÚNG / SAI}} \\
+\hline
+\textbf{Câu 5a:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5b:} {\color{WrongRed}\textbf{Sai}} &
+\textbf{Câu 5c:} {\color{SuccessGreen}\textbf{Đúng}} &
+\textbf{Câu 5d:} {\color{SuccessGreen}\textbf{Đúng}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{\color{WarmBorder}PHẦN 3. TRẮC NGHIỆM TRẢ LỜI NGẮN}} \\
+\hline
+\multicolumn{4}{|c|}{\textbf{Câu 6:} \quad {\color{SuccessGreen}\textbf{15}} \textit{(cm)}} \\
+\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==================== II. HƯỚNG DẪN GIẢI CHI TIẾT ====================
+\section*{\color{PrimaryBlue}\large II. HƯỚNG DẪN GIẢI CHI TIẾT TỪNG CÂU}
+
+\noindent\textbf{\color{AccentTeal}Phần 1. Trắc nghiệm nhiều phương án lựa chọn}
+
+% --- Câu 1 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 1.} \textbf{Chọn đáp án A.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Cạnh hình vuông bị cắt bỏ phải là số dương: $x > 0$.
+  \item Sau khi cắt bốn góc mỗi góc cạnh $x$, độ dài cạnh đáy của hộp là $60 - 2x$. Để tạo thành hộp thì cạnh đáy phải dương: $60 - 2x > 0 \iff x < 30$.
+  \item Vậy điều kiện xác định là $0 < x < 30$.
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 2 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 2.} \textbf{Chọn đáp án B.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Chiếc hộp chữ nhật tạo thành có đáy là hình vuông cạnh $60 - 2x\text{ (cm)}$ và chiều cao là $x\text{ (cm)}$.
+  \item Thể tích của chiếc hộp là:
+  \[
+    V(x) = S_{\text{đáy}} \cdot h = (60 - 2x)^2 \cdot x = x(60 - 2x)^2\text{ (cm}^3\text{)}.
+  \]
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 3 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 3.} \textbf{Chọn đáp án C.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Khai triển hàm số: $V(x) = x(3600 - 240x + 4x^2) = 4x^3 - 240x^2 + 3600x$.
+  \item Đạo hàm: $V'(x) = 12x^2 - 480x + 3600 = 12(x - 10)(x - 30)$.
+  \item Giải phương trình $V'(x) = 0 \iff \left[\begin{array}{l} x = 10 \\ x = 30 \end{array}\right.$.
+  \item Đối chiếu điều kiện $x \in (0; 30)$, ta nhận duy nhất giá trị $x = 10\text{ cm}$.
+\end{itemize}
+\end{tcolorbox}
+
+% --- Câu 4 ---
+\begin{tcolorbox}[colback=white, colframe=PrimaryBlue!40, boxrule=0.6pt, arc=3pt, breakable, top=5pt, bottom=5pt]
+\textbf{\color{PrimaryBlue}Câu 4.} \textbf{Chọn đáp án D.}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Trên $(0; 10)$, $V'(x) > 0$; trên $(10; 30)$, $V'(x) < 0$. Do đó $V(x)$ đạt giá trị lớn nhất tại $x = 10\text{ cm}$.
+  \item Thể tích lớn nhất của chiếc hộp là:
+  \[
+    V_{\max} = V(10) = 10 \cdot (60 - 2 \cdot 10)^2 = 10 \cdot 40^2 = 16\,000\text{ cm}^3.
+  \]
+  \item Quy đổi sang đơn vị lít ($1\text{ lít} = 1000\text{ cm}^3$): $V_{\max} = \dfrac{16\,000}{1000} = 16\text{ lít}$.
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần 2. Trắc nghiệm đúng sai}
+
+% --- Câu 5 ---
+\begin{tcolorbox}[colback=TealBg, colframe=AccentTeal, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{AccentTeal}Câu 5.} Phân tích chi tiết từng mệnh đề:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=18pt, itemsep=3pt, topsep=3pt]
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Từ $V(x) = x(60 - 2x)^2 = 4x^3 - 240x^2 + 3600x$, lấy đạo hàm theo $x$ ta được:
+  \[
+    V'(x) = 12x^2 - 480x + 3600.
+  \]
+
+  \item \textbf{\color{WrongRed}Mệnh đề Sai.} Vì $V'(x) = 12(x - 10)(x - 30)$ nên với mọi $x \in (10; 30)$ ta có $x - 10 > 0$ và $x - 30 < 0$, suy ra $V'(x) < 0$. Do đó hàm số $V(x)$ \textbf{nghịch biến} trên khoảng $(10; 30)$ (chứ không đồng biến).
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Thể tích hộp đạt giá trị lớn nhất khi $x = 10\text{ cm}$. Khi đó độ dài cạnh đáy của hình hộp là:
+  \[
+    60 - 2x = 60 - 2 \cdot 10 = 40\text{ (cm)}.
+  \]
+
+  \item \textbf{\color{SuccessGreen}Mệnh đề Đúng.} Diện tích tấm nhôm ban đầu là $S_{\text{ban đầu}} = 60^2 = 3600\text{ cm}^2$. Khi $x = 10\text{ cm}$, diện tích phần bị cắt bỏ ở bốn góc là $S_{\text{cắt}} = 4x^2 = 4 \cdot 10^2 = 400\text{ cm}^2$. Tỉ số giữa diện tích bị cắt và diện tích ban đầu là:
+  \[
+    \dfrac{S_{\text{cắt}}}{S_{\text{ban đầu}}} = \dfrac{400}{3600} = \dfrac{1}{9}.
+  \]
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\textbf{\color{AccentTeal}Phần 3. Trắc nghiệm trả lời ngắn}
+
+% --- Câu 6 ---
+\begin{tcolorbox}[colback=WarmBg, colframe=WarmBorder, boxrule=0.7pt, arc=3pt, breakable, top=6pt, bottom=6pt]
+\textbf{\color{WarmBorder}Câu 6.} \textbf{Đáp án điền ô: 15}
+\begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=3pt]
+  \item Đáy hộp là hình vuông có cạnh $60 - 2x\text{ (cm)}$ với $0 < x < 30$.
+  \item Diện tích đáy của chiếc hộp là $S_{\text{đáy}} = (60 - 2x)^2\text{ (cm}^2\text{)}$.
+  \item Theo giả thiết $S_{\text{đáy}} = 900\text{ cm}^2$, ta có phương trình:
+  \[
+    (60 - 2x)^2 = 900 \iff 60 - 2x = 30 \quad (\text{vì } 60 - 2x > 0).
+  \]
+  \item Giải phương trình: $2x = 30 \iff x = 15\text{ cm}$ (thỏa mãn điều kiện $0 < x < 30$).
+  \item Vậy đáp án cần điền là \textbf{15}.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

@@ -5,42 +5,250 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tối ưu hóa thể tích hộp không nắp - Toán 12</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; max-width: 1080px; margin: 0 auto; }
-    header { text-align: center; padding: 18px 12px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 18px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
     header h1 { font-size: 1.7rem; color: var(--accent); margin-bottom: 6px; }
     header p { color: var(--muted); font-size: 0.95rem; }
-    .problem-box { background: linear-gradient(135deg, #1e293b, #172554); border: 1px solid #3b82f6; border-left: 5px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+
+    .problem-box {
+      background: linear-gradient(135deg, #1e293b, #172554);
+      border: 1px solid #3b82f6;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
     .problem-box h2 { font-size: 1.05rem; color: var(--accent); margin-bottom: 8px; }
-    section.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
     section.card h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 14px; }
-    canvas { width: 100%; height: auto; background: #0b1120; border: 1px solid var(--border); border-radius: 10px; display: block; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; }
-    .slider-wrap { flex: 1; min-width: 240px; }
-    .slider-wrap label { display: block; font-size: 0.95rem; margin-bottom: 4px; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .btn { display: inline-block; background: var(--accent); color: #0f172a; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: none; cursor: pointer; text-decoration: none; font-size: 0.92rem; transition: opacity .2s; }
-    .btn:hover { opacity: 0.88; }
+
+    /* Bố cục 2D + 3D hàng trên và Đồ thị hàng dưới */
+    .sim-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .canvas-panel {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .panel-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .canvas-wrap.h-top { height: 340px; }
+    .canvas-wrap.h-graph { height: 240px; }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #box3dCanvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #box3dCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Khu vực điều khiển */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 16px 0 14px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .sliders-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .slider-wrap { width: 100%; }
+    .slider-wrap label {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .slider-wrap strong { color: var(--accent); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.98); }
     .btn-sec { background: #334155; color: var(--text); }
     .btn-ok { background: var(--ok); color: #052e16; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
-    .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
     .stat span { display: block; font-size: 0.8rem; color: var(--muted); }
     .stat strong { font-size: 1.05rem; color: var(--text); }
-    .video-note { color: var(--muted); font-size: 0.9rem; margin-top: 8px; text-align: center; font-style: italic; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
-    .form-grid input, .q-item input[type="text"] { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); }
-    .q-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+
+    .video-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 8px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .form-grid input, .q-item input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+    }
+    .q-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
     .q-item p { font-weight: 600; margin-bottom: 8px; }
-    .opts label { display: block; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.94rem; }
+    .opts label {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
     .opts label:hover { background: #1e293b; }
-    .tf-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-top: 1px dashed #334155; gap: 10px; }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-top: 1px dashed #334155;
+      gap: 10px;
+    }
     .tf-row:first-of-type { border-top: none; }
     .tf-radios { display: flex; gap: 14px; white-space: nowrap; }
-    #submitMsg { margin-top: 12px; padding: 12px; border-radius: 8px; display: none; font-weight: 600; }
-    #solutionUnlockBox { display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: #052e16; border: 1px solid var(--ok); }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .tf-row { flex-direction: column; align-items: flex-start; } }
+    #submitMsg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      font-weight: 600;
+    }
+    #solutionUnlockBox {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #052e16;
+      border: 1px solid var(--ok);
+    }
+
+    @media (max-width: 820px) {
+      .sim-top-grid { grid-template-columns: 1fr; }
+      .sliders-row { grid-template-columns: 1fr; }
+      .canvas-wrap.h-top { height: 310px; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .tf-row { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
@@ -54,17 +262,66 @@
     <p>Một xưởng sản xuất muốn tạo ra một chiếc hộp hình hộp chữ nhật không có nắp từ một tấm nhôm hình vuông cạnh <em>a</em> = 60 cm bằng cách cắt bỏ bốn hình vuông bằng nhau có cạnh <em>x</em> (cm) ở bốn góc (0 &lt; <em>x</em> &lt; 30), rồi gập phần còn lại lên thành hộp. Hỏi phải cắt bỏ hình vuông có cạnh <em>x</em> bằng bao nhiêu để chiếc hộp tạo thành có thể tích lớn nhất? Tính thể tích lớn nhất đó (theo đơn vị lít).</p>
   </div>
 
+  <!-- PHẦN 1: MÔ PHỎNG TƯƠNG TÁC 2D - 3D & ĐỒ THỊ -->
   <section class="card">
-    <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên</h2>
-    <canvas id="simCanvas" width="960" height="420"></canvas>
-    <div class="controls">
-      <div class="slider-wrap">
-        <label for="xSlider">Cạnh hình vuông cắt bỏ: <strong id="xValLabel">10.0</strong> cm (0 &lt; <em>x</em> &lt; 30)</label>
-        <input type="range" id="xSlider" min="0.5" max="29.5" step="0.5" value="10">
+    <h2>1. Mô phỏng tương tác 2D – 3D &amp; Đồ thị biến thiên</h2>
+
+    <!-- Hàng trên: 2D Net (trái) + Mô hình 3D (phải) -->
+    <div class="sim-top-grid">
+      <div class="canvas-panel">
+        <div class="panel-header">
+          <span>📐 Tấm nhôm phẳng 60×60 cm</span>
+          <span class="panel-hint" id="netHint">Cắt 4 góc cạnh x</span>
+        </div>
+        <div class="canvas-wrap h-top">
+          <canvas id="netCanvas"></canvas>
+        </div>
       </div>
-      <button type="button" class="btn" id="playBtn">▶ Chạy mô phỏng</button>
-      <button type="button" class="btn btn-sec" id="optBtn">🎯 Đặt giá trị tối ưu (x = 10)</button>
+
+      <div class="canvas-panel">
+        <div class="panel-header">
+          <span>📦 Mô hình hộp 3D tương tác</span>
+          <span class="panel-hint">🖱️ Kéo để xoay hộp 3D</span>
+        </div>
+        <div class="canvas-wrap h-top">
+          <canvas id="box3dCanvas"></canvas>
+        </div>
+      </div>
     </div>
+
+    <!-- Hàng dưới: Đồ thị V(x) full-width -->
+    <div class="canvas-panel">
+      <div class="panel-header">
+        <span>📈 Đồ thị thể tích V(x) [lít] theo x [cm]</span>
+        <span class="panel-hint">V(x) = x(60 − 2x)² / 1000</span>
+      </div>
+      <div class="canvas-wrap h-graph">
+        <canvas id="graphCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Khu vực điều khiển -->
+    <div class="controls">
+      <div class="sliders-row">
+        <div class="slider-wrap">
+          <label for="xSlider">Cạnh hình vuông cắt bỏ: <strong id="xValLabel">10.0</strong> cm (0 &lt; <em>x</em> &lt; 30)</label>
+          <input type="range" id="xSlider" min="0.5" max="29.5" step="0.5" value="10">
+        </div>
+        <div class="slider-wrap">
+          <label for="foldSlider">Góc gập hộp 3D: <strong id="foldValLabel">90°</strong></label>
+          <input type="range" id="foldSlider" min="0" max="90" step="1" value="90">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="playBtn">▶ Chạy mô phỏng</button>
+        <button type="button" class="btn btn-sec" id="foldAnimBtn">📦 Mở phẳng / Gập hộp</button>
+        <button type="button" class="btn btn-ok" id="optBtn">🎯 Giá trị tối ưu (x = 10)</button>
+        <button type="button" class="btn btn-sec" id="resetCamBtn">🔄 Đặt lại góc nhìn 3D</button>
+      </div>
+    </div>
+
+    <!-- 5 thẻ thông số -->
     <div class="stats">
       <div class="stat"><span>Cạnh cắt <em>x</em></span><strong id="stX">10.0 cm</strong></div>
       <div class="stat"><span>Cạnh đáy (60 &minus; 2<em>x</em>)</span><strong id="stBase">40.0 cm</strong></div>
@@ -74,6 +331,7 @@
     </div>
   </section>
 
+  <!-- PHẦN 2: VIDEO MINH HỌA -->
   <section class="card">
     <h2>2. Video minh họa trực quan</h2>
     <video controls preload="metadata" style="width:100%; border-radius:12px;">
@@ -82,6 +340,7 @@
     <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
   </section>
 
+  <!-- PHẦN 3: PHIẾU HỌC TẬP & NỘP BÀI TRỰC TUYẾN -->
   <section class="card">
     <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
     <p style="margin-bottom: 14px;">
@@ -181,142 +440,657 @@
   </section>
 
   <script>
-    const canvas = document.getElementById('simCanvas');
-    const ctx = canvas.getContext('2d');
-    const slider = document.getElementById('xSlider');
+    // =========================================================================
+    // 1. KHAI BÁO DOM & TRẠNG THÁI MÔ PHỎNG
+    // =========================================================================
+    const netCanvas = document.getElementById('netCanvas');
+    const netCtx = netCanvas.getContext('2d');
+    const box3dCanvas = document.getElementById('box3dCanvas');
+    const box3dCtx = box3dCanvas.getContext('2d');
+    const graphCanvas = document.getElementById('graphCanvas');
+    const graphCtx = graphCanvas.getContext('2d');
+
+    const xSlider = document.getElementById('xSlider');
+    const foldSlider = document.getElementById('foldSlider');
     const playBtn = document.getElementById('playBtn');
+    const foldAnimBtn = document.getElementById('foldAnimBtn');
     const optBtn = document.getElementById('optBtn');
-    let animId = null, dir = 1;
+    const resetCamBtn = document.getElementById('resetCamBtn');
+
+    // Góc xoay camera 3D mặc định (radian)
+    const DEFAULT_YAW = 0.68;   // ~39 độ
+    const DEFAULT_PITCH = 0.52; // ~30 độ nhìn từ trên xuống
+
+    const state = {
+      yaw: DEFAULT_YAW,
+      pitch: DEFAULT_PITCH,
+      isDragging: false,
+      lastX: 0,
+      lastY: 0,
+      playAnimId: null,
+      playDir: 1,
+      foldAnimId: null
+    };
 
     function calcV(x) { return x * Math.pow(60 - 2 * x, 2); }
     function calcDp(x) { return 12 * x * x - 480 * x + 3600; }
 
-    function draw() {
-      const x = parseFloat(slider.value);
+    // Tiện ích chuẩn hóa kích thước canvas theo devicePixelRatio
+    function prepareCanvas(canvas, ctx) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(10, rect.width);
+      const h = Math.max(10, rect.height);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h };
+    }
+
+    // =========================================================================
+    // 2. VẼ TẤM NHÔM PHẲNG 2D (netCanvas)
+    // =========================================================================
+    function drawNet2D(x) {
+      const { w, h } = prepareCanvas(netCanvas, netCtx);
+      const base = 60 - 2 * x;
+      netCtx.clearRect(0, 0, w, h);
+
+      const margin = 38;
+      const size = Math.min(w - margin * 2, h - margin * 2);
+      const ox = (w - size) / 2;
+      const oy = (h - size) / 2 + 4;
+      const sc = size / 60;
+      const cx = x * sc;
+
+      // Nền tấm nhôm 60x60
+      netCtx.fillStyle = '#1e293b';
+      netCtx.fillRect(ox, oy, size, size);
+      netCtx.strokeStyle = '#64748b';
+      netCtx.lineWidth = 2;
+      netCtx.strokeRect(ox, oy, size, size);
+
+      // 4 hình vuông bị cắt màu đỏ
+      netCtx.fillStyle = 'rgba(239, 68, 68, 0.35)';
+      netCtx.strokeStyle = '#ef4444';
+      netCtx.lineWidth = 1.5;
+      const corners = [
+        [ox, oy],
+        [ox + size - cx, oy],
+        [ox, oy + size - cx],
+        [ox + size - cx, oy + size - cx]
+      ];
+      corners.forEach(([px, py]) => {
+        netCtx.fillRect(px, py, cx, cx);
+        netCtx.strokeRect(px, py, cx, cx);
+      });
+
+      // Đáy hình vuông nét đứt xanh dương ở giữa
+      const isOpt = Math.abs(x - 10) < 0.01;
+      netCtx.fillStyle = isOpt ? 'rgba(34, 197, 94, 0.22)' : 'rgba(56, 189, 248, 0.24)';
+      netCtx.strokeStyle = isOpt ? '#22c55e' : '#38bdf8';
+      netCtx.lineWidth = 2;
+      netCtx.setLineDash([6, 4]);
+      netCtx.fillRect(ox + cx, oy + cx, size - 2 * cx, size - 2 * cx);
+      netCtx.strokeRect(ox + cx, oy + cx, size - 2 * cx, size - 2 * cx);
+      netCtx.setLineDash([]);
+
+      // Nhãn cạnh x ở góc trên trái
+      netCtx.fillStyle = '#fca5a5';
+      netCtx.font = 'bold 12px system-ui, sans-serif';
+      netCtx.textAlign = 'center';
+      netCtx.textBaseline = 'middle';
+      if (cx >= 22) {
+        netCtx.fillText(`x=${x.toFixed(1)}`, ox + cx / 2, oy + cx / 2);
+      } else {
+        netCtx.fillText(`x=${x.toFixed(1)}`, ox + cx / 2 + 12, oy - 12);
+      }
+
+      // Nhãn kích thước đáy ở chính giữa
+      netCtx.fillStyle = isOpt ? '#86efac' : '#7dd3fc';
+      netCtx.font = 'bold 13px system-ui, sans-serif';
+      if (size - 2 * cx >= 75) {
+        netCtx.fillText(`Đáy: ${base.toFixed(1)} × ${base.toFixed(1)} cm`, ox + size / 2, oy + size / 2);
+      } else {
+        netCtx.fillText(`${base.toFixed(1)} cm`, ox + size / 2, oy + size / 2);
+      }
+
+      // Nhãn cạnh tổng 60 cm phía dưới
+      netCtx.fillStyle = '#94a3b8';
+      netCtx.font = '12px system-ui, sans-serif';
+      netCtx.fillText('a = 60 cm', ox + size / 2, oy + size + 16);
+    }
+
+    // =========================================================================
+    // 3. MÔ HÌNH HỘP 3D TƯƠNG TÁC THUẦN JAVASCRIPT (box3dCanvas)
+    // =========================================================================
+    // Phép toán vector 3D cơ bản
+    function vecSub(a, b) { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+    function vecCross(a, b) {
+      return {
+        x: a.y * b.z - a.z * b.y,
+        y: a.z * b.x - a.x * b.z,
+        z: a.x * b.y - a.y * b.x
+      };
+    }
+    function vecDot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+    function vecNorm(v) {
+      const len = Math.hypot(v.x, v.y, v.z) || 1;
+      return { x: v.x / len, y: v.y / len, z: v.z / len };
+    }
+
+    function drawBox3D(x, foldDeg) {
+      const { w, h } = prepareCanvas(box3dCanvas, box3dCtx);
+      box3dCtx.clearRect(0, 0, w, h);
+
+      const base = 60 - 2 * x;
+      const half = base / 2;
+      const alpha = (foldDeg * Math.PI) / 180;
+      const cosA = Math.cos(alpha);
+      const sinA = Math.sin(alpha);
+      const isOpt = Math.abs(x - 10) < 0.01 && foldDeg >= 88;
+
+      // Vị trí camera trên mặt cầu quay quanh tâm hộp (0, yCenter, 0)
+      const camDist = 148;
+      const yCenter = (x * sinA) * 0.42;
+      const camX = camDist * Math.cos(state.pitch) * Math.sin(state.yaw);
+      const camY = camDist * Math.sin(state.pitch) + yCenter;
+      const camZ = camDist * Math.cos(state.pitch) * Math.cos(state.yaw);
+      const camPos = { x: camX, y: camY, z: camZ };
+
+      // Xây dựng hệ cơ sở trực chuẩn của camera (Look-At)
+      const target = { x: 0, y: yCenter, z: 0 };
+      const forward = vecNorm(vecSub(target, camPos));
+      const worldUp = { x: 0, y: 1, z: 0 };
+      const right = vecNorm(vecCross(forward, worldUp));
+      const up = vecCross(right, forward);
+
+      // Hàm chiếu phối cảnh điểm 3D -> 2D
+      const fovScale = Math.min(w, h) * 1.48;
+      function project(p) {
+        const rel = vecSub(p, camPos);
+        const cx = vecDot(rel, right);
+        const cy = vecDot(rel, up);
+        const cz = vecDot(rel, forward);
+        const safeZ = Math.max(10, cz);
+        return {
+          x: w / 2 + (cx / safeZ) * fovScale,
+          y: h / 2 - (cy / safeZ) * fovScale,
+          z: cz
+        };
+      }
+
+      // 1. Vẽ lưới nền 3D mờ trên mặt phẳng y = -0.2
+      box3dCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      box3dCtx.lineWidth = 1;
+      const gridHalf = 42;
+      const gridStep = 14;
+      for (let g = -gridHalf; g <= gridHalf; g += gridStep) {
+        const p1 = project({ x: g, y: -0.2, z: -gridHalf });
+        const p2 = project({ x: g, y: -0.2, z: gridHalf });
+        box3dCtx.beginPath();
+        box3dCtx.moveTo(p1.x, p1.y);
+        box3dCtx.lineTo(p2.x, p2.y);
+        box3dCtx.stroke();
+
+        const q1 = project({ x: -gridHalf, y: -0.2, z: g });
+        const q2 = project({ x: gridHalf, y: -0.2, z: g });
+        box3dCtx.beginPath();
+        box3dCtx.moveTo(q1.x, q1.y);
+        box3dCtx.lineTo(q2.x, q2.y);
+        box3dCtx.stroke();
+      }
+
+      // 2. Xây dựng 5 mặt của hộp không nắp với outward normal chính xác
+      // Mặt Đáy (y = 0)
+      const baseFace = {
+        name: 'base',
+        pts: [
+          { x: -half, y: 0, z: -half },
+          { x: half,  y: 0, z: -half },
+          { x: half,  y: 0, z: half },
+          { x: -half, y: 0, z: half }
+        ],
+        // Pháp tuyến hướng ra ngoài (xuống dưới đáy hộp)
+        outNormal: { x: 0, y: -1, z: 0 }
+      };
+
+      // 4 thành bên gập lên góc alpha từ 4 cạnh đáy
+      const walls = [
+        {
+          // Thành Trước (bản lề z = +half)
+          name: 'front',
+          pts: [
+            { x: -half, y: 0,        z: half },
+            { x: half,  y: 0,        z: half },
+            { x: half,  y: x * sinA, z: half + x * cosA },
+            { x: -half, y: x * sinA, z: half + x * cosA }
+          ],
+          outNormal: { x: 0, y: -cosA, z: sinA }
+        },
+        {
+          // Thành Sau (bản lề z = -half)
+          name: 'back',
+          pts: [
+            { x: half,  y: 0,        z: -half },
+            { x: -half, y: 0,        z: -half },
+            { x: -half, y: x * sinA, z: -half - x * cosA },
+            { x: half,  y: x * sinA, z: -half - x * cosA }
+          ],
+          outNormal: { x: 0, y: -cosA, z: -sinA }
+        },
+        {
+          // Thành Phải (bản lề x = +half)
+          name: 'right',
+          pts: [
+            { x: half,           y: 0,        z: half },
+            { x: half,           y: 0,        z: -half },
+            { x: half + x * cosA, y: x * sinA, z: -half },
+            { x: half + x * cosA, y: x * sinA, z: half }
+          ],
+          outNormal: { x: sinA, y: -cosA, z: 0 }
+        },
+        {
+          // Thành Trái (bản lề x = -half)
+          name: 'left',
+          pts: [
+            { x: -half,           y: 0,        z: -half },
+            { x: -half,           y: 0,        z: half },
+            { x: -half - x * cosA, y: x * sinA, z: half },
+            { x: -half - x * cosA, y: x * sinA, z: -half }
+          ],
+          outNormal: { x: -sinA, y: -cosA, z: 0 }
+        }
+      ];
+
+      // Phân loại thành nhìn thấy mặt TRONG (dot <= 0) và mặt NGOÀI (dot > 0)
+      const lightDir = vecNorm({ x: 0.45, y: 0.82, z: 0.35 });
+
+      function enrichFace(face) {
+        const cx = (face.pts[0].x + face.pts[1].x + face.pts[2].x + face.pts[3].x) / 4;
+        const cy = (face.pts[0].y + face.pts[1].y + face.pts[2].y + face.pts[3].y) / 4;
+        const cz = (face.pts[0].z + face.pts[1].z + face.pts[2].z + face.pts[3].z) / 4;
+        const center = { x: cx, y: cy, z: cz };
+        const toCam = vecSub(camPos, center);
+        const dotCam = vecDot(face.outNormal, toCam);
+        const projPts = face.pts.map(project);
+        const avgDepth = (projPts[0].z + projPts[1].z + projPts[2].z + projPts[3].z) / 4;
+        return { ...face, dotCam, projPts, avgDepth };
+      }
+
+      const enrichedBase = enrichFace(baseFace);
+      const enrichedWalls = walls.map(enrichFace);
+
+      const innerWalls = enrichedWalls
+        .filter(f => f.dotCam <= 0)
+        .sort((a, b) => b.avgDepth - a.avgDepth);
+      const outerWalls = enrichedWalls
+        .filter(f => f.dotCam > 0)
+        .sort((a, b) => b.avgDepth - a.avgDepth);
+
+      // Thuật toán BSP chính xác 100% cho hộp không nắp:
+      // - Camera ở trên đáy (camY >= 0): thành TRONG -> Đáy -> thành NGOÀI
+      // - Camera ở dưới đáy (camY < 0): thành TRONG -> thành NGOÀI -> Đáy
+      const drawOrder = camY >= 0
+        ? [...innerWalls, enrichedBase, ...outerWalls]
+        : [...innerWalls, ...outerWalls, enrichedBase];
+
+      // 3. Vẽ từng mặt với hiệu ứng ánh sáng 3D (shading) phân biệt mặt trong & ngoài
+      drawOrder.forEach(face => {
+        const isOuter = face.dotCam > 0;
+        const effNormal = isOuter
+          ? face.outNormal
+          : { x: -face.outNormal.x, y: -face.outNormal.y, z: -face.outNormal.z };
+        const diff = Math.max(0, vecDot(effNormal, lightDir));
+
+        let fillColor;
+        if (face.name === 'base') {
+          if (camY >= 0) {
+            // Lòng đáy hộp (nhìn từ trên)
+            const lum = Math.round(24 + diff * 12);
+            fillColor = isOpt ? `hsl(152, 48%, ${lum}%)` : `hsl(204, 58%, ${lum}%)`;
+          } else {
+            // Mặt dưới đáy hộp (nhìn từ dưới)
+            const lum = Math.round(32 + diff * 16);
+            fillColor = `hsl(210, 42%, ${lum}%)`;
+          }
+        } else if (isOuter) {
+          // Mặt ngoài: tông xanh nhôm sáng hiện đại
+          const lum = Math.round(44 + diff * 22);
+          fillColor = isOpt ? `hsl(150, 62%, ${lum}%)` : `hsl(199, 78%, ${lum}%)`;
+        } else {
+          // Mặt trong: tông xanh đậm chiều sâu
+          const lum = Math.round(18 + diff * 14);
+          fillColor = isOpt ? `hsl(155, 52%, ${lum}%)` : `hsl(208, 62%, ${lum}%)`;
+        }
+
+        box3dCtx.beginPath();
+        box3dCtx.moveTo(face.projPts[0].x, face.projPts[0].y);
+        for (let i = 1; i < 4; i++) {
+          box3dCtx.lineTo(face.projPts[i].x, face.projPts[i].y);
+        }
+        box3dCtx.closePath();
+
+        box3dCtx.fillStyle = fillColor;
+        box3dCtx.fill();
+
+        // Viền cạnh hộp (phát sáng nhẹ xanh lá khi đạt tối ưu x = 10)
+        box3dCtx.save();
+        if (isOpt) {
+          box3dCtx.strokeStyle = '#4ade80';
+          box3dCtx.lineWidth = 1.9;
+          box3dCtx.shadowColor = 'rgba(34, 197, 94, 0.75)';
+          box3dCtx.shadowBlur = 8;
+        } else {
+          box3dCtx.strokeStyle = isOuter ? 'rgba(224, 242, 254, 0.75)' : 'rgba(56, 189, 248, 0.45)';
+          box3dCtx.lineWidth = 1.3;
+        }
+        box3dCtx.stroke();
+        box3dCtx.restore();
+      });
+
+      // 4. Vẽ nhãn kích thước 3D bám theo cạnh đáy (60 - 2x) và cạnh cao x
+      const pBaseMid = project({ x: 0, y: 0, z: half + 4.5 });
+      const pHeightMid = project({ x: half + 3.5 + x * cosA * 0.5, y: (x * sinA) * 0.5, z: half + 3.5 });
+
+      function drawBadge(px, py, text, bg, fg) {
+        box3dCtx.save();
+        box3dCtx.font = 'bold 11.5px system-ui, sans-serif';
+        const tw = box3dCtx.measureText(text).width + 12;
+        const th = 20;
+        const bx = Math.min(Math.max(px - tw / 2, 6), w - tw - 6);
+        const by = Math.min(Math.max(py - th / 2, 6), h - th - 6);
+
+        box3dCtx.fillStyle = bg;
+        box3dCtx.beginPath();
+        box3dCtx.roundRect(bx, by, tw, th, 6);
+        box3dCtx.fill();
+
+        box3dCtx.fillStyle = fg;
+        box3dCtx.textAlign = 'center';
+        box3dCtx.textBaseline = 'middle';
+        box3dCtx.fillText(text, bx + tw / 2, by + th / 2);
+        box3dCtx.restore();
+      }
+
+      drawBadge(pBaseMid.x, pBaseMid.y + 10, `Đáy: ${base.toFixed(1)} cm`, 'rgba(15, 23, 42, 0.88)', '#7dd3fc');
+      if (x >= 1) {
+        drawBadge(pHeightMid.x + 12, pHeightMid.y, `Cao: ${x.toFixed(1)} cm`, 'rgba(15, 23, 42, 0.88)', '#fca5a5');
+      }
+
+      // Nhãn nổi bật khi đạt thể tích tối ưu x = 10
+      if (isOpt) {
+        drawBadge(w / 2, 22, '✨ Tối ưu: 16 lít! (x = 10 cm)', 'rgba(22, 163, 74, 0.92)', '#ffffff');
+      }
+    }
+
+    // =========================================================================
+    // 4. VẼ ĐỒ THỊ THỂ TÍCH V(x) (graphCanvas)
+    // =========================================================================
+    function drawGraph(x) {
+      const { w, h } = prepareCanvas(graphCanvas, graphCtx);
+      const V = calcV(x);
+      graphCtx.clearRect(0, 0, w, h);
+
+      const padL = 56, padR = 28, padT = 24, padB = 34;
+      const gw = w - padL - padR;
+      const gh = h - padT - padB;
+      const gx = padL;
+      const gy = h - padB;
+
+      // Lưới ngang & trục tung V (lít)
+      graphCtx.font = '12px system-ui, sans-serif';
+      for (let v = 0; v <= 16; v += 4) {
+        const py = gy - (v / 18) * gh;
+        graphCtx.strokeStyle = v === 0 ? '#64748b' : '#1e293b';
+        graphCtx.lineWidth = v === 0 ? 1.5 : 1;
+        graphCtx.beginPath();
+        graphCtx.moveTo(gx, py);
+        graphCtx.lineTo(gx + gw, py);
+        graphCtx.stroke();
+
+        graphCtx.fillStyle = '#94a3b8';
+        graphCtx.textAlign = 'right';
+        graphCtx.textBaseline = 'middle';
+        graphCtx.fillText(String(v), gx - 8, py);
+      }
+
+      // Lưới dọc & trục hoành x (cm)
+      for (let t = 0; t <= 30; t += 5) {
+        const px = gx + (t / 30) * gw;
+        if (t > 0) {
+          graphCtx.strokeStyle = '#1e293b';
+          graphCtx.lineWidth = 1;
+          graphCtx.beginPath();
+          graphCtx.moveTo(px, padT);
+          graphCtx.lineTo(px, gy);
+          graphCtx.stroke();
+        }
+        graphCtx.fillStyle = '#94a3b8';
+        graphCtx.textAlign = 'center';
+        graphCtx.textBaseline = 'top';
+        graphCtx.fillText(String(t), px, gy + 6);
+      }
+
+      // Trục tung & tên trục
+      graphCtx.strokeStyle = '#64748b';
+      graphCtx.lineWidth = 1.5;
+      graphCtx.beginPath();
+      graphCtx.moveTo(gx, padT);
+      graphCtx.lineTo(gx, gy);
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = '#94a3b8';
+      graphCtx.textAlign = 'right';
+      graphCtx.textBaseline = 'bottom';
+      graphCtx.fillText('x (cm)', gx + gw, gy + 28);
+      graphCtx.textAlign = 'left';
+      graphCtx.textBaseline = 'top';
+      graphCtx.fillText('V (lít)', gx + 6, padT - 4);
+
+      // Đường cong V(x)
+      graphCtx.strokeStyle = '#38bdf8';
+      graphCtx.lineWidth = 3;
+      graphCtx.beginPath();
+      for (let t = 0; t <= 30; t += 0.2) {
+        const px = gx + (t / 30) * gw;
+        const py = gy - (calcV(t) / 18000) * gh;
+        t === 0 ? graphCtx.moveTo(px, py) : graphCtx.lineTo(px, py);
+      }
+      graphCtx.stroke();
+
+      // Điểm cực đại Max (10; 16) màu xanh lá
+      const optX = gx + (10 / 30) * gw;
+      const optY = gy - (16000 / 18000) * gh;
+      graphCtx.strokeStyle = 'rgba(34, 197, 94, 0.55)';
+      graphCtx.lineWidth = 1.3;
+      graphCtx.setLineDash([4, 4]);
+      graphCtx.beginPath();
+      graphCtx.moveTo(optX, gy);
+      graphCtx.lineTo(optX, optY);
+      graphCtx.lineTo(gx, optY);
+      graphCtx.stroke();
+      graphCtx.setLineDash([]);
+
+      graphCtx.fillStyle = '#22c55e';
+      graphCtx.beginPath();
+      graphCtx.arc(optX, optY, 5.5, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.font = 'bold 12px system-ui, sans-serif';
+      graphCtx.textAlign = 'left';
+      graphCtx.textBaseline = 'bottom';
+      graphCtx.fillText('Max (10; 16)', optX + 8, optY - 4);
+
+      // Điểm hiện tại (x; V) màu cam với đường gióng nét đứt tới 2 trục
+      const curX = gx + (x / 30) * gw;
+      const curY = gy - (V / 18000) * gh;
+      graphCtx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+      graphCtx.lineWidth = 1.3;
+      graphCtx.setLineDash([4, 4]);
+      graphCtx.beginPath();
+      graphCtx.moveTo(curX, gy);
+      graphCtx.lineTo(curX, curY);
+      graphCtx.lineTo(gx, curY);
+      graphCtx.stroke();
+      graphCtx.setLineDash([]);
+
+      graphCtx.fillStyle = '#f59e0b';
+      graphCtx.beginPath();
+      graphCtx.arc(curX, curY, 7, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.strokeStyle = '#0f172a';
+      graphCtx.lineWidth = 2;
+      graphCtx.stroke();
+
+      const labelText = `(${x.toFixed(1)}; ${(V / 1000).toFixed(2)} lít)`;
+      graphCtx.font = 'bold 12px system-ui, sans-serif';
+      const tw = graphCtx.measureText(labelText).width;
+      const lx = Math.min(Math.max(curX + 10, gx + 6), gx + gw - tw - 6);
+      const ly = Math.max(curY - 10, padT + 14);
+      graphCtx.fillStyle = '#fbbf24';
+      graphCtx.textAlign = 'left';
+      graphCtx.textBaseline = 'bottom';
+      graphCtx.fillText(labelText, lx, ly);
+    }
+
+    // =========================================================================
+    // 5. CẬP NHẬT ĐỒNG BỘ TẤT CẢ THÀNH PHẦN
+    // =========================================================================
+    function renderAll() {
+      const x = parseFloat(xSlider.value);
+      const foldDeg = parseFloat(foldSlider.value);
       const base = 60 - 2 * x;
       const V = calcV(x);
       const dp = calcDp(x);
 
       document.getElementById('xValLabel').textContent = x.toFixed(1);
+      document.getElementById('foldValLabel').textContent = `${Math.round(foldDeg)}°`;
       document.getElementById('stX').textContent = x.toFixed(1) + ' cm';
       document.getElementById('stBase').textContent = base.toFixed(1) + ' cm';
       document.getElementById('stV').textContent = `${V.toFixed(0)} cm³ (${(V / 1000).toFixed(2)} lít)`;
       document.getElementById('stDp').textContent = dp.toFixed(1) + ' cm²';
       document.getElementById('stArea').textContent = (3600 - 4 * x * x).toFixed(0) + ' cm²';
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Left panel: 2D sheet net
-      const ox = 55, oy = 50, size = 300, sc = size / 60;
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(ox, oy, size, size);
-      ctx.strokeStyle = '#64748b';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(ox, oy, size, size);
-
-      // Cutout corners
-      const cx = x * sc;
-      ctx.fillStyle = 'rgba(239, 68, 68, 0.35)';
-      ctx.strokeStyle = '#ef4444';
-      const corners = [[ox, oy], [ox + size - cx, oy], [ox, oy + size - cx], [ox + size - cx, oy + size - cx]];
-      corners.forEach(([px, py]) => { ctx.fillRect(px, py, cx, cx); ctx.strokeRect(px, py, cx, cx); });
-
-      // Base square
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.setLineDash([6, 4]);
-      ctx.fillRect(ox + cx, oy + cx, size - 2 * cx, size - 2 * cx);
-      ctx.strokeRect(ox + cx, oy + cx, size - 2 * cx, size - 2 * cx);
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#f1f5f9';
-      ctx.font = '14px system-ui';
-      ctx.fillText(`Tấm nhôm 60×60 cm | Cắt x = ${x.toFixed(1)} cm`, ox, 32);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillText(`Đáy: ${base.toFixed(1)}×${base.toFixed(1)} cm`, ox + cx + 8, oy + size / 2);
-
-      // Right panel: V(x) graph
-      const gx = 460, gy = 350, gw = 440, gh = 280;
-      ctx.strokeStyle = '#64748b';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(gx, gy - gh); ctx.lineTo(gx, gy); ctx.lineTo(gx + gw, gy);
-      ctx.stroke();
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '13px system-ui';
-      ctx.fillText('Đồ thị thể tích V(x) [lít] theo x [cm]', gx, 32);
-      ctx.fillText('x (cm)', gx + gw - 35, gy + 22);
-      ctx.fillText('V (lít)', gx - 42, gy - gh + 10);
-
-      // Grid & ticks
-      for (let t = 5; t <= 30; t += 5) {
-        const px = gx + (t / 30) * gw;
-        ctx.fillText(t, px - 6, gy + 18);
-      }
-      for (let v = 4; v <= 16; v += 4) {
-        const py = gy - (v / 18) * gh;
-        ctx.fillText(v, gx - 24, py + 4);
-        ctx.strokeStyle = '#1e293b';
-        ctx.beginPath(); ctx.moveTo(gx, py); ctx.lineTo(gx + gw, py); ctx.stroke();
-      }
-
-      // Curve V(x)
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      for (let t = 0; t <= 30; t += 0.25) {
-        const px = gx + (t / 30) * gw;
-        const py = gy - (calcV(t) / 18000) * gh;
-        t === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-
-      // Optimal marker (10, 16)
-      const optX = gx + (10 / 30) * gw, optY = gy - (16000 / 18000) * gh;
-      ctx.strokeStyle = 'rgba(34, 197, 94, 0.5)';
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(optX, gy); ctx.lineTo(optX, optY); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#22c55e';
-      ctx.beginPath(); ctx.arc(optX, optY, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillText('Max (10; 16)', optX + 8, optY - 8);
-
-      // Current point
-      const curX = gx + (x / 30) * gw, curY = gy - (V / 18000) * gh;
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.arc(curX, curY, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillText(`(${x.toFixed(1)}; ${(V / 1000).toFixed(2)})`, Math.min(curX + 10, gx + gw - 85), curY - 10);
+      drawNet2D(x);
+      drawBox3D(x, foldDeg);
+      drawGraph(x);
     }
 
-    function stepAnim() {
-      let val = parseFloat(slider.value) + dir * 0.25;
-      if (val >= 29.5) { val = 29.5; dir = -1; }
-      if (val <= 0.5) { val = 0.5; dir = 1; }
-      slider.value = val;
-      draw();
-      animId = requestAnimationFrame(stepAnim);
+    // =========================================================================
+    // 6. TƯƠNG TÁC XOAY 3D, CHẠY MÔ PHỎNG & GẬP HỘP
+    // =========================================================================
+    // Kéo chuột / cảm ứng để xoay hộp 3D
+    box3dCanvas.addEventListener('pointerdown', (e) => {
+      state.isDragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      box3dCanvas.setPointerCapture(e.pointerId);
+    });
+
+    box3dCanvas.addEventListener('pointermove', (e) => {
+      if (!state.isDragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+
+      state.yaw -= dx * 0.01;
+      const minPitch = (-80 * Math.PI) / 180;
+      const maxPitch = (85 * Math.PI) / 180;
+      state.pitch = Math.min(maxPitch, Math.max(minPitch, state.pitch + dy * 0.01));
+      renderAll();
+    });
+
+    box3dCanvas.addEventListener('pointerup', (e) => {
+      state.isDragging = false;
+      try { box3dCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    box3dCanvas.addEventListener('pointercancel', () => {
+      state.isDragging = false;
+    });
+
+    // Nút Chạy / Tạm dừng mô phỏng x
+    function stepPlayAnim() {
+      let val = parseFloat(xSlider.value) + state.playDir * 0.25;
+      if (val >= 29.5) { val = 29.5; state.playDir = -1; }
+      if (val <= 0.5) { val = 0.5; state.playDir = 1; }
+      xSlider.value = val;
+      renderAll();
+      state.playAnimId = requestAnimationFrame(stepPlayAnim);
     }
 
     playBtn.addEventListener('click', () => {
-      if (animId) {
-        cancelAnimationFrame(animId); animId = null;
+      if (state.playAnimId) {
+        cancelAnimationFrame(state.playAnimId);
+        state.playAnimId = null;
         playBtn.textContent = '▶ Chạy mô phỏng';
       } else {
         playBtn.textContent = '⏸ Tạm dừng';
-        animId = requestAnimationFrame(stepAnim);
+        state.playAnimId = requestAnimationFrame(stepPlayAnim);
       }
     });
 
-    optBtn.addEventListener('click', () => {
-      if (animId) { cancelAnimationFrame(animId); animId = null; playBtn.textContent = '▶ Chạy mô phỏng'; }
-      slider.value = 10;
-      draw();
+    // Nút Mở phẳng / Gập hộp mượt mà
+    foldAnimBtn.addEventListener('click', () => {
+      if (state.foldAnimId) {
+        cancelAnimationFrame(state.foldAnimId);
+        state.foldAnimId = null;
+      }
+      const startDeg = parseFloat(foldSlider.value);
+      const targetDeg = startDeg >= 45 ? 0 : 90;
+      const duration = 650;
+      const startTime = performance.now();
+
+      function animateFold(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        foldSlider.value = Math.round(startDeg + (targetDeg - startDeg) * ease);
+        renderAll();
+        if (t < 1) {
+          state.foldAnimId = requestAnimationFrame(animateFold);
+        } else {
+          state.foldAnimId = null;
+        }
+      }
+      state.foldAnimId = requestAnimationFrame(animateFold);
     });
 
-    slider.addEventListener('input', draw);
-    draw();
+    // Nút Đặt giá trị tối ưu (x = 10, góc gập = 90°)
+    optBtn.addEventListener('click', () => {
+      if (state.playAnimId) {
+        cancelAnimationFrame(state.playAnimId);
+        state.playAnimId = null;
+        playBtn.textContent = '▶ Chạy mô phỏng';
+      }
+      if (state.foldAnimId) {
+        cancelAnimationFrame(state.foldAnimId);
+        state.foldAnimId = null;
+      }
+      xSlider.value = 10;
+      foldSlider.value = 90;
+      renderAll();
+    });
 
+    // Nút Đặt lại góc nhìn 3D
+    resetCamBtn.addEventListener('click', () => {
+      state.yaw = DEFAULT_YAW;
+      state.pitch = DEFAULT_PITCH;
+      renderAll();
+    });
+
+    xSlider.addEventListener('input', renderAll);
+    foldSlider.addEventListener('input', renderAll);
+    window.addEventListener('resize', renderAll);
+    window.addEventListener('load', renderAll);
+    renderAll();
+
+    // =========================================================================
+    // 7. CHẤM ĐIỂM NHANH & NỘP BÀI GOOGLE FORMS (GIỮ NGUYÊN 100%)
+    // =========================================================================
     document.getElementById('quizForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = e.target;
