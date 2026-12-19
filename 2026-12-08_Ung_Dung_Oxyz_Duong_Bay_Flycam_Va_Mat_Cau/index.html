@@ -108,6 +108,72 @@
     .section-header h2 { font-size: 1.25rem; color: var(--primary); }
     .section-sub { color: var(--muted); font-size: 0.9rem; }
 
+    /* === KHUNG ĐỀ BÀI / MÔ TẢ BÀI TOÁN === */
+    .problem-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.72));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--yellow);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .problem-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .problem-box-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .problem-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+    }
+
+    .problem-box p {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .problem-tasks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .problem-tasks li {
+      background: rgba(11, 18, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .problem-tasks li strong {
+      color: var(--primary);
+    }
+
     /* === KHU VỰC 1 === */
     .sim-grid { display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start; }
     .controls-panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
@@ -230,17 +296,43 @@
         <p>Quan sát mô hình không gian 3D tương tác của mặt cầu \((S): (x-1)^2+(y-3)^2+(z-5)^2=R^2\), quỹ đạo \(M(t)\) và làm bài tập tự chấm điểm.</p>
       </div>
       <nav class="hero-nav">
-        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng 3D</a>
+        <a class="nav-pill" href="#khu-vuc-1">1. Đề bài &amp; Mô phỏng 3D</a>
         <a class="nav-pill" href="#khu-vuc-2">2. Video Manim</a>
         <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Chấm điểm</a>
       </nav>
     </header>
 
-    <!-- KHU VỰC 1: MÔ PHỎNG TRỰC QUAN -->
+    <!-- KHU VỰC 1: MÔ TẢ BÀI TOÁN & MÔ PHỎNG TRỰC QUAN -->
     <section id="khu-vuc-1" class="card">
       <div class="section-header">
-        <h2>1. Mô phỏng Trực quan Không gian 3D Oxyz</h2>
-        <span class="section-sub">Kéo thanh trượt thời gian \(t\), bán kính \(R\) và góc xoay 3D để quan sát tương giao</span>
+        <h2>1. Mô tả Bài toán &amp; Mô phỏng Trực quan Không gian 3D Oxyz</h2>
+        <span class="section-sub">Đọc đề bài thực tế và kéo thanh trượt \(t, R\) cùng góc xoay 3D để kiểm chứng</span>
+      </div>
+
+      <!-- BỔ SUNG ĐỀ BÀI CHO PHẦN MÔ TẢ BÀI TOÁN -->
+      <div class="problem-box">
+        <div class="problem-box-header">
+          <div class="problem-box-title">📌 Đề bài thực tế (Bài toán mẫu)</div>
+          <span class="problem-tag">Hình học không gian Oxyz</span>
+        </div>
+        <p>
+          Trong không gian hệ trục tọa độ \(Oxyz\) (đơn vị trên mỗi trục tính bằng \(\text{km}\)), một <strong>trạm kiểm soát radar</strong> được đặt tại điểm \(I(1; 3; 5)\) có vùng phủ sóng là khối cầu \((S)\) tâm \(I\), bán kính \(R = 5\text{ km}\).
+        </p>
+        <p>
+          Một <strong>flycam</strong> xuất phát từ điểm \(A(1; -3; 2)\) vào thời điểm \(t = 0\) (phút) và chuyển động thẳng đều trong không gian theo phương trình tham số:
+          \[\begin{cases} x = 1 + t \\ y = -3 + 2t \\ z = 2 + 2t \end{cases} \quad (t \ge 0).\]
+        </p>
+        <ul class="problem-tasks">
+          <li>
+            <strong>Yêu cầu 1:</strong> Viết phương trình mặt cầu \((S)\) mô tả ranh giới vùng phủ sóng radar và tính tốc độ bay của flycam.
+          </li>
+          <li>
+            <strong>Yêu cầu 2:</strong> Tìm thời điểm \(t\) và tọa độ điểm \(H\) khi flycam ở gần trạm radar \(I\) nhất; tính khoảng cách ngắn nhất \(IH\).
+          </li>
+          <li>
+            <strong>Yêu cầu 3:</strong> Tính độ dài đoạn đường bay \(MN\) và tổng thời gian flycam nằm bên trong vùng phủ sóng của trạm radar.
+          </li>
+        </ul>
       </div>
 
       <div class="sim-grid">
@@ -345,9 +437,7 @@
         ></iframe>
       </div>
 
-      <div class="teacher-tip">
-        <strong>Hướng dẫn giáo viên:</strong> Chạy <code>python manim_simulation.py --build-video</code> để tạo <code>video_hoan_chinh.mp4</code> kèm giọng đọc <code>edge-tts</code> và phụ đề <code>subtitles.srt</code>, tải lên YouTube rồi dán ID video vào thay cho <code>PASTE_YOUTUBE_VIDEO_ID_HERE</code>.
-      </div>
+
     </section>
 
     <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI TỰ CHẤM ĐIỂM -->

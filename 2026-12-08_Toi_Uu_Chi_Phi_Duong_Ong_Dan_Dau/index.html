@@ -46,7 +46,7 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: var(--radius);
       padding: 22px 24px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -103,35 +103,6 @@
       color: var(--primary);
     }
 
-    /* === KHUNG ĐỀ BÀI TOÁN THỰC TẾ === */
-    .problem-box {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-    }
-
-    .problem-title {
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .problem-text {
-      color: var(--text);
-      font-size: 0.98rem;
-      line-height: 1.65;
-    }
-
     section.card {
       background: rgba(30, 41, 59, 0.88);
       border: 1px solid var(--border);
@@ -163,6 +134,73 @@
     .section-sub {
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    /* === KHUNG ĐỀ BÀI / MÔ TẢ BÀI TOÁN === */
+    .problem-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.72));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--yellow);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .problem-box-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .problem-box-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .problem-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+    }
+
+    .problem-box p {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      text-align: justify;
+      line-height: 1.65;
+    }
+
+    .problem-tasks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .problem-tasks li {
+      background: rgba(11, 18, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .problem-tasks li strong {
+      color: var(--primary);
     }
 
     /* === KHU VỰC 1: MÔ PHỎNG === */
@@ -570,25 +608,42 @@
         <p>Khám phá trực quan mối liên hệ giữa vị trí điểm tiếp bờ <strong>M</strong>, hàm chi phí <strong>C(x)</strong> và đạo hàm <strong>C'(x) = 0</strong>.</p>
       </div>
       <nav class="hero-nav">
-        <a class="nav-pill" href="#khu-vuc-1">1. Mô phỏng</a>
+        <a class="nav-pill" href="#khu-vuc-1">1. Đề bài &amp; Mô phỏng</a>
         <a class="nav-pill" href="#khu-vuc-2">2. Video Manim</a>
         <a class="nav-pill" href="#khu-vuc-3">3. Phiếu &amp; Nộp bài</a>
       </nav>
     </header>
 
-    <!-- KHUNG ĐỀ BÀI TOÁN THỰC TẾ -->
-    <div class="problem-box">
-      <div class="problem-title">📌 Đề bài toán thực tế</div>
-      <p class="problem-text">
-        Một giàn khoan <em>A</em> ở ngoài biển cách bờ biển thẳng <em>BC</em> một khoảng <em>AB</em> = 6 km. Nhà máy lọc dầu <em>C</em> nằm trên bờ biển cách hình chiếu <em>B</em> một khoảng <em>BC</em> = 12 km. Người ta cần lắp đặt một đường ống dẫn dầu từ giàn khoan <em>A</em> đi thẳng dưới đáy biển tới điểm tiếp bờ <em>M</em> (nằm giữa <em>B</em> và <em>C</em>, đặt <em>BM</em> = <em>x</em> km với 0 &le; <em>x</em> &le; 12), sau đó chạy dọc theo bờ biển từ <em>M</em> đến nhà máy <em>C</em>. Biết chi phí lắp đặt mỗi kilômét đường ống dưới biển là 5 tỷ đồng và trên bờ biển là 3 tỷ đồng. Tìm vị trí điểm <em>M</em> (giá trị <em>x</em>) để tổng chi phí lắp đặt đường ống là nhỏ nhất và tính chi phí tối thiểu đó.
-      </p>
-    </div>
-
-    <!-- KHU VỰC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <!-- KHU VỰC 1: MÔ TẢ BÀI TOÁN & MÔ PHỎNG TƯƠNG TÁC -->
     <section id="khu-vuc-1" class="card">
       <div class="section-header">
-        <h2>1. Phòng thí nghiệm Mô phỏng Tương tác</h2>
-        <span class="section-sub">Kéo thanh trượt để thay đổi vị trí điểm M và các tham số thực tế</span>
+        <h2>1. Mô tả Bài toán &amp; Phòng thí nghiệm Mô phỏng Tương tác</h2>
+        <span class="section-sub">Đọc đề bài thực tế và kéo thanh trượt để kiểm chứng vị trí điểm M tối ưu</span>
+      </div>
+
+      <!-- BỔ SUNG ĐỀ BÀI CHO PHẦN MÔ TẢ BÀI TOÁN -->
+      <div class="problem-box">
+        <div class="problem-box-header">
+          <div class="problem-box-title">📌 Đề bài thực tế (Bài toán mẫu)</div>
+          <span class="problem-tag">Ứng dụng Đạo hàm • Tối ưu hóa</span>
+        </div>
+        <p>
+          Một <strong>giàn khoan <em>A</em></strong> ở ngoài biển cách bờ biển thẳng <em>BC</em> một khoảng <em>AB = 6 km</em>. <strong>Nhà máy lọc dầu <em>C</em></strong> nằm trên bờ biển cách hình chiếu <em>B</em> một khoảng <em>BC = 12 km</em>.
+        </p>
+        <p>
+          Người ta cần lắp đặt một đường ống dẫn dầu từ giàn khoan <em>A</em> đi thẳng dưới đáy biển tới điểm tiếp bờ <em>M</em> (nằm trên đoạn <em>BC</em>, đặt <em>BM = x</em> km với <em>0 &le; x &le; 12</em>), sau đó chạy dọc theo bờ biển từ <em>M</em> đến nhà máy <em>C</em>. Biết chi phí lắp đặt mỗi kilômét đường ống dưới biển là <strong>5 tỷ đồng</strong> và trên bờ biển là <strong>3 tỷ đồng</strong>.
+        </p>
+        <ul class="problem-tasks">
+          <li>
+            <strong>Yêu cầu 1:</strong> Lập hàm số biểu diễn tổng chi phí <em>C(x)</em> (tỷ đồng) lắp đặt toàn bộ đường ống theo biến <em>x</em> trên đoạn <em>[0; 12]</em>.
+          </li>
+          <li>
+            <strong>Yêu cầu 2:</strong> Tìm vị trí điểm tiếp bờ <em>M</em> (giá trị <em>x*</em>) để tổng chi phí lắp đặt là nhỏ nhất và tính chi phí tối thiểu <em>C<sub>min</sub></em> đó.
+          </li>
+          <li>
+            <strong>Yêu cầu 3:</strong> Khảo sát trường hợp <strong>bẫy đầu mút</strong> (nhấn nút <em>Thử bẫy d = 4 km</em>) để xem điều gì xảy ra khi nghiệm đạo hàm vượt ngoài đoạn <em>[0; d]</em>.
+          </li>
+        </ul>
       </div>
 
       <div class="sim-grid">
@@ -698,18 +753,16 @@
         <span class="section-sub">Xem lại diễn biến đồ thị và từng bước giải phương trình đạo hàm</span>
       </div>
 
-      <div class="video-wrapper">
-        <!-- HƯỚNG DẪN GIÁO VIÊN: Thay PASTE_YOUTUBE_VIDEO_ID_HERE bằng ID video YouTube sau khi upload file MP4 render từ manim_simulation.py -->
-        <iframe
-          id="youtube-iframe"
-          src="https://www.youtube.com/embed/PASTE_YOUTUBE_VIDEO_ID_HERE"
-          title="Video bài giảng Manim - Tối ưu chi phí đường ống dẫn dầu"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      </div>
-
-
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+  <iframe
+    src="https://www.youtube.com/embed/3SJJ_RKaNtE"
+    title="Video minh họa trực quan"
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
     </section>
 
     <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI -->
@@ -719,14 +772,14 @@
         <span class="section-sub">Hoàn thành đầy đủ 6 câu hỏi bên dưới và nhấn Gửi bài</span>
       </div>
 
-<div class="worksheet-actions">
-  <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">
-    📄 Xem &amp; Tải Phiếu học tập (.pdf)
-  </a>
-  <span style="font-size: 0.85rem; color: var(--muted);">
-    Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
-  </span>
-</div>
+      <div class="worksheet-actions">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">
+          📄 Xem &amp; Tải Phiếu học tập (.pdf)
+        </a>
+        <span style="font-size: 0.85rem; color: var(--muted);">
+          Bài học: <strong id="topic-badge" style="color: var(--yellow);"></strong>
+        </span>
+      </div>
 
       <form id="homeworkForm">
         <!-- Trường ẩn tự động gán tên thư mục bài học -->
@@ -855,7 +908,8 @@
         </div>
 
         <div id="submitStatus" class="status-banner" role="status"></div>
-<!-- KHUNG MỞ KHÓA PHIẾU BÀI GIẢI (CHỈ HIỆN SAU KHI NỘP BÀI) -->
+
+        <!-- KHUNG MỞ KHÓA PHIẾU BÀI GIẢI (CHỈ HIỆN SAU KHI NỘP BÀI) -->
         <div id="solutionUnlockBox" style="display: none; margin-top: 14px; padding: 14px 18px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);">
           <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">
             🔓 Đã mở khóa Phiếu bài giải chi tiết!
@@ -1301,9 +1355,7 @@
 
         const q6Ok = parseFloat(q6Raw) === 720;
 
-document.getElementById("solutionUnlockBox").style.display = "block";
-        submitStatus.className = "status-banner success";
-
+        document.getElementById("solutionUnlockBox").style.display = "block";
         submitStatus.className = "status-banner success";
         submitStatus.innerHTML =
           `<strong>Nộp bài thành công!</strong> Kết quả của <strong>${formData.get("entry.36965356")}</strong> (Lớp ${formData.get("entry.100231852")}) đã được gửi cho chủ đề <code>${CURRENT_TOPIC_NAME}</code>.<br>` +

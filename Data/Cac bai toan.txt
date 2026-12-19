@@ -1,0 +1,29 @@
+Analyzed phieu_hoc_tap.tex:L85-207
+
+Dưới đây là đề bài chính của bài toán trong thư mục `2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau` (trích từ [phieu_hoc_tap.tex](file:///C:/Users/Vietnam/.gemini/antigravity/scratch/2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/phieu_hoc_tap.tex#L102) và [index.html](file:///C:/Users/Vietnam/.gemini/antigravity/scratch/2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html#L580-L585)):
+
+---
+
+### 📌 Đề bài toán thực tế (Bài toán mẫu)
+> Một giàn khoan ngoài khơi đặt tại vị trí $A$ cách bờ biển thẳng $BC$ một khoảng $AB = 6\text{ km}$. Nhà máy lọc dầu đặt tại $C$ trên bờ biển cách $B$ một khoảng $BC = 12\text{ km}$. Chi phí lắp đặt đường ống dẫn dầu dưới biển là $5\text{ tỷ đồng/km}$ và trên bờ là $3\text{ tỷ đồng/km}$. Người ta cần chọn điểm tiếp bờ $M$ trên đoạn $BC$ (đặt $BM = x\text{ km}$ với $0 \le x \le 12$) sao cho tổng chi phí lắp đặt đường ống theo đường gấp khúc $A \to M \to C$ là nhỏ nhất. Tính chi phí nhỏ nhất đó và vị trí điểm $M$.
+
+- **Hàm mục tiêu:** $C(x) = 5\sqrt{x^2 + 36} + 3(12 - x)$ (tỷ đồng) trên $[0; 12]$.
+- **Kết quả:** Chi phí nhỏ nhất là **$60\text{ tỷ đồng}$** khi điểm $M$ cách $B$ một khoảng **$4{,}5\text{ km}$**.
+
+
+Analyzed phieu_hoc_tap.tex:L90-145
+
+Dưới đây là đề bài chính của bài toán trong thư mục `2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau` (trích từ [phieu_hoc_tap.tex](file:///C:/Users/Vietnam/.gemini/antigravity/scratch/2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/phieu_hoc_tap.tex#L95-L102)):
+
+---
+
+### 📌 Đề bài toán thực tế (Bài toán mẫu)
+> Trong không gian $Oxyz$ (đơn vị trên mỗi trục là kilômét), một trạm kiểm soát radar đặt tại $I(1; 3; 5)$ có phạm vi phủ sóng là hình cầu bán kính $R = 5\text{ km}$. Một flycam xuất phát tại $A(1; -3; 2)$ lúc $t = 0$ (phút) và bay thẳng đều theo phương trình tham số:
+> $$\begin{cases} x = 1 + t \\ y = -3 + 2t \\ z = 2 + 2t \end{cases} \quad (t \ge 0,\; t\text{ tính bằng phút}).$$
+> 1. Tìm thời điểm flycam ở gần trạm radar $I$ nhất và khoảng cách ngắn nhất đó.
+> 2. Tính độ dài đoạn đường bay và khoảng thời gian flycam nằm trong vùng phủ sóng radar.
+
+- **Hàm khoảng cách:** $IM^2(t) = 9(t - 2)^2 + 9$.
+- **Kết quả:**
+  - Flycam gần radar nhất tại **$t = 2\text{ phút}$** (vị trí $H(3; 1; 6)$) với khoảng cách ngắn nhất **$3\text{ km}$**.
+  - Khoảng thời gian nằm trong vùng phủ sóng radar là **$\dfrac{8}{3}\text{ phút}$** (từ $t = \frac{2}{3}$ đến $t = \frac{10}{3}$ phút) và độ dài đoạn đường bay bên trong mặt cầu là **$8\text{ km}$**.
