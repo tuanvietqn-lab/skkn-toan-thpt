@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu chiều dài thanh thép qua góc hành lang</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--line:#334155}
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto}
+  header{background:linear-gradient(135deg,#0284c7,#1e3a8a);padding:20px 24px;border-radius:14px;margin-bottom:16px}
+  header h1{margin:0;font-size:1.45rem}
+  header p{margin:4px 0 0;color:#dbeafe;font-size:.95rem}
+  .problem-box,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .problem-box{border-left:4px solid var(--warn)}
+  .problem-box h2,.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--accent)}
+  canvas{width:100%;height:auto;display:block;background:#0b1220;border:1px solid var(--line);border-radius:10px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+  .controls label{font-size:.95rem;color:var(--muted)}
+  input[type=range]{flex:1;min-width:180px;accent-color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#0f172a;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.92rem}
+  .btn:hover{filter:brightness(1.08)}
+  .btn-sec{background:#334155;color:var(--text)}
+  .btn-ok{background:var(--ok);color:#052e16}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:10px}
+  .m-item{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .m-item small{display:block;color:var(--muted);font-size:.78rem}
+  .m-item strong{font-size:1.05rem;color:#fff}
+  .q-block{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .q-block p{margin:0 0 8px;font-weight:600}
+  .opts label,.tf-row{display:block;margin:4px 0;font-weight:400;cursor:pointer;font-size:.94rem}
+  .tf-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed #1e293b}
+  .tf-row:last-child{border-bottom:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+  input[type=text]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b1220;color:var(--text)}
+  #statusMsg{margin-top:10px;font-weight:600}
+  #solutionUnlockBox{margin-top:12px;padding:14px;border:1px solid var(--ok);background:rgba(34,197,94,.1);border-radius:10px}
+  .caption{color:var(--muted);font-size:.9rem;text-align:center;margin:8px 0 0}
+  @media(max-width:640px){.row2{grid-template-columns:1fr}.tf-row{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tối ưu chiều dài thanh thép đi qua góc hành lang vuông góc</h1>
+    <p>Toán 12 (GDPT 2018) &bull; Ứng dụng đạo hàm giải bài toán cực trị thực tế</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Một lối đi nội bộ hình chữ L trong nhà xưởng gồm hai nhánh hành lang vuông góc với nhau: nhánh ngang rộng <em>a</em> = 2,7 m và nhánh dọc rộng <em>b</em> = 6,4 m. Người ta cần di chuyển một thanh thép thẳng (có độ dày không đáng kể) theo phương ngang từ nhánh này sang nhánh kia. Gắn hệ trục tọa độ <em>Oxy</em> sao cho hai bức tường ngoài nằm trên hai tia <em>Ox</em>, <em>Oy</em> và góc trong của hành lang là điểm <em>C</em>(6,4; 2,7). Xét đoạn thẳng <em>AB</em> đi qua <em>C</em> với <em>A</em> &isin; <em>Ox</em>, <em>B</em> &isin; <em>Oy</em> và đặt <em>&theta;</em> = góc <em>OAB</em> (0 &lt; <em>&theta;</em> &lt; <em>&pi;</em>/2). Tìm chiều dài tối đa của thanh thép có thể đi qua góc hành lang.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+    <canvas id="simCanvas" width="960" height="400"></canvas>
+    <div class="controls">
+      <button type="button" class="btn" id="playBtn">▶ Play</button>
+      <button type="button" class="btn btn-sec" id="optBtn">★ Đặt góc tối ưu (&theta;<sub>0</sub> &approx; 36,87&deg;)</button>
+      <label for="thetaSlider">Góc <em>&theta;</em>: <strong id="thetaLabel">36,87&deg;</strong></label>
+      <input type="range" id="thetaSlider" min="16" max="74" step="0.05" value="36.87">
+    </div>
+    <div class="metrics">
+      <div class="m-item"><small>tan <em>&theta;</em></small><strong id="mTan">0,750</strong></div>
+      <div class="m-item"><small>Đoạn <em>AC</em> = 2,7 / sin <em>&theta;</em></small><strong id="mAC">4,50 m</strong></div>
+      <div class="m-item"><small>Đoạn <em>CB</em> = 6,4 / cos <em>&theta;</em></small><strong id="mCB">8,00 m</strong></div>
+      <div class="m-item"><small>Độ dài <em>L</em>(<em>&theta;</em>) = <em>AB</em></small><strong id="mL" style="color:#22c55e">12,50 m</strong></div>
+      <div class="m-item"><small>Tọa độ <em>OA</em> / <em>OB</em></small><strong id="mAB">10,00 / 7,50 m</strong></div>
+      <div class="m-item"><small>Diện tích &triangle;<em>OAB</em></small><strong id="mS">37,50 m<sup>2</sup></strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Video minh họa</h2>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;">
+      <source src="./video_hoan_chinh.mp4" type="video/mp4">
+    </video>
+    <p class="caption">Video minh họa trực quan đang được cập nhật</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+    <p><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
+    <form id="quizForm">
+      <div class="row2">
+        <div><label>Họ và tên</label><input type="text" id="studentName" required placeholder="Nguyễn Văn A"></div>
+        <div><label>Lớp</label><input type="text" id="studentClass" required placeholder="12A1"></div>
+      </div>
+
+      <div class="q-block opts">
+        <p>Câu 1. Biểu thức độ dài đoạn thẳng <em>AB</em> đi qua góc trong <em>C</em>(6,4; 2,7) theo góc <em>&theta;</em> = góc <em>OAB</em> (0 &lt; <em>&theta;</em> &lt; <em>&pi;</em>/2) là:</p>
+        <label><input type="radio" name="q1" value="A" required> A. <em>L</em>(<em>&theta;</em>) = 2,7 / sin <em>&theta;</em> + 6,4 / cos <em>&theta;</em></label>
+        <label><input type="radio" name="q1" value="B"> B. <em>L</em>(<em>&theta;</em>) = 6,4 / sin <em>&theta;</em> + 2,7 / cos <em>&theta;</em></label>
+        <label><input type="radio" name="q1" value="C"> C. <em>L</em>(<em>&theta;</em>) = 2,7 sin <em>&theta;</em> + 6,4 cos <em>&theta;</em></label>
+        <label><input type="radio" name="q1" value="D"> D. <em>L</em>(<em>&theta;</em>) = 2,7 tan <em>&theta;</em> + 6,4 cot <em>&theta;</em></label>
+      </div>
+      <div class="q-block opts">
+        <p>Câu 2. Giá trị tan <em>&theta;</em><sub>0</sub> tại góc tới hạn <em>&theta;</em><sub>0</sub> &isin; (0; <em>&pi;</em>/2) để <em>L</em>(<em>&theta;</em>) đạt giá trị nhỏ nhất là:</p>
+        <label><input type="radio" name="q2" value="A" required> A. 27/64</label>
+        <label><input type="radio" name="q2" value="B"> B. 3/4</label>
+        <label><input type="radio" name="q2" value="C"> C. 4/3</label>
+        <label><input type="radio" name="q2" value="D"> D. 3/5</label>
+      </div>
+      <div class="q-block opts">
+        <p>Câu 3. Chiều dài tối đa của thanh thép thẳng (độ dày không đáng kể) có thể di chuyển theo phương ngang đi qua góc hành lang trên là:</p>
+        <label><input type="radio" name="q3" value="A" required> A. 9,1 m</label>
+        <label><input type="radio" name="q3" value="B"> B. 12,0 m</label>
+        <label><input type="radio" name="q3" value="C"> C. 12,5 m</label>
+        <label><input type="radio" name="q3" value="D"> D. 12,9 m</label>
+      </div>
+      <div class="q-block opts">
+        <p>Câu 4. Tại góc tối ưu <em>&theta;</em><sub>0</sub>, khoảng cách từ hai đầu mút <em>A</em>, <em>B</em> đến góc tường ngoài <em>O</em>(0; 0) lần lượt là:</p>
+        <label><input type="radio" name="q4" value="A" required> A. <em>OA</em> = 10 m; <em>OB</em> = 7,5 m</label>
+        <label><input type="radio" name="q4" value="B"> B. <em>OA</em> = 7,5 m; <em>OB</em> = 10 m</label>
+        <label><input type="radio" name="q4" value="C"> C. <em>OA</em> = 8 m; <em>OB</em> = 4,5 m</label>
+        <label><input type="radio" name="q4" value="D"> D. <em>OA</em> = 9,1 m; <em>OB</em> = 9,1 m</label>
+      </div>
+      <div class="q-block">
+        <p>Câu 5. Xét hàm số <em>L</em>(<em>&theta;</em>) = 2,7 / sin <em>&theta;</em> + 6,4 / cos <em>&theta;</em> trên (0; <em>&pi;</em>/2). Chọn Đúng hoặc Sai cho mỗi ý:</p>
+        <div class="tf-row"><span>a) Đạo hàm của hàm số là <em>L'</em>(<em>&theta;</em>) = (6,4 sin<sup>3</sup><em>&theta;</em> &minus; 2,7 cos<sup>3</sup><em>&theta;</em>) / (sin<sup>2</sup><em>&theta;</em> cos<sup>2</sup><em>&theta;</em>).</span><span><label><input type="radio" name="q5a" value="Đúng" required> Đúng</label> <label><input type="radio" name="q5a" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span>b) Hàm số <em>L</em>(<em>&theta;</em>) đồng biến trên khoảng (0; <em>&theta;</em><sub>0</sub>) và nghịch biến trên khoảng (<em>&theta;</em><sub>0</sub>; <em>&pi;</em>/2).</span><span><label><input type="radio" name="q5b" value="Đúng" required> Đúng</label> <label><input type="radio" name="q5b" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span>c) Khi thanh thép nghiêng góc <em>&theta;</em> = 45&deg;, đoạn <em>AB</em> dài 9,1&radic;2 m nên thanh thép dài 12,8 m có thể đi qua góc hành lang.</span><span><label><input type="radio" name="q5c" value="Đúng" required> Đúng</label> <label><input type="radio" name="q5c" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span>d) Nếu giữ nguyên <em>b</em> = 6,4 m và tăng <em>a</em> lên gấp 2 lần (<em>a</em> = 5,4 m), thì chiều dài tối đa thanh thép cũng tăng đúng gấp 2 lần.</span><span><label><input type="radio" name="q5d" value="Đúng" required> Đúng</label> <label><input type="radio" name="q5d" value="Sai"> Sai</label></span></div>
+      </div>
+      <div class="q-block">
+        <p>Câu 6. Trong mô hình gốc (<em>a</em> = 2,7 m, <em>b</em> = 6,4 m), giá trị nhỏ nhất của diện tích tam giác vuông <em>OAB</em> tạo bởi thanh thép <em>AB</em> (đi qua <em>C</em>) và hai bức tường ngoài <em>Ox</em>, <em>Oy</em> bằng bao nhiêu m<sup>2</sup>? (Ghi số thập phân gồm 2 chữ số sau dấu phẩy.)</p>
+        <input type="text" id="q6" required placeholder="Nhập đáp án...">
+      </div>
+
+      <button type="submit" class="btn btn-ok" id="submitBtn">Nộp bài &amp; Mở khóa lời giải</button>
+    </form>
+    <div id="statusMsg"></div>
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="margin:0 0 8px;">✅ Đã ghi nhận bài nộp! Bạn có thể xem lời giải chi tiết bên dưới:</p>
+      <a class="btn btn-ok" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Xem &amp; Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const A = 2.7, B = 6.4;
+const THETA_OPT_DEG = Math.atan(0.75) * 180 / Math.PI;
+const L_MIN = 12.5;
+const cv = document.getElementById('simCanvas'), ctx = cv.getContext('2d');
+const slider = document.getElementById('thetaSlider'), playBtn = document.getElementById('playBtn'), optBtn = document.getElementById('optBtn');
+let playing = false, dir = 1, rafId = null, lastTs = 0;
+
+function calc(deg) {
+  const th = deg * Math.PI / 180, s = Math.sin(th), c = Math.cos(th), t = s / c;
+  const ac = A / s, cb = B / c, L = ac + cb;
+  const oa = B + A / t, ob = A + B * t;
+  return { th, s, c, t, ac, cb, L, oa, ob, area: 0.5 * oa * ob };
+}
+function fmt(n, d = 2) { return n.toFixed(d).replace('.', ','); }
+
+function draw(deg) {
+  const m = calc(deg), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  // Divider
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(490, 16); ctx.lineTo(490, H - 16); ctx.stroke();
+
+  // LEFT: Corridor geometry
+  const ox = 52, oy = 344, maxM = 16.5, sc = 24;
+  const px = x => ox + x * sc, py = y => oy - y * sc;
+
+  ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px system-ui';
+  ctx.fillText('Mô hình hành lang chữ L (a = 2,7 m; b = 6,4 m)', 26, 28);
+
+  // Corridor floor shading
+  ctx.fillStyle = 'rgba(56,189,248,0.12)';
+  ctx.fillRect(px(0), py(A), px(maxM) - px(0), py(0) - py(A));
+  ctx.fillRect(px(0), py(12.2), px(B) - px(0), py(A) - py(12.2));
+
+  // Inner blocked region (x > B, y > A)
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(px(B), py(12.2), px(maxM) - px(B), py(A) - py(12.2));
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(px(B), py(12.2)); ctx.lineTo(px(B), py(A)); ctx.lineTo(px(maxM), py(A)); ctx.stroke();
+
+  // Outer walls Ox, Oy
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(px(0), py(12.2)); ctx.lineTo(px(0), py(0)); ctx.lineTo(px(maxM), py(0)); ctx.stroke();
+
+  // Dashed perpendiculars from C
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(px(B), py(A)); ctx.lineTo(px(B), py(0)); ctx.moveTo(px(B), py(A)); ctx.lineTo(px(0), py(A)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Clip steel beam display if OA or OB exceeds drawing area
+  const xA = m.oa, yB = m.ob;
+  const nearOpt = Math.abs(deg - THETA_OPT_DEG) < 0.6;
+  ctx.save(); ctx.beginPath(); ctx.rect(px(0) - 6, py(12.2) - 4, px(maxM) - px(0) + 14, py(0) - py(12.2) + 10); ctx.clip();
+  ctx.strokeStyle = nearOpt ? '#22c55e' : '#38bdf8'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(px(xA), py(0)); ctx.lineTo(px(0), py(yB)); ctx.stroke();
+  ctx.restore();
+
+  // Angle arc at A
+  if (xA <= maxM + 2) {
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(px(xA), py(0), 26, Math.PI, Math.PI + m.th, false); ctx.stroke();
+    ctx.fillStyle = '#fde68a'; ctx.font = '12px system-ui';
+    ctx.fillText('θ', px(xA) - 38, py(0) - 8);
+  }
+
+  // Points O, C, A, B
+  const dot = (x, y, col, label, dx, dy) => {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px system-ui'; ctx.fillText(label, x + dx, y + dy);
+  };
+  dot(px(0), py(0), '#e2e8f0', 'O', -16, 16);
+  dot(px(B), py(A), '#f59e0b', 'C(6,4; 2,7)', 7, -7);
+  if (xA <= maxM + 1.5) dot(px(xA), py(0), nearOpt ? '#22c55e' : '#38bdf8', 'A', -4, 18);
+  if (yB <= 12.6) dot(px(0), py(yB), nearOpt ? '#22c55e' : '#38bdf8', 'B', -18, 4);
+
+  ctx.fillStyle = '#f59e0b'; ctx.font = '12px system-ui';
+  ctx.fillText('a = 2,7', px(B) + 5, py(A / 2) + 4);
+  ctx.fillText('b = 6,4', px(B / 2) - 18, py(A) - 6);
+  ctx.fillStyle = nearOpt ? '#4ade80' : '#7dd3fc'; ctx.font = 'bold 13px system-ui';
+  ctx.fillText(`L(θ) = ${fmt(m.L)} m${nearOpt ? ' (Tối ưu!)' : ''}`, 26, H - 14);
+
+  // RIGHT: Synchronized graph L(theta)
+  const gx0 = 548, gx1 = 930, gy0 = 336, gy1 = 62, tMin = 15, tMax = 75, yMin = 11.5, yMax = 27.5;
+  const gpx = d => gx0 + (d - tMin) / (tMax - tMin) * (gx1 - gx0);
+  const gpy = v => gy0 - (Math.min(v, yMax) - yMin) / (yMax - yMin) * (gy0 - gy1);
+
+  ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px system-ui';
+  ctx.fillText('Đồ thị L(θ) = 2,7/sin θ + 6,4/cos θ', 540, 28);
+
+  // Grid & axes
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  for (let v = 12; v <= 26; v += 3) {
+    ctx.beginPath(); ctx.moveTo(gx0, gpy(v)); ctx.lineTo(gx1, gpy(v)); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '11px system-ui'; ctx.fillText(v + ' m', gx0 - 36, gpy(v) + 4);
+  }
+  for (let d = 15; d <= 75; d += 15) {
+    ctx.beginPath(); ctx.moveTo(gpx(d), gy0); ctx.lineTo(gpx(d), gy1); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.fillText(d + '°', gpx(d) - 10, gy0 + 16);
+  }
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx0, gy1); ctx.lineTo(gx0, gy0); ctx.lineTo(gx1, gy0); ctx.stroke();
+
+  // Curve
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+  for (let d = tMin; d <= tMax; d += 0.5) {
+    const val = calc(d).L;
+    if (d === tMin) ctx.moveTo(gpx(d), gpy(val)); else ctx.lineTo(gpx(d), gpy(val));
+  }
+  ctx.stroke();
+
+  // Optimal dashed lines and marker
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(gpx(THETA_OPT_DEG), gy0); ctx.lineTo(gpx(THETA_OPT_DEG), gpy(L_MIN));
+  ctx.lineTo(gx0, gpy(L_MIN)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(gpx(THETA_OPT_DEG), gpy(L_MIN), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px system-ui';
+  ctx.fillText('min = 12,5 m', gpx(THETA_OPT_DEG) + 8, gpy(L_MIN) + 14);
+
+  // Current marker
+  const cx = gpx(deg), cy = gpy(m.L);
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx, gy0); ctx.lineTo(cx, cy); ctx.lineTo(gx0, cy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = nearOpt ? '#22c55e' : '#f59e0b';
+  ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui';
+  ctx.fillText('Góc θ (độ)', (gx0 + gx1) / 2 - 28, H - 14);
+}
+
+function updateUI(deg) {
+  const m = calc(deg);
+  document.getElementById('thetaLabel').textContent = fmt(deg) + '°';
+  document.getElementById('mTan').textContent = fmt(m.t, 3);
+  document.getElementById('mAC').textContent = fmt(m.ac) + ' m';
+  document.getElementById('mCB').textContent = fmt(m.cb) + ' m';
+  const mL = document.getElementById('mL');
+  mL.textContent = fmt(m.L) + ' m';
+  mL.style.color = Math.abs(deg - THETA_OPT_DEG) < 0.6 ? '#22c55e' : '#38bdf8';
+  document.getElementById('mAB').textContent = fmt(m.oa) + ' / ' + fmt(m.ob) + ' m';
+  document.getElementById('mS').innerHTML = fmt(m.area) + ' m<sup>2</sup>';
+  draw(deg);
+}
+
+function step(ts) {
+  if (!playing) return;
+  const dt = Math.min((ts - lastTs) / 1000 || 0, 0.05); lastTs = ts;
+  let v = parseFloat(slider.value) + dir * dt * 16;
+  if (v >= 74) { v = 74; dir = -1; }
+  if (v <= 16) { v = 16; dir = 1; }
+  slider.value = v.toFixed(2);
+  updateUI(v);
+  rafId = requestAnimationFrame(step);
+}
+
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (playing) { lastTs = performance.now(); rafId = requestAnimationFrame(step); }
+  else if (rafId) cancelAnimationFrame(rafId);
+});
+optBtn.addEventListener('click', () => {
+  playing = false; playBtn.textContent = '▶ Play';
+  if (rafId) cancelAnimationFrame(rafId);
+  slider.value = THETA_OPT_DEG.toFixed(2);
+  updateUI(THETA_OPT_DEG);
+});
+slider.addEventListener('input', () => updateUI(parseFloat(slider.value)));
+updateUI(parseFloat(slider.value));
+
+// Google Form submission
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+document.getElementById('quizForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn'), msg = document.getElementById('statusMsg');
+  btn.disabled = true; btn.textContent = 'Đang gửi...';
+  const fd = new FormData();
+  const val = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+  fd.append('entry.980969918', '2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang');
+  fd.append('entry.36965356', document.getElementById('studentName').value.trim());
+  fd.append('entry.100231852', document.getElementById('studentClass').value.trim());
+  fd.append('entry.963995213', val('q1'));
+  fd.append('entry.630697823', val('q2'));
+  fd.append('entry.1812337632', val('q3'));
+  fd.append('entry.386971324', val('q4'));
+  fd.append('entry.242055718', val('q5a'));
+  fd.append('entry.1875323159', val('q5b'));
+  fd.append('entry.337845801', val('q5c'));
+  fd.append('entry.1886196735', val('q5d'));
+  fd.append('entry.296083013', document.getElementById('q6').value.trim());
+  try {
+    await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd });
+    msg.style.color = '#4ade80';
+    msg.textContent = 'Nộp bài thành công! Hệ thống đã gửi kết quả về giáo viên.';
+    document.getElementById('solutionUnlockBox').style.display = 'block';
+    btn.textContent = 'Đã nộp bài';
+  } catch (err) {
+    msg.style.color = '#f87171';
+    msg.textContent = 'Gửi bài thất bại, vui lòng kiểm tra kết nối mạng và thử lại.';
+    btn.disabled = false; btn.textContent = 'Nộp bài & Mở khóa lời giải';
+  }
+});
+</script>
+</body>
+</html>

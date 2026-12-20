@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+
+\title{\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\
+\large Chuyên đề: Tối ưu hóa góc nhìn bức tranh trong bảo tàng}
+\author{Bộ môn Toán học}
+\date{Ngày 20 tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+
+\section{Tóm tắt lý thuyết (Bài toán Regiomontanus)}
+Một vật thể thẳng đứng $AB$ gắn trên tường có đầu dưới $A$ cao hơn tầm mắt người xem một đoạn $a > 0$, đầu trên $B$ cao hơn tầm mắt một đoạn $b > a$. Người xem đứng cách tường một khoảng $x > 0$, gọi $M$ là vị trí mắt và $H$ là hình chiếu vuông góc của $M$ lên tường ($HA = a$, $HB = b$, $HM = x$).
+\begin{itemize}[leftmargin=*]
+    \item Đặt $\alpha = \widehat{HMA}$ và $\beta = \widehat{HMB}$ với $0 < \alpha < \beta < \dfrac{\pi}{2}$. Khi đó góc nhìn là $\theta(x) = \widehat{AMB} = \beta - \alpha \in \left(0; \dfrac{\pi}{2}\right)$.
+    \item Ta có $\tan\alpha = \dfrac{a}{x}$, $\tan\beta = \dfrac{b}{x}$, suy ra:
+    \[
+        \tan\theta(x) = \tan(\beta - \alpha) = \frac{\tan\beta - \tan\alpha}{1 + \tan\alpha\tan\beta} = \frac{(b - a)x}{x^2 + ab}.
+    \]
+    \item Vì hàm $y = \tan\theta$ đồng biến trên $\left(0; \dfrac{\pi}{2}\right)$, góc nhìn $\theta(x)$ lớn nhất khi và chỉ khi $f(x) = \tan\theta(x)$ lớn nhất.
+    \item Đạo hàm: $f'(x) = \dfrac{(b - a)(ab - x^2)}{(x^2 + ab)^2}$. Cho $f'(x) = 0 \Leftrightarrow x = \sqrt{ab}$ (vì $x > 0$).
+    \item Giá trị tối ưu đạt tại $x_0 = \sqrt{ab}$ (trung bình nhân của $a$ và $b$), với $\tan\theta_{\max} = \dfrac{b - a}{2\sqrt{ab}}$.
+\end{itemize}
+
+\section{Ví dụ minh họa}
+\textbf{Đề bài:} Một bảng quảng cáo thẳng đứng cao $8\text{ m}$ gắn trên tường sao cho mép dưới cao hơn tầm mắt người quan sát $1\text{ m}$ và mép trên cao hơn tầm mắt $9\text{ m}$. Hỏi người quan sát phải đứng cách bức tường bao nhiêu mét để góc nhìn tới bảng quảng cáo là lớn nhất? Tính giá trị lớn nhất của góc nhìn (làm tròn đến hàng phần trăm độ).
+
+\textbf{Lời giải:}
+Gọi $x\text{ (m)}$ ($x > 0$) là khoảng cách từ mắt người quan sát đến bức tường. Ta có $a = 1\text{ m}$, $b = 9\text{ m}$.
+\[
+    \tan\theta(x) = \frac{(9 - 1)x}{x^2 + 1 \cdot 9} = \frac{8x}{x^2 + 9}.
+\]
+Xét hàm số $f(x) = \dfrac{8x}{x^2 + 9}$ trên $(0; +\infty)$. Ta có:
+\[
+    f'(x) = \frac{8(x^2 + 9) - 8x \cdot 2x}{(x^2 + 9)^2} = \frac{8(9 - x^2)}{(x^2 + 9)^2}.
+\]
+Giải $f'(x) = 0 \Leftrightarrow x = 3$ (do $x > 0$). Trên $(0; 3)$ có $f'(x) > 0$, trên $(3; +\infty)$ có $f'(x) < 0$. Vậy $f(x)$ đạt giá trị lớn nhất tại $x = 3\text{ m}$ với:
+\[
+    \tan\theta_{\max} = f(3) = \frac{24}{18} = \frac{4}{3} \Rightarrow \theta_{\max} = \arctan\frac{4}{3} \approx 53{,}13^\circ.
+\]
+
+\section{Bài toán thực tế trọng tâm \& Luyện tập}
+\textbf{Đề bài chung:} Trong một bảo tàng nghệ thuật, một bức tranh khổ lớn cao $3\text{ m}$ được treo thẳng đứng trên tường sao cho mép dưới $A$ cao hơn mặt sàn $2{,}6\text{ m}$ và mép trên $B$ cao hơn mặt sàn $5{,}6\text{ m}$. Một người xem có tầm mắt $M$ cách mặt sàn $1{,}6\text{ m}$ đứng cách bức tường một khoảng $x\text{ (m)}$ ($x > 0$). Gọi $H$ là hình chiếu vuông góc của $M$ lên bức tường ($HA = 1\text{ m}$, $HB = 4\text{ m}$, $HM = x$), $\alpha = \widehat{HMA}$, $\beta = \widehat{HMB}$ và góc nhìn $\theta(x) = \widehat{AMB} = \beta - \alpha$.
+
+\subsection*{Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (Câu 1--4)}
+\begin{enumerate}[leftmargin=*]
+    \item Biểu thức $\tan\theta(x)$ theo biến $x$ ($x > 0$) là:
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $\dfrac{3x}{x^2 + 4}$ \hfill \textbf{B.} $\dfrac{3x}{x^2 - 4}$ \hfill \textbf{C.} $\dfrac{5x}{x^2 + 4}$ \hfill \textbf{D.} $\dfrac{4x}{x^2 + 3}$
+    \end{enumerate}
+
+    \item Khoảng cách $x$ từ vị trí mắt người xem đến bức tường để góc nhìn $\theta(x)$ đạt giá trị lớn nhất là:
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $x = 1\text{ m}$ \hfill \textbf{B.} $x = 2\text{ m}$ \hfill \textbf{C.} $x = 2{,}5\text{ m}$ \hfill \textbf{D.} $x = 4\text{ m}$
+    \end{enumerate}
+
+    \item Đạo hàm của hàm số $f(x) = \dfrac{3x}{x^2 + 4}$ trên khoảng $(0; +\infty)$ là:
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $f'(x) = \dfrac{3(x^2 - 4)}{(x^2 + 4)^2}$
+        \item $f'(x) = \dfrac{3(4 - x^2)}{(x^2 + 4)^2}$
+        \item $f'(x) = \dfrac{12 - 6x^2}{(x^2 + 4)^2}$
+        \item $f'(x) = \dfrac{3(4 + x^2)}{(x^2 + 4)^2}$
+    \end{enumerate}
+
+    \item Khi góc nhìn $\theta$ đạt giá trị lớn nhất, giá trị của $\sin\theta_{\max}$ bằng:
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $\dfrac{3}{5}$ \hfill \textbf{B.} $\dfrac{4}{5}$ \hfill \textbf{C.} $\dfrac{3}{4}$ \hfill \textbf{D.} $\dfrac{1}{2}$
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{Phần II. Câu trắc nghiệm đúng/sai (Câu 5)}
+\textbf{Câu 5.} Xét các khẳng định sau về góc nhìn $\theta(x)$ khi $x > 0$:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=*]
+    \item Khi người xem lùi từ $x = 1\text{ m}$ đến $x = 2\text{ m}$, góc nhìn $\theta(x)$ tăng dần.
+    \item Giá trị lớn nhất của góc nhìn $\theta(x)$ xấp xỉ $36{,}9^\circ$ (làm tròn đến hàng phần mười độ).
+    \item Tại vị trí góc nhìn lớn nhất, tổng hai góc $\alpha + \beta = 90^\circ$.
+    \item Nếu đứng cách tường $x = 4\text{ m}$, góc nhìn lớn hơn so với khi đứng cách tường $x = 1\text{ m}$.
+\end{enumerate}
+
+\subsection*{Phần III. Câu trắc nghiệm trả lời ngắn (Câu 6)}
+\textbf{Câu 6.} Bảo tàng thiết kế vùng đứng xem lý tưởng gồm tất cả các vị trí cách tường một khoảng $x\text{ (m)}$ sao cho $\tan\theta(x) \ge \dfrac{3}{5}$. Chiều rộng của vùng đứng xem lý tưởng đó bằng bao nhiêu mét?
+
+\vspace{1cm}
+\noindent\textit{Đáp số phần luyện tập:} 1.A \quad 2.B \quad 3.B \quad 4.A \quad 5.(Đ--Đ--Đ--S) \quad 6. 3.
+\end{document}

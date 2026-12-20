@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu hóa góc nhìn bức tranh trong bảo tàng</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--card2:#0b1220;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#22c55e;--warn:#f59e0b;--danger:#f87171;--border:#334155}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;padding:16px 12px 10px}
+  header h1{margin:0;font-size:clamp(1.35rem,3vw,2rem);color:#f8fafc}
+  header p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+  .problem-box{background:linear-gradient(135deg,#1e293b,#172554);border:1px solid #3b82f6;border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin:12px 0 20px}
+  .problem-box h2{margin:0 0 6px;font-size:1.05rem;color:#7dd3fc}
+  section.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+  section.card h2{margin:0 0 12px;font-size:1.15rem;color:#f1f5f9;border-bottom:1px solid var(--border);padding-bottom:8px}
+  .canvas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.canvas-grid{grid-template-columns:1fr}}
+  canvas{width:100%;height:auto;background:var(--card2);border:1px solid var(--border);border-radius:10px;display:block}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+  .slider-box{flex:1 1 260px;background:var(--card2);padding:9px 14px;border-radius:10px;border:1px solid var(--border)}
+  .slider-box label{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:10px;border:none;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;text-decoration:none;font-size:.93rem}
+  .btn:hover{opacity:.9}.btn.green{background:var(--accent2)}.btn.amber{background:var(--warn)}.btn.ghost{background:#334155;color:var(--text)}
+  table.metrics{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem}
+  table.metrics th,table.metrics td{border:1px solid var(--border);padding:7px 8px;text-align:center}
+  table.metrics th{background:#0b1220;color:#93c5fd;font-weight:600}
+  .badge-ok{color:#4ade80;font-weight:700}.badge-warn{color:#fbbf24;font-weight:700}
+  .caption{color:var(--muted);font-size:.9rem;margin:8px 0 0;text-align:center;font-style:italic}
+  .q-block{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin:10px 0}
+  .q-block p.q-title{margin:0 0 8px;font-weight:600;color:#f8fafc}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .opts label,.tf-row label{display:flex;align-items:center;gap:6px;background:#162033;padding:6px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+  .opts label:hover,.tf-row label:hover{border-color:var(--accent)}
+  .tf-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--border)}
+  .tf-row:last-child{border-bottom:none}
+  .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media(max-width:560px){.meta-row,.tf-row{grid-template-columns:1fr}}
+  input[type=text]{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:.95rem}
+  .msg{margin-top:10px;padding:10px 14px;border-radius:8px;font-weight:600;display:none}
+  .msg.ok{display:block;background:rgba(34,197,94,.15);border:1px solid var(--accent2);color:#86efac}
+  .msg.err{display:block;background:rgba(248,113,113,.15);border:1px solid var(--danger);color:#fca5a5}
+  #solutionUnlockBox{margin-top:12px;padding:14px;border-radius:10px;background:rgba(56,189,248,.12);border:1px solid var(--accent);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tối ưu hóa góc nhìn bức tranh trong bảo tàng</h1>
+    <p>Toán 12 (GDPT 2018) &bull; Ứng dụng đạo hàm giải bài toán cực trị thực tế</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p style="margin:0">
+      Trong một bảo tàng nghệ thuật, một bức tranh khổ lớn cao <strong>3 m</strong> được treo thẳng đứng trên tường sao cho mép dưới <em>A</em> cao hơn mặt sàn <strong>2,6 m</strong> và mép trên <em>B</em> cao hơn mặt sàn <strong>5,6 m</strong>. Một người xem có tầm mắt <em>M</em> cách mặt sàn <strong>1,6 m</strong> đứng cách bức tường một khoảng <em>x</em> (m) (<em>x</em> &gt; 0). Gọi <em>H</em> là hình chiếu vuông góc của <em>M</em> lên bức tường (<em>HA</em> = 1 m, <em>HB</em> = 4 m, <em>HM</em> = <em>x</em>), <em>&alpha;</em> = góc <em>HMA</em>, <em>&beta;</em> = góc <em>HMB</em> và góc nhìn <em>&theta;</em>(<em>x</em>) = góc <em>AMB</em> = <em>&beta;</em> &minus; <em>&alpha;</em>. Hãy tìm khoảng cách <em>x</em> để góc nhìn <em>&theta;</em>(<em>x</em>) đạt giá trị lớn nhất và tính giá trị lớn nhất đó.
+    </p>
+  </div>
+
+  <section class="card">
+    <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+    <div class="canvas-grid">
+      <canvas id="geoCanvas" width="520" height="360"></canvas>
+      <canvas id="graphCanvas" width="520" height="360"></canvas>
+    </div>
+    <div class="controls">
+      <div class="slider-box">
+        <label for="xSlider"><span>Khoảng cách <em>x</em> (m)</span><strong id="xLabel">2.00 m</strong></label>
+        <input id="xSlider" type="range" min="0.4" max="6.0" step="0.02" value="2.0">
+      </div>
+      <button type="button" class="btn" id="playBtn">▶ Play</button>
+      <button type="button" class="btn green" id="optBtn">🎯 Đặt tối ưu (<em>x</em> = 2 m)</button>
+      <button type="button" class="btn ghost" id="resetBtn">↺ Đặt lại</button>
+    </div>
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th>Khoảng cách <em>x</em></th><th>Góc <em>&alpha;</em></th><th>Góc <em>&beta;</em></th>
+          <th>Góc nhìn <em>&theta;</em>(<em>x</em>)</th><th>tan <em>&theta;</em>(<em>x</em>) = 3<em>x</em>/(<em>x</em><sup>2</sup>+4)</th>
+          <th><em>f'</em>(<em>x</em>)</th><th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="mX">2.00 m</td><td id="mA">26.57&deg;</td><td id="mB">63.43&deg;</td>
+          <td><strong id="mT" style="color:#38bdf8">36.87&deg;</strong></td><td id="mTan">0.7500</td>
+          <td id="mD">0.0000</td><td id="mSt" class="badge-ok">★ Tối ưu</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>2. Video minh họa trực quan</h2>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
+    <p class="caption">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+    <p style="margin:0 0 12px"><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
+    <form id="quizForm">
+      <div class="meta-row">
+        <div><label for="hoTen"><strong>Họ và tên *</strong></label><input id="hoTen" type="text" required placeholder="Nhập họ và tên"></div>
+        <div><label for="lop"><strong>Lớp *</strong></label><input id="lop" type="text" required placeholder="Ví dụ: 12A1"></div>
+      </div>
+      <div class="q-block">
+        <p class="q-title">Câu 1. Biểu thức tan <em>&theta;</em>(<em>x</em>) theo biến <em>x</em> (<em>x</em> &gt; 0) là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="A" required> A. 3<em>x</em> / (<em>x</em><sup>2</sup> + 4)</label>
+          <label><input type="radio" name="q1" value="B"> B. 3<em>x</em> / (<em>x</em><sup>2</sup> &minus; 4)</label>
+          <label><input type="radio" name="q1" value="C"> C. 5<em>x</em> / (<em>x</em><sup>2</sup> + 4)</label>
+          <label><input type="radio" name="q1" value="D"> D. 4<em>x</em> / (<em>x</em><sup>2</sup> + 3)</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <p class="q-title">Câu 2. Khoảng cách <em>x</em> từ vị trí mắt người xem đến bức tường để góc nhìn <em>&theta;</em>(<em>x</em>) đạt giá trị lớn nhất là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="A" required> A. <em>x</em> = 1 m</label>
+          <label><input type="radio" name="q2" value="B"> B. <em>x</em> = 2 m</label>
+          <label><input type="radio" name="q2" value="C"> C. <em>x</em> = 2,5 m</label>
+          <label><input type="radio" name="q2" value="D"> D. <em>x</em> = 4 m</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <p class="q-title">Câu 3. Đạo hàm của hàm số <em>f</em>(<em>x</em>) = 3<em>x</em> / (<em>x</em><sup>2</sup> + 4) trên khoảng (0; +&infin;) là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="A" required> A. 3(<em>x</em><sup>2</sup> &minus; 4) / (<em>x</em><sup>2</sup> + 4)<sup>2</sup></label>
+          <label><input type="radio" name="q3" value="B"> B. 3(4 &minus; <em>x</em><sup>2</sup>) / (<em>x</em><sup>2</sup> + 4)<sup>2</sup></label>
+          <label><input type="radio" name="q3" value="C"> C. (12 &minus; 6<em>x</em><sup>2</sup>) / (<em>x</em><sup>2</sup> + 4)<sup>2</sup></label>
+          <label><input type="radio" name="q3" value="D"> D. 3(4 + <em>x</em><sup>2</sup>) / (<em>x</em><sup>2</sup> + 4)<sup>2</sup></label>
+        </div>
+      </div>
+      <div class="q-block">
+        <p class="q-title">Câu 4. Khi góc nhìn <em>&theta;</em> đạt giá trị lớn nhất, giá trị của sin <em>&theta;</em><sub>max</sub> bằng:</p>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="A" required> A. 3/5</label>
+          <label><input type="radio" name="q4" value="B"> B. 4/5</label>
+          <label><input type="radio" name="q4" value="C"> C. 3/4</label>
+          <label><input type="radio" name="q4" value="D"> D. 1/2</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <p class="q-title">Câu 5. Chọn Đúng hoặc Sai cho mỗi khẳng định sau:</p>
+        <div class="tf-row"><span>a) Khi người xem lùi từ <em>x</em> = 1 m đến <em>x</em> = 2 m, góc nhìn <em>&theta;</em>(<em>x</em>) tăng dần.</span><label><input type="radio" name="q5a" value="Đúng" required> Đúng</label><label><input type="radio" name="q5a" value="Sai"> Sai</label></div>
+        <div class="tf-row"><span>b) Giá trị lớn nhất của góc nhìn <em>&theta;</em>(<em>x</em>) xấp xỉ 36,9&deg; (làm tròn đến hàng phần mười độ).</span><label><input type="radio" name="q5b" value="Đúng" required> Đúng</label><label><input type="radio" name="q5b" value="Sai"> Sai</label></div>
+        <div class="tf-row"><span>c) Tại vị trí góc nhìn lớn nhất, tổng hai góc <em>&alpha;</em> + <em>&beta;</em> = 90&deg;.</span><label><input type="radio" name="q5c" value="Đúng" required> Đúng</label><label><input type="radio" name="q5c" value="Sai"> Sai</label></div>
+        <div class="tf-row"><span>d) Nếu đứng cách tường <em>x</em> = 4 m, góc nhìn lớn hơn so với khi đứng cách tường <em>x</em> = 1 m.</span><label><input type="radio" name="q5d" value="Đúng" required> Đúng</label><label><input type="radio" name="q5d" value="Sai"> Sai</label></div>
+      </div>
+      <div class="q-block">
+        <p class="q-title">Câu 6 (Trả lời ngắn). Bảo tàng thiết kế vùng đứng xem lý tưởng gồm các vị trí cách tường một khoảng <em>x</em> (m) sao cho tan <em>&theta;</em>(<em>x</em>) &ge; 3/5. Chiều rộng của vùng đứng xem lý tưởng đó bằng bao nhiêu mét?</p>
+        <input id="q6" type="text" required placeholder="Nhập đáp số (ví dụ: 3)">
+      </div>
+      <button type="submit" class="btn green" id="submitBtn">📤 Nộp bài &amp; Mở khóa lời giải</button>
+      <div id="formMsg" class="msg"></div>
+    </form>
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="margin:0 0 10px;color:#7dd3fc;font-weight:700">🔓 Đã mở khóa lời giải chi tiết!</p>
+      <a class="btn amber" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Xem &amp; Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const A = 1, B = 4;
+const geo = document.getElementById('geoCanvas').getContext('2d');
+const gr = document.getElementById('graphCanvas').getContext('2d');
+const slider = document.getElementById('xSlider'), playBtn = document.getElementById('playBtn');
+let playing = false, dir = 1, raf = null;
+const tanTheta = x => (B - A) * x / (x * x + A * B);
+const thetaDeg = x => Math.atan(tanTheta(x)) * 180 / Math.PI;
+const deriv = x => (B - A) * (A * B - x * x) / Math.pow(x * x + A * B, 2);
+
+function drawGeo(x) {
+  const W = 520, H = 360, ox = 86, oy = 250, sx = 62, sy = 44, floorY = oy + 1.6 * sy;
+  geo.clearRect(0, 0, W, H);
+  geo.fillStyle = '#0f172a'; geo.fillRect(0, floorY, W, H - floorY);
+  geo.strokeStyle = '#334155'; geo.lineWidth = 2;
+  geo.beginPath(); geo.moveTo(20, floorY); geo.lineTo(W - 15, floorY); geo.stroke();
+  geo.setLineDash([5, 5]); geo.strokeStyle = '#475569'; geo.lineWidth = 1.2;
+  geo.beginPath(); geo.moveTo(ox, oy); geo.lineTo(W - 15, oy); geo.stroke(); geo.setLineDash([]);
+  geo.fillStyle = 'rgba(34,197,94,0.22)'; geo.fillRect(ox + sx, floorY - 5, 3 * sx, 10);
+  geo.strokeStyle = '#94a3b8'; geo.lineWidth = 4;
+  geo.beginPath(); geo.moveTo(ox, floorY); geo.lineTo(ox, 20); geo.stroke();
+  const yA = oy - A * sy, yB = oy - B * sy, mX = ox + x * sx, mY = oy;
+  geo.strokeStyle = '#f59e0b'; geo.lineWidth = 10;
+  geo.beginPath(); geo.moveTo(ox, yA); geo.lineTo(ox, yB); geo.stroke();
+  const angA = Math.atan2(yA - mY, ox - mX), angB = Math.atan2(yB - mY, ox - mX);
+  geo.fillStyle = 'rgba(56,189,248,0.25)';
+  geo.beginPath(); geo.moveTo(mX, mY); geo.arc(mX, mY, 64, angA, angB, false); geo.closePath(); geo.fill();
+  geo.strokeStyle = '#38bdf8'; geo.lineWidth = 2;
+  geo.beginPath(); geo.moveTo(mX, mY); geo.lineTo(ox, yA); geo.moveTo(mX, mY); geo.lineTo(ox, yB); geo.stroke();
+  geo.strokeStyle = '#e2e8f0'; geo.lineWidth = 3;
+  geo.beginPath(); geo.moveTo(mX, floorY); geo.lineTo(mX, mY + 8); geo.stroke();
+  geo.fillStyle = '#38bdf8'; geo.beginPath(); geo.arc(mX, mY, 6, 0, Math.PI * 2); geo.fill();
+  geo.font = 'bold 13px system-ui'; geo.fillStyle = '#f8fafc'; geo.fillText('Mô hình hình học (mặt cắt)', 16, 22);
+  geo.fillStyle = '#fbbf24'; geo.fillText('B (4 m)', ox - 56, yB + 4); geo.fillText('A (1 m)', ox - 56, yA + 4);
+  geo.fillStyle = '#94a3b8'; geo.fillText('H', ox - 20, oy + 4); geo.fillText('Sàn', ox - 36, floorY + 18);
+  geo.fillStyle = '#4ade80'; geo.fillText('Vùng lý tưởng [1; 4] m', ox + 1.15 * sx, floorY + 20);
+  geo.fillStyle = '#38bdf8'; geo.fillText('M (x=' + x.toFixed(2) + ')', Math.min(mX - 24, W - 92), mY + 22);
+  geo.fillStyle = '#e0f2fe'; geo.fillText('θ = ' + thetaDeg(x).toFixed(2) + '°', Math.max(ox + 16, mX - 110), mY - 36);
+}
+
+function drawGraph(x) {
+  const W = 520, H = 360, pl = 54, pr = 20, pt = 38, pb = 46, xMax = 6.2, yMax = 42;
+  const tx = v => pl + v / xMax * (W - pl - pr), ty = v => H - pb - v / yMax * (H - pt - pb);
+  gr.clearRect(0, 0, W, H);
+  gr.strokeStyle = '#1e293b'; gr.lineWidth = 1;
+  for (let gx = 1; gx <= 6; gx++) { gr.beginPath(); gr.moveTo(tx(gx), pt); gr.lineTo(tx(gx), H - pb); gr.stroke(); }
+  for (let gy = 10; gy <= 40; gy += 10) { gr.beginPath(); gr.moveTo(pl, ty(gy)); gr.lineTo(W - pr, ty(gy)); gr.stroke(); }
+  const yThr = Math.atan(0.6) * 180 / Math.PI;
+  gr.fillStyle = 'rgba(34,197,94,0.12)'; gr.fillRect(tx(1), pt, tx(4) - tx(1), H - pt - pb);
+  gr.setLineDash([4, 4]); gr.strokeStyle = '#22c55e';
+  gr.beginPath(); gr.moveTo(pl, ty(yThr)); gr.lineTo(W - pr, ty(yThr)); gr.stroke(); gr.setLineDash([]);
+  gr.strokeStyle = '#94a3b8'; gr.lineWidth = 1.6;
+  gr.beginPath(); gr.moveTo(pl, pt - 6); gr.lineTo(pl, H - pb); gr.lineTo(W - pr + 4, H - pb); gr.stroke();
+  gr.strokeStyle = '#38bdf8'; gr.lineWidth = 2.6; gr.beginPath();
+  for (let i = 1; i <= 180; i++) {
+    const vx = 0.05 + i / 180 * 6.15, vy = thetaDeg(vx);
+    if (i === 1) gr.moveTo(tx(vx), ty(vy)); else gr.lineTo(tx(vx), ty(vy));
+  }
+  gr.stroke();
+  gr.fillStyle = '#f59e0b'; gr.beginPath(); gr.arc(tx(2), ty(thetaDeg(2)), 5, 0, Math.PI * 2); gr.fill();
+  gr.setLineDash([3, 3]); gr.strokeStyle = '#f59e0b';
+  gr.beginPath(); gr.moveTo(tx(2), H - pb); gr.lineTo(tx(2), ty(thetaDeg(2))); gr.stroke(); gr.setLineDash([]);
+  gr.fillStyle = '#4ade80'; gr.beginPath(); gr.arc(tx(x), ty(thetaDeg(x)), 6, 0, Math.PI * 2); gr.fill();
+  gr.strokeStyle = '#0f172a'; gr.lineWidth = 1.5; gr.stroke();
+  gr.font = 'bold 13px system-ui'; gr.fillStyle = '#f8fafc'; gr.fillText('Đồ thị góc nhìn θ(x) theo khoảng cách x', 16, 22);
+  gr.font = '12px system-ui'; gr.fillStyle = '#94a3b8';
+  for (let gx = 0; gx <= 6; gx++) gr.fillText(gx, tx(gx) - 3, H - pb + 18);
+  for (let gy = 0; gy <= 40; gy += 10) gr.fillText(gy + '°', 18, ty(gy) + 4);
+  gr.fillText('x (m)', W - 46, H - 12);
+  gr.fillStyle = '#fbbf24'; gr.fillText('Max (2; 36.9°)', tx(2) + 8, ty(thetaDeg(2)) - 6);
+  gr.fillStyle = '#4ade80'; gr.fillText('tan θ = 0.6', W - 82, ty(yThr) - 6);
+}
+
+function render(x) {
+  const a = Math.atan(A / x) * 180 / Math.PI, b = Math.atan(B / x) * 180 / Math.PI, d = deriv(x);
+  document.getElementById('xLabel').textContent = x.toFixed(2) + ' m';
+  document.getElementById('mX').textContent = x.toFixed(2) + ' m';
+  document.getElementById('mA').textContent = a.toFixed(2) + '°';
+  document.getElementById('mB').textContent = b.toFixed(2) + '°';
+  document.getElementById('mT').textContent = (b - a).toFixed(2) + '°';
+  document.getElementById('mTan').textContent = tanTheta(x).toFixed(4);
+  document.getElementById('mD').textContent = (d >= 0 ? '+' : '') + d.toFixed(4);
+  const st = document.getElementById('mSt');
+  if (Math.abs(x - 2) < 0.04) { st.textContent = '★ Tối ưu'; st.className = 'badge-ok'; }
+  else if (x >= 1 && x <= 4) { st.textContent = 'Trong vùng [1;4]'; st.className = 'badge-ok'; }
+  else { st.textContent = 'Ngoài vùng tối ưu'; st.className = 'badge-warn'; }
+  drawGeo(x); drawGraph(x);
+}
+
+function step() {
+  if (!playing) return;
+  let v = parseFloat(slider.value) + dir * 0.025;
+  if (v >= 6.0) { v = 6.0; dir = -1; } else if (v <= 0.4) { v = 0.4; dir = 1; }
+  slider.value = v.toFixed(2); render(v); raf = requestAnimationFrame(step);
+}
+function stopAndSet(val) { playing = false; playBtn.textContent = '▶ Play'; cancelAnimationFrame(raf); slider.value = val; render(val); }
+slider.addEventListener('input', () => render(parseFloat(slider.value)));
+playBtn.addEventListener('click', () => {
+  playing = !playing; playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (playing) raf = requestAnimationFrame(step); else cancelAnimationFrame(raf);
+});
+document.getElementById('optBtn').addEventListener('click', () => stopAndSet(2.0));
+document.getElementById('resetBtn').addEventListener('click', () => stopAndSet(2.0));
+render(2.0);
+
+document.getElementById('quizForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn'), msg = document.getElementById('formMsg');
+  const r = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  const data = new URLSearchParams({
+    'entry.980969918': '2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh',
+    'entry.36965356': document.getElementById('hoTen').value.trim(),
+    'entry.100231852': document.getElementById('lop').value.trim(),
+    'entry.963995213': r('q1'), 'entry.630697823': r('q2'),
+    'entry.1812337632': r('q3'), 'entry.386971324': r('q4'),
+    'entry.242055718': r('q5a'), 'entry.1875323159': r('q5b'),
+    'entry.337845801': r('q5c'), 'entry.1886196735': r('q5d'),
+    'entry.296083013': document.getElementById('q6').value.trim()
+  });
+  btn.disabled = true; btn.textContent = '⏳ Đang gửi...';
+  try {
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', {
+      method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString()
+    });
+    msg.className = 'msg ok'; msg.textContent = '✅ Nộp bài thành công! Kết quả đã được ghi nhận.';
+    document.getElementById('solutionUnlockBox').style.display = 'block'; btn.textContent = '✓ Đã nộp bài';
+  } catch (err) {
+    msg.className = 'msg err'; msg.textContent = '⚠️ Có lỗi kết nối, vui lòng thử nộp lại.';
+    btn.disabled = false; btn.textContent = '📤 Nộp bài & Mở khóa lời giải';
+  }
+});
+</script>
+</body>
+</html>

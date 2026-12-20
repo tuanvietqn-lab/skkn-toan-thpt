@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+  {\large\bfseries TỐI ƯU CHIỀU DÀI THANH THÉP ĐI QUA GÓC HÀNH LANG VUÔNG GÓC}
+\end{center}
+\hrule
+\medskip
+
+\textbf{Đề bài thực tế:} Một lối đi nội bộ hình chữ L trong nhà xưởng gồm hai nhánh hành lang vuông góc với nhau: nhánh ngang rộng $a = 2{,}7\,\text{m}$ và nhánh dọc rộng $b = 6{,}4\,\text{m}$. Người ta cần di chuyển một thanh thép thẳng (có độ dày không đáng kể) theo phương ngang từ nhánh này sang nhánh kia. Gắn hệ trục tọa độ $Oxy$ sao cho hai bức tường ngoài nằm trên hai tia $Ox, Oy$ và góc trong của hành lang là điểm $C(6{,}4;\, 2{,}7)$. Xét đoạn thẳng $AB$ đi qua $C$ với $A \in Ox$, $B \in Oy$ và đặt $\theta = \widehat{OAB} \in \left(0;\, \dfrac{\pi}{2}\right)$. Tìm chiều dài tối đa của thanh thép có thể đi qua góc hành lang.
+
+\section*{1. Tóm tắt lý thuyết}
+\begin{itemize}
+  \item \textbf{Mô hình hình học:} Gọi $H(b;\,0)$ và $K(0;\,a)$ lần lượt là hình chiếu vuông góc của $C(b;\,a)$ lên $Ox$ và $Oy$. Khi đó:
+  \[AC = \frac{a}{\sin\theta}, \qquad CB = \frac{b}{\cos\theta} \implies L(\theta) = \frac{a}{\sin\theta} + \frac{b}{\cos\theta},\quad \theta \in \left(0;\,\frac{\pi}{2}\right).\]
+  \item \textbf{Điều kiện đi qua góc:} Một thanh thép thẳng dài $\ell$ đi qua góc hành lang theo phương ngang khi và chỉ khi nó không vượt quá chiều dài đoạn $AB$ ở bất kỳ góc xoay $\theta$ nào, tức là:
+  \[\ell \le \min_{\theta \in \left(0;\,\frac{\pi}{2}\right)} L(\theta).\]
+  \item \textbf{Khảo sát cực trị:} Đạo hàm
+  \[L'(\theta) = -\frac{a\cos\theta}{\sin^2\theta} + \frac{b\sin\theta}{\cos^2\theta} = \frac{b\sin^3\theta - a\cos^3\theta}{\sin^2\theta\cos^2\theta}.\]
+  Nghiệm $L'(\theta)=0 \iff \tan^3\theta = \dfrac{a}{b} \iff \tan\theta_0 = \sqrt[3]{\dfrac{a}{b}}$.
+  Vì $L'(\theta) < 0$ trên $(0;\,\theta_0)$ và $L'(\theta) > 0$ trên $\left(\theta_0;\,\frac{\pi}{2}\right)$ nên:
+  \[L_{\min} = L(\theta_0) = \left(a^{2/3} + b^{2/3}\right)^{3/2}.\]
+  \item \textbf{Tọa độ hai đầu mút và diện tích $\triangle OAB$:}
+  \[OA = b + a\cot\theta,\quad OB = a + b\tan\theta,\quad S(\theta) = \frac{1}{2}OA\cdot OB = \frac{1}{2}\left(2ab + a^2\cot\theta + b^2\tan\theta\right) \ge 2ab.\]
+\end{itemize}
+
+\section*{2. Ví dụ minh họa}
+\textbf{Ví dụ:} Xét hành lang vuông góc có $a = 2{,}7\,\text{m}$ và $b = 6{,}4\,\text{m}$. Tính chiều dài tối đa của thanh thép đi qua góc hành lang và vị trí các đầu mút $A, B$ khi đó.
+
+\textbf{Lời giải:}
+\begin{enumerate}
+  \item Chiều dài đoạn $AB$ qua $C(6{,}4;\, 2{,}7)$ là $L(\theta) = \dfrac{2{,}7}{\sin\theta} + \dfrac{6{,}4}{\cos\theta}$ với $\theta \in \left(0;\,\dfrac{\pi}{2}\right)$.
+  \item Ta có $L'(\theta) = \dfrac{6{,}4\sin^3\theta - 2{,}7\cos^3\theta}{\sin^2\theta\cos^2\theta}$.
+  \item $L'(\theta) = 0 \iff \tan^3\theta = \dfrac{2{,}7}{6{,}4} = \dfrac{27}{64} \iff \tan\theta_0 = \dfrac{3}{4}$ ($\theta_0 \approx 36{,}87^\circ$).
+  \item Suy ra $\sin\theta_0 = \dfrac{3}{5} = 0{,}6$ và $\cos\theta_0 = \dfrac{4}{5} = 0{,}8$.
+  \item Chiều dài nhỏ nhất của $AB$:
+  \[L(\theta_0) = \frac{2{,}7}{0{,}6} + \frac{6{,}4}{0{,}8} = 4{,}5 + 8 = 12{,}5\,\text{m}.\]
+  \item Khi đó $OA = 6{,}4 + 2{,}7\cdot\dfrac{4}{3} = 10\,\text{m}$ và $OB = 2{,}7 + 6{,}4\cdot\dfrac{3}{4} = 7{,}5\,\text{m}$.
+\end{enumerate}
+Vậy thanh thép dài tối đa có thể đi qua góc hành lang là $12{,}5\,\text{m}$.
+
+\section*{3. Bài tập luyện tập}
+\textbf{Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (chọn 1 đáp án đúng)}
+
+\textbf{Câu 1.} Biểu thức độ dài đoạn thẳng $AB$ đi qua góc trong $C(6{,}4;\, 2{,}7)$ theo góc $\theta = \widehat{OAB} \in \left(0;\,\dfrac{\pi}{2}\right)$ là:\\
+A. $L(\theta) = \dfrac{2{,}7}{\sin\theta} + \dfrac{6{,}4}{\cos\theta}$ \qquad
+B. $L(\theta) = \dfrac{6{,}4}{\sin\theta} + \dfrac{2{,}7}{\cos\theta}$\\
+C. $L(\theta) = 2{,}7\sin\theta + 6{,}4\cos\theta$ \qquad
+D. $L(\theta) = 2{,}7\tan\theta + 6{,}4\cot\theta$
+
+\textbf{Câu 2.} Giá trị $\tan\theta_0$ tại góc tới hạn $\theta_0 \in \left(0;\,\dfrac{\pi}{2}\right)$ để $L(\theta)$ đạt giá trị nhỏ nhất là:\\
+A. $\dfrac{27}{64}$ \qquad B. $\dfrac{3}{4}$ \qquad C. $\dfrac{4}{3}$ \qquad D. $\dfrac{3}{5}$
+
+\textbf{Câu 3.} Chiều dài tối đa của thanh thép thẳng (độ dày không đáng kể) có thể di chuyển theo phương ngang đi qua góc hành lang trên là:\\
+A. $9{,}1\,\text{m}$ \qquad B. $12{,}0\,\text{m}$ \qquad C. $12{,}5\,\text{m}$ \qquad D. $12{,}9\,\text{m}$
+
+\textbf{Câu 4.} Tại góc tối ưu $\theta_0$, khoảng cách từ hai đầu mút $A, B$ đến góc tường ngoài $O(0;\,0)$ lần lượt là:\\
+A. $OA = 10\,\text{m};\; OB = 7{,}5\,\text{m}$ \qquad B. $OA = 7{,}5\,\text{m};\; OB = 10\,\text{m}$\\
+C. $OA = 8\,\text{m};\; OB = 4{,}5\,\text{m}$ \qquad D. $OA = 9{,}1\,\text{m};\; OB = 9{,}1\,\text{m}$
+
+\medskip
+\textbf{Phần II. Câu trắc nghiệm đúng sai}
+
+\textbf{Câu 5.} Xét hàm số $L(\theta) = \dfrac{2{,}7}{\sin\theta} + \dfrac{6{,}4}{\cos\theta}$ trên khoảng $\left(0;\,\dfrac{\pi}{2}\right)$ và mô hình lối đi nhà xưởng đã cho. Xét tính đúng/sai của các mệnh đề sau:
+\begin{enumerate}
+  \item[a)] Đạo hàm của hàm số là $L'(\theta) = \dfrac{6{,}4\sin^3\theta - 2{,}7\cos^3\theta}{\sin^2\theta\cos^2\theta}$.
+  \item[b)] Hàm số $L(\theta)$ đồng biến trên khoảng $(0;\,\theta_0)$ và nghịch biến trên khoảng $\left(\theta_0;\,\dfrac{\pi}{2}\right)$.
+  \item[c)] Khi thanh thép nghiêng góc $\theta = 45^\circ$, đoạn thẳng $AB$ dài $9{,}1\sqrt{2}\,\text{m}$ nên một thanh thép dài $12{,}8\,\text{m}$ có thể đi qua góc hành lang.
+  \item[d)] Nếu giữ nguyên nhánh dọc $b = 6{,}4\,\text{m}$ và tăng độ rộng nhánh ngang $a$ lên gấp $2$ lần (tức $a = 5{,}4\,\text{m}$), thì chiều dài tối đa thanh thép có thể đi qua cũng tăng đúng gấp $2$ lần.
+\end{enumerate}
+
+\medskip
+\textbf{Phần III. Câu trắc nghiệm trả lời ngắn}
+
+\textbf{Câu 6.} Trong mô hình gốc ($a = 2{,}7\,\text{m},\, b = 6{,}4\,\text{m}$), giá trị nhỏ nhất của diện tích tam giác vuông $OAB$ tạo bởi thanh thép $AB$ (luôn đi qua $C$) và hai bức tường ngoài $Ox, Oy$ bằng bao nhiêu $\text{m}^2$? (Ghi kết quả dạng số thập phân gồm $2$ chữ số sau dấu phẩy.)
+
+\end{document}

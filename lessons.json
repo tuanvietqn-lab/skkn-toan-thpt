@@ -1,5 +1,29 @@
 [
     {
+        "id": "2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non",
+        "title": "Tối ưu thể tích bồn chứa hình trụ nội tiếp hình nón",
+        "date": "2026-12-20",
+        "summary": "Ứng dụng đạo hàm tìm bán kính và chiều cao hình trụ nội tiếp mái vòm hình nón (R = 6 m, H = 12 m) để thể tích đạt cực đại 64π m³.",
+        "path": "./2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non/index.html",
+        "pdf": "./2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non/phieu_hoc_tap.pdf"
+    },
+    {
+        "id": "2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang",
+        "title": "Tối ưu chiều dài thanh thép đi qua góc hành lang vuông góc",
+        "date": "2026-12-20",
+        "summary": "Ứng dụng đạo hàm hàm lượng giác tìm chiều dài tối đa của thanh thép đi qua góc hành lang chữ L rộng 2,7 m và 6,4 m.",
+        "path": "./2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang/index.html",
+        "pdf": "./2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang/phieu_hoc_tap.pdf"
+    },
+    {
+        "id": "2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh",
+        "title": "Tối ưu hóa góc nhìn bức tranh trong bảo tàng",
+        "date": "2026-12-20",
+        "summary": "Tìm vị trí đứng cách tường để góc nhìn tới bức tranh treo cao đạt giá trị lớn nhất bằng đạo hàm hàm lượng giác (bài toán Regiomontanus).",
+        "path": "./2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh/index.html",
+        "pdf": "./2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh/phieu_hoc_tap.pdf"
+    },
+    {
         "id": "2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip",
         "title": "Ứng dụng tích phân: Tính thể tích hạt cườm hình elip",
         "date": "2026-12-20",
