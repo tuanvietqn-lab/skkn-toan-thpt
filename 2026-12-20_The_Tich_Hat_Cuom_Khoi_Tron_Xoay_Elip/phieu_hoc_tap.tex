@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,geometry}
+\usepackage{enumitem}
+\geometry{margin=2cm}
+
+\title{\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\
+\large Ứng dụng tích phân: Tính thể tích hạt cườm hình elip}
+\date{Ngày 20 tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+
+\section*{I. TÓM TẮT LÝ THUYẾT}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Thể tích khối tròn xoay:} Cho hình phẳng $(H)$ giới hạn bởi đồ thị hai hàm số liên tục $y = f(x)$, $y = g(x)$ thỏa mãn $f(x) \ge g(x) \ge 0$ và hai đường thẳng $x = x_1$, $x = x_2$ ($x_1 < x_2$). Khi quay $(H)$ quanh trục $Ox$, thể tích khối tròn xoay thu được là:
+    \[
+        V = \pi \int_{x_1}^{x_2} \left[ f^2(x) - g^2(x) \right] dx.
+    \]
+    \item \textbf{Lưu ý quan trọng:} Không được nhầm với $\pi \int_{x_1}^{x_2} [f(x) - g(x)]^2 \, dx$.
+    \item \textbf{Khối elip tròn xoay khoan lỗ hình trụ:} Quay nửa trên elip $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ ($y \ge 0$, $a, b > 0$) quanh trục $Ox$ rồi khoan lỗ trụ bán kính $r$ ($0 \le r < b$) dọc trục $Ox$. Khi đó hai cận giao điểm là $x_{1,2} = \pm a\sqrt{1 - \dfrac{r^2}{b^2}}$, và:
+    \[
+        V = \frac{4}{3}\pi a b^2 \left(1 - \frac{r^2}{b^2}\right)^{3/2}.
+    \]
+\end{enumerate}
+
+\section*{II. VÍ DỤ MINH HỌA}
+\textbf{Bài toán:} Quay hình phẳng giới hạn bởi trục $Ox$ và nửa trên elip $\dfrac{x^2}{2^2} + \dfrac{y^2}{1^2} = 1$ ($y \ge 0$, đơn vị cm) quanh trục $Ox$, sau đó khoan lỗ hình trụ dọc theo $Ox$ có bán kính $r = 0{,}6\text{ cm}$. Tính thể tích phần còn lại (làm tròn đến hàng phần trăm).
+
+\textbf{Lời giải:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Bước 1 (Tìm cận tích phân):} Thay $y = 0{,}6$ vào phương trình elip:
+    \[
+        \frac{x^2}{4} + 0{,}6^2 = 1 \iff \frac{x^2}{4} = 0{,}64 \iff x^2 = 2{,}56 \iff x = \pm 1{,}6\text{ (cm)}.
+    \]
+    \item \textbf{Bước 2 (Lập công thức thể tích):} Đường cong phía trên có $y_{\text{elip}}^2 = 1 - \dfrac{x^2}{4}$, lỗ trụ có $r^2 = 0{,}36$:
+    \[
+        V = \pi \int_{-1{,}6}^{1{,}6} \left[\left(1 - \frac{x^2}{4}\right) - 0{,}36\right] dx = 2\pi \int_{0}^{1{,}6} \left(0{,}64 - \frac{x^2}{4}\right) dx.
+    \]
+    \item \textbf{Bước 3 (Tính tích phân):}
+    \[
+        V = 2\pi \left[0{,}64x - \frac{x^3}{12}\right]_{0}^{1{,}6} = 2\pi \left(1{,}024 - \frac{4{,}096}{12}\right) = \frac{512}{375}\pi \approx 4{,}29\text{ cm}^3.
+    \]
+\end{itemize}
+
+\section*{III. BÀI TOÁN THỰC TẾ TRỌNG TÂM}
+Một khối tròn xoay ban đầu được tạo thành khi quay hình phẳng giới hạn bởi trục $Ox$ và nửa trên của elip
+\[
+    \frac{x^2}{1{,}5^2} + \frac{y^2}{1^2} = 1 \quad (y \ge 0)
+\]
+quanh trục $Ox$ (đơn vị: $\text{cm}$). Người ta khoan một lỗ hình trụ dọc theo trục xoay $Ox$ có bán kính $r = 0{,}1\text{ cm}$. Phần còn lại là một hạt cườm tròn xoay. Tính thể tích của hạt cườm đó theo đơn vị $\text{cm}^3$ (không làm tròn kết quả trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm).
+
+\section*{IV. BÀI TẬP LUYỆN TẬP}
+
+\subsection*{Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+    \item Cho hình phẳng giới hạn bởi hai đồ thị $y = f(x)$, $y = g(x)$ ($f(x) \ge g(x) \ge 0$) và hai đường thẳng $x = x_1$, $x = x_2$ ($x_1 < x_2$). Thể tích khối tròn xoay sinh ra khi quay hình phẳng đó quanh trục $Ox$ là:
+    \begin{enumerate}[label=\Alph*.]
+        \item $V = \pi \int_{x_1}^{x_2} \left(f^2(x) - g^2(x)\right) dx$
+        \item $V = \pi \int_{x_1}^{x_2} \left(f(x) - g(x)\right)^2 dx$
+        \item $V = \int_{x_1}^{x_2} \left(f^2(x) - g^2(x)\right) dx$
+        \item $V = 2\pi \int_{x_1}^{x_2} \left(f^2(x) - g^2(x)\right) dx$
+    \end{enumerate}
+
+    \item Trong bài toán hạt cườm ($a = 1{,}5\text{ cm}$, $b = 1\text{ cm}$, $r = 0{,}1\text{ cm}$), hoành độ dương $x_2$ của giao điểm giữa nửa trên elip và đường thẳng $y = 0{,}1$ là:
+    \begin{enumerate}[label=\Alph*.]
+        \item $x_2 = 1{,}5\sqrt{0{,}99}$
+        \item $x_2 = 1{,}5\sqrt{0{,}9}$
+        \item $x_2 = \sqrt{0{,}99}$
+        \item $x_2 = 2{,}25\sqrt{0{,}99}$
+    \end{enumerate}
+
+    \item Thể tích khối elip tròn xoay ban đầu (khi chưa khoan lỗ, tức $r = 0$) trong bài toán trên bằng:
+    \begin{enumerate}[label=\Alph*.]
+        \item $2\pi\text{ cm}^3$
+        \item $\dfrac{4}{3}\pi\text{ cm}^3$
+        \item $3\pi\text{ cm}^3$
+        \item $\dfrac{3}{2}\pi\text{ cm}^3$
+    \end{enumerate}
+
+    \item Nếu người ta khoan lỗ hình trụ dọc theo trục $Ox$ với bán kính lớn hơn $r = 0{,}6\text{ cm}$ trên cùng khối elip đó ($a = 1{,}5\text{ cm}$, $b = 1\text{ cm}$) thì thể tích hạt cườm còn lại (làm tròn đến hàng phần trăm) là:
+    \begin{enumerate}[label=\Alph*.]
+        \item $3{,}22\text{ cm}^3$
+        \item $1{,}02\text{ cm}^3$
+        \item $4{,}02\text{ cm}^3$
+        \item $2{,}56\text{ cm}^3$
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{Phần 2. Trắc nghiệm Đúng / Sai (1 câu gồm 4 ý)}
+\textbf{Câu 5.} Xét bài toán gia công hạt cườm từ nửa trên elip $\dfrac{x^2}{1{,}5^2} + \dfrac{y^2}{1^2} = 1$ ($y \ge 0$) quay quanh trục $Ox$ và khoan lỗ trụ bán kính $r = 0{,}1\text{ cm}$ (với cận dương $x_2 = 1{,}5\sqrt{0{,}99}$). Xét tính Đúng/Sai của mỗi phát biểu sau:
+\begin{enumerate}[label=\alph*),leftmargin=*]
+    \item Chiều dài của hạt cườm dọc theo trục $Ox$ là $L = 3\sqrt{0{,}99}\text{ cm}$.
+    \item Công thức tích phân tính thể tích hạt cườm là $V = \pi \int_{-x_2}^{x_2} \left(\sqrt{1 - \dfrac{x^2}{2{,}25}} - 0{,}1\right)^2 dx$.
+    \item Thể tích phần lỗ khoan hình trụ rỗng bên trong hạt cườm là $V_{\text{trụ}} = 0{,}03\sqrt{0{,}99}\,\pi\text{ cm}^3$.
+    \item Thể tích hạt cườm còn lại chiếm lớn hơn $99\%$ thể tích khối elip ban đầu.
+\end{enumerate}
+
+\subsection*{Phần 3. Trả lời ngắn (1 câu)}
+\textbf{Câu 6.} Tính thể tích của hạt cườm trong bài toán thực tế trọng tâm ($a = 1{,}5\text{ cm}$, $b = 1\text{ cm}$, $r = 0{,}1\text{ cm}$) theo đơn vị $\text{cm}^3$, làm tròn kết quả cuối cùng đến hàng phần trăm.
+
+\vspace{0.5cm}
+\noindent\textit{Đáp số Câu 6:} \underline{\hspace{4cm}} $\text{cm}^3$.
+
+\end{document}

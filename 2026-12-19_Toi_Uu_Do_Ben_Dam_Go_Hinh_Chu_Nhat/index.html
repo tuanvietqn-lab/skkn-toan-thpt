@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu hóa độ bền dầm gỗ hình chữ nhật - Toán 12</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:20px 14px 48px; }
+  .wrap { max-width:980px; margin:0 auto; display:grid; gap:18px; }
+  header, .card, .problem-box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+  header h1 { font-size:1.45rem; color:var(--accent); margin-bottom:4px; }
+  header p { color:var(--muted); font-size:0.95rem; }
+  .problem-box { border-left:4px solid var(--warn); background:#172236; }
+  .problem-box h2 { font-size:1.08rem; color:var(--warn); margin-bottom:8px; }
+  h3 { font-size:1.12rem; color:var(--accent); margin-bottom:12px; }
+  canvas { width:100%; height:auto; background:#0b1220; border:1px solid var(--border); border-radius:12px; display:block; }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:12px; }
+  .controls label { font-weight:600; font-size:0.95rem; }
+  input[type=range] { flex:1; min-width:180px; accent-color:var(--accent); }
+  .btn { display:inline-block; background:var(--accent); color:#0f172a; font-weight:700; border:none; border-radius:9px; padding:9px 15px; cursor:pointer; text-decoration:none; font-size:0.92rem; }
+  .btn:hover { filter:brightness(1.1); }
+  .btn-sec { background:#334155; color:var(--text); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:12px; }
+  .stat { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat span { display:block; font-size:0.8rem; color:var(--muted); }
+  .stat strong { font-size:1.08rem; color:var(--accent); }
+  .note { color:var(--muted); font-size:0.9rem; margin-top:8px; text-align:center; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+  .field-row input, .q input[type=text] { width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:#0b1220; color:var(--text); }
+  .q { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .q p { font-weight:600; margin-bottom:8px; }
+  .opts { display:grid; gap:6px; }
+  .opts label, .tf-row label { font-weight:400; display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .tf-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-top:1px dashed #243247; }
+  .tf-ans { display:flex; gap:14px; flex-shrink:0; }
+  #submitMsg { margin-top:10px; font-weight:600; color:var(--ok); }
+  #solutionUnlockBox { margin-top:12px; padding:14px; border-radius:10px; border:1px solid var(--ok); background:#0d2818; }
+  @media(max-width:640px){ .field-row{grid-template-columns:1fr;} .tf-row{flex-direction:column;align-items:flex-start;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tối ưu hóa độ bền dầm gỗ hình chữ nhật</h1>
+    <p>Chuyên đề Toán 12 (GDPT 2018) &bull; Ứng dụng đạo hàm tìm giá trị lớn nhất</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Một khúc gỗ tròn có mặt cắt là hình tròn đường kính <em>d</em> = 60 cm. Người thợ mộc muốn xẻ từ khúc gỗ đó một thanh dầm có tiết diện hình chữ nhật chiều rộng <em>x</em> (cm) và chiều cao <em>y</em> (cm), với 0 &lt; <em>x</em> &lt; 60 và 0 &lt; <em>y</em> &lt; 60. Theo cơ học vật liệu, khả năng chịu uốn (độ bền) của thanh dầm tỉ lệ thuận với đại lượng <em>S</em> = <em>x</em>&middot;<em>y</em><sup>2</sup> (đơn vị quy ước cm<sup>3</sup>). Hãy xác định kích thước <em>x</em>, <em>y</em> để thanh dầm gỗ có độ bền lớn nhất.</p>
+  </div>
+
+  <section class="card">
+    <h3>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h3>
+    <canvas id="simCanvas" width="920" height="400"></canvas>
+    <div class="controls">
+      <label for="xSlider">Chiều rộng <em>x</em>: <span id="xVal">30.0</span> cm</label>
+      <input id="xSlider" type="range" min="4" max="59" step="0.1" value="30">
+      <button id="playBtn" class="btn btn-sec" type="button">▶ Play</button>
+      <button id="optBtn" class="btn" type="button">🎯 Đặt giá trị tối ưu</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Chiều rộng (<em>x</em>)</span><strong id="stX">30.00 cm</strong></div>
+      <div class="stat"><span>Chiều cao (<em>y</em>)</span><strong id="stY">51.96 cm</strong></div>
+      <div class="stat"><span>Diện tích (<em>A = xy</em>)</span><strong id="stA">1558.8 cm&sup2;</strong></div>
+      <div class="stat"><span>Độ bền (<em>S = xy&sup2;</em>)</span><strong id="stS">81000.0 cm&sup3;</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>2. Video minh họa trực quan</h3>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;">
+      <source src="./video_hoan_chinh.mp4" type="video/mp4">
+    </video>
+    <p class="note">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section class="card">
+    <h3>3. Phiếu học tập &amp; Nộp bài luyện tập</h3>
+    <p style="margin-bottom:14px;">
+      <a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+    </p>
+    <form id="quizForm">
+      <div class="field-row">
+        <input type="text" id="studentName" required placeholder="Họ và tên học sinh *">
+        <input type="text" id="studentClass" required placeholder="Lớp (VD: 12A1) *">
+      </div>
+
+      <div class="q">
+        <p>Câu 1. Biểu thức biểu diễn độ bền <em>S</em>(<em>x</em>) = <em>xy</em><sup>2</sup> theo biến <em>x</em> trên khoảng (0; 60) là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="A" required> A. <em>S</em>(<em>x</em>) = 3600<em>x</em> &minus; <em>x</em><sup>3</sup></label>
+          <label><input type="radio" name="q1" value="B"> B. <em>S</em>(<em>x</em>) = 3600 &minus; <em>x</em><sup>2</sup></label>
+          <label><input type="radio" name="q1" value="C"> C. <em>S</em>(<em>x</em>) = <em>x</em>&radic;(3600 &minus; <em>x</em><sup>2</sup>)</label>
+          <label><input type="radio" name="q1" value="D"> D. <em>S</em>(<em>x</em>) = 60<em>x</em> &minus; <em>x</em><sup>2</sup></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p>Câu 2. Để thanh dầm có độ bền <em>S</em> = <em>xy</em><sup>2</sup> lớn nhất, chiều rộng <em>x</em> cần chọn bằng bao nhiêu cm?</p>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="A" required> A. 30&radic;2 cm</label>
+          <label><input type="radio" name="q2" value="B"> B. 20&radic;3 cm</label>
+          <label><input type="radio" name="q2" value="C"> C. 20&radic;6 cm</label>
+          <label><input type="radio" name="q2" value="D"> D. 30 cm</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p>Câu 3. Khi thanh dầm đạt độ bền lớn nhất, tỉ số giữa chiều cao <em>y</em> và chiều rộng <em>x</em> bằng:</p>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="A" required> A. 1</label>
+          <label><input type="radio" name="q3" value="B"> B. &radic;3</label>
+          <label><input type="radio" name="q3" value="C"> C. &radic;2</label>
+          <label><input type="radio" name="q3" value="D"> D. 2</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p>Câu 4. Nếu người thợ xẻ dầm có tiết diện hình vuông (<em>x</em> = <em>y</em>) thì độ bền <em>S</em> = <em>xy</em><sup>2</sup> bằng bao nhiêu cm<sup>3</sup>?</p>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="A" required> A. 48000&radic;3</label>
+          <label><input type="radio" name="q4" value="B"> B. 27000&radic;2</label>
+          <label><input type="radio" name="q4" value="C"> C. 54000&radic;2</label>
+          <label><input type="radio" name="q4" value="D"> D. 36000</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <p>Câu 5. Xét bài toán xẻ dầm gỗ kích thước <em>x</em> &times; <em>y</em> (cm) từ khúc gỗ đường kính 60 cm với <em>S</em>(<em>x</em>) = <em>xy</em><sup>2</sup>:</p>
+        <div class="tf-row">
+          <span>a) Tập xác định thực tế của <em>x</em> là (0; 60) và <em>y</em> = &radic;(3600 &minus; <em>x</em><sup>2</sup>).</span>
+          <div class="tf-ans"><label><input type="radio" name="q5a" value="Đúng" required> Đúng</label><label><input type="radio" name="q5a" value="Sai"> Sai</label></div>
+        </div>
+        <div class="tf-row">
+          <span>b) Đạo hàm của hàm số <em>S</em>(<em>x</em>) là <em>S'</em>(<em>x</em>) = 3600 &minus; 2<em>x</em><sup>2</sup>.</span>
+          <div class="tf-ans"><label><input type="radio" name="q5b" value="Đúng" required> Đúng</label><label><input type="radio" name="q5b" value="Sai"> Sai</label></div>
+        </div>
+        <div class="tf-row">
+          <span>c) Giá trị lớn nhất của <em>S</em>(<em>x</em>) đạt tại <em>x</em> = 20&radic;3 cm và bằng 48000&radic;3 cm<sup>3</sup>.</span>
+          <div class="tf-ans"><label><input type="radio" name="q5c" value="Đúng" required> Đúng</label><label><input type="radio" name="q5c" value="Sai"> Sai</label></div>
+        </div>
+        <div class="tf-row">
+          <span>d) Khi diện tích tiết diện <em>A</em> = <em>xy</em> lớn nhất thì độ bền <em>S</em> cũng lớn nhất.</span>
+          <div class="tf-ans"><label><input type="radio" name="q5d" value="Đúng" required> Đúng</label><label><input type="radio" name="q5d" value="Sai"> Sai</label></div>
+        </div>
+      </div>
+
+      <div class="q">
+        <p>Câu 6. Giả sử thay đổi đường kính khúc gỗ tròn thành <em>d</em> = 30&radic;3 cm. Để thanh dầm xẻ ra có độ bền <em>S</em> = <em>xy</em><sup>2</sup> lớn nhất thì chiều rộng <em>x</em> bằng bao nhiêu cm?</p>
+        <input type="text" id="q6" required placeholder="Nhập đáp án số (VD: 30)">
+      </div>
+
+      <button class="btn" type="submit">📤 Nộp bài &amp; Mở khóa lời giải</button>
+      <div id="submitMsg"></div>
+    </form>
+
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="margin-bottom:8px; font-weight:600; color:#86efac;">🎉 Chúc mừng! Bạn đã hoàn thành bài luyện tập và mở khóa lời giải chi tiết.</p>
+      <a class="btn" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const cv = document.getElementById('simCanvas'), ctx = cv.getContext('2d');
+const slider = document.getElementById('xSlider'), playBtn = document.getElementById('playBtn'), optBtn = document.getElementById('optBtn');
+const D = 60, X_OPT = 20 * Math.sqrt(3), S_MAX = 48000 * Math.sqrt(3);
+let playing = false, dir = 1, animId = null;
+
+function draw(x) {
+  const y = Math.sqrt(D * D - x * x), S = x * y * y, A = x * y;
+  document.getElementById('xVal').textContent = x.toFixed(1);
+  document.getElementById('stX').textContent = x.toFixed(2) + ' cm';
+  document.getElementById('stY').textContent = y.toFixed(2) + ' cm';
+  document.getElementById('stA').textContent = A.toFixed(1) + ' cm²';
+  document.getElementById('stS').textContent = S.toFixed(1) + ' cm³';
+
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // Divider
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(430, 20); ctx.lineTo(430, 380); ctx.stroke();
+
+  // Left: Log cross-section
+  const cx = 215, cy = 205, Rpx = 145, sc = Rpx / 30;
+  ctx.fillStyle = '#452719'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(245,158,11,0.22)'; ctx.lineWidth = 1;
+  [0.35, 0.6, 0.82].forEach(k => { ctx.beginPath(); ctx.arc(cx, cy, Rpx * k, 0, Math.PI * 2); ctx.stroke(); });
+
+  const w = x * sc, h = y * sc;
+  ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+  ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
+  ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
+
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx - w / 2, cy + h / 2); ctx.lineTo(cx + w / 2, cy - h / 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('Mặt cắt khúc gỗ (d = 60 cm)', cx, 28);
+  ctx.fillStyle = '#38bdf8'; ctx.fillText('x = ' + x.toFixed(1) + ' cm', cx, cy + h / 2 + 18);
+  ctx.fillText('y = ' + y.toFixed(1) + ' cm', cx + w / 2 + 46, cy + 4);
+  ctx.fillStyle = '#fbbf24'; ctx.fillText('d = 60', cx - 18, cy - 8);
+
+  // Right: Synchronized S(x) graph
+  const gx = 485, gy = 340, gw = 400, gh = 275;
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx, gy - gh); ctx.lineTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('S(x) (cm³)', gx - 10, gy - gh - 10);
+  ctx.fillText('x (cm)', gx + gw - 30, gy + 22);
+  ctx.fillText('0', gx - 12, gy + 14); ctx.fillText('60', gx + gw - 10, gy + 16);
+
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const xv = (i / 120) * D, sv = xv * (D * D - xv * xv);
+    const px = gx + (xv / D) * gw, py = gy - (sv / (S_MAX * 1.1)) * gh;
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  const optPx = gx + (X_OPT / D) * gw, optPy = gy - (S_MAX / (S_MAX * 1.1)) * gh;
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#22c55e';
+  ctx.beginPath(); ctx.moveTo(optPx, gy); ctx.lineTo(optPx, optPy); ctx.lineTo(gx, optPy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(optPx, optPy, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText('Max (34.6; 83138)', optPx - 45, optPy - 10);
+
+  const curPx = gx + (x / D) * gw, curPy = gy - (S / (S_MAX * 1.1)) * gh;
+  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(curPx, curPy, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('Đồ thị độ bền S(x) = x(3600 - x²)', gx + gw / 2, 28);
+}
+
+function step() {
+  if (!playing) return;
+  let v = parseFloat(slider.value) + dir * 0.25;
+  if (v >= 59) { v = 59; dir = -1; } else if (v <= 4) { v = 4; dir = 1; }
+  slider.value = v.toFixed(1); draw(v);
+  animId = requestAnimationFrame(step);
+}
+slider.addEventListener('input', () => { playing = false; playBtn.textContent = '▶ Play'; cancelAnimationFrame(animId); draw(parseFloat(slider.value)); });
+playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? '⏸ Pause' : '▶ Play'; if (playing) step(); else cancelAnimationFrame(animId); });
+optBtn.addEventListener('click', () => { playing = false; playBtn.textContent = '▶ Play'; cancelAnimationFrame(animId); slider.value = X_OPT.toFixed(1); draw(X_OPT); });
+draw(parseFloat(slider.value));
+
+document.getElementById('quizForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, fd = new FormData();
+  fd.append('entry.980969918', '2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat');
+  fd.append('entry.36965356', document.getElementById('studentName').value.trim());
+  fd.append('entry.100231852', document.getElementById('studentClass').value.trim());
+  fd.append('entry.963995213', f.q1.value);
+  fd.append('entry.630697823', f.q2.value);
+  fd.append('entry.1812337632', f.q3.value);
+  fd.append('entry.386971324', f.q4.value);
+  fd.append('entry.242055718', f.q5a.value);
+  fd.append('entry.1875323159', f.q5b.value);
+  fd.append('entry.337845801', f.q5c.value);
+  fd.append('entry.1886196735', f.q5d.value);
+  fd.append('entry.296083013', document.getElementById('q6').value.trim());
+  try {
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', { method:'POST', mode:'no-cors', body:fd });
+    document.getElementById('submitMsg').textContent = '✅ Đã ghi nhận và nộp bài thành công!';
+    document.getElementById('solutionUnlockBox').style.display = 'block';
+  } catch (err) {
+    document.getElementById('submitMsg').textContent = '❌ Có lỗi kết nối khi gửi bài, vui lòng thử lại.';
+  }
+});
+</script>
+</body>
+</html>

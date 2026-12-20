@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ứng dụng tích phân: Tính thể tích hạt cườm hình elip</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:16px}
+.wrap{max-width:1040px;margin:0 auto}
+header{text-align:center;padding:16px 12px 8px}
+header h1{font-size:1.5rem;color:#f8fafc}
+header p{color:var(--muted);font-size:.93rem;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-top:16px}
+.problem-box{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.4);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:12px}
+.problem-box h2{font-size:1.05rem;color:var(--accent);margin-bottom:6px}
+h2.sec{font-size:1.18rem;color:#f8fafc;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+canvas{width:100%;height:auto;display:block;background:#0b1220;border:1px solid var(--border);border-radius:10px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.slider-group{flex:1;min-width:240px;display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#0f172a;font-weight:600;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;text-decoration:none;font-size:.92rem}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec-btn{background:#334155;color:var(--text)}
+.btn.opt-btn{background:var(--accent2);color:#052e16}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:12px}
+.m-item{background:#0b1220;border:1px solid var(--border);border-radius:8px;padding:8px 10px;text-align:center}
+.m-label{font-size:.78rem;color:var(--muted)}
+.m-val{font-size:1rem;font-weight:700;color:#f8fafc;margin-top:2px}
+.m-val.hi{color:var(--accent)}.m-val.ok{color:var(--accent2)}
+.note{color:var(--muted);font-size:.9rem;margin-top:8px;text-align:center}
+.q{background:#0b1220;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px}
+.q p.stem{font-weight:600;margin-bottom:6px}
+.q label{display:block;margin:4px 0;cursor:pointer;font-size:.95rem}
+.tf-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed #1e293b;flex-wrap:wrap}
+.tf-opts{display:flex;gap:12px;white-space:nowrap}.tf-opts label{display:inline-flex;align-items:center;gap:4px;margin:0}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:600px){.row-2{grid-template-columns:1fr}}
+input[type=text]{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:.95rem}
+#statusMsg{margin-top:10px;font-weight:600}
+#solutionUnlockBox{margin-top:12px;padding:14px;border-radius:10px;background:rgba(34,197,94,.12);border:1px solid var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ứng dụng tích phân: Tính thể tích hạt cườm hình elip</h1>
+    <p>Toán 12 (GDPT 2018) &bull; Khối tròn xoay &bull; Mô phỏng tương tác</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Một khối tròn xoay ban đầu được tạo thành khi quay hình phẳng giới hạn bởi trục <em>Ox</em> và nửa trên của elip <strong><em>x</em><sup>2</sup>/1,5<sup>2</sup> + <em>y</em><sup>2</sup>/1<sup>2</sup> = 1</strong> (<em>y</em> &ge; 0) quanh trục <em>Ox</em> (đơn vị: cm). Người ta khoan một lỗ hình trụ dọc theo trục xoay <em>Ox</em>, có bán kính <em>r</em> = 0,1 cm. Phần còn lại là hạt cườm, cũng là một khối tròn xoay. <strong>Yêu cầu:</strong> Tính thể tích của hạt cườm đó theo đơn vị cm<sup>3</sup> (không làm tròn kết quả trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm).</p>
+  </div>
+
+  <section class="card">
+    <h2 class="sec">1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+    <canvas id="simCanvas" width="960" height="360"></canvas>
+    <div class="controls">
+      <button type="button" class="btn" id="playPauseBtn">▶ Play</button>
+      <div class="slider-group">
+        <label for="rSlider"><strong>Bán kính lỗ <em>r</em>:</strong></label>
+        <input type="range" id="rSlider" min="0" max="0.95" step="0.01" value="0.10">
+        <span id="rDisplay" style="min-width:62px;font-weight:700;color:var(--accent)">0,10 cm</span>
+      </div>
+      <button type="button" class="btn opt-btn" id="problemBtn">Đặt r = 0,1 (Đề bài)</button>
+      <button type="button" class="btn sec-btn" id="maxBtn">Đặt tối ưu Vmax (r = 0)</button>
+    </div>
+    <div class="metrics">
+      <div class="m-item"><div class="m-label">Cận dương <em>x</em><sub>2</sub></div><div class="m-val" id="mX2">1,492 cm</div></div>
+      <div class="m-item"><div class="m-label">Chiều dài <em>L</em> = 2<em>x</em><sub>2</sub></div><div class="m-val" id="mLen">2,985 cm</div></div>
+      <div class="m-item"><div class="m-label"><em>V</em><sub>elip</sub> ban đầu</div><div class="m-val" id="mVE">6,283 cm<sup>3</sup></div></div>
+      <div class="m-item"><div class="m-label"><em>V</em><sub>trụ</sub> lỗ khoan</div><div class="m-val" id="mVT">0,094 cm<sup>3</sup></div></div>
+      <div class="m-item"><div class="m-label"><em>V</em><sub>hạt cườm</sub></div><div class="m-val hi" id="mV">6,19 cm<sup>3</sup></div></div>
+      <div class="m-item"><div class="m-label">Tỷ lệ còn lại</div><div class="m-val ok" id="mPct">98,50%</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec">2. Video minh họa</h2>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
+    <p class="note">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section class="card">
+    <h2 class="sec">3. Phiếu học tập &amp; Nộp bài</h2>
+    <a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+    <form id="quizForm" style="margin-top:14px">
+      <div class="row-2">
+        <div><label>Họ và tên *</label><input type="text" id="studentName" required placeholder="Nhập họ và tên"></div>
+        <div><label>Lớp *</label><input type="text" id="studentClass" required placeholder="Ví dụ: 12A1"></div>
+      </div>
+      <div class="q">
+        <p class="stem">Câu 1. Thể tích khối tròn xoay sinh bởi hình phẳng giới hạn bởi <em>y</em> = <em>f</em>(<em>x</em>), <em>y</em> = <em>g</em>(<em>x</em>) (<em>f</em>(<em>x</em>) &ge; <em>g</em>(<em>x</em>) &ge; 0) trên [<em>x</em><sub>1</sub>; <em>x</em><sub>2</sub>] khi quay quanh <em>Ox</em> là:</p>
+        <label><input type="radio" name="q1" value="A" required> A. <em>V</em> = &pi; &int;<sub><em>x</em>1</sub><sup><em>x</em>2</sup> (<em>f</em><sup>2</sup>(<em>x</em>) &minus; <em>g</em><sup>2</sup>(<em>x</em>)) d<em>x</em></label>
+        <label><input type="radio" name="q1" value="B"> B. <em>V</em> = &pi; &int;<sub><em>x</em>1</sub><sup><em>x</em>2</sup> (<em>f</em>(<em>x</em>) &minus; <em>g</em>(<em>x</em>))<sup>2</sup> d<em>x</em></label>
+        <label><input type="radio" name="q1" value="C"> C. <em>V</em> = &int;<sub><em>x</em>1</sub><sup><em>x</em>2</sup> (<em>f</em><sup>2</sup>(<em>x</em>) &minus; <em>g</em><sup>2</sup>(<em>x</em>)) d<em>x</em></label>
+        <label><input type="radio" name="q1" value="D"> D. <em>V</em> = 2&pi; &int;<sub><em>x</em>1</sub><sup><em>x</em>2</sup> (<em>f</em><sup>2</sup>(<em>x</em>) &minus; <em>g</em><sup>2</sup>(<em>x</em>)) d<em>x</em></label>
+      </div>
+      <div class="q">
+        <p class="stem">Câu 2. Hoành độ dương <em>x</em><sub>2</sub> của giao điểm giữa nửa trên elip và đường thẳng <em>y</em> = 0,1 là:</p>
+        <label><input type="radio" name="q2" value="A" required> A. <em>x</em><sub>2</sub> = 1,5&radic;0,99</label>
+        <label><input type="radio" name="q2" value="B"> B. <em>x</em><sub>2</sub> = 1,5&radic;0,9</label>
+        <label><input type="radio" name="q2" value="C"> C. <em>x</em><sub>2</sub> = &radic;0,99</label>
+        <label><input type="radio" name="q2" value="D"> D. <em>x</em><sub>2</sub> = 2,25&radic;0,99</label>
+      </div>
+      <div class="q">
+        <p class="stem">Câu 3. Thể tích khối elip tròn xoay ban đầu (khi chưa khoan lỗ, tức <em>r</em> = 0) bằng:</p>
+        <label><input type="radio" name="q3" value="A" required> A. 2&pi; cm<sup>3</sup></label>
+        <label><input type="radio" name="q3" value="B"> B. (4/3)&pi; cm<sup>3</sup></label>
+        <label><input type="radio" name="q3" value="C"> C. 3&pi; cm<sup>3</sup></label>
+        <label><input type="radio" name="q3" value="D"> D. (3/2)&pi; cm<sup>3</sup></label>
+      </div>
+      <div class="q">
+        <p class="stem">Câu 4. Nếu khoan lỗ hình trụ bán kính <em>r</em> = 0,6 cm trên cùng khối elip đó thì thể tích hạt cườm còn lại (làm tròn đến hàng phần trăm) là:</p>
+        <label><input type="radio" name="q4" value="A" required> A. 3,22 cm<sup>3</sup></label>
+        <label><input type="radio" name="q4" value="B"> B. 1,02 cm<sup>3</sup></label>
+        <label><input type="radio" name="q4" value="C"> C. 4,02 cm<sup>3</sup></label>
+        <label><input type="radio" name="q4" value="D"> D. 2,56 cm<sup>3</sup></label>
+      </div>
+      <div class="q">
+        <p class="stem">Câu 5. Chọn Đúng hoặc Sai cho mỗi phát biểu sau (<em>a</em> = 1,5 cm, <em>b</em> = 1 cm, <em>r</em> = 0,1 cm):</p>
+        <div class="tf-row"><span>a) Chiều dài hạt cườm dọc trục <em>Ox</em> là <em>L</em> = 3&radic;0,99 cm.</span><span class="tf-opts"><label><input type="radio" name="q5a" value="Đúng" required> Đúng</label><label><input type="radio" name="q5a" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span>b) Thể tích hạt cườm là <em>V</em> = &pi; &int;<sub>&minus;<em>x</em>2</sub><sup><em>x</em>2</sup> (&radic;(1 &minus; <em>x</em><sup>2</sup>/2,25) &minus; 0,1)<sup>2</sup> d<em>x</em>.</span><span class="tf-opts"><label><input type="radio" name="q5b" value="Đúng" required> Đúng</label><label><input type="radio" name="q5b" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span>c) Thể tích lỗ trụ rỗng bên trong là <em>V</em><sub>trụ</sub> = 0,03&radic;0,99&middot;&pi; cm<sup>3</sup>.</span><span class="tf-opts"><label><input type="radio" name="q5c" value="Đúng" required> Đúng</label><label><input type="radio" name="q5c" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span>d) Thể tích hạt cườm còn lại chiếm lớn hơn 99% thể tích khối elip ban đầu.</span><span class="tf-opts"><label><input type="radio" name="q5d" value="Đúng" required> Đúng</label><label><input type="radio" name="q5d" value="Sai"> Sai</label></span></div>
+      </div>
+      <div class="q">
+        <p class="stem">Câu 6 (Trả lời ngắn). Tính thể tích hạt cườm (<em>r</em> = 0,1 cm) theo đơn vị cm<sup>3</sup>, làm tròn đến hàng phần trăm:</p>
+        <input type="text" id="q6" required placeholder="Nhập số (ví dụ: 6,19)">
+      </div>
+      <button type="submit" class="btn" id="submitBtn" style="margin-top:12px">📨 Nộp bài</button>
+      <div id="statusMsg"></div>
+    </form>
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="font-weight:700;color:var(--accent2);margin-bottom:8px">✅ Đã mở khóa lời giải chi tiết!</p>
+      <a class="btn opt-btn" href="./loi_giai_chi_tiet.pdf" target="_blank">🔓 Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+<script>
+const A=1.5,B=1,V_ELIP=(4/3)*Math.PI*A*B*B,canvas=document.getElementById('simCanvas'),ctx=canvas.getContext('2d'),rSlider=document.getElementById('rSlider'),playBtn=document.getElementById('playPauseBtn');
+let rVal=0.10,playing=false,dir=1,rafId=null,spin=0;
+const fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
+const calc=r=>{const k=Math.sqrt(Math.max(0,1-(r*r)/(B*B))),x2=A*k,L=2*x2,vTru=Math.PI*r*r*L,vBead=V_ELIP*k*k*k;return{x2,L,vTru,vBead,pct:(vBead/V_ELIP)*100};};
+function draw(){
+  const W=canvas.width,H=canvas.height,{x2,vBead}=calc(rVal);
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#1e293b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(495,16);ctx.lineTo(495,H-16);ctx.stroke();
+  const cx=248,cy=192,sx=122,sy=108;
+  ctx.fillStyle='#cbd5e1';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('Mặt cắt hạt cườm (quay quanh trục Ox)',cx,28);
+  ctx.strokeStyle='#475569';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(30,cy);ctx.lineTo(466,cy);ctx.moveTo(cx,54);ctx.lineTo(cx,330);ctx.stroke();
+  ctx.fillStyle='#94a3b8';ctx.font='12px system-ui';ctx.fillText('x',470,cy+4);ctx.fillText('y',cx+10,58);
+  const drawSide=s=>{
+    ctx.beginPath();
+    for(let i=-80;i<=80;i++){const x=(i/80)*x2,y=B*Math.sqrt(Math.max(0,1-(x*x)/(A*A))),px=cx+x*sx,py=cy-s*y*sy;i===-80?ctx.moveTo(px,py):ctx.lineTo(px,py);}
+    ctx.lineTo(cx+x2*sx,cy-s*rVal*sy);ctx.lineTo(cx-x2*sx,cy-s*rVal*sy);ctx.closePath();
+    const g=ctx.createLinearGradient(0,cy-B*sy,0,cy+B*sy);g.addColorStop(0,'rgba(56,189,248,.55)');g.addColorStop(.5,'rgba(14,116,144,.35)');g.addColorStop(1,'rgba(56,189,248,.55)');
+    ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.stroke();
+  };
+  drawSide(1);drawSide(-1);
+  ctx.strokeStyle='rgba(56,189,248,.28)';ctx.lineWidth=1;
+  for(let i=-3;i<=3;i++){const x=(i/4)*x2,y=B*Math.sqrt(Math.max(0,1-(x*x)/(A*A))),ph=Math.abs(Math.sin(spin+i*.5))*10+4;ctx.beginPath();ctx.ellipse(cx+x*sx,cy,ph,y*sy,0,0,Math.PI*2);ctx.stroke();}
+  if(rVal>0.005){
+    ctx.fillStyle='rgba(245,158,11,.16)';ctx.fillRect(cx-x2*sx,cy-rVal*sy,2*x2*sx,2*rVal*sy);
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx-x2*sx,cy-rVal*sy);ctx.lineTo(cx+x2*sx,cy-rVal*sy);ctx.moveTo(cx-x2*sx,cy+rVal*sy);ctx.lineTo(cx+x2*sx,cy+rVal*sy);ctx.stroke();
+  }
+  ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(148,163,184,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(cx,cy,A*sx,B*sy,0,0,Math.PI*2);ctx.stroke();
+  ctx.setLineDash([3,3]);ctx.strokeStyle='#22c55e';ctx.beginPath();ctx.moveTo(cx+x2*sx,cy-rVal*sy);ctx.lineTo(cx+x2*sx,cy+128);ctx.moveTo(cx-x2*sx,cy-rVal*sy);ctx.lineTo(cx-x2*sx,cy+128);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#22c55e';ctx.font='12px system-ui';ctx.fillText('x₂ = '+fmt(x2,2),cx+x2*sx-12,cy+142);ctx.fillText('−x₂',cx-x2*sx,cy+142);
+  ctx.fillStyle='#f59e0b';ctx.fillText('r = '+fmt(rVal,2)+' cm',cx+4,cy-rVal*sy-8);
+  ctx.fillStyle='#94a3b8';ctx.fillText('a = 1,5',cx+A*sx+4,cy+14);ctx.fillText('b = 1',cx+22,cy-B*sy-6);
+  const gx=558,gy=304,gw=365,gh=236;
+  ctx.fillStyle='#cbd5e1';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('Đồ thị thể tích V(r) = 2π(1 − r²)^(3/2)',gx+gw/2,28);
+  ctx.strokeStyle='#1e293b';ctx.lineWidth=1;for(let i=0;i<=5;i++){const yy=gy-(i/5)*gh;ctx.beginPath();ctx.moveTo(gx,yy);ctx.lineTo(gx+gw,yy);ctx.stroke();}
+  ctx.strokeStyle='#64748b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-gh-8);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw+10,gy);ctx.stroke();
+  ctx.fillStyle='#94a3b8';ctx.font='11px system-ui';
+  for(let v=0;v<=6;v+=2){ctx.textAlign='right';ctx.fillText(v+'',gx-8,gy-(v/7)*gh+4);}
+  ctx.textAlign='center';for(let rr=0;rr<=1.001;rr+=0.2){ctx.fillText(fmt(rr,1),gx+rr*gw,gy+16);}
+  ctx.fillText('r (cm)',gx+gw/2,gy+36);ctx.textAlign='left';ctx.fillText('V (cm³)',gx-28,gy-gh-16);
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=2.6;ctx.beginPath();
+  for(let i=0;i<=100;i++){const rr=i/100,vv=V_ELIP*Math.pow(Math.max(0,1-rr*rr),1.5),px=gx+rr*gw,py=gy-(vv/7)*gh;i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);}
+  ctx.stroke();
+  const rx=gx+0.1*gw,ry=gy-(calc(0.1).vBead/7)*gh;
+  ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(rx,ry,5,0,Math.PI*2);ctx.fill();ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('Đề bài (0,1; 6,19)',rx+9,ry-4);
+  const px=gx+rVal*gw,py=gy-(vBead/7)*gh;
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(px,gy);ctx.lineTo(px,py);ctx.lineTo(gx,py);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#fde68a';ctx.font='bold 12px system-ui';ctx.textAlign=rVal>0.65?'right':'left';
+  ctx.fillText('('+fmt(rVal,2)+'; '+fmt(vBead,2)+')',px+(rVal>0.65?-11:11),py+16);
+}
+function updateUI(){
+  const{x2,L,vTru,vBead,pct}=calc(rVal);
+  rSlider.value=rVal.toFixed(2);
+  document.getElementById('rDisplay').textContent=fmt(rVal,2)+' cm';
+  document.getElementById('mX2').textContent=fmt(x2,3)+' cm';
+  document.getElementById('mLen').textContent=fmt(L,3)+' cm';
+  document.getElementById('mVE').innerHTML=fmt(V_ELIP,3)+' cm<sup>3</sup>';
+  document.getElementById('mVT').innerHTML=fmt(vTru,3)+' cm<sup>3</sup>';
+  document.getElementById('mV').innerHTML=fmt(vBead,2)+' cm<sup>3</sup>';
+  document.getElementById('mPct').textContent=fmt(pct,2)+'%';
+  draw();
+}
+function tick(){
+  if(!playing)return;
+  rVal+=dir*0.004;spin+=0.05;
+  if(rVal>=0.95){rVal=0.95;dir=-1;}if(rVal<=0){rVal=0;dir=1;}
+  updateUI();rafId=requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';playing?tick():cancelAnimationFrame(rafId);});
+rSlider.addEventListener('input',e=>{rVal=parseFloat(e.target.value);updateUI();});
+document.getElementById('problemBtn').addEventListener('click',()=>{rVal=0.10;updateUI();});
+document.getElementById('maxBtn').addEventListener('click',()=>{rVal=0;updateUI();});
+updateUI();
+document.getElementById('quizForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const status=document.getElementById('statusMsg'),btn=document.getElementById('submitBtn');
+  const val=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
+  const data=new FormData();
+  data.append('entry.980969918','2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip');
+  data.append('entry.36965356',document.getElementById('studentName').value.trim());
+  data.append('entry.100231852',document.getElementById('studentClass').value.trim());
+  data.append('entry.963995213',val('q1'));data.append('entry.630697823',val('q2'));
+  data.append('entry.1812337632',val('q3'));data.append('entry.386971324',val('q4'));
+  data.append('entry.242055718',val('q5a'));data.append('entry.1875323159',val('q5b'));
+  data.append('entry.337845801',val('q5c'));data.append('entry.1886196735',val('q5d'));
+  data.append('entry.296083013',document.getElementById('q6').value.trim());
+  btn.disabled=true;status.style.color='#38bdf8';status.textContent='Đang gửi bài...';
+  try{
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse',{method:'POST',mode:'no-cors',body:data});
+    status.style.color='#22c55e';status.textContent='✅ Đã nộp bài thành công! Kết quả đã được ghi nhận.';
+    document.getElementById('solutionUnlockBox').style.display='block';
+  }catch(err){
+    status.style.color='#ef4444';status.textContent='❌ Có lỗi kết nối khi nộp bài. Vui lòng thử lại.';btn.disabled=false;
+  }
+});
+</script>
+</body>
+</html>

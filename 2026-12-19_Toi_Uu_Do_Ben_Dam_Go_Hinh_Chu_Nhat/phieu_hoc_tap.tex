@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{top=2cm,bottom=2cm,left=2cm,right=2cm}
+
+\begin{document}
+\begin{center}
+    {\Large\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}}\\[4pt]
+    {\large\textbf{CHUYÊN ĐỀ: TỐI ƯU HÓA ĐỘ BỀN DẦM GỖ HÌNH CHỮ NHẬT}}
+\end{center}
+\vspace{6pt}
+
+\section*{I. TÓM TẮT LÝ THUYẾT}
+Để giải bài toán tối ưu hóa đại lượng thực tế (tìm giá trị lớn nhất hoặc nhỏ nhất) bằng ứng dụng đạo hàm:
+\begin{enumerate}
+    \item Chọn ẩn $x$ phù hợp (kèm điều kiện xác định thực tế $x \in (a; b)$ hoặc $[a; b]$) và biểu diễn đại lượng cần tối ưu thành hàm số $f(x)$.
+    \item Tính đạo hàm $f'(x)$, tìm các điểm tới hạn $x_0 \in (a; b)$ thỏa mãn $f'(x_0) = 0$ hoặc không xác định.
+    \item Lập bảng biến thiên trên khoảng/đoạn đang xét để kết luận $\max f(x)$ hoặc $\min f(x)$ và đối chiếu điều kiện.
+\end{enumerate}
+
+\section*{II. VÍ DỤ MINH HỌA}
+\textbf{Bài toán:} Một khúc gỗ tròn có mặt cắt là hình tròn đường kính $d = 60\text{ cm}$. Người thợ mộc muốn xẻ từ khúc gỗ đó một thanh dầm có tiết diện hình chữ nhật chiều rộng $x$ (cm) và chiều cao $y$ (cm). Theo cơ học vật liệu, khả năng chịu uốn (độ bền) của thanh dầm tỉ lệ thuận với $S = x y^2$ (đơn vị quy ước $\text{cm}^3$). Xác định kích thước $x, y$ để thanh dầm có độ bền lớn nhất.
+
+\textbf{Lời giải:}
+\begin{itemize}
+    \item Vì tiết diện chữ nhật nội tiếp đường tròn đường kính $60\text{ cm}$ nên $x^2 + y^2 = 60^2 = 3600 \Rightarrow y^2 = 3600 - x^2$, với điều kiện $0 < x < 60$.
+    \item Hàm số biểu diễn độ bền: $S(x) = x(3600 - x^2) = 3600x - x^3$ trên khoảng $(0; 60)$.
+    \item Đạo hàm: $S'(x) = 3600 - 3x^2$. Giải $S'(x) = 0 \Leftrightarrow x^2 = 1200 \Leftrightarrow x = 20\sqrt{3}\text{ cm}$ (vì $x > 0$).
+    \item Trên $(0; 20\sqrt{3})$ ta có $S'(x) > 0$; trên $(20\sqrt{3}; 60)$ ta có $S'(x) < 0$. Do đó $S(x)$ đạt cực đại đồng thời là giá trị lớn nhất tại $x = 20\sqrt{3} \approx 34{,}64\text{ cm}$.
+    \item Khi đó $y = \sqrt{3600 - 1200} = 20\sqrt{6} \approx 48{,}99\text{ cm}$ và $S_{\max} = 48\,000\sqrt{3} \approx 83\,138{,}4\text{ cm}^3$.
+\end{itemize}
+
+\section*{III. BÀI TẬP LUYỆN TẬP}
+
+\textbf{Phần 1. Trắc nghiệm nhiều phương án lựa chọn}
+
+\noindent\textbf{Câu 1.} Biểu thức biểu diễn độ bền $S(x) = xy^2$ (với $x$ là chiều rộng, $y$ là chiều cao tính bằng cm) theo biến $x$ trên khoảng $(0; 60)$ là:
+\begin{enumerate}
+    \item[A.] $S(x) = 3600x - x^3$
+    \item[B.] $S(x) = 3600 - x^2$
+    \item[C.] $S(x) = x\sqrt{3600 - x^2}$
+    \item[D.] $S(x) = 60x - x^2$
+\end{enumerate}
+
+\noindent\textbf{Câu 2.} Để thanh dầm gỗ có khả năng chịu uốn (độ bền $S = xy^2$) lớn nhất, chiều rộng $x$ của tiết diện cần chọn bằng bao nhiêu cm?
+\begin{enumerate}
+    \item[A.] $30\sqrt{2}\text{ cm}$
+    \item[B.] $20\sqrt{3}\text{ cm}$
+    \item[C.] $20\sqrt{6}\text{ cm}$
+    \item[D.] $30\text{ cm}$
+\end{enumerate}
+
+\noindent\textbf{Câu 3.} Khi thanh dầm đạt độ bền lớn nhất, tỉ số giữa chiều cao $y$ và chiều rộng $x$ của tiết diện hình chữ nhật bằng:
+\begin{enumerate}
+    \item[A.] $1$
+    \item[B.] $\sqrt{3}$
+    \item[C.] $\sqrt{2}$
+    \item[D.] $2$
+\end{enumerate}
+
+\noindent\textbf{Câu 4.} Nếu người thợ xẻ dầm gỗ có tiết diện hình vuông ($x = y$) thì độ bền $S = xy^2$ đạt giá trị bằng bao nhiêu $\text{cm}^3$?
+\begin{enumerate}
+    \item[A.] $48\,000\sqrt{3}$
+    \item[B.] $27\,000\sqrt{2}$
+    \item[C.] $54\,000\sqrt{2}$
+    \item[D.] $36\,000$
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{Phần 2. Trắc nghiệm đúng sai}
+
+\noindent\textbf{Câu 5.} Xét bài toán xẻ dầm gỗ hình chữ nhật kích thước $x \times y$ (cm) từ khúc gỗ tròn đường kính $60\text{ cm}$ với hàm độ bền $S(x) = xy^2$:
+\begin{enumerate}
+    \item[a)] Tập xác định thực tế của biến $x$ là khoảng $(0; 60)$ và $y = \sqrt{3600 - x^2}$.
+    \item[b)] Đạo hàm của hàm số $S(x)$ là $S'(x) = 3600 - 2x^2$.
+    \item[c)] Giá trị lớn nhất của độ bền $S(x)$ đạt được tại $x = 20\sqrt{3}\text{ cm}$ và bằng $48\,000\sqrt{3}\text{ cm}^3$.
+    \item[d)] Nếu chọn kích thước dầm sao cho diện tích tiết diện $A = xy$ lớn nhất thì đồng thời độ bền $S = xy^2$ cũng đạt giá trị lớn nhất.
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{Phần 3. Trả lời ngắn}
+
+\noindent\textbf{Câu 6.} Giả sử thay đổi đường kính khúc gỗ tròn thành $d = 30\sqrt{3}\text{ cm}$. Để thanh dầm xẻ ra có độ bền $S = xy^2$ lớn nhất thì chiều rộng $x$ bằng bao nhiêu cm?
+\end{document}
