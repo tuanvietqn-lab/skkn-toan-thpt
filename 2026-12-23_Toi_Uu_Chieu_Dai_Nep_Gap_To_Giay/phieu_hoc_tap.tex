@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,geometry}
+\usepackage{enumitem}
+\geometry{margin=2cm}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{PHIẾU HỌC TẬP TOÁN 12 -- GDPT 2018}\\[4pt]
+\large Tối ưu hóa chiều dài nếp gấp tờ giấy hình chữ nhật}
+\author{}
+\date{Ngày 23/12/2026}
+
+\begin{document}
+\maketitle
+
+\section*{I. TÓM TẮT LÝ THUYẾT}
+Quy trình giải bài toán tối ưu hóa hình học bằng đạo hàm:
+\begin{enumerate}[label=\textbf{Bước \arabic*.}]
+    \item Chọn ẩn số $x$ thích hợp (đoạn thẳng hoặc góc) và xác định miền giá trị thực tế của $x$.
+    \item Dùng các hệ thức hình học (Pythagore, tam giác đồng dạng, tính chất đối xứng qua nếp gấp) để biểu diễn đại lượng cần tối ưu $L(x)$ theo $x$.
+    \item Tính đạo hàm $L'(x)$ (hoặc đạo hàm của hàm đồng biến $f(x) = [L(x)]^2$ để tránh căn thức), tìm nghiệm $f'(x) = 0$ trong miền xác định.
+    \item Lập bảng biến thiên trên miền xác định và kết luận giá trị lớn nhất / nhỏ nhất.
+\end{enumerate}
+
+\textbf{Mẹo tính nhanh:} Nếu $L(x) > 0$ thì $L(x)$ đạt giá trị nhỏ nhất khi và chỉ khi $f(x) = [L(x)]^2$ đạt giá trị nhỏ nhất.
+
+\section*{II. VÍ DỤ MINH HỌA}
+\textbf{Bài toán:} Một tờ giấy hình chữ nhật $ABCD$ có chiều rộng $AB = 6\text{ cm}$ và chiều dài $AD$ đủ lớn. Người ta gấp góc $A$ của tờ giấy sao cho đỉnh $A$ trùng với một điểm $A'$ trên cạnh $BC$. Đường gấp $MN$ cắt cạnh $AB$ tại $M$ và cắt cạnh $AD$ tại $N$. Tìm $AM = x$ (cm) để độ dài nếp gấp $MN$ nhỏ nhất và tính độ dài đó.
+
+\textbf{Lời giải:}
+\begin{itemize}
+    \item Do tính đối xứng qua đường gấp $MN$, ta có $MA' = MA = x$ và $MN \perp AA'$.
+    \item Điều kiện để $A'$ tồn tại trên $BC$ và $N$ nằm trên tia $AD$ là $x > MB = 6 - x \Rightarrow 3 < x \le 6$.
+    \item Trong tam giác vuông $MBA'$: $BA' = \sqrt{MA'^2 - MB^2} = \sqrt{x^2 - (6 - x)^2} = \sqrt{12x - 36}$.
+    \item Xét hai tam giác vuông $\triangle AMN$ và $\triangle BAA'$: do $MN \perp AA'$ nên $\widehat{ANM} = \widehat{BAA'}$ (cùng phụ $\widehat{AMN}$). Suy ra $\triangle AMN \sim \triangle BAA'$ (g.g), do đó:
+    \[
+        \frac{AN}{AM} = \frac{AB}{BA'} \Rightarrow AN = \frac{6x}{\sqrt{12x - 36}}.
+    \]
+    \item Bình phương độ dài nếp gấp $MN$:
+    \[
+        f(x) = MN^2 = AM^2 + AN^2 = x^2 + \frac{36x^2}{12x - 36} = x^2\left(1 + \frac{3}{x - 3}\right) = \frac{x^3}{x - 3}.
+    \]
+    \item Đạo hàm:
+    \[
+        f'(x) = \frac{3x^2(x - 3) - x^3}{(x - 3)^2} = \frac{x^2(2x - 9)}{(x - 3)^2}.
+    \]
+    Trên $(3;\, 6]$, $f'(x) = 0 \Leftrightarrow x = \frac{9}{2} = 4{,}5$. Ta thấy $f'(x) < 0$ trên $(3;\, 4{,}5)$ và $f'(x) > 0$ trên $(4{,}5;\, 6]$.
+    \item Vậy $MN$ đạt giá trị nhỏ nhất tại $x = 4{,}5\text{ cm}$ với $MN_{\min} = \sqrt{\frac{(9/2)^3}{3/2}} = \frac{9\sqrt{3}}{2} \approx 7{,}79\text{ cm}$.
+\end{itemize}
+
+\section*{III. ĐỀ BÀI LUYỆN TẬP}
+\textbf{Bài toán gốc:} Một tờ giấy hình chữ nhật $ABCD$ có chiều rộng $AB = 8\text{ cm}$ và chiều dài $AD = 12\text{ cm}$. Người ta gấp góc $A$ của tờ giấy sao cho đỉnh $A$ trùng với một điểm $A'$ nằm trên cạnh đối diện $BC$. Đường gấp $MN$ cắt cạnh $AB$ tại $M$ và cắt cạnh $AD$ tại $N$. Đặt $AM = x$ (cm).
+
+\subsection*{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn}
+\textbf{Câu 1.} Biểu thị độ dài đoạn $BA'$ theo $x$ (với $4 < x \le 8$), kết quả nào đúng?
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $BA' = \sqrt{16x - 64}$
+    \item $BA' = \sqrt{64 - 16x}$
+    \item $BA' = \sqrt{x^2 + (8 - x)^2}$
+    \item $BA' = \sqrt{8x - 64}$
+\end{enumerate}
+
+\textbf{Câu 2.} Dựa vào hệ thức hình học giữa nếp gấp $MN$ và đoạn $AA'$, công thức biểu diễn độ dài $AN = y$ theo $x$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $y = \dfrac{8x}{\sqrt{16x - 64}}$
+    \item $y = \dfrac{4x}{\sqrt{16x - 64}}$
+    \item $y = \dfrac{x^2}{\sqrt{16x - 64}}$
+    \item $y = \dfrac{8}{\sqrt{16x - 64}}$
+\end{enumerate}
+
+\textbf{Câu 3.} Công thức tính bình phương độ dài nếp gấp $L^2(x) = MN^2$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $L^2(x) = \dfrac{x^3}{x - 4}$
+    \item $L^2(x) = \dfrac{2x^3}{x - 4}$
+    \item $L^2(x) = \dfrac{x^2}{x - 4}$
+    \item $L^2(x) = \dfrac{x^3}{2x - 8}$
+\end{enumerate}
+
+\textbf{Câu 4.} Độ dài nếp gấp $MN$ đạt giá trị nhỏ nhất khi $x$ bằng bao nhiêu cm?
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $x = 5\text{ cm}$
+    \item $x = \dfrac{16}{3}\text{ cm}$
+    \item $x = 6\text{ cm}$
+    \item $x = 4\sqrt{2}\text{ cm}$
+\end{enumerate}
+
+\subsection*{Phần 2. Câu hỏi trắc nghiệm Đúng / Sai}
+\textbf{Câu 5.} Với tờ giấy hình chữ nhật $ABCD$ có $AB = 8\text{ cm}$, $AD = 12\text{ cm}$ và $M \in AB$, $N \in AD$, $A' \in BC$, $AM = x$ (cm). Xét tính Đúng/Sai của mỗi phát biểu sau:
+\begin{enumerate}[label=\textbf{\alph*)}, itemsep=3pt]
+    \item Khi $x = 5\text{ cm}$ thì $BA' = 4\text{ cm}$ và độ dài nếp gấp $MN = 5\sqrt{5}\text{ cm}$.
+    \item Để điểm $N$ thực sự nằm trên cạnh $AD$ (tức $AN \le 12\text{ cm}$), điều kiện của $x$ là $x \ge 18 - 6\sqrt{5}\text{ cm}$.
+    \item Giá trị nhỏ nhất của độ dài nếp gấp $MN$ đạt được khi $x = 6\text{ cm}$ và bằng $6\sqrt{3}\text{ cm}$.
+    \item Diện tích phần tam giác gấp $\triangle AMN$ cũng đạt giá trị nhỏ nhất tại $x = 6\text{ cm}$.
+\end{enumerate}
+
+\subsection*{Phần 3. Câu hỏi trả lời ngắn}
+\textbf{Câu 6.} Tính độ dài nhỏ nhất của nếp gấp $MN$ (đơn vị: cm, làm tròn kết quả đến hàng phần trăm).
+
+\vspace{6pt}
+\noindent\textbf{Đáp số:} \underline{\hspace{3cm}} (cm).
+
+\end{document}

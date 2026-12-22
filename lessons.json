@@ -1,5 +1,13 @@
 [
     {
+        "id":  "2026-12-23_Toi_Uu_Chieu_Dai_Nep_Gap_To_Giay",
+        "title":  "Tối ưu hóa chiều dài nếp gấp tờ giấy hình chữ nhật",
+        "date":  "2026-12-23",
+        "summary":  "Ứng dụng đạo hàm tìm vị trí gấp góc A của tờ giấy hình chữ nhật AB = 8 cm, AD = 12 cm sang cạnh BC để nếp gấp MN ngắn nhất (x = 6 cm, MNmin = 6√3 ≈ 10,39 cm).",
+        "path":  "./2026-12-23_Toi_Uu_Chieu_Dai_Nep_Gap_To_Giay/index.html",
+        "pdf":  "./2026-12-23_Toi_Uu_Chieu_Dai_Nep_Gap_To_Giay/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-20_Toi_Uu_Dien_Tich_Cua_So_Hinh_Vom",
         "title":  "Tối ưu diện tích cửa sổ hình vòm",
         "date":  "2026-12-20",

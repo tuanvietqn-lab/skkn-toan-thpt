@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu chiều dài nếp gấp tờ giấy | Toán 12</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--red:#f87171;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:18px;}
+  .container{max-width:1040px;margin:0 auto;}
+  header{text-align:center;margin-bottom:18px;padding:20px 16px;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid var(--border);border-radius:16px;}
+  header h1{font-size:1.65rem;color:var(--accent);margin-bottom:4px;}
+  header p{color:var(--muted);font-size:0.95rem;}
+  .problem-box{background:#172554;border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:20px;}
+  .problem-box h2{font-size:1.05rem;color:var(--amber);margin-bottom:6px;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:20px;}
+  section h2{font-size:1.18rem;color:var(--accent);margin-bottom:12px;}
+  canvas{width:100%;height:auto;display:block;background:#0b1120;border:1px solid var(--border);border-radius:12px;}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;}
+  .slider-wrap{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;}
+  input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer;}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#0f172a;font-weight:700;padding:9px 15px;border:none;border-radius:10px;cursor:pointer;text-decoration:none;font-size:0.92rem;}
+  .btn:hover{opacity:.9;} .btn-secondary{background:#334155;color:var(--text);} .btn-green{background:var(--green);color:#0f172a;}
+  table.metrics{width:100%;border-collapse:collapse;margin-top:12px;font-size:0.92rem;}
+  table.metrics th,table.metrics td{border:1px solid var(--border);padding:7px 9px;text-align:center;}
+  table.metrics th{background:#0f172a;color:var(--muted);} table.metrics td{font-weight:700;}
+  .status-opt{color:var(--green);}
+  .q-block{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px 15px;margin-bottom:10px;}
+  .q-title{font-weight:600;margin-bottom:6px;}
+  .opts{display:grid;gap:5px;}
+  .opts label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 6px;border-radius:6px;}
+  .opts label:hover{background:#1e293b;}
+  .tf-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);}
+  .tf-row:last-child{border-bottom:none;}
+  .tf-choices{display:flex;gap:14px;white-space:nowrap;}
+  .row-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;}
+  input[type=text]{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:0.95rem;}
+  #submitStatus{margin-top:12px;font-weight:600;}
+  #solutionUnlockBox{margin-top:12px;padding:14px 16px;background:#064e3b;border:1px solid var(--green);border-radius:12px;}
+  .caption{color:var(--muted);font-size:0.9rem;margin-top:8px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Tối ưu hóa chiều dài nếp gấp tờ giấy hình chữ nhật</h1>
+    <p>Toán 12 (GDPT 2018) &bull; Ứng dụng đạo hàm giải bài toán cực trị hình học thực tế</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Một tờ giấy hình chữ nhật <em>ABCD</em> có chiều rộng <em>AB</em> = 8 cm và chiều dài <em>AD</em> = 12 cm. Người ta gấp góc <em>A</em> của tờ giấy sao cho đỉnh <em>A</em> trùng với một điểm <em>A'</em> nằm trên cạnh đối diện <em>BC</em>. Đường gấp <em>MN</em> cắt cạnh <em>AB</em> tại <em>M</em> và cắt cạnh <em>AD</em> tại <em>N</em>. Đặt <em>AM</em> = <em>x</em> (cm), với 18 &minus; 6&radic;5 &le; <em>x</em> &le; 8 (xấp xỉ 4,59 &le; <em>x</em> &le; 8). Tìm giá trị của <em>x</em> để độ dài nếp gấp <em>MN</em> đạt giá trị nhỏ nhất và tính độ dài nhỏ nhất đó.</p>
+  </div>
+
+  <section>
+    <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+    <canvas id="simCanvas" width="960" height="430"></canvas>
+    <div class="controls">
+      <div class="slider-wrap">
+        <label for="xSlider"><strong><em>x</em> = <em>AM</em>:</strong></label>
+        <input id="xSlider" type="range" min="4.59" max="8.00" step="0.01" value="5.00">
+        <span id="xVal" style="min-width:68px;text-align:right;font-weight:700;color:var(--amber);">5,00 cm</span>
+      </div>
+      <button id="playBtn" class="btn btn-secondary" type="button">▶ Play</button>
+      <button id="optBtn" class="btn btn-green" type="button">🎯 Đặt giá trị tối ưu (<em>x</em> = 6 cm)</button>
+    </div>
+    <table class="metrics">
+      <thead><tr><th><em>AM</em> = <em>x</em> (cm)</th><th><em>BA'</em> (cm)</th><th><em>AN</em> = <em>y</em> (cm)</th><th><em>MN</em> = <em>L</em>(<em>x</em>) (cm)</th><th><em>S</em><sub>&Delta;<em>AMN</em></sub> (cm<sup>2</sup>)</th><th>Trạng thái</th></tr></thead>
+      <tbody><tr><td id="mX">5,00</td><td id="mH">4,00</td><td id="mY">10,00</td><td id="mL">11,18</td><td id="mS">25,00</td><td id="mStatus">Chưa tối ưu</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Video minh họa trực quan</h2>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
+    <p class="caption">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section>
+    <h2>3. Phiếu học tập &amp; Nộp bài kiểm tra</h2>
+    <p style="margin-bottom:12px;"><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
+    <form id="quizForm">
+      <div class="row-inputs">
+        <div><label for="studentName" style="display:block;margin-bottom:4px;font-weight:600;">Họ và tên *</label><input id="studentName" type="text" required placeholder="Nhập họ và tên học sinh"></div>
+        <div><label for="studentClass" style="display:block;margin-bottom:4px;font-weight:600;">Lớp *</label><input id="studentClass" type="text" required placeholder="Ví dụ: 12A1"></div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title">Câu 1. Biểu thị độ dài đoạn <em>BA'</em> theo <em>x</em> (với 4 &lt; <em>x</em> &le; 8), kết quả nào đúng?</p>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="A" required> A. <em>BA'</em> = &radic;(16<em>x</em> &minus; 64)</label>
+          <label><input type="radio" name="q1" value="B"> B. <em>BA'</em> = &radic;(64 &minus; 16<em>x</em>)</label>
+          <label><input type="radio" name="q1" value="C"> C. <em>BA'</em> = &radic;(<em>x</em><sup>2</sup> + (8 &minus; <em>x</em>)<sup>2</sup>)</label>
+          <label><input type="radio" name="q1" value="D"> D. <em>BA'</em> = &radic;(8<em>x</em> &minus; 64)</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title">Câu 2. Dựa vào hệ thức hình học giữa nếp gấp <em>MN</em> và đoạn <em>AA'</em>, công thức biểu diễn độ dài <em>AN</em> = <em>y</em> theo <em>x</em> là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="A" required> A. <em>y</em> = 8<em>x</em> / &radic;(16<em>x</em> &minus; 64)</label>
+          <label><input type="radio" name="q2" value="B"> B. <em>y</em> = 4<em>x</em> / &radic;(16<em>x</em> &minus; 64)</label>
+          <label><input type="radio" name="q2" value="C"> C. <em>y</em> = <em>x</em><sup>2</sup> / &radic;(16<em>x</em> &minus; 64)</label>
+          <label><input type="radio" name="q2" value="D"> D. <em>y</em> = 8 / &radic;(16<em>x</em> &minus; 64)</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title">Câu 3. Công thức tính bình phương độ dài nếp gấp <em>L</em><sup>2</sup>(<em>x</em>) = <em>MN</em><sup>2</sup> là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="A" required> A. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>3</sup> / (<em>x</em> &minus; 4)</label>
+          <label><input type="radio" name="q3" value="B"> B. <em>L</em><sup>2</sup>(<em>x</em>) = 2<em>x</em><sup>3</sup> / (<em>x</em> &minus; 4)</label>
+          <label><input type="radio" name="q3" value="C"> C. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>2</sup> / (<em>x</em> &minus; 4)</label>
+          <label><input type="radio" name="q3" value="D"> D. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>3</sup> / (2<em>x</em> &minus; 8)</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title">Câu 4. Độ dài nếp gấp <em>MN</em> đạt giá trị nhỏ nhất khi <em>x</em> bằng bao nhiêu cm?</p>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="A" required> A. <em>x</em> = 5 cm</label>
+          <label><input type="radio" name="q4" value="B"> B. <em>x</em> = 16/3 cm</label>
+          <label><input type="radio" name="q4" value="C"> C. <em>x</em> = 6 cm</label>
+          <label><input type="radio" name="q4" value="D"> D. <em>x</em> = 4&radic;2 cm</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title">Câu 5. Xét tính Đúng / Sai của mỗi phát biểu sau:</p>
+        <div class="tf-row"><span><strong>a)</strong> Khi <em>x</em> = 5 cm thì <em>BA'</em> = 4 cm và độ dài nếp gấp <em>MN</em> = 5&radic;5 cm.</span><span class="tf-choices"><label><input type="radio" name="q5a" value="Đúng" required> Đúng</label><label><input type="radio" name="q5a" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span><strong>b)</strong> Để điểm <em>N</em> nằm trên cạnh <em>AD</em> (<em>AN</em> &le; 12 cm), điều kiện của <em>x</em> là <em>x</em> &ge; 18 &minus; 6&radic;5 cm.</span><span class="tf-choices"><label><input type="radio" name="q5b" value="Đúng" required> Đúng</label><label><input type="radio" name="q5b" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span><strong>c)</strong> Độ dài nếp gấp <em>MN</em> nhỏ nhất đạt tại <em>x</em> = 6 cm và bằng 6&radic;3 cm.</span><span class="tf-choices"><label><input type="radio" name="q5c" value="Đúng" required> Đúng</label><label><input type="radio" name="q5c" value="Sai"> Sai</label></span></div>
+        <div class="tf-row"><span><strong>d)</strong> Diện tích phần tam giác gấp &Delta;<em>AMN</em> cũng đạt giá trị nhỏ nhất tại <em>x</em> = 6 cm.</span><span class="tf-choices"><label><input type="radio" name="q5d" value="Đúng" required> Đúng</label><label><input type="radio" name="q5d" value="Sai"> Sai</label></span></div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title">Câu 6 (Trả lời ngắn). Tính độ dài nhỏ nhất của nếp gấp <em>MN</em> (cm, làm tròn đến hàng phần trăm):</p>
+        <input id="q6" type="text" required placeholder="Nhập kết quả (ví dụ: 12,34)">
+      </div>
+
+      <button type="submit" class="btn">📤 Nộp bài &amp; Mở khóa lời giải</button>
+    </form>
+    <div id="submitStatus"></div>
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="margin-bottom:8px;color:#d1fae5;font-weight:700;">✅ Đã ghi nhận bài nộp! Bạn có thể tải lời giải chi tiết bên dưới:</p>
+      <a class="btn btn-green" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const A = 8, B = 12, X_MIN = 4.59, X_MAX = 8.0, X_OPT = 6.0;
+const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d');
+const slider = document.getElementById('xSlider'), playBtn = document.getElementById('playBtn'), optBtn = document.getElementById('optBtn');
+let playing = false, dir = 1, rafId = null, lastT = 0;
+const fmt = v => v.toFixed(2).replace('.', ',');
+const calc = x => { const h = Math.sqrt(Math.max(0.0001, 2*A*x - A*A)), y = (A*x)/h; return { h, y, L: Math.hypot(x, y), S: 0.5*x*y }; };
+
+function drawScene(x) {
+  const { h, y, L, S } = calc(x), isOpt = Math.abs(x - X_OPT) < 0.03;
+  document.getElementById('xVal').textContent = fmt(x) + ' cm';
+  ['mX','mH','mY','mL','mS'].forEach((id, i) => document.getElementById(id).textContent = fmt([x,h,y,L,S][i]));
+  const st = document.getElementById('mStatus');
+  st.textContent = isOpt ? '★ Tối ưu (MN min)' : (x < X_OPT ? 'Đang giảm' : 'Đang tăng');
+  st.className = isOpt ? 'status-opt' : '';
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const scale = 26, ox = 72, oy = 372, px = gx => ox + gx*scale, py = gy => oy - gy*scale;
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 14px system-ui,sans-serif';
+  ctx.fillText('Mô hình gấp tờ giấy ABCD (AB = 8 cm, AD = 12 cm)', 40, 28);
+
+  // Remaining sheet & ghost AMN
+  ctx.beginPath(); ctx.moveTo(px(x), py(0)); ctx.lineTo(px(A), py(0)); ctx.lineTo(px(A), py(B)); ctx.lineTo(px(0), py(B)); ctx.lineTo(px(0), py(Math.min(y, B))); ctx.closePath();
+  ctx.fillStyle = 'rgba(56,189,248,0.14)'; ctx.fill(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.save(); ctx.setLineDash([6,5]);
+  ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(x), py(0)); ctx.lineTo(px(0), py(y)); ctx.closePath();
+  ctx.fillStyle = 'rgba(100,116,139,0.10)'; ctx.fill(); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+
+  // Folded triangle A'MN & crease MN
+  ctx.beginPath(); ctx.moveTo(px(A), py(h)); ctx.lineTo(px(x), py(0)); ctx.lineTo(px(0), py(y)); ctx.closePath();
+  ctx.fillStyle = 'rgba(251,191,36,0.22)'; ctx.fill(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.beginPath(); ctx.moveTo(px(x), py(0)); ctx.lineTo(px(0), py(y));
+  ctx.strokeStyle = isOpt ? '#34d399' : '#f472b6'; ctx.lineWidth = 4; ctx.stroke();
+
+  ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(A), py(h)); ctx.stroke(); ctx.restore();
+
+  [[0,0,'A',-16,16,'#94a3b8'],[A,0,'B',8,16,'#e2e8f0'],[A,B,'C',8,-6,'#e2e8f0'],[0,B,'D',-18,-6,'#e2e8f0'],[x,0,'M',-6,20,'#38bdf8'],[0,y,'N',-20,4,'#38bdf8'],[A,h,"A'",10,4,'#fbbf24']]
+  .forEach(([gx,gy,lbl,dx,dy,col]) => {
+    ctx.beginPath(); ctx.arc(px(gx), py(gy), "A'MN".includes(lbl)?5:3.5, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
+    ctx.font = 'bold 13px system-ui,sans-serif'; ctx.fillText(lbl, px(gx)+dx, py(gy)+dy);
+  });
+  ctx.fillStyle = isOpt ? '#34d399' : '#f472b6'; ctx.font = 'bold 13px system-ui,sans-serif';
+  ctx.fillText('MN = ' + fmt(L) + ' cm', px(x/2)+8, py(y/2)-8);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '12px system-ui,sans-serif';
+  ctx.fillText('x = ' + fmt(x) + ' cm', px(x/2)-24, py(0)+34);
+
+  // Divider & Synchronized Graph L(x)
+  ctx.beginPath(); ctx.moveTo(395, 24); ctx.lineTo(395, 408); ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2; ctx.stroke();
+  const gx0 = 455, gy0 = 365, gw = 465, gh = 290, lMin = 10.0, lMax = 13.0;
+  const tx = vx => gx0 + ((vx - 4.5)/(8.1 - 4.5))*gw, ty = vl => gy0 - ((vl - lMin)/(lMax - lMin))*gh;
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 14px system-ui,sans-serif';
+  ctx.fillText('Đồ thị độ dài nếp gấp L(x) = √[x³ / (x − 4)]', gx0, 28);
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  [10.5,11,11.5,12,12.5,13].forEach(lv => {
+    ctx.beginPath(); ctx.moveTo(gx0, ty(lv)); ctx.lineTo(gx0+gw, ty(lv)); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '11px system-ui,sans-serif'; ctx.fillText(lv.toFixed(1).replace('.',','), gx0-34, ty(lv)+4);
+  });
+  [5,6,7,8].forEach(xv => {
+    ctx.beginPath(); ctx.moveTo(tx(xv), gy0); ctx.lineTo(tx(xv), gy0-gh); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '11px system-ui,sans-serif'; ctx.fillText(String(xv), tx(xv)-3, gy0+18);
+  });
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0-gh); ctx.lineTo(gx0, gy0); ctx.lineTo(gx0+gw, gy0); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui,sans-serif';
+  ctx.fillText('x (cm)', gx0+gw-32, gy0+36); ctx.fillText('L (cm)', gx0-44, gy0-gh-10);
+
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const vx = X_MIN + (i/200)*(X_MAX - X_MIN), cy = Math.max(gy0-gh, Math.min(gy0, ty(calc(vx).L)));
+    if (i === 0) ctx.moveTo(tx(vx), cy); else ctx.lineTo(tx(vx), cy);
+  }
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+  const lOpt = calc(X_OPT).L;
+  ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle = '#34d399';
+  ctx.beginPath(); ctx.moveTo(tx(X_OPT), gy0); ctx.lineTo(tx(X_OPT), ty(lOpt)); ctx.lineTo(gx0, ty(lOpt)); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(tx(X_OPT), ty(lOpt), 5.5, 0, Math.PI*2); ctx.fillStyle = '#34d399'; ctx.fill();
+  ctx.fillStyle = '#34d399'; ctx.font = 'bold 12px system-ui,sans-serif'; ctx.fillText('Min (6; 10,39)', tx(X_OPT)-38, ty(lOpt)+22);
+
+  const cyNow = Math.max(gy0-gh, Math.min(gy0, ty(L)));
+  ctx.beginPath(); ctx.arc(tx(x), cyNow, 7, 0, Math.PI*2); ctx.fillStyle = '#fbbf24'; ctx.fill();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px system-ui,sans-serif';
+  ctx.fillText('(' + fmt(x) + '; ' + fmt(L) + ')', Math.min(tx(x)-36, gx0+gw-92), Math.max(cyNow-12, 54));
+}
+
+function step(ts) {
+  if (!playing) return;
+  if (!lastT) lastT = ts;
+  let val = parseFloat(slider.value) + dir * ((ts - lastT)/1000) * 1.1; lastT = ts;
+  if (val >= X_MAX) { val = X_MAX; dir = -1; } if (val <= X_MIN) { val = X_MIN; dir = 1; }
+  slider.value = val.toFixed(2); drawScene(val); rafId = requestAnimationFrame(step);
+}
+slider.addEventListener('input', () => drawScene(parseFloat(slider.value)));
+playBtn.addEventListener('click', () => {
+  playing = !playing; playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (playing) { lastT = 0; rafId = requestAnimationFrame(step); } else if (rafId) cancelAnimationFrame(rafId);
+});
+optBtn.addEventListener('click', () => {
+  playing = false; playBtn.textContent = '▶ Play'; if (rafId) cancelAnimationFrame(rafId);
+  slider.value = X_OPT.toFixed(2); drawScene(X_OPT);
+});
+drawScene(parseFloat(slider.value));
+
+document.getElementById('quizForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, fd = new FormData();
+  fd.append('entry.980969918', '2026-12-23_Toi_Uu_Chieu_Dai_Nep_Gap_To_Giay');
+  fd.append('entry.36965356', document.getElementById('studentName').value.trim());
+  fd.append('entry.100231852', document.getElementById('studentClass').value.trim());
+  fd.append('entry.963995213', f.q1.value); fd.append('entry.630697823', f.q2.value);
+  fd.append('entry.1812337632', f.q3.value); fd.append('entry.386971324', f.q4.value);
+  fd.append('entry.242055718', f.q5a.value); fd.append('entry.1875323159', f.q5b.value);
+  fd.append('entry.337845801', f.q5c.value); fd.append('entry.1886196735', f.q5d.value);
+  fd.append('entry.296083013', document.getElementById('q6').value.trim());
+  const st = document.getElementById('submitStatus');
+  st.textContent = '⏳ Đang gửi bài...'; st.style.color = '#fbbf24';
+  try {
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', { method:'POST', mode:'no-cors', body:fd });
+    st.textContent = '✅ Nộp bài thành công! Cảm ơn em đã hoàn thành bài luyện tập.'; st.style.color = '#34d399';
+    document.getElementById('solutionUnlockBox').style.display = 'block';
+  } catch {
+    st.textContent = '❌ Có lỗi kết nối khi gửi bài. Vui lòng thử lại.'; st.style.color = '#f87171';
+  }
+});
+</script>
+</body>
+</html>
