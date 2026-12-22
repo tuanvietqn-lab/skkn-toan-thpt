@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tối ưu diện tích cửa sổ hình vòm - Toán 12</title>
+  <style>
+    :root { --bg:#0b1120; --card:#131c31; --border:#24324d; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:20px 16px 48px; }
+    header { text-align:center; padding:18px 12px 10px; }
+    header h1 { margin:0; font-size:1.65rem; color:#f8fafc; }
+    header p { margin:6px 0 0; color:var(--muted); font-size:.95rem; }
+    .problem-box { background:linear-gradient(135deg,#13223e,#172036); border:1px solid var(--accent); border-left:5px solid var(--accent); border-radius:12px; padding:16px 18px; margin:16px 0 22px; }
+    .problem-box h2 { margin:0 0 8px; font-size:1.05rem; color:var(--accent); }
+    section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:20px; }
+    h3 { margin:0 0 12px; font-size:1.15rem; color:#f8fafc; }
+    canvas { width:100%; height:auto; display:block; background:#090f1d; border:1px solid var(--border); border-radius:12px; }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px; }
+    .slider-wrap { flex:1; min-width:220px; }
+    .slider-wrap input[type=range] { width:100%; accent-color:var(--accent); }
+    .btn { display:inline-block; background:var(--accent); color:#06121f; border:none; border-radius:9px; padding:9px 15px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.92rem; }
+    .btn.alt { background:#1e293b; color:var(--text); border:1px solid var(--border); }
+    .btn.ok { background:var(--ok); color:#052e16; }
+    .btn:hover { opacity:.92; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-top:14px; }
+    .stat { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .stat .lbl { font-size:.8rem; color:var(--muted); }
+    .stat .val { font-size:1.1rem; font-weight:700; color:#f8fafc; margin-top:2px; }
+    .q-card { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin:12px 0; }
+    .q-card p { margin:0 0 8px; font-weight:600; }
+    .opts label { display:block; margin:4px 0; cursor:pointer; }
+    .tf-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-top:1px dashed var(--border); flex-wrap:wrap; }
+    .tf-row span { flex:1; min-width:220px; }
+    input[type=text] { width:100%; max-width:340px; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0b1120; color:var(--text); }
+    .field-row { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0 14px; }
+    .field-row div { flex:1; min-width:200px; }
+    .field-row label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px; }
+    .field-row input { max-width:100%; }
+    #formStatus { margin-top:12px; font-weight:600; color:var(--ok); }
+    #solutionUnlockBox { display:none; margin-top:14px; padding:14px; border-radius:10px; border:1px solid var(--ok); background:rgba(34,197,94,.08); }
+    .note { color:var(--muted); font-size:.9rem; margin:8px 0 0; }
+    .back { display:inline-block; color:var(--accent); text-decoration:none; font-size:.9rem; margin-bottom:4px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">&larr; Quay lại Trang chủ</a>
+    <h1>Tối ưu diện tích cửa sổ hình vòm</h1>
+    <p>Toán 12 (GDPT 2018) &bull; Ứng dụng đạo hàm giải bài toán tối ưu thực tế</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>&#128204; ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p style="margin:0;">Một cửa sổ có dạng phía dưới là hình chữ nhật, phía trên là nửa hình tròn có đường kính bằng chiều rộng của hình chữ nhật. Biết độ dài mép ngoài của cửa sổ, phần sát tường (kể cả phần nửa đường tròn phía trên) là 10&nbsp;m. Hãy tính các kích thước của hình chữ nhật để cửa sổ có diện tích lớn nhất (kết quả làm tròn đến chữ số thập phân thứ hai của mét).</p>
+  </div>
+
+  <section>
+    <h3>1. Mô phỏng tương tác &amp; đồ thị biến thiên đồng bộ</h3>
+    <canvas id="simCanvas" width="920" height="390"></canvas>
+    <div class="controls">
+      <div class="slider-wrap">
+        <label for="rSlider">Bán kính nửa hình tròn <em>r</em>: <strong id="rLbl">1.40</strong> m &nbsp;(0 &lt; <em>r</em> &lt; 1.94 m)</label>
+        <input id="rSlider" type="range" min="0.10" max="1.94" step="0.01" value="1.00">
+      </div>
+      <button type="button" class="btn alt" id="playBtn">&#9654; Play</button>
+      <button type="button" class="btn ok" id="optBtn">&#9733; Đặt giá trị tối ưu</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">Chiều rộng 2<em>r</em></div><div class="val" id="stW">-</div></div>
+      <div class="stat"><div class="lbl">Chiều cao <em>h</em></div><div class="val" id="stH">-</div></div>
+      <div class="stat"><div class="lbl">Diện tích <em>S</em>(<em>r</em>)</div><div class="val" id="stS">-</div></div>
+      <div class="stat"><div class="lbl">Đạo hàm <em>S'</em>(<em>r</em>)</div><div class="val" id="stD">-</div></div>
+      <div class="stat"><div class="lbl">Tổng mép ngoài <em>P</em></div><div class="val" id="stP">10.00 m</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>2. Video minh họa</h3>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
+    <p class="note">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section>
+    <h3>3. Phiếu học tập &amp; Nộp bài</h3>
+    <p style="margin:0 0 14px;"><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">&#128196; Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
+
+    <form id="quizForm">
+      <div class="field-row">
+        <div><label for="stuName">Họ và tên học sinh *</label><input id="stuName" type="text" required placeholder="Nhập họ và tên..."></div>
+        <div><label for="stuClass">Lớp *</label><input id="stuClass" type="text" required placeholder="VD: 12A1"></div>
+      </div>
+
+      <div class="q-card">
+        <p>Câu 1. Với bán kính nửa hình tròn là <em>r</em> (m) (<em>r</em> &gt; 0), điều kiện xác định của <em>r</em> để hình chữ nhật có chiều cao <em>h</em> &gt; 0 là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="A" required> A. 0 &lt; <em>r</em> &lt; 10 / (&pi; + 2)</label>
+          <label><input type="radio" name="q1" value="B"> B. 0 &lt; <em>r</em> &lt; 5 / (&pi; + 2)</label>
+          <label><input type="radio" name="q1" value="C"> C. 0 &lt; <em>r</em> &lt; 10 / (&pi; + 4)</label>
+          <label><input type="radio" name="q1" value="D"> D. 0 &lt; <em>r</em> &lt; 20 / (&pi; + 2)</label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <p>Câu 2. Biểu thức hàm số tổng diện tích <em>S</em>(<em>r</em>) (m<sup>2</sup>) của cửa sổ theo bán kính <em>r</em> là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="A" required> A. <em>S</em>(<em>r</em>) = 10<em>r</em> &minus; (&pi; + 2)<em>r</em><sup>2</sup></label>
+          <label><input type="radio" name="q2" value="B"> B. <em>S</em>(<em>r</em>) = 10<em>r</em> &minus; ((&pi; + 4)/2)<em>r</em><sup>2</sup></label>
+          <label><input type="radio" name="q2" value="C"> C. <em>S</em>(<em>r</em>) = 5<em>r</em> &minus; ((&pi; + 4)/2)<em>r</em><sup>2</sup></label>
+          <label><input type="radio" name="q2" value="D"> D. <em>S</em>(<em>r</em>) = 10<em>r</em> &minus; ((&pi; + 2)/2)<em>r</em><sup>2</sup></label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <p>Câu 3. Để diện tích cửa sổ lớn nhất, chiều rộng 2<em>r</em> và chiều cao <em>h</em> của phần hình chữ nhật (làm tròn đến hàng phần trăm của mét) lần lượt là:</p>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="A" required> A. 2,80 m và 1,40 m</label>
+          <label><input type="radio" name="q3" value="B"> B. 1,40 m và 2,80 m</label>
+          <label><input type="radio" name="q3" value="C"> C. 2,50 m và 1,75 m</label>
+          <label><input type="radio" name="q3" value="D"> D. 3,00 m và 1,14 m</label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <p>Câu 4. Giá trị lớn nhất của diện tích cửa sổ (làm tròn đến chữ số thập phân thứ hai) bằng:</p>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="A" required> A. 5,94 m<sup>2</sup></label>
+          <label><input type="radio" name="q4" value="B"> B. 6,43 m<sup>2</sup></label>
+          <label><input type="radio" name="q4" value="C"> C. 7,00 m<sup>2</sup></label>
+          <label><input type="radio" name="q4" value="D"> D. 7,85 m<sup>2</sup></label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <p>Câu 5. Xét tính Đúng/Sai của các mệnh đề sau (mép ngoài dài 10 m):</p>
+        <div class="tf-row"><span>a) Chiều cao hình chữ nhật là <em>h</em> = 5 &minus; ((&pi; + 2)/2)<em>r</em>.</span>
+          <div><label><input type="radio" name="q5a" value="Đúng" required> Đúng</label> &nbsp;<label><input type="radio" name="q5a" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><span>b) Khi <em>r</em> = 1 m thì tổng diện tích cửa sổ lớn hơn 6,5 m<sup>2</sup>.</span>
+          <div><label><input type="radio" name="q5b" value="Đúng" required> Đúng</label> &nbsp;<label><input type="radio" name="q5b" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><span>c) Khi diện tích lớn nhất thì chiều cao bằng bán kính nửa hình tròn (<em>h</em> = <em>r</em>).</span>
+          <div><label><input type="radio" name="q5c" value="Đúng" required> Đúng</label> &nbsp;<label><input type="radio" name="q5c" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><span>d) Nếu tăng độ dài mép ngoài lên gấp đôi (20 m) thì diện tích lớn nhất tăng gấp đôi.</span>
+          <div><label><input type="radio" name="q5d" value="Đúng" required> Đúng</label> &nbsp;<label><input type="radio" name="q5d" value="Sai"> Sai</label></div></div>
+      </div>
+
+      <div class="q-card">
+        <p>Câu 6 (Trả lời ngắn). Nếu độ dài mép ngoài cửa sổ hình vòm là <em>P</em> = 14 m (cấu tạo tương tự), diện tích lớn nhất của cửa sổ bằng bao nhiêu m<sup>2</sup> (làm tròn đến hàng phần trăm)?</p>
+        <input type="text" id="q6" required placeholder="VD: 13,72">
+      </div>
+
+      <button type="submit" class="btn">&#9989; Nộp bài</button>
+      <div id="formStatus"></div>
+    </form>
+
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="margin:0 0 10px; font-weight:700; color:#86efac;">&#128275; Bạn đã nộp bài thành công! Mở khóa lời giải chi tiết:</p>
+      <a class="btn ok" href="./loi_giai_chi_tiet.pdf" target="_blank">&#128218; Tải lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const P = 10, R_MAX = P / (Math.PI + 2), R_OPT = P / (Math.PI + 4);
+const hOf = r => P / 2 - ((Math.PI + 2) / 2) * r;
+const sOf = r => P * r - ((Math.PI + 4) / 2) * r * r;
+const dOf = r => P - (Math.PI + 4) * r;
+
+const cv = document.getElementById('simCanvas'), ctx = cv.getContext('2d');
+const slider = document.getElementById('rSlider'), playBtn = document.getElementById('playBtn'), optBtn = document.getElementById('optBtn');
+let playing = false, dir = 1, raf = null, lastT = 0;
+
+function draw(r) {
+  const h = Math.max(0, hOf(r)), s = sOf(r), d = dOf(r), sMax = sOf(R_OPT);
+  document.getElementById('rLbl').textContent = r.toFixed(2);
+  document.getElementById('stW').textContent = (2 * r).toFixed(2) + ' m';
+  document.getElementById('stH').textContent = h.toFixed(2) + ' m';
+  document.getElementById('stS').textContent = s.toFixed(2) + ' m²';
+  document.getElementById('stD').textContent = d.toFixed(2);
+  document.getElementById('stP').textContent = (2 * r + 2 * h + Math.PI * r).toFixed(2) + ' m';
+
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // Divider
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(430, 18); ctx.lineTo(430, 372); ctx.stroke();
+
+  // Left: Norman window geometry
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('MÔ HÌNH CỬA SỔ (P = 10 m)', 215, 28);
+  const scale = 68, cx = 215, baseY = 342;
+  const rx = r * scale, hx = h * scale, rectTop = baseY - hx;
+  const isOpt = Math.abs(r - R_OPT) < 0.015;
+
+  ctx.beginPath();
+  ctx.moveTo(cx - rx, baseY); ctx.lineTo(cx - rx, rectTop);
+  ctx.arc(cx, rectTop, rx, Math.PI, 0, false);
+  ctx.lineTo(cx + rx, baseY); ctx.closePath();
+  ctx.fillStyle = isOpt ? 'rgba(34,197,94,0.28)' : 'rgba(56,189,248,0.22)';
+  ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = isOpt ? '#22c55e' : '#38bdf8'; ctx.stroke();
+
+  // Dashed diameter line
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx - rx, rectTop); ctx.lineTo(cx + rx, rectTop); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, rectTop); ctx.lineTo(cx, rectTop - rx); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '13px system-ui';
+  ctx.fillText('2r = ' + (2 * r).toFixed(2) + ' m', cx, baseY + 22);
+  ctx.fillText('r = ' + r.toFixed(2), cx + rx * 0.42 + 12, rectTop - rx * 0.45);
+  ctx.textAlign = 'right';
+  if (hx > 18) ctx.fillText('h=' + h.toFixed(2), cx - rx - 8, rectTop + hx / 2 + 4);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = isOpt ? '#86efac' : '#7dd3fc';
+  ctx.font = 'bold 14px system-ui';
+  ctx.fillText('S = ' + s.toFixed(2) + ' m²' + (isOpt ? ' (MAX)' : ''), cx, Math.min(baseY - 12, rectTop + hx * 0.5 + 5));
+
+  // Right: Synchronized graph of S(r)
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('ĐỒ THỊ DIỆN TÍCH S(r) = 10r − ((π+4)/2)r²', 675, 28);
+  const ox = 485, oy = 338, gw = 395, gh = 278;
+  const xMap = rv => ox + (rv / R_MAX) * gw;
+  const yMap = sv => oy - (sv / 7.8) * gh;
+
+  // Grid & axes
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  for (let i = 1; i <= 7; i++) {
+    const yy = yMap(i);
+    ctx.beginPath(); ctx.moveTo(ox, yy); ctx.lineTo(ox + gw, yy); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '11px system-ui'; ctx.textAlign = 'right';
+    ctx.fillText(i, ox - 8, yy + 4);
+  }
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + gw + 10, oy);
+  ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - gh - 10); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('r (m)', ox + gw + 2, oy + 20);
+  ctx.fillText('S (m²)', ox - 6, oy - gh - 18);
+
+  // Curve
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const rv = (i / 120) * R_MAX, px = xMap(rv), py = yMap(sOf(rv));
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Optimal marker
+  const optX = xMap(R_OPT), optY = yMap(sMax);
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(optX, oy); ctx.lineTo(optX, optY); ctx.lineTo(ox, optY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(optX, optY, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.font = '11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('Max (1.40; 7.00)', optX, optY - 11);
+  ctx.fillText('1.40', optX, oy + 15);
+  ctx.fillText('1.94', xMap(R_MAX), oy + 15);
+
+  // Tangent segment at current r
+  const px = xMap(r), py = yMap(s), dr = 0.18;
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(xMap(Math.max(0, r - dr)), yMap(s - d * Math.min(r, dr)));
+  ctx.lineTo(xMap(Math.min(R_MAX, r + dr)), yMap(s + d * Math.min(R_MAX - r, dr)));
+  ctx.stroke();
+
+  // Moving point
+  ctx.fillStyle = isOpt ? '#22c55e' : '#f59e0b';
+  ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+}
+
+function tick(t) {
+  if (!playing) return;
+  if (!lastT) lastT = t;
+  const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+  let r = parseFloat(slider.value) + dir * dt * 0.45;
+  if (r >= 1.94) { r = 1.94; dir = -1; }
+  if (r <= 0.10) { r = 0.10; dir = 1; }
+  slider.value = r.toFixed(2); draw(r);
+  raf = requestAnimationFrame(tick);
+}
+
+slider.addEventListener('input', () => draw(parseFloat(slider.value)));
+optBtn.addEventListener('click', () => {
+  playing = false; playBtn.textContent = '▶ Play';
+  slider.value = R_OPT.toFixed(2); draw(R_OPT);
+});
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (playing) { lastT = 0; raf = requestAnimationFrame(tick); }
+  else if (raf) cancelAnimationFrame(raf);
+});
+draw(parseFloat(slider.value));
+
+// Google Form submit
+document.getElementById('quizForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, fd = new FormData();
+  fd.append('entry.980969918', '2026-12-20_Toi_Uu_Dien_Tich_Cua_So_Hinh_Vom');
+  fd.append('entry.36965356', document.getElementById('stuName').value.trim());
+  fd.append('entry.100231852', document.getElementById('stuClass').value.trim());
+  fd.append('entry.963995213', f.q1.value);
+  fd.append('entry.630697823', f.q2.value);
+  fd.append('entry.1812337632', f.q3.value);
+  fd.append('entry.386971324', f.q4.value);
+  fd.append('entry.242055718', f.q5a.value);
+  fd.append('entry.1875323159', f.q5b.value);
+  fd.append('entry.337845801', f.q5c.value);
+  fd.append('entry.1886196735', f.q5d.value);
+  fd.append('entry.296083013', document.getElementById('q6').value.trim());
+  const st = document.getElementById('formStatus');
+  st.textContent = 'Đang gửi bài...';
+  try {
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', { method:'POST', mode:'no-cors', body:fd });
+    st.textContent = 'Đã gửi bài thành công! Cảm ơn em đã hoàn thành phiếu học tập.';
+    document.getElementById('solutionUnlockBox').style.display = 'block';
+  } catch (err) {
+    st.style.color = '#f87171';
+    st.textContent = 'Không thể gửi bài. Vui lòng kiểm tra kết nối mạng và thử lại.';
+  }
+});
+</script>
+</body>
+</html>

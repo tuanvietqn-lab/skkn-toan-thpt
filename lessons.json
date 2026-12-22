@@ -1,138 +1,154 @@
 [
     {
-        "id": "2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non",
-        "title": "Tối ưu thể tích bồn chứa hình trụ nội tiếp hình nón",
-        "date": "2026-12-20",
-        "summary": "Ứng dụng đạo hàm tìm bán kính và chiều cao hình trụ nội tiếp mái vòm hình nón (R = 6 m, H = 12 m) để thể tích đạt cực đại 64π m³.",
-        "path": "./2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non/index.html",
-        "pdf": "./2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non/phieu_hoc_tap.pdf"
+        "id":  "2026-12-20_Toi_Uu_Dien_Tich_Cua_So_Hinh_Vom",
+        "title":  "Tối ưu diện tích cửa sổ hình vòm",
+        "date":  "2026-12-20",
+        "summary":  "Ứng dụng đạo hàm tìm kích thước hình chữ nhật của cửa sổ hình vòm có mép ngoài 10 m để diện tích lớn nhất (2r ≈ 2,80 m, h ≈ 1,40 m, Smax ≈ 7,00 m²).",
+        "path":  "./2026-12-20_Toi_Uu_Dien_Tich_Cua_So_Hinh_Vom/index.html",
+        "pdf":  "./2026-12-20_Toi_Uu_Dien_Tich_Cua_So_Hinh_Vom/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang",
-        "title": "Tối ưu chiều dài thanh thép đi qua góc hành lang vuông góc",
-        "date": "2026-12-20",
-        "summary": "Ứng dụng đạo hàm hàm lượng giác tìm chiều dài tối đa của thanh thép đi qua góc hành lang chữ L rộng 2,7 m và 6,4 m.",
-        "path": "./2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang/index.html",
-        "pdf": "./2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang/phieu_hoc_tap.pdf"
+        "id":  "2026-12-20_Toi_Uu_Quy_Dao_Nem_Xien",
+        "title":  "Tối ưu quỹ đạo chuyển động ném xiên",
+        "date":  "2026-12-20",
+        "summary":  "Tính độ cao cực đại, thời điểm đạt đỉnh và tìm góc ném α = 45° để tầm ném xa đạt lớn nhất (Lmax ≈ 8,27 m) với v0 = 9 m/s.",
+        "path":  "./2026-12-20_Toi_Uu_Quy_Dao_Nem_Xien/index.html",
+        "pdf":  "./2026-12-20_Toi_Uu_Quy_Dao_Nem_Xien/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh",
-        "title": "Tối ưu hóa góc nhìn bức tranh trong bảo tàng",
-        "date": "2026-12-20",
-        "summary": "Tìm vị trí đứng cách tường để góc nhìn tới bức tranh treo cao đạt giá trị lớn nhất bằng đạo hàm hàm lượng giác (bài toán Regiomontanus).",
-        "path": "./2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh/index.html",
-        "pdf": "./2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh/phieu_hoc_tap.pdf"
+        "id":  "2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non",
+        "title":  "Tối ưu thể tích bồn chứa hình trụ nội tiếp hình nón",
+        "date":  "2026-12-20",
+        "summary":  "Ứng dụng đạo hàm tìm bán kính và chiều cao hình trụ nội tiếp mái vòm hình nón (R = 6 m, H = 12 m) để thể tích đạt cực đại 64π m³.",
+        "path":  "./2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non/index.html",
+        "pdf":  "./2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip",
-        "title": "Ứng dụng tích phân: Tính thể tích hạt cườm hình elip",
-        "date": "2026-12-20",
-        "summary": "Tính thể tích hạt cườm tạo thành khi khoan lỗ hình trụ dọc theo trục xoay của khối elip tròn xoay bằng công thức tích phân.",
-        "path": "./2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip/index.html",
-        "pdf": "./2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip/phieu_hoc_tap.pdf"
+        "id":  "2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang",
+        "title":  "Tối ưu chiều dài thanh thép đi qua góc hành lang vuông góc",
+        "date":  "2026-12-20",
+        "summary":  "Ứng dụng đạo hàm hàm lượng giác tìm chiều dài tối đa của thanh thép đi qua góc hành lang chữ L rộng 2,7 m và 6,4 m.",
+        "path":  "./2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang/index.html",
+        "pdf":  "./2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat",
-        "title": "Tối ưu hóa độ bền dầm gỗ hình chữ nhật",
-        "date": "2026-12-19",
-        "summary": "Tìm kích thước tiết diện chữ nhật xẻ từ khúc gỗ tròn đường kính 60 cm để dầm gỗ đạt khả năng chịu uốn lớn nhất.",
-        "path": "./2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat/index.html",
-        "pdf": "./2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat/phieu_hoc_tap.pdf"
+        "id":  "2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh",
+        "title":  "Tối ưu hóa góc nhìn bức tranh trong bảo tàng",
+        "date":  "2026-12-20",
+        "summary":  "Tìm vị trí đứng cách tường để góc nhìn tới bức tranh treo cao đạt giá trị lớn nhất bằng đạo hàm hàm lượng giác (bài toán Regiomontanus).",
+        "path":  "./2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh/index.html",
+        "pdf":  "./2026-12-20_Toi_Uu_Goc_Nhin_Buc_Tranh/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang",
-        "title": "Tối ưu hóa lưu lượng máng dẫn nước hình thang cân",
-        "date": "2026-12-18",
-        "summary": "Xác định góc nghiêng thành máng để tối đa hóa diện tích mặt cắt ngang và lưu lượng nước của máng tôn gập hình thang cân.",
-        "path": "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/index.html",
-        "pdf": "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/phieu_hoc_tap.pdf"
+        "id":  "2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip",
+        "title":  "Ứng dụng tích phân: Tính thể tích hạt cườm hình elip",
+        "date":  "2026-12-20",
+        "summary":  "Tính thể tích hạt cườm tạo thành khi khoan lỗ hình trụ dọc theo trục xoay của khối elip tròn xoay bằng công thức tích phân.",
+        "path":  "./2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip/index.html",
+        "pdf":  "./2026-12-20_The_Tich_Hat_Cuom_Khoi_Tron_Xoay_Elip/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap",
-        "title": "Tối ưu hóa thể tích hộp chữ nhật không nắp",
-        "date": "2026-12-17",
-        "summary": "Tìm cạnh hình vuông cắt bỏ ở bốn góc tấm nhôm để gập thành hộp chữ nhật không nắp có thể tích lớn nhất.",
-        "path": "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/index.html",
-        "pdf": "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/phieu_hoc_tap.pdf"
+        "id":  "2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat",
+        "title":  "Tối ưu hóa độ bền dầm gỗ hình chữ nhật",
+        "date":  "2026-12-19",
+        "summary":  "Tìm kích thước tiết diện chữ nhật xẻ từ khúc gỗ tròn đường kính 60 cm để dầm gỗ đạt khả năng chịu uốn lớn nhất.",
+        "path":  "./2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat/index.html",
+        "pdf":  "./2026-12-19_Toi_Uu_Do_Ben_Dam_Go_Hinh_Chu_Nhat/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz",
-        "title": "Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)",
-        "date": "2026-12-16",
-        "summary": "Tìm khoảng cách ngắn nhất từ máy bay bay thẳng đến vành đai tròn bảo vệ trong không gian Oxyz.",
-        "path": "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/index.html",
-        "pdf": "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/phieu_hoc_tap.pdf"
+        "id":  "2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang",
+        "title":  "Tối ưu hóa lưu lượng máng dẫn nước hình thang cân",
+        "date":  "2026-12-18",
+        "summary":  "Xác định góc nghiêng thành máng để tối đa hóa diện tích mặt cắt ngang và lưu lượng nước của máng tôn gập hình thang cân.",
+        "path":  "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/index.html",
+        "pdf":  "./2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te",
-        "title": "Bảng thống kê 2x2 & Xác suất AI Y tế",
-        "date": "2026-12-15",
-        "summary": "Lập bảng phân loại 2x2 từ 10.000 hồ sơ y tế để tính xác suất có điều kiện trong tầm soát bệnh bằng AI.",
-        "path": "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/index.html",
-        "pdf": "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/phieu_hoc_tap.pdf"
+        "id":  "2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap",
+        "title":  "Tối ưu hóa thể tích hộp chữ nhật không nắp",
+        "date":  "2026-12-17",
+        "summary":  "Tìm cạnh hình vuông cắt bỏ ở bốn góc tấm nhôm để gập thành hộp chữ nhật không nắp có thể tích lớn nhất.",
+        "path":  "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/index.html",
+        "pdf":  "./2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi",
-        "title": "Ứng dụng tích phân: Hệ thống Pin năng lượng mặt trời",
-        "date": "2026-12-15",
-        "summary": "Khảo sát nguyên hàm năng lượng lưu trữ và tính tích phân điện năng tích lũy của pin mặt trời theo tốc độ công suất.",
-        "path": "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/index.html",
-        "pdf": "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/phieu_hoc_tap.pdf"
+        "id":  "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz",
+        "title":  "Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)",
+        "date":  "2026-12-16",
+        "summary":  "Tìm khoảng cách ngắn nhất từ máy bay bay thẳng đến vành đai tròn bảo vệ trong không gian Oxyz.",
+        "path":  "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/index.html",
+        "pdf":  "./2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol",
-        "title": "Diện tích tam giác trên Parabol",
-        "date": "2026-12-10",
-        "summary": "Khám phá tính bất biến diện tích tam giác có ba đỉnh lập thành cấp số cộng hoành độ trên parabol bằng vectơ và tích phân.",
-        "path": "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/index.html",
-        "pdf": "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/phieu_hoc_tap.pdf"
+        "id":  "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te",
+        "title":  "Bảng thống kê 2x2 \u0026 Xác suất AI Y tế",
+        "date":  "2026-12-15",
+        "summary":  "Lập bảng phân loại 2x2 từ 10.000 hồ sơ y tế để tính xác suất có điều kiện trong tầm soát bệnh bằng AI.",
+        "path":  "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/index.html",
+        "pdf":  "./2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes",
-        "title": "Xác suất có điều kiện và Công thức Bayes",
-        "date": "2026-12-10",
-        "summary": "Ứng dụng sơ đồ cây xác suất và công thức Bayes giải bài toán xét nghiệm y khoa và kiểm soát chất lượng.",
-        "path": "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/index.html",
-        "pdf": "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/phieu_hoc_tap.pdf"
+        "id":  "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi",
+        "title":  "Ứng dụng tích phân: Hệ thống Pin năng lượng mặt trời",
+        "date":  "2026-12-15",
+        "summary":  "Khảo sát nguyên hàm năng lượng lưu trữ và tính tích phân điện năng tích lũy của pin mặt trời theo tốc độ công suất.",
+        "path":  "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/index.html",
+        "pdf":  "./2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron",
-        "title": "Tối ưu thể tích khối nón từ quạt tròn",
-        "date": "2026-12-10",
-        "summary": "Ứng dụng đạo hàm tìm bán kính đáy, chiều cao và góc ở tâm quạt tròn để khối nón gò từ tấm tôn tròn đạt thể tích lớn nhất.",
-        "path": "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/index.html",
-        "pdf": "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/phieu_hoc_tap.pdf"
+        "id":  "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol",
+        "title":  "Diện tích tam giác trên Parabol",
+        "date":  "2026-12-10",
+        "summary":  "Khám phá tính bất biến diện tích tam giác có ba đỉnh lập thành cấp số cộng hoành độ trên parabol bằng vectơ và tích phân.",
+        "path":  "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/index.html",
+        "pdf":  "./2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru",
-        "title": "Tối ưu thiết kế bể chứa hình trụ",
-        "date": "2026-12-09",
-        "summary": "Ứng dụng đạo hàm tối ưu chi phí vật liệu chế tạo bể chứa hình trụ có nắp và không nắp với thể tích cố định.",
-        "path": "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/index.html",
-        "pdf": "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/phieu_hoc_tap.pdf"
+        "id":  "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes",
+        "title":  "Xác suất có điều kiện và Công thức Bayes",
+        "date":  "2026-12-10",
+        "summary":  "Ứng dụng sơ đồ cây xác suất và công thức Bayes giải bài toán xét nghiệm y khoa và kiểm soát chất lượng.",
+        "path":  "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/index.html",
+        "pdf":  "./2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau",
-        "title": "Ứng dụng Oxyz: Đường bay Flycam và vùng phủ sóng Radar",
-        "date": "2026-12-08",
-        "summary": "Bài toán thực tế viết phương trình đường thẳng, mặt cầu, tìm khoảng cách ngắn nhất và độ dài dây cung cắt vùng quét radar.",
-        "path": "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/index.html",
-        "pdf": "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/phieu_hoc_tap.pdf"
+        "id":  "2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron",
+        "title":  "Tối ưu thể tích khối nón từ quạt tròn",
+        "date":  "2026-12-10",
+        "summary":  "Ứng dụng đạo hàm tìm bán kính đáy, chiều cao và góc ở tâm quạt tròn để khối nón gò từ tấm tôn tròn đạt thể tích lớn nhất.",
+        "path":  "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/index.html",
+        "pdf":  "./2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau",
-        "title": "Bài toán tối ưu chi phí đường ống dẫn dầu",
-        "date": "2026-12-08",
-        "summary": "Ứng dụng đạo hàm giải quyết bài toán tối ưu chi phí xây dựng đường ống thực tế, kèm mô phỏng trực quan và phiếu luyện tập.",
-        "path": "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html",
-        "pdf": "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/phieu_hoc_tap.pdf"
+        "id":  "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru",
+        "title":  "Tối ưu thiết kế bể chứa hình trụ",
+        "date":  "2026-12-09",
+        "summary":  "Ứng dụng đạo hàm tối ưu chi phí vật liệu chế tạo bể chứa hình trụ có nắp và không nắp với thể tích cố định.",
+        "path":  "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/index.html",
+        "pdf":  "./2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/phieu_hoc_tap.pdf"
     },
     {
-        "id": "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay",
-        "title": "Ứng dụng tích phân: Cổng Parabol và Khối tròn xoay",
-        "date": "2026-12-08",
-        "summary": "Bài toán thiết kế cổng chào Parabol và tính thể tích khối tròn xoay, mô phỏng trực quan và bài tập chuẩn cấu trúc TN THPT.",
-        "path": "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/index.html",
-        "pdf": "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/phieu_hoc_tap.pdf"
+        "id":  "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau",
+        "title":  "Ứng dụng Oxyz: Đường bay Flycam và vùng phủ sóng Radar",
+        "date":  "2026-12-08",
+        "summary":  "Bài toán thực tế viết phương trình đường thẳng, mặt cầu, tìm khoảng cách ngắn nhất và độ dài dây cung cắt vùng quét radar.",
+        "path":  "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/index.html",
+        "pdf":  "./2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau",
+        "title":  "Bài toán tối ưu chi phí đường ống dẫn dầu",
+        "date":  "2026-12-08",
+        "summary":  "Ứng dụng đạo hàm giải quyết bài toán tối ưu chi phí xây dựng đường ống thực tế, kèm mô phỏng trực quan và phiếu luyện tập.",
+        "path":  "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html",
+        "pdf":  "./2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay",
+        "title":  "Ứng dụng tích phân: Cổng Parabol và Khối tròn xoay",
+        "date":  "2026-12-08",
+        "summary":  "Bài toán thiết kế cổng chào Parabol và tính thể tích khối tròn xoay, mô phỏng trực quan và bài tập chuẩn cấu trúc TN THPT.",
+        "path":  "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/index.html",
+        "pdf":  "./2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/phieu_hoc_tap.pdf"
     }
 ]

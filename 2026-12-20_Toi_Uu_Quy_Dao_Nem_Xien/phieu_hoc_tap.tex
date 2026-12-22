@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[top=1.8cm,bottom=1.8cm,left=2cm,right=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0D9488}
+\definecolor{softbg}{HTML}{F0F9FF}
+
+\newtcolorbox{lythuyetbox}[1]{
+  colback=softbg, colframe=primary, fonttitle=\bfseries,
+  title=#1, arc=3mm, breakable
+}
+\newtcolorbox{vidu}[1]{
+  colback=white, colframe=accent, fonttitle=\bfseries,
+  title=#1, arc=3mm, breakable
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+  {\large\bfseries CHUYÊN ĐỀ: ỨNG DỤNG ĐẠO HÀM \& HÀM SỐ BẬC HAI}\\
+  {\large\bfseries TỐI ƯU QUỸ ĐẠO CHUYỂN ĐỘNG NÉM XIÊN}\\[4pt]
+  \textit{Họ và tên: \dotfill\qquad Lớp: \dotfill}
+\end{center}
+\vspace{4pt}
+
+\begin{lythuyetbox}{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}
+Một vật được ném từ mặt đất với vận tốc ban đầu $v_0 > 0$ theo góc ném $\alpha \in (0^\circ; 90^\circ)$ so với phương nằm ngang (bỏ qua sức cản không khí, gia tốc trọng trường $g$):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Phương trình quỹ đạo (parabol):}
+  \[
+    y = \frac{-g}{2v_0^2 \cos^2\alpha} x^2 + x\tan\alpha \quad (x \ge 0,\ y \ge 0).
+  \]
+  \item \textbf{Tọa độ đỉnh parabol (độ cao cực đại):}
+  \[
+    x_I = \frac{v_0^2 \sin(2\alpha)}{2g}, \qquad y_{\max} = \frac{v_0^2 \sin^2\alpha}{2g}.
+  \]
+  \item \textbf{Thời điểm đạt độ cao cực đại:} Do $v_x = v_0\cos\alpha$ không đổi nên
+  \[
+    t_I = \frac{x_I}{v_x} = \frac{v_0 \sin\alpha}{g}.
+  \]
+  \item \textbf{Tầm ném xa $L(\alpha)$ (khi $y=0,\ x>0$):}
+  \[
+    L(\alpha) = \frac{v_0^2 \sin(2\alpha)}{g} \implies L'(\alpha) = \frac{2v_0^2}{g}\cos(2\alpha).
+  \]
+  Với $\alpha \in (0^\circ; 90^\circ)$, $L'(\alpha) = 0 \Leftrightarrow \alpha = 45^\circ$ (hay $\frac{\pi}{4}$ rad), khi đó tầm ném xa đạt giá trị lớn nhất:
+  \[
+    L_{\max} = \frac{v_0^2}{g} \quad \text{và hai góc phụ nhau } (\alpha,\ 90^\circ - \alpha) \text{ cho cùng tầm ném xa.}
+  \]
+\end{itemize}
+\end{lythuyetbox}
+
+\begin{vidu}{II. VÍ DỤ MINH HỌA (BÀI TOÁN THỰC TẾ)}
+\textbf{Đề bài:} Một vật được ném từ mặt đất lên trời xiên góc $\alpha$ ($0^\circ < \alpha < 90^\circ$) so với phương nằm ngang với vận tốc ban đầu $v_0 = 9\text{ m/s}$ và gia tốc trọng trường $g = 9,8\text{ m/s}^2$. Quỹ đạo tuân theo phương trình:
+\[
+  y = \frac{-g}{2v_0^2 \cos^2\alpha} x^2 + x\tan\alpha.
+\]
+\textbf{a)} Tính độ cao lớn nhất của vật và xác định thời điểm đạt độ cao đó.\\
+\textbf{b)} Xác định góc ném $\alpha$ để tầm ném xa của vật đạt giá trị lớn nhất.
+
+\medskip
+\textbf{Lời giải:}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.8em]
+  \item Đặt $A = \frac{-g}{2v_0^2\cos^2\alpha} < 0$ và $B = \tan\alpha$. Parabol đạt cực đại tại đỉnh:
+  \[
+    x_I = -\frac{B}{2A} = \frac{v_0^2 \sin\alpha\cos\alpha}{g} = \frac{v_0^2 \sin(2\alpha)}{2g}.
+  \]
+  Độ cao lớn nhất của vật là:
+  \[
+    y_{\max} = -\frac{B^2}{4A} = \frac{v_0^2\sin^2\alpha}{2g} = \frac{81}{19,6}\sin^2\alpha = \frac{405}{98}\sin^2\alpha \approx 4,13\sin^2\alpha\text{ (m)}.
+  \]
+  Vì chuyển động theo phương ngang đều với $v_x = v_0\cos\alpha$, thời điểm vật đạt $y_{\max}$ là:
+  \[
+    t_I = \frac{x_I}{v_x} = \frac{v_0\sin\alpha}{g} = \frac{9}{9,8}\sin\alpha = \frac{45}{49}\sin\alpha \approx 0,92\sin\alpha\text{ (s)}.
+  \]
+  \item Vật chạm đất khi $y = 0$ ($x > 0$):
+  \[
+    x\left(\tan\alpha - \frac{g}{2v_0^2\cos^2\alpha}x\right) = 0 \implies L(\alpha) = \frac{2v_0^2\sin\alpha\cos\alpha}{g} = \frac{v_0^2\sin(2\alpha)}{g} = \frac{405}{49}\sin(2\alpha).
+  \]
+  Do $0^\circ < 2\alpha < 180^\circ$ nên $\sin(2\alpha) \le 1$. Đẳng thức xảy ra khi $2\alpha = 90^\circ \Leftrightarrow \alpha = 45^\circ$ ($\frac{\pi}{4}\text{ rad}$).\\
+  (Có thể lập luận bằng đạo hàm: $L'(\alpha) = \frac{810}{49}\cos(2\alpha) = 0 \Leftrightarrow \alpha = 45^\circ$; $L'(\alpha) > 0$ trên $(0^\circ; 45^\circ)$ và $L'(\alpha) < 0$ trên $(45^\circ; 90^\circ)$.)\\
+  Vậy $\alpha = 45^\circ$ thì tầm ném xa lớn nhất là $L_{\max} = \frac{81}{9,8} = \frac{405}{49} \approx 8,27\text{ (m)}$.
+\end{enumerate}
+\end{vidu}
+
+\section*{\color{primary} III. BÀI TẬP LUYỆN TẬP}
+\textit{Sử dụng cùng dữ kiện bài toán thực tế: $v_0 = 9\text{ m/s}$, $g = 9,8\text{ m/s}^2$, góc ném $\alpha \in (0^\circ; 90^\circ)$.}
+
+\subsection*{Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+\begin{enumerate}[label=\textbf{Câu \arabic*.}, leftmargin=2em]
+  \item Khi ném vật với góc $\alpha = 45^\circ$, tầm ném xa lớn nhất $L_{\max}$ của vật (làm tròn đến hàng phần trăm) là:
+  \begin{enumerate}[label=\textbf{\Alph*.}]
+    \item $4,13\text{ m}$ \quad \textbf{B.} $8,27\text{ m}$ \quad \textbf{C.} $6,42\text{ m}$ \quad \textbf{D.} $9,80\text{ m}$
+  \end{enumerate}
+  \item Khi ném vật với góc $\alpha = 30^\circ$, độ cao lớn nhất $y_{\max}$ của vật (làm tròn đến hàng phần trăm) bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.}]
+    \item $1,03\text{ m}$ \quad \textbf{B.} $2,07\text{ m}$ \quad \textbf{C.} $3,10\text{ m}$ \quad \textbf{D.} $4,13\text{ m}$
+  \end{enumerate}
+  \item Biết vận tốc theo phương ngang không đổi là $v_x = v_0\cos\alpha$. Thời điểm vật đạt độ cao lớn nhất với góc ném $\alpha = 60^\circ$ (làm tròn đến hàng phần trăm) là:
+  \begin{enumerate}[label=\textbf{\Alph*.}]
+    \item $0,46\text{ s}$ \quad \textbf{B.} $0,65\text{ s}$ \quad \textbf{C.} $0,80\text{ s}$ \quad \textbf{D.} $0,92\text{ s}$
+  \end{enumerate}
+  \item Xét các góc ném $\alpha \in (0^\circ; 90^\circ)$ với cùng vận tốc ban đầu $v_0 = 9\text{ m/s}$. Cặp góc ném nào sau đây cho cùng một tầm ném xa $L$?
+  \begin{enumerate}[label=\textbf{\Alph*.}]
+    \item $20^\circ$ và $40^\circ$ \quad \textbf{B.} $30^\circ$ và $60^\circ$ \quad \textbf{C.} $35^\circ$ và $65^\circ$ \quad \textbf{D.} $45^\circ$ và $90^\circ$
+  \end{enumerate}
+\end{enumerate}
+
+\subsection*{Phần 2. Trắc nghiệm đúng sai (1 câu)}
+\textbf{Câu 5.} Xét một vật được ném xiên từ mặt đất với $v_0 = 9\text{ m/s}$, $g = 9,8\text{ m/s}^2$ và góc ném $\alpha \in (0^\circ; 90^\circ)$. Xác định tính Đúng/Sai của mỗi mệnh đề sau:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=2em]
+  \item Tầm ném xa của vật được tính theo công thức $L(\alpha) = \frac{v_0^2\sin(2\alpha)}{g} = \frac{405}{49}\sin(2\alpha)\text{ (m)}$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Đạo hàm của hàm tầm ném xa là $L'(\alpha) = \frac{810}{49}\cos(2\alpha)$, do đó $L(\alpha)$ đồng biến trên khoảng $(0^\circ; 45^\circ)$ và nghịch biến trên khoảng $(45^\circ; 90^\circ)$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Khi ném ở góc $\alpha = 45^\circ$, độ cao cực đại $y_{\max}$ bằng một nửa tầm ném xa lớn nhất $L_{\max}$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Nếu giữ nguyên $v_0 = 9\text{ m/s}$ và muốn vật đạt tầm ném xa khoảng $4,13\text{ m}$ (xấp xỉ $\frac{1}{2}L_{\max}$), ta có thể chọn góc ném $\alpha = 15^\circ$ hoặc $\alpha = 75^\circ$. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\subsection*{Phần 3. Trắc nghiệm trả lời ngắn (1 câu)}
+\textbf{Câu 6.} Vẫn với $v_0 = 9\text{ m/s}$ và $g = 9,8\text{ m/s}^2$, nếu tăng góc ném từ $\alpha = 30^\circ$ lên $\alpha = 60^\circ$ thì độ cao cực đại $y_{\max}$ tăng thêm bao nhiêu mét? (Làm tròn kết quả đến hàng phần trăm).
+
+\medskip
+\noindent\textbf{Đáp số:} \rule{4cm}{0.4pt} (m)
+
+\end{document}

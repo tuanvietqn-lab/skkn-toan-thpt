@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu quỹ đạo chuyển động ném xiên | Toán 12 GDPT 2018</title>
+<style>
+  :root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--teal:#14b8a6;--warn:#f59e0b;--ok:#22c55e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:18px 14px 42px}
+  .container{max-width:1060px;margin:0 auto}
+  header{text-align:center;padding:18px 16px 20px;background:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#0f766e);border:1px solid var(--border);border-radius:16px;margin-bottom:16px}
+  header .tag{display:inline-block;font-size:.78rem;padding:3px 12px;border-radius:99px;background:rgba(56,189,248,.18);color:#bae6fd;margin-bottom:7px}
+  header h1{font-size:1.5rem;color:#f8fafc;margin-bottom:5px}
+  header p{font-size:.93rem;color:#cbd5e1}
+  .problem-box{background:#0f1d33;border:1px solid #1d4ed8;border-left:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+  .problem-box h2{font-size:1.02rem;color:var(--accent);margin-bottom:7px}
+  .eq{text-align:center;background:#0b1324;border:1px solid #1e3a5f;border-radius:8px;padding:9px;margin:9px 0;font-size:1.05rem;color:#f0f9ff}
+  section.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+  section.card>h2{font-size:1.15rem;color:#f1f5f9;border-bottom:1px solid var(--border);padding-bottom:7px;margin-bottom:13px}
+  canvas{width:100%;height:auto;display:block;background:#070d1a;border:1px solid var(--border);border-radius:10px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:11px;background:var(--card2);padding:11px 13px;border-radius:10px}
+  .slider-wrap{flex:1 1 250px;display:flex;align-items:center;gap:10px}
+  input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
+  .btn{display:inline-block;background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border:none;padding:9px 15px;border-radius:9px;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}
+  .btn:hover{opacity:.9}.btn-sec{background:#334155;color:#f8fafc}.btn-opt{background:linear-gradient(135deg,#d97706,#ea580c)}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:11px}
+  .metric{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px 10px;text-align:center}
+  .metric .label{font-size:.76rem;color:var(--muted)}.metric .val{font-size:1.08rem;font-weight:700;color:var(--accent);margin-top:2px}.metric.hi .val{color:var(--warn)}
+  .note{font-size:.86rem;color:var(--muted);margin-top:8px;text-align:center}
+  .field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;margin:14px 0 12px}
+  label.fld{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:#cbd5e1}
+  input[type=text]{background:#0b1324;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:.94rem}
+  input[type=text]:focus{outline:none;border-color:var(--accent)}
+  .q-block{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:10px}
+  .q-title{font-weight:600;color:#f8fafc;margin-bottom:7px;font-size:.95rem}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:6px}
+  .opts label,.tf-row label{display:flex;align-items:center;gap:6px;font-size:.91rem;cursor:pointer}
+  .tf-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--border)}
+  .tf-text{flex:1 1 290px;font-size:.91rem}.tf-pick{display:flex;gap:14px}
+  #submitStatus{margin-top:10px;font-weight:600;min-height:22px}
+  #solutionUnlockBox{margin-top:12px;padding:13px 15px;background:#052e16;border:1px solid var(--ok);border-radius:10px;text-align:center}
+  #solutionUnlockBox p{color:#bbf7d0;margin-bottom:9px;font-weight:600}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 3px}
+  .frac>span:first-child{border-bottom:1px solid #cbd5e1;padding:0 4px}.frac>span:last-child{padding:0 4px}
+  @media(max-width:600px){header h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">TOÁN 12 • GDPT 2018 • ỨNG DỤNG ĐẠO HÀM &amp; HÀM SỐ</div>
+    <h1>Tối ưu quỹ đạo chuyển động ném xiên</h1>
+    <p>Phân tích độ cao cực đại, thời điểm đạt đỉnh và tìm góc ném cho tầm xa lớn nhất</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Một vật được ném từ mặt đất lên trời xiên góc <em>&alpha;</em> (0&deg; &lt; <em>&alpha;</em> &lt; 90&deg;) so với phương nằm ngang với vận tốc ban đầu <em>v</em><sub>0</sub> = 9 m/s. Quỹ đạo chuyển động của vật tuân theo phương trình:</p>
+    <div class="eq"><em>y</em> = <span class="frac"><span>&minus;<em>g</em></span><span>2<em>v</em><sub>0</sub><sup>2</sup> cos<sup>2</sup><em>&alpha;</em></span></span> <em>x</em><sup>2</sup> + <em>x</em> tan <em>&alpha;</em></div>
+    <p>Trong đó <em>x</em> (m) là khoảng cách ngang từ điểm ném, <em>y</em> (m) là độ cao so với mặt đất, <em>g</em> = 9,8 m/s<sup>2</sup> là gia tốc trọng trường.<br>
+    <strong>a)</strong> Tính độ cao lớn nhất của vật trên quỹ đạo và xác định thời điểm vật đạt độ cao đó (biết vận tốc ngang <em>v<sub>x</sub></em> = <em>v</em><sub>0</sub> cos <em>&alpha;</em> không đổi).<br>
+    <strong>b)</strong> Xác định góc ném <em>&alpha;</em> để tầm ném xa <em>L</em> của vật đạt giá trị lớn nhất.</p>
+  </div>
+
+  <section class="card">
+    <h2>1. Mô phỏng tương tác quỹ đạo &amp; đồ thị biến thiên</h2>
+    <canvas id="simCanvas" width="1020" height="400"></canvas>
+    <div class="controls">
+      <div class="slider-wrap">
+        <label for="angleSlider"><strong>Góc ném <em>&alpha;</em>:</strong></label>
+        <input type="range" id="angleSlider" min="5" max="85" step="1" value="35">
+        <span id="angleLabel" style="min-width:44px;font-weight:700;color:#38bdf8;">35&deg;</span>
+      </div>
+      <button type="button" class="btn" id="playBtn">▶ Play</button>
+      <button type="button" class="btn btn-sec" id="resetBtn">↺ Đặt lại</button>
+      <button type="button" class="btn btn-opt" id="optBtn">★ Tối ưu &alpha; = 45&deg;</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="label">Góc ném <em>&alpha;</em> (rad)</div><div class="val" id="mRad">0,61 rad</div></div>
+      <div class="metric"><div class="label">Độ cao max <em>y</em><sub>max</sub></div><div class="val" id="mH">1,36 m</div></div>
+      <div class="metric hi"><div class="label">Tầm ném xa <em>L</em></div><div class="val" id="mL">7,77 m</div></div>
+      <div class="metric"><div class="label">Thời điểm đỉnh <em>t<sub>I</sub></em></div><div class="val" id="mTi">0,53 s</div></div>
+      <div class="metric"><div class="label">Tổng tg bay <em>T</em></div><div class="val" id="mT">1,05 s</div></div>
+      <div class="metric"><div class="label">Vị trí (<em>x</em>; <em>y</em>)</div><div class="val" id="mPos">(0,00; 0,00)</div></div>
+    </div>
+    <p class="note">Kéo thanh trượt <em>&alpha;</em> hoặc nhấn <strong>Play</strong> để xem vật bay trên quỹ đạo đồng bộ với đồ thị <em>L</em>(<em>&alpha;</em>) và <em>y</em><sub>max</sub>(<em>&alpha;</em>) bên phải.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Video minh họa trực quan</h2>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
+    <p class="note">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+    <a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+    <form id="quizForm">
+      <input type="hidden" name="entry.980969918" value="2026-12-20_Toi_Uu_Quy_Dao_Nem_Xien">
+      <div class="field-row">
+        <label class="fld">Họ và tên học sinh *<input type="text" name="entry.36965356" required placeholder="Nguyễn Văn A"></label>
+        <label class="fld">Lớp *<input type="text" name="entry.100231852" required placeholder="12A1"></label>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Câu 1. Khi ném vật với góc <em>&alpha;</em> = 45&deg; (<em>v</em><sub>0</sub> = 9 m/s, <em>g</em> = 9,8 m/s<sup>2</sup>), tầm ném xa lớn nhất <em>L</em><sub>max</sub> (làm tròn đến hàng phần trăm) là:</div>
+        <div class="opts">
+          <label><input type="radio" name="entry.963995213" value="A" required> A. 4,13 m</label>
+          <label><input type="radio" name="entry.963995213" value="B"> B. 8,27 m</label>
+          <label><input type="radio" name="entry.963995213" value="C"> C. 6,42 m</label>
+          <label><input type="radio" name="entry.963995213" value="D"> D. 9,80 m</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Câu 2. Khi ném vật với góc <em>&alpha;</em> = 30&deg;, độ cao lớn nhất <em>y</em><sub>max</sub> của vật (làm tròn đến hàng phần trăm) bằng:</div>
+        <div class="opts">
+          <label><input type="radio" name="entry.630697823" value="A" required> A. 1,03 m</label>
+          <label><input type="radio" name="entry.630697823" value="B"> B. 2,07 m</label>
+          <label><input type="radio" name="entry.630697823" value="C"> C. 3,10 m</label>
+          <label><input type="radio" name="entry.630697823" value="D"> D. 4,13 m</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Câu 3. Biết vận tốc theo phương ngang không đổi là <em>v<sub>x</sub></em> = <em>v</em><sub>0</sub> cos <em>&alpha;</em>. Thời điểm vật đạt độ cao lớn nhất với góc ném <em>&alpha;</em> = 60&deg; (làm tròn đến hàng phần trăm) là:</div>
+        <div class="opts">
+          <label><input type="radio" name="entry.1812337632" value="A" required> A. 0,46 s</label>
+          <label><input type="radio" name="entry.1812337632" value="B"> B. 0,65 s</label>
+          <label><input type="radio" name="entry.1812337632" value="C"> C. 0,80 s</label>
+          <label><input type="radio" name="entry.1812337632" value="D"> D. 0,92 s</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Câu 4. Xét các góc ném <em>&alpha;</em> trong khoảng (0&deg;; 90&deg;) với cùng <em>v</em><sub>0</sub> = 9 m/s. Cặp góc ném nào sau đây cho cùng một tầm ném xa <em>L</em>?</div>
+        <div class="opts">
+          <label><input type="radio" name="entry.386971324" value="A" required> A. 20&deg; và 40&deg;</label>
+          <label><input type="radio" name="entry.386971324" value="B"> B. 30&deg; và 60&deg;</label>
+          <label><input type="radio" name="entry.386971324" value="C"> C. 35&deg; và 65&deg;</label>
+          <label><input type="radio" name="entry.386971324" value="D"> D. 45&deg; và 90&deg;</label>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Câu 5 (Đúng/Sai). Với <em>v</em><sub>0</sub> = 9 m/s, <em>g</em> = 9,8 m/s<sup>2</sup> và 0&deg; &lt; <em>&alpha;</em> &lt; 90&deg;, xét các mệnh đề sau:</div>
+        <div class="tf-row"><div class="tf-text"><strong>a)</strong> Tầm ném xa được tính bởi <em>L</em>(<em>&alpha;</em>) = (405/49) sin(2<em>&alpha;</em>) (m).</div><div class="tf-pick"><label><input type="radio" name="entry.242055718" value="Đúng" required> Đúng</label><label><input type="radio" name="entry.242055718" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><div class="tf-text"><strong>b)</strong> Đạo hàm <em>L'</em>(<em>&alpha;</em>) = (810/49) cos(2<em>&alpha;</em>), nên <em>L</em> đồng biến trên (0&deg;; 45&deg;) và nghịch biến trên (45&deg;; 90&deg;).</div><div class="tf-pick"><label><input type="radio" name="entry.1875323159" value="Đúng" required> Đúng</label><label><input type="radio" name="entry.1875323159" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><div class="tf-text"><strong>c)</strong> Khi ném ở góc <em>&alpha;</em> = 45&deg;, độ cao cực đại <em>y</em><sub>max</sub> bằng một nửa tầm ném xa lớn nhất <em>L</em><sub>max</sub>.</div><div class="tf-pick"><label><input type="radio" name="entry.337845801" value="Đúng" required> Đúng</label><label><input type="radio" name="entry.337845801" value="Sai"> Sai</label></div></div>
+        <div class="tf-row"><div class="tf-text"><strong>d)</strong> Để đạt tầm ném xa khoảng 4,13 m (xấp xỉ <em>L</em><sub>max</sub>/2), ta có thể chọn <em>&alpha;</em> = 15&deg; hoặc <em>&alpha;</em> = 75&deg;.</div><div class="tf-pick"><label><input type="radio" name="entry.1886196735" value="Đúng" required> Đúng</label><label><input type="radio" name="entry.1886196735" value="Sai"> Sai</label></div></div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Câu 6 (Trả lời ngắn). Khi tăng góc ném từ <em>&alpha;</em> = 30&deg; lên <em>&alpha;</em> = 60&deg; (giữ <em>v</em><sub>0</sub> = 9 m/s, <em>g</em> = 9,8 m/s<sup>2</sup>), độ cao cực đại <em>y</em><sub>max</sub> tăng thêm bao nhiêu mét? (Làm tròn đến hàng phần trăm).</div>
+        <input type="text" name="entry.296083013" required placeholder="Nhập đáp số (ví dụ: 2,07)" style="width:100%;max-width:250px;">
+      </div>
+      <button type="submit" class="btn" id="submitBtn">🚀 Nộp bài lên hệ thống</button>
+      <div id="submitStatus"></div>
+    </form>
+    <div id="solutionUnlockBox" style="display: none;">
+      <p>🎉 Bạn đã nộp bài thành công! Lời giải chi tiết đã được mở khóa:</p>
+      <a class="btn" href="./loi_giai_chi_tiet.pdf" target="_blank">🔓 Xem &amp; Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+<script>
+(()=>{
+  const V0=9,G=9.8,LMAX=V0*V0/G,HABS=LMAX/2,cv=document.getElementById('simCanvas'),ctx=cv.getContext('2d');
+  const sl=document.getElementById('angleSlider'),playBtn=document.getElementById('playBtn'),resetBtn=document.getElementById('resetBtn'),optBtn=document.getElementById('optBtn');
+  let deg=+sl.value,playing=false,tSim=0,lastTs=0;
+  const fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
+  const calc=d=>{const a=d*Math.PI/180,vx=V0*Math.cos(a),vy0=V0*Math.sin(a),tPeak=vy0/G;return{a,vx,vy0,tPeak,T:2*tPeak,L:LMAX*Math.sin(2*a),H:vy0*vy0/(2*G)};};
+  function draw(){
+    const W=cv.width,H=cv.height,s=calc(deg); if(tSim>s.T)tSim=s.T;
+    const px=s.vx*tSim,py=Math.max(0,s.vy0*tSim-0.5*G*tSim*tSim);
+    document.getElementById('angleLabel').textContent=deg+'°';
+    document.getElementById('mRad').textContent=fmt(s.a)+' rad';
+    document.getElementById('mH').textContent=fmt(s.H)+' m';
+    document.getElementById('mL').textContent=fmt(s.L)+' m';
+    document.getElementById('mTi').textContent=fmt(s.tPeak)+' s';
+    document.getElementById('mT').textContent=fmt(s.T)+' s';
+    document.getElementById('mPos').textContent='('+fmt(px)+'; '+fmt(py)+')';
+    ctx.clearRect(0,0,W,H);
+    // Panel 1: Quỹ đạo hình học
+    const gX=52,gY=H-50,gW=490,gH=290,tx=x=>gX+(x/9)*gW,ty=y=>gY-(y/4.6)*gH;
+    ctx.fillStyle='#0c1526';ctx.fillRect(14,14,560,H-28);
+    ctx.strokeStyle='#1e293b';ctx.lineWidth=1;
+    for(let x=0;x<=9;x++){ctx.beginPath();ctx.moveTo(tx(x),gY);ctx.lineTo(tx(x),ty(4.6));ctx.stroke();}
+    for(let y=0;y<=4;y++){ctx.beginPath();ctx.moveTo(gX,ty(y));ctx.lineTo(tx(9),ty(y));ctx.stroke();}
+    ctx.strokeStyle='#64748b';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(gX,gY);ctx.lineTo(tx(9)+8,gY);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(gX,gY);ctx.lineTo(gX,ty(4.6)-8);ctx.stroke();
+    ctx.fillStyle='#cbd5e1';ctx.font='bold 13px Segoe UI,sans-serif';ctx.fillText('Quỹ đạo ném xiên y(x)',gX+8,36);
+    ctx.font='11px Segoe UI,sans-serif';ctx.fillStyle='#94a3b8';
+    ctx.fillText('x (m)',tx(9)-18,gY+32);ctx.fillText('y (m)',gX-38,ty(4.6)+4);
+    for(let x=0;x<=8;x+=2)ctx.fillText(x,tx(x)-3,gY+16);
+    for(let y=1;y<=4;y++)ctx.fillText(y,gX-18,ty(y)+4);
+    ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(245,158,11,0.45)';ctx.lineWidth=1.8;ctx.beginPath();
+    for(let i=0;i<=60;i++){const xr=(i/60)*LMAX,yr=xr-G*xr*xr/(V0*V0);i?ctx.lineTo(tx(xr),ty(yr)):ctx.moveTo(tx(xr),ty(yr));}
+    ctx.stroke();ctx.restore();
+    ctx.fillStyle='rgba(245,158,11,0.75)';ctx.fillText('Quỹ đạo tối ưu (45°)',tx(5.4),ty(2.25));
+    ctx.strokeStyle='#38bdf8';ctx.lineWidth=2.6;ctx.beginPath();
+    for(let i=0;i<=80;i++){const xc=(i/80)*s.L,tc=xc/s.vx,yc=Math.max(0,s.vy0*tc-0.5*G*tc*tc);i?ctx.lineTo(tx(xc),ty(yc)):ctx.moveTo(tx(xc),ty(yc));}
+    ctx.stroke();
+    ctx.strokeStyle='#22c55e';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.moveTo(gX,gY);ctx.lineTo(gX+54*Math.cos(s.a),gY-54*Math.sin(s.a));ctx.stroke();
+    ctx.beginPath();ctx.arc(gX,gY,26,-s.a,0);ctx.stroke();
+    ctx.fillStyle='#4ade80';ctx.fillText(deg+'°',gX+30,gY-8);
+    const xI=s.L/2;
+    ctx.setLineDash([3,3]);ctx.strokeStyle='#14b8a6';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(tx(xI),gY);ctx.lineTo(tx(xI),ty(s.H));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#2dd4bf';ctx.beginPath();ctx.arc(tx(xI),ty(s.H),4.5,0,7);ctx.fill();
+    ctx.fillText('y max = '+fmt(s.H)+'m',tx(xI)-34,Math.max(52,ty(s.H)-10));
+    ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(tx(s.L),gY,5,0,7);ctx.fill();
+    ctx.fillText('L = '+fmt(s.L)+'m',Math.min(tx(9)-56,tx(s.L)-24),gY+32);
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(tx(px),ty(py),7,0,7);ctx.fill();
+    ctx.strokeStyle='#f97316';ctx.lineWidth=2;ctx.stroke();
+    // Panel 2: Đồ thị biến thiên đồng bộ
+    const pX=632,pY=H-50,pW=352,pH=290,ax=d=>pX+(d/90)*pW,ay=v=>pY-(v/9)*pH;
+    ctx.fillStyle='#0c1526';ctx.fillRect(588,14,418,H-28);
+    ctx.strokeStyle='#1e293b';ctx.lineWidth=1;
+    for(let d=0;d<=90;d+=15){ctx.beginPath();ctx.moveTo(ax(d),pY);ctx.lineTo(ax(d),ay(9));ctx.stroke();}
+    for(let v=0;v<=8;v+=2){ctx.beginPath();ctx.moveTo(pX,ay(v));ctx.lineTo(ax(90),ay(v));ctx.stroke();}
+    ctx.strokeStyle='#64748b';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(pX,pY);ctx.lineTo(ax(90)+6,pY);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(pX,pY);ctx.lineTo(pX,ay(9)-6);ctx.stroke();
+    ctx.fillStyle='#cbd5e1';ctx.font='bold 13px Segoe UI,sans-serif';ctx.fillText('Đồ thị biến thiên theo góc α',pX+6,36);
+    ctx.font='11px Segoe UI,sans-serif';ctx.fillStyle='#94a3b8';
+    for(let d=0;d<=90;d+=15)ctx.fillText(d+'°',ax(d)-9,pY+16);
+    for(let v=2;v<=8;v+=2)ctx.fillText(v+'m',pX-24,ay(v)+4);
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.4;ctx.beginPath();
+    for(let d=0;d<=90;d++){const v=LMAX*Math.sin(2*d*Math.PI/180);d?ctx.lineTo(ax(d),ay(v)):ctx.moveTo(ax(d),ay(v));}ctx.stroke();
+    ctx.strokeStyle='#14b8a6';ctx.lineWidth=2.2;ctx.beginPath();
+    for(let d=0;d<=90;d++){const v=HABS*Math.pow(Math.sin(d*Math.PI/180),2);d?ctx.lineTo(ax(d),ay(v)):ctx.moveTo(ax(d),ay(v));}ctx.stroke();
+    ctx.setLineDash([4,4]);ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(ax(deg),pY);ctx.lineTo(ax(deg),ay(9));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(ax(deg),ay(s.L),5.5,0,7);ctx.fill();
+    ctx.fillStyle='#14b8a6';ctx.beginPath();ctx.arc(ax(deg),ay(s.H),5.5,0,7);ctx.fill();
+    ctx.fillStyle='#fde047';ctx.fillText('Max 8,27m (45°)',ax(45)-42,ay(LMAX)-9);
+    ctx.fillStyle='#f59e0b';ctx.fillText('● L(α)',pX+10,55);
+    ctx.fillStyle='#14b8a6';ctx.fillText('● y max(α)',pX+68,55);
+  }
+  function step(ts){
+    if(!playing)return;if(!lastTs)lastTs=ts;
+    tSim+=(ts-lastTs)/1000;lastTs=ts;if(tSim>=calc(deg).T)tSim=0;
+    draw();requestAnimationFrame(step);
+  }
+  sl.addEventListener('input',()=>{deg=+sl.value;if(!playing)tSim=calc(deg).tPeak;draw();});
+  playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';if(playing){lastTs=0;requestAnimationFrame(step);}});
+  resetBtn.addEventListener('click',()=>{playing=false;playBtn.textContent='▶ Play';tSim=0;draw();});
+  optBtn.addEventListener('click',()=>{deg=45;sl.value=45;tSim=calc(45).tPeak;draw();});
+  tSim=calc(deg).tPeak;draw();
+  const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+  document.getElementById('quizForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=document.getElementById('submitBtn'),st=document.getElementById('submitStatus');
+    btn.disabled=true;st.style.color='#38bdf8';st.textContent='⏳ Đang gửi bài...';
+    try{
+      await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new FormData(e.target)});
+      st.style.color='#4ade80';st.textContent='✅ Đã ghi nhận bài nộp! Cảm ơn bạn đã hoàn thành.';
+      document.getElementById('solutionUnlockBox').style.display='block';
+    }catch{
+      st.style.color='#f87171';st.textContent='❌ Có lỗi kết nối, vui lòng thử lại.';
+    }finally{btn.disabled=false;}
+  });
+})();
+</script>
+</body>
+</html>

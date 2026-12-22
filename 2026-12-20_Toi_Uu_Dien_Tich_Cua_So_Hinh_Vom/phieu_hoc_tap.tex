@@ -1,0 +1,92 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+
+\title{\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\TỐI ƯU DIỆN TÍCH CỬA SỔ HÌNH VÒM}
+\author{}
+\date{Ngày 20/12/2026}
+
+\begin{document}
+\maketitle
+
+\section*{I. Tóm tắt lý thuyết}
+Để giải bài toán tối ưu thực tế bằng đạo hàm (ứng dụng GTLN -- GTNN của hàm số):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Chọn ẩn và đặt điều kiện:} Xác định đại lượng biến thiên $x$ và miền giá trị thực tế $(a; b)$ hoặc $[a; b]$.
+  \item \textbf{Thiết lập hàm mục tiêu:} Biểu diễn đại lượng cần tối ưu $f(x)$ theo một biến $x$ dựa vào ràng buộc hình học/thực tế.
+  \item \textbf{Khảo sát và kết luận:} Tính $f'(x)$, giải $f'(x) = 0$ trong miền xác định, lập bảng biến thiên (hoặc xét dấu $f''(x)$) để tìm GTLN/GTNN và kết luận theo yêu cầu đề bài.
+\end{enumerate}
+
+\section*{II. Ví dụ minh họa}
+\textbf{Đề bài:} Một cửa sổ có dạng phía dưới là hình chữ nhật, phía trên là nửa hình tròn có đường kính bằng chiều rộng của hình chữ nhật. Biết độ dài mép ngoài của cửa sổ, phần sát tường (kể cả phần nửa đường tròn phía trên) là $10\text{ m}$. Hãy tính các kích thước của hình chữ nhật để cửa sổ có diện tích lớn nhất (kết quả làm tròn đến chữ số thập phân thứ hai của mét).
+
+\textbf{Lời giải:}
+\begin{itemize}[leftmargin=1.5em]
+  \item Gọi $r\text{ (m)}$ là bán kính nửa hình tròn phía trên ($r > 0$) và $h\text{ (m)}$ là chiều cao hình chữ nhật ($h > 0$). Chiều rộng hình chữ nhật là $2r\text{ (m)}$.
+  \item Độ dài mép ngoài gồm 1 cạnh đáy, 2 cạnh bên và 1 nửa đường tròn:
+  \[2r + 2h + \pi r = 10 \Leftrightarrow 2h = 10 - r(\pi + 2) \Leftrightarrow h = 5 - \frac{\pi + 2}{2}r.\]
+  Do $h > 0$ nên $0 < r < \dfrac{10}{\pi + 2}$.
+  \item Diện tích cửa sổ:
+  \[S(r) = 2rh + \frac{1}{2}\pi r^2 = r\bigl[10 - r(\pi + 2)\bigr] + \frac{1}{2}\pi r^2 = 10r - \frac{\pi + 4}{2}r^2.\]
+  \item Đạo hàm: $S'(r) = 10 - (\pi + 4)r$. Giải $S'(r) = 0 \Leftrightarrow r = \dfrac{10}{\pi + 4} \in \left(0; \dfrac{10}{\pi + 2}\right)$.
+  \item Vì $S''(r) = -(\pi + 4) < 0$ nên $S(r)$ đạt GTLN tại $r = \dfrac{10}{\pi + 4}$.
+  \item Chiều rộng: $2r = \dfrac{20}{\pi + 4} \approx 2{,}80\text{ m}$; chiều cao: $h = 5 - \dfrac{5(\pi + 2)}{\pi + 4} = \dfrac{10}{\pi + 4} \approx 1{,}40\text{ m}$.
+  \item Nhận xét: Khi diện tích lớn nhất thì $h = r$, và $S_{\max} = \dfrac{50}{\pi + 4} \approx 7{,}00\text{ m}^2$.
+\end{itemize}
+
+\section*{III. Câu hỏi luyện tập}
+\textbf{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn (chọn 1 đáp án đúng)}
+
+\noindent\textbf{Câu 1.} Với bán kính nửa hình tròn là $r\text{ (m)}$ ($r > 0$), điều kiện xác định của $r$ để hình chữ nhật có chiều cao $h > 0$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=1.8em, itemsep=2pt]
+  \item $0 < r < \dfrac{10}{\pi + 2}$
+  \item $0 < r < \dfrac{5}{\pi + 2}$
+  \item $0 < r < \dfrac{10}{\pi + 4}$
+  \item $0 < r < \dfrac{20}{\pi + 2}$
+\end{enumerate}
+
+\noindent\textbf{Câu 2.} Biểu thức hàm số tổng diện tích $S(r)$ (đơn vị: $\text{m}^2$) của cửa sổ theo bán kính $r$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=1.8em, itemsep=2pt]
+  \item $S(r) = 10r - (\pi + 2)r^2$
+  \item $S(r) = 10r - \dfrac{\pi + 4}{2}r^2$
+  \item $S(r) = 5r - \dfrac{\pi + 4}{2}r^2$
+  \item $S(r) = 10r - \dfrac{\pi + 2}{2}r^2$
+\end{enumerate}
+
+\noindent\textbf{Câu 3.} Để diện tích cửa sổ lớn nhất, chiều rộng $2r$ và chiều cao $h$ của phần hình chữ nhật (làm tròn đến hàng phần trăm của mét) lần lượt là:
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=1.8em, itemsep=2pt]
+  \item $2{,}80\text{ m}$ và $1{,}40\text{ m}$
+  \item $1{,}40\text{ m}$ và $2{,}80\text{ m}$
+  \item $2{,}50\text{ m}$ và $1{,}75\text{ m}$
+  \item $3{,}00\text{ m}$ và $1{,}14\text{ m}$
+\end{enumerate}
+
+\noindent\textbf{Câu 4.} Giá trị lớn nhất của diện tích cửa sổ (làm tròn đến chữ số thập phân thứ hai) bằng:
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=1.8em, itemsep=2pt]
+  \item $5{,}94\text{ m}^2$
+  \item $6{,}43\text{ m}^2$
+  \item $7{,}00\text{ m}^2$
+  \item $7{,}85\text{ m}^2$
+\end{enumerate}
+
+\textbf{Phần 2. Câu hỏi trắc nghiệm Đúng/Sai}
+
+\noindent\textbf{Câu 5.} Xét bài toán cửa sổ hình vòm trên với mép ngoài dài $10\text{ m}$ và gọi $r\text{ (m)}$ là bán kính nửa hình tròn phía trên.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.8em, itemsep=2pt]
+  \item Chiều cao của hình chữ nhật được biểu diễn theo $r$ là $h = 5 - \dfrac{\pi + 2}{2}r$.
+  \item Khi $r = 1\text{ m}$ thì tổng diện tích cửa sổ lớn hơn $6{,}5\text{ m}^2$.
+  \item Khi cửa sổ đạt diện tích lớn nhất thì chiều cao hình chữ nhật bằng bán kính nửa hình tròn ($h = r$).
+  \item Nếu tăng độ dài mép ngoài cửa sổ lên gấp đôi ($20\text{ m}$) thì diện tích lớn nhất của cửa sổ cũng tăng lên gấp đôi.
+\end{enumerate}
+
+\textbf{Phần 3. Câu hỏi trả lời ngắn}
+
+\noindent\textbf{Câu 6.} Nếu độ dài mép ngoài của cửa sổ hình vòm là $P = 14\text{ m}$ (cấu tạo tương tự), hãy tính diện tích lớn nhất của cửa sổ (đơn vị: $\text{m}^2$, làm tròn đến hàng phần trăm).
+
+\medskip
+\noindent\textbf{Đáp án tham khảo:} 1A, 2B, 3A, 4C; 5: a) Đ, b) S, c) Đ, d) S; 6: $13{,}72$.
+\end{document}
