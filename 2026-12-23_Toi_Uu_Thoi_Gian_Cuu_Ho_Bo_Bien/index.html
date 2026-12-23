@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tối ưu thời gian cứu hộ trên bờ biển | Toán 12</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1a2540;
+    --border: #2a395c;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --teal: #2dd4bf;
+    --amber: #fbbf24;
+    --danger: #f87171;
+    --ok: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 18px 14px 40px; }
+  header {
+    background: linear-gradient(135deg, #0f172a, #0e3a53);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  header h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 3vw, 1.9rem); color: #f8fafc; }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .problem-box, .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .problem-box { border-left: 4px solid var(--amber); background: #141e33; }
+  .problem-box h2, .card h2 {
+    margin: 0 0 12px;
+    font-size: 1.12rem;
+    color: var(--accent);
+  }
+  .problem-box h2 { color: var(--amber); }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .slider-wrap { flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px; }
+  .slider-wrap label { font-size: 0.9rem; color: var(--muted); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #0ea5e9;
+    color: #082f49;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-secondary { background: var(--surface); color: var(--text); }
+  .btn-optimal { background: var(--teal); color: #042f2e; border-color: var(--teal); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat .label { font-size: 0.78rem; color: var(--muted); }
+  .stat .val { font-size: 1.05rem; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .stat.highlight { border-color: var(--teal); }
+  .stat.highlight .val { color: var(--teal); }
+  .note { color: var(--muted); font-size: 0.9rem; text-align: center; margin: 10px 0 0; }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 4px; }
+  .field input {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .q-block {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .q-title { font-weight: 600; margin-bottom: 8px; }
+  .opts-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.94rem;
+  }
+  .opt input { accent-color: var(--accent); margin: 0; }
+  .tf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(42, 57, 92, 0.7);
+  }
+  .tf-row:first-of-type { border-top: none; }
+  .tf-text { flex: 1 1 320px; font-size: 0.93rem; }
+  .tf-choices { display: flex; gap: 10px; }
+  .tf-choices label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  #statusBox {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    display: none;
+    font-size: 0.94rem;
+  }
+  #statusBox.ok { background: rgba(52, 211, 153, 0.12); border: 1px solid var(--ok); }
+  #statusBox.err { background: rgba(248, 113, 113, 0.12); border: 1px solid var(--danger); }
+  #solutionUnlockBox {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid var(--teal);
+  }
+  .back-link { display: inline-block; margin-bottom: 10px; color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+  @media (max-width: 820px) {
+    .sim-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .opts-2col, .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back-link" href="../index.html">← Quay lại thư viện bài học</a>
+
+  <header>
+    <h1>Tối ưu thời gian cứu hộ trên bờ biển</h1>
+    <p>Chuyên đề Toán 12 (GDPT 2018) • Ứng dụng đạo hàm giải quyết bài toán thực tiễn</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p style="margin:0;">
+      Một nhân viên cứu hộ đang ở vị trí $A$ trên bờ biển thẳng (sát mép nước), phát hiện một người gặp nạn đang ở vị trí $B$ ngoài biển cách bờ biển một khoảng $BH = 60\text{ m}$ (với $H$ là hình chiếu vuông góc của $B$ lên bờ biển). Biết khoảng cách dọc theo bờ biển từ $A$ đến $H$ là $AH = 100\text{ m}$. Nhân viên cứu hộ chạy bộ trên bờ biển từ $A$ đến một điểm $M$ thuộc đoạn $AH$ với vận tốc không đổi $v_1 = 5\text{ m/s}$, sau đó bơi từ $M$ đến $B$ với vận tốc không đổi $v_2 = 3\text{ m/s}$. Đặt $x = AM\text{ (m)}$ với $0 \le x \le 100$. Hỏi nhân viên cứu hộ cần chạy bộ đến điểm $M$ cách $A$ bao nhiêu mét để tổng thời gian tiếp cận người gặp nạn $B$ là ngắn nhất? Tính thời gian ngắn nhất đó.
+    </p>
+  </div>
+
+  <section class="card">
+    <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+    <div class="sim-grid">
+      <div>
+        <canvas id="geoCanvas" width="580" height="360"></canvas>
+      </div>
+      <div>
+        <canvas id="graphCanvas" width="500" height="360"></canvas>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="slider-wrap">
+        <label for="xSlider">Vị trí điểm chuyển tiếp $M$: $x = AM = $ <strong id="xLabel" style="color:#f8fafc;">55.0</strong> m</label>
+        <input id="xSlider" type="range" min="0" max="100" step="0.5" value="55">
+      </div>
+      <button id="playBtn" type="button" class="btn btn-secondary">▶ Play</button>
+      <button id="optBtn" type="button" class="btn btn-optimal">★ Đặt tối ưu ($x = 55\text{ m}$)</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="label">Chạy bộ $AM$ / Bơi $MB$</div>
+        <div class="val" id="stDist">55.0 m / 75.0 m</div>
+      </div>
+      <div class="stat">
+        <div class="label">Thời gian $t_1$ / $t_2$</div>
+        <div class="val" id="stSubT">11.00 s / 25.00 s</div>
+      </div>
+      <div class="stat highlight">
+        <div class="label">Tổng thời gian $T(x)$</div>
+        <div class="val" id="stTotal">36.00 s</div>
+      </div>
+      <div class="stat">
+        <div class="label">Đạo hàm $T'(x)$ &amp; $\sin\theta$</div>
+        <div class="val" id="stDeriv">0.000 | 0.600</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Video minh họa</h2>
+    <video controls preload="metadata" style="width:100%; border-radius:12px;">
+      <source src="./video_hoan_chinh.mp4" type="video/mp4">
+    </video>
+    <p class="note">Video minh họa trực quan đang được cập nhật</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Phiếu học tập &amp; Nộp bài luyện tập</h2>
+    <p style="margin-top:0;">
+      <a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+    </p>
+
+    <form id="quizForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="stuName">Họ và tên học sinh *</label>
+          <input id="stuName" name="entry.36965356" type="text" required placeholder="Nhập họ và tên">
+        </div>
+        <div class="field">
+          <label for="stuClass">Lớp *</label>
+          <input id="stuClass" name="entry.100231852" type="text" required placeholder="Ví dụ: 12A1">
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">Câu 1. Với $x = AM\text{ (m)}$ ($0 \le x \le 100$), hàm số $T(x)$ (đơn vị: giây) biểu thị tổng thời gian nhân viên cứu hộ chạy bộ từ $A$ đến $M$ và bơi từ $M$ đến $B$ là:</div>
+        <div class="opts-2col">
+          <label class="opt"><input type="radio" name="q1" value="A" required><span><strong>A.</strong> $T(x) = \dfrac{x}{5} + \dfrac{\sqrt{(100 - x)^2 + 3600}}{3}$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="B"><span><strong>B.</strong> $T(x) = \dfrac{x}{3} + \dfrac{\sqrt{(100 - x)^2 + 3600}}{5}$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="C"><span><strong>C.</strong> $T(x) = \dfrac{100 - x}{5} + \dfrac{\sqrt{x^2 + 3600}}{3}$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="D"><span><strong>D.</strong> $T(x) = 5x + 3\sqrt{(100 - x)^2 + 3600}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">Câu 2. Đạo hàm của hàm số $T(x)$ trên khoảng $(0; 100)$ là:</div>
+        <div class="opts-2col">
+          <label class="opt"><input type="radio" name="q2" value="A" required><span><strong>A.</strong> $T'(x) = \dfrac{1}{5} + \dfrac{100 - x}{3\sqrt{(100 - x)^2 + 3600}}$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="B"><span><strong>B.</strong> $T'(x) = \dfrac{1}{5} - \dfrac{100 - x}{3\sqrt{(100 - x)^2 + 3600}}$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="C"><span><strong>C.</strong> $T'(x) = \dfrac{1}{5} - \dfrac{2(100 - x)}{3\sqrt{(100 - x)^2 + 3600}}$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="D"><span><strong>D.</strong> $T'(x) = \dfrac{1}{3} - \dfrac{100 - x}{5\sqrt{(100 - x)^2 + 3600}}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">Câu 3. Để tiếp cận người gặp nạn $B$ trong thời gian ngắn nhất, nhân viên cứu hộ cần chạy bộ đến điểm $M$ cách $A$ một khoảng $x$ bằng:</div>
+        <div class="opts-2col">
+          <label class="opt"><input type="radio" name="q3" value="A" required><span><strong>A.</strong> $x = 45\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="B"><span><strong>B.</strong> $x = 50\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="C"><span><strong>C.</strong> $x = 55\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="D"><span><strong>D.</strong> $x = 60\text{ m}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">Câu 4. Tổng thời gian ngắn nhất để nhân viên cứu hộ tiếp cận người gặp nạn $B$ là:</div>
+        <div class="opts-2col">
+          <label class="opt"><input type="radio" name="q4" value="A" required><span><strong>A.</strong> $32\text{ giây}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="B"><span><strong>B.</strong> $35\text{ giây}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="C"><span><strong>C.</strong> $36\text{ giây}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="D"><span><strong>D.</strong> $40\text{ giây}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">Câu 5. Xét tính đúng hoặc sai của các mệnh đề sau liên quan đến bài toán cứu hộ trên bờ biển:</div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>a)</strong> Nếu nhân viên cứu hộ chạy bộ thẳng từ $A$ đến $H$ rồi bơi vuông góc từ $H$ đến $B$ ($x = 100\text{ m}$) thì tổng thời gian là $40\text{ giây}$.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="q5a" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="q5a" value="Sai"> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>b)</strong> Nếu nhân viên cứu hộ lao xuống bơi thẳng từ $A$ đến $B$ ($x = 0\text{ m}$) thì thời gian di chuyển nhỏ hơn $38\text{ giây}$.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="q5b" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="q5b" value="Sai"> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>c)</strong> Khi $x = 20\text{ m}$, quãng đường bơi $MB = 100\text{ m}$ và tổng thời gian di chuyển là $\dfrac{112}{3}\text{ giây}$.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="q5c" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="q5c" value="Sai"> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>d)</strong> Ở phương án tối ưu ($x = 55\text{ m}$), thời gian bơi chiếm đúng $70\%$ tổng thời gian cứu hộ.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="q5d" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="q5d" value="Sai"> Sai</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">Câu 6. Trong bài toán trên (với $AH = 100\text{ m}$, $BH = 60\text{ m}$, vận tốc chạy bộ giữ nguyên $v_1 = 5\text{ m/s}$), giả sử nhân viên cứu hộ mang thêm ván bơi giúp vận tốc bơi tăng lên $v_2' = 4\text{ m/s}$. Khi chọn điểm $M$ tối ưu mới, thời gian ngắn nhất để tiếp cận người gặp nạn $B$ giảm đi bao nhiêu giây so với phương án ban đầu?</div>
+        <div class="field" style="max-width:260px;">
+          <input id="q6" type="text" required placeholder="Nhập số giây (ví dụ: 10)">
+        </div>
+      </div>
+
+      <button id="submitBtn" type="submit" class="btn">Gửi bài làm &amp; Xem kết quả</button>
+    </form>
+
+    <div id="statusBox"></div>
+    <div id="solutionUnlockBox">
+      <p style="margin:0 0 10px; font-weight:600; color:var(--teal);">🔓 Bạn đã mở khóa lời giải chi tiết!</p>
+      <a class="btn btn-optimal" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Xem &amp; Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const AH = 100, BH = 60, V1 = 5, V2 = 3, X_OPT = 55;
+  const T_fn = x => x / V1 + Math.hypot(AH - x, BH) / V2;
+  const dT_fn = x => 1 / V1 - (AH - x) / (V2 * Math.hypot(AH - x, BH));
+
+  const slider = document.getElementById('xSlider');
+  const xLabel = document.getElementById('xLabel');
+  const stDist = document.getElementById('stDist');
+  const stSubT = document.getElementById('stSubT');
+  const stTotal = document.getElementById('stTotal');
+  const stDeriv = document.getElementById('stDeriv');
+  const playBtn = document.getElementById('playBtn');
+  const optBtn = document.getElementById('optBtn');
+
+  const geo = document.getElementById('geoCanvas').getContext('2d');
+  const grp = document.getElementById('graphCanvas').getContext('2d');
+
+  let curX = 55;
+  let playing = false;
+  let dir = 1;
+  let rafId = null;
+
+  function drawGeo(x) {
+    const W = 580, H = 360;
+    geo.clearRect(0, 0, W, H);
+
+    const padL = 55, padR = 55, shoreY = 98, scale = (W - padL - padR) / AH;
+    const toX = u => padL + u * scale;
+    const toY = v => shoreY + v * scale * 0.72;
+
+    // Sand & Sea
+    geo.fillStyle = '#3b2f1e';
+    geo.fillRect(0, 0, W, shoreY);
+    const seaGrad = geo.createLinearGradient(0, shoreY, 0, H);
+    seaGrad.addColorStop(0, '#0c4a6e');
+    seaGrad.addColorStop(1, '#082f49');
+    geo.fillStyle = seaGrad;
+    geo.fillRect(0, shoreY, W, H - shoreY);
+
+    // Subtle waves
+    geo.strokeStyle = 'rgba(125,211,252,0.16)';
+    geo.lineWidth = 1.5;
+    for (let r = 0; r < 6; r++) {
+      const wy = shoreY + 34 + r * 38;
+      geo.beginPath();
+      for (let px = 0; px <= W; px += 20) {
+        const y = wy + Math.sin(px * 0.03 + r) * 3;
+        if (px === 0) geo.moveTo(px, y); else geo.lineTo(px, y);
+      }
+      geo.stroke();
+    }
+
+    // Shoreline
+    geo.strokeStyle = '#fbbf24';
+    geo.lineWidth = 3;
+    geo.beginPath(); geo.moveTo(0, shoreY); geo.lineTo(W, shoreY); geo.stroke();
+
+    const ax = toX(0), hx = toX(AH), mx = toX(x), optx = toX(X_OPT);
+    const bx = hx, by = toY(BH);
+
+    // Labels for regions
+    geo.font = 'bold 12px system-ui';
+    geo.fillStyle = '#fde68a';
+    geo.fillText('BỜ BIỂN (v₁ = 5 m/s)', 18, 28);
+    geo.fillStyle = '#bae6fd';
+    geo.fillText('MẶT BIỂN (v₂ = 3 m/s)', 18, H - 18);
+
+    // Right angle BH
+    geo.setLineDash([5, 5]);
+    geo.strokeStyle = '#94a3b8';
+    geo.lineWidth = 1.5;
+    geo.beginPath(); geo.moveTo(hx, shoreY); geo.lineTo(bx, by); geo.stroke();
+    geo.setLineDash([]);
+    geo.strokeStyle = '#cbd5e1';
+    geo.strokeRect(hx - 12, shoreY, 12, 12);
+
+    // Optimal guide
+    geo.setLineDash([4, 4]);
+    geo.strokeStyle = 'rgba(45,212,191,0.5)';
+    geo.beginPath(); geo.moveTo(optx, shoreY); geo.lineTo(bx, by); geo.stroke();
+    geo.setLineDash([]);
+
+    // Angle theta arc at M relative to normal
+    const theta = Math.atan2(AH - x, BH);
+    geo.strokeStyle = 'rgba(251,191,36,0.75)';
+    geo.lineWidth = 1.5;
+    geo.beginPath(); geo.moveTo(mx, shoreY); geo.lineTo(mx, shoreY + 56); geo.stroke();
+    geo.beginPath(); geo.arc(mx, shoreY, 26, Math.PI / 2 - theta, Math.PI / 2); geo.stroke();
+
+    // Path AM (running)
+    geo.strokeStyle = '#fbbf24';
+    geo.lineWidth = 5;
+    geo.beginPath(); geo.moveTo(ax, shoreY); geo.lineTo(mx, shoreY); geo.stroke();
+
+    // Path MB (swimming)
+    geo.strokeStyle = '#38bdf8';
+    geo.lineWidth = 4;
+    geo.beginPath(); geo.moveTo(mx, shoreY); geo.lineTo(bx, by); geo.stroke();
+
+    // Points
+    const dot = (px, py, r, c) => {
+      geo.fillStyle = c; geo.beginPath(); geo.arc(px, py, r, 0, Math.PI * 2); geo.fill();
+      geo.strokeStyle = '#0f172a'; geo.lineWidth = 2; geo.stroke();
+    };
+    dot(optx, shoreY, 5, '#2dd4bf');
+    dot(ax, shoreY, 7, '#fbbf24');
+    dot(hx, shoreY, 5, '#cbd5e1');
+    dot(mx, shoreY, 7, '#f43f5e');
+    dot(bx, by, 8, '#38bdf8');
+
+    // Annotations
+    geo.font = 'bold 13px system-ui';
+    geo.fillStyle = '#fde68a'; geo.fillText('A (0)', ax - 14, shoreY - 16);
+    geo.fillStyle = '#cbd5e1'; geo.fillText('H (100)', hx - 22, shoreY - 16);
+    geo.fillStyle = '#fda4af'; geo.fillText(`M (${x.toFixed(1)})`, Math.min(Math.max(mx - 26, 56), W - 120), shoreY - 26);
+    geo.fillStyle = '#7dd3fc'; geo.fillText('B (người gặp nạn)', bx - 102, by + 26);
+    geo.fillStyle = '#e2e8f0'; geo.font = '12px system-ui';
+    geo.fillText('BH = 60 m', hx - 66, (shoreY + by) / 2);
+    geo.fillStyle = '#5eead4';
+    geo.fillText('Tối ưu (55 m)', optx - 36, shoreY + 18 + (Math.abs(x - X_OPT) < 12 ? 16 : 0));
+    geo.fillStyle = '#fbbf24';
+    geo.fillText(`θ = ${(theta * 180 / Math.PI).toFixed(1)}°`, mx + 6, shoreY + 42);
+    const mb = Math.hypot(AH - x, BH);
+    geo.fillStyle = '#e0f2fe';
+    geo.fillText(`MB = ${mb.toFixed(1)} m`, (mx + bx) / 2 - 42, (shoreY + by) / 2 - 8);
+  }
+
+  function drawGraph(x) {
+    const W = 500, H = 360;
+    grp.clearRect(0, 0, W, H);
+    const padL = 56, padR = 24, padT = 32, padB = 46;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const yMin = 35.2, yMax = 40.5;
+    const toX = u => padL + (u / AH) * plotW;
+    const toY = t => padT + ((yMax - t) / (yMax - yMin)) * plotH;
+
+    // Grid
+    grp.strokeStyle = 'rgba(148,163,184,0.18)';
+    grp.lineWidth = 1;
+    for (let u = 0; u <= 100; u += 20) {
+      grp.beginPath(); grp.moveTo(toX(u), padT); grp.lineTo(toX(u), H - padB); grp.stroke();
+      grp.fillStyle = '#94a3b8'; grp.font = '11px system-ui';
+      grp.fillText(String(u), toX(u) - 7, H - padB + 16);
+    }
+    for (let t = 36; t <= 40; t += 1) {
+      grp.beginPath(); grp.moveTo(padL, toY(t)); grp.lineTo(W - padR, toY(t)); grp.stroke();
+      grp.fillStyle = '#94a3b8'; grp.font = '11px system-ui';
+      grp.fillText(t + ' s', 16, toY(t) + 4);
+    }
+
+    // Axes
+    grp.strokeStyle = '#cbd5e1'; grp.lineWidth = 1.5;
+    grp.beginPath(); grp.moveTo(padL, padT); grp.lineTo(padL, H - padB); grp.lineTo(W - padR, H - padB); grp.stroke();
+
+    grp.fillStyle = '#e2e8f0'; grp.font = 'bold 12px system-ui';
+    grp.fillText('Đồ thị thời gian T(x)', padL, 20);
+    grp.fillText('x = AM (m)', W / 2 - 25, H - 10);
+
+    // Min line
+    grp.setLineDash([4, 4]);
+    grp.strokeStyle = 'rgba(45,212,191,0.55)';
+    grp.beginPath(); grp.moveTo(padL, toY(36)); grp.lineTo(W - padR, toY(36)); grp.stroke();
+    grp.beginPath(); grp.moveTo(toX(X_OPT), toY(36)); grp.lineTo(toX(X_OPT), H - padB); grp.stroke();
+    grp.setLineDash([]);
+
+    // Curve
+    grp.strokeStyle = '#38bdf8'; grp.lineWidth = 2.8;
+    grp.beginPath();
+    for (let u = 0; u <= 100; u += 1) {
+      const px = toX(u), py = toY(T_fn(u));
+      if (u === 0) grp.moveTo(px, py); else grp.lineTo(px, py);
+    }
+    grp.stroke();
+
+    // Tangent at current x
+    const tNow = T_fn(x), slope = dT_fn(x);
+    grp.strokeStyle = '#fbbf24'; grp.lineWidth = 1.8;
+    const x1 = Math.max(0, x - 16), x2 = Math.min(100, x + 16);
+    grp.beginPath();
+    grp.moveTo(toX(x1), toY(tNow + slope * (x1 - x)));
+    grp.lineTo(toX(x2), toY(tNow + slope * (x2 - x)));
+    grp.stroke();
+
+    // Optimal point
+    grp.fillStyle = '#2dd4bf';
+    grp.beginPath(); grp.arc(toX(X_OPT), toY(36), 6, 0, Math.PI * 2); grp.fill();
+    grp.font = 'bold 11px system-ui';
+    grp.fillText('Min (55; 36)', toX(X_OPT) - 30, toY(36) + 18);
+
+    // Current point
+    grp.fillStyle = '#f43f5e';
+    grp.beginPath(); grp.arc(toX(x), toY(tNow), 7, 0, Math.PI * 2); grp.fill();
+    grp.strokeStyle = '#0f172a'; grp.lineWidth = 2; grp.stroke();
+  }
+
+  function render(x) {
+    curX = x;
+    slider.value = x;
+    const mb = Math.hypot(AH - x, BH);
+    const t1 = x / V1, t2 = mb / V2, tot = t1 + t2, dt = dT_fn(x), sinT = (AH - x) / mb;
+    xLabel.textContent = x.toFixed(1);
+    stDist.textContent = `${x.toFixed(1)} m / ${mb.toFixed(1)} m`;
+    stSubT.textContent = `${t1.toFixed(2)} s / ${t2.toFixed(2)} s`;
+    stTotal.textContent = `${tot.toFixed(2)} s`;
+    stDeriv.textContent = `${dt.toFixed(3)} | ${sinT.toFixed(3)}`;
+    drawGeo(x);
+    drawGraph(x);
+  }
+
+  function step() {
+    if (!playing) return;
+    let next = curX + dir * 0.6;
+    if (next >= 100) { next = 100; dir = -1; }
+    if (next <= 0) { next = 0; dir = 1; }
+    render(next);
+    rafId = requestAnimationFrame(step);
+  }
+
+  slider.addEventListener('input', e => render(parseFloat(e.target.value)));
+  optBtn.addEventListener('click', () => {
+    playing = false; playBtn.textContent = '▶ Play';
+    if (rafId) cancelAnimationFrame(rafId);
+    render(X_OPT);
+  });
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    if (playing) rafId = requestAnimationFrame(step);
+  });
+
+  render(X_OPT);
+
+  // Google Form submission & quick grading
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+  const LESSON_ID = '2026-12-23_Toi_Uu_Thoi_Gian_Cuu_Ho_Bo_Bien';
+  const ANSWERS = { q1: 'A', q2: 'B', q3: 'C', q4: 'C', q5a: 'Đúng', q5b: 'Sai', q5c: 'Đúng', q5d: 'Sai', q6: '7' };
+
+  document.getElementById('quizForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const statusBox = document.getElementById('statusBox');
+    const unlockBox = document.getElementById('solutionUnlockBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const getVal = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+    const v = {
+      name: document.getElementById('stuName').value.trim(),
+      cls: document.getElementById('stuClass').value.trim(),
+      q1: getVal('q1'), q2: getVal('q2'), q3: getVal('q3'), q4: getVal('q4'),
+      q5a: getVal('q5a'), q5b: getVal('q5b'), q5c: getVal('q5c'), q5d: getVal('q5d'),
+      q6: document.getElementById('q6').value.trim()
+    };
+
+    const fd = new URLSearchParams();
+    fd.append('entry.980969918', LESSON_ID);
+    fd.append('entry.36965356', v.name);
+    fd.append('entry.100231852', v.cls);
+    fd.append('entry.963995213', v.q1);
+    fd.append('entry.630697823', v.q2);
+    fd.append('entry.1812337632', v.q3);
+    fd.append('entry.386971324', v.q4);
+    fd.append('entry.242055718', v.q5a);
+    fd.append('entry.1875323159', v.q5b);
+    fd.append('entry.337845801', v.q5c);
+    fd.append('entry.1886196735', v.q5d);
+    fd.append('entry.296083013', v.q6);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Đang gửi bài...';
+
+    const normQ6 = v.q6.toLowerCase().replace(/giây|s|\s+/g, '').replace(',', '.');
+    const q6ok = normQ6 === '7' || normQ6 === '7.0';
+    let score = 0;
+    const details = [];
+    ['q1','q2','q3','q4','q5a','q5b','q5c','q5d'].forEach(k => {
+      const ok = v[k] === ANSWERS[k];
+      if (ok) score++;
+      details.push(`${k.toUpperCase()}: ${ok ? '✅' : '❌ (ĐA: ' + ANSWERS[k] + ')'}`);
+    });
+    if (q6ok) score++;
+    details.push(`Q6: ${q6ok ? '✅' : '❌ (ĐA: 7)'}`);
+
+    try {
+      await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd.toString() });
+      statusBox.className = 'ok';
+      statusBox.style.display = 'block';
+      statusBox.innerHTML = `<strong>✅ Đã gửi bài thành công!</strong> Kết quả đối chiếu nhanh: <strong>${score}/9 ý đúng</strong>.<br>${details.join(' &nbsp;|&nbsp; ')}`;
+      unlockBox.style.display = 'block';
+    } catch (err) {
+      statusBox.className = 'err';
+      statusBox.style.display = 'block';
+      statusBox.textContent = 'Không thể gửi bài lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Gửi lại bài làm';
+    }
+  });
+})();
+</script>
+</body>
+</html>

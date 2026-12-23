@@ -1,9 +1,17 @@
 [
     {
+        "id":  "2026-12-23_Toi_Uu_Thoi_Gian_Cuu_Ho_Bo_Bien",
+        "title":  "Tối ưu thời gian cứu hộ trên bờ biển",
+        "date":  "2026-12-23",
+        "summary":  "Ứng dụng đạo hàm tìm điểm chuyển tiếp chạy bộ sang bơi tối ưu để nhân viên cứu hộ tiếp cận người gặp nạn nhanh nhất (x = 55 m, Tmin = 36 giây).",
+        "path":  "./2026-12-23_Toi_Uu_Thoi_Gian_Cuu_Ho_Bo_Bien/index.html",
+        "pdf":  "./2026-12-23_Toi_Uu_Thoi_Gian_Cuu_Ho_Bo_Bien/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy",
         "title":  "Tối ưu khoảng cách nhỏ nhất giữa hai tàu thủy",
         "date":  "2026-12-23",
-        "summary":  "Ứng dụng đạo hàm tìm thời điểm và khoảng cách nhỏ nhất giữa hai tàu thủy chạy vuông góc về cảng O (dmin = 15 km tại t = 1 giờ, cảnh báo khi AB <= 25 km trong 80 phút).",
+        "summary":  "Ứng dụng đạo hàm tìm thời điểm và khoảng cách nhỏ nhất giữa hai tàu thủy chạy vuông góc về cảng O (dmin = 15 km tại t = 1 giờ, cảnh báo khi AB \u003c= 25 km trong 80 phút).",
         "path":  "./2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy/index.html",
         "pdf":  "./2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy/phieu_hoc_tap.pdf"
     },
