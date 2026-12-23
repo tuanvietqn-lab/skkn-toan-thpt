@@ -1,0 +1,159 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{top=2cm,bottom=2cm,left=2cm,right=2cm}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{multicol}
+
+\definecolor{primary}{RGB}{15,98,254}
+\definecolor{accent}{RGB}{16,124,65}
+\definecolor{muted}{RGB}{90,100,115}
+
+\titleformat{\section}{\large\bfseries\color{primary}}{\thesection.}{0.5em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\LARGE\bfseries TỐI ƯU KHOẢNG CÁCH NHỎ NHẤT GIỮA HAI TÀU THỦY}\\[4pt]
+    {\small\color{muted} Chủ đề: Ứng dụng đạo hàm giải bài toán tối ưu thực tế \quad|\quad Mã bài: \texttt{2026-12-23\_Toi\_Uu\_Khoang\_Cach\_Hai\_Tau\_Thuy}}
+\end{center}
+\noindent\textbf{Họ và tên:} \dotfill \textbf{Lớp:} \makebox[2.5cm]{\dotfill} \textbf{Ngày:} \makebox[2.5cm]{\dotfill}
+
+\vspace{4pt}\hrule\vspace{8pt}
+
+\section{TÓM TẮT LÝ THUYẾT}
+Để tìm khoảng cách nhỏ nhất giữa hai vật chuyển động thẳng đều trong mặt phẳng tọa độ $Oxy$:
+\begin{enumerate}[label=\textbf{Bước \arabic*:}, leftmargin=2.2cm]
+    \item \textbf{Mô hình hóa tọa độ:} Gắn hệ trục $Oxy$ và biểu diễn vị trí hai vật tại thời điểm $t \ge 0$ dưới dạng $A(x_A(t);\, y_A(t))$ và $B(x_B(t);\, y_B(t))$, trong đó:
+    \[
+        x(t) = x_0 + v_x t, \qquad y(t) = y_0 + v_y t.
+    \]
+    \item \textbf{Thiết lập hàm khoảng cách:} Khoảng cách giữa hai vật là
+    \[
+        d(t) = AB(t) = \sqrt{\bigl(x_B(t)-x_A(t)\bigr)^2 + \bigl(y_B(t)-y_A(t)\bigr)^2}.
+    \]
+    Vì $d(t) \ge 0$ nên $d(t)$ đạt giá trị nhỏ nhất khi và chỉ khi hàm bình phương khoảng cách
+    \[
+        f(t) = d^2(t) = \bigl(x_B(t)-x_A(t)\bigr)^2 + \bigl(y_B(t)-y_A(t)\bigr)^2
+    \]
+    đạt giá trị nhỏ nhất trên miền $t \in [0; +\infty)$.
+    \item \textbf{Khảo sát bằng đạo hàm:} Tính $f'(t)$, giải phương trình $f'(t) = 0$ tìm nghiệm $t_0 \ge 0$, lập bảng biến thiên (hoặc xét dấu $f'(t)$) để kết luận $d_{\min} = \sqrt{f(t_0)}$ tại $t = t_0$.
+\end{enumerate}
+
+\section{VÍ DỤ MINH HỌA}
+\textbf{Ví dụ:} Trên vùng biển gắn hệ trục $Oxy$ (đơn vị: $\text{km}$), tại $t = 0$ (giờ), tàu $M$ ở vị trí $M_0(0;\,20)$ đi thẳng đều về phía Nam với vận tốc $12\text{ km/h}$; tàu $N$ ở vị trí $N_0(10;\,0)$ đi thẳng đều về phía Tây với vận tốc $16\text{ km/h}$. Tìm thời điểm hai tàu gần nhau nhất và khoảng cách ngắn nhất đó.
+
+\textbf{Lời giải:}
+\begin{itemize}[leftmargin=0.8cm]
+    \item Tại thời điểm $t \ge 0$ (giờ): $M(0;\, 20 - 12t)$ và $N(10 - 16t;\, 0)$.
+    \item Bình phương khoảng cách giữa hai tàu là:
+    \begin{align*}
+        f(t) = MN^2(t) &= (10 - 16t)^2 + (20 - 12t)^2 \\
+                       &= (100 - 320t + 256t^2) + (400 - 480t + 144t^2) \\
+                       &= 400t^2 - 800t + 500.
+    \end{align*}
+    \item Đạo hàm: $f'(t) = 800t - 800$. Giải $f'(t) = 0 \Leftrightarrow t = 1$ (giờ, thỏa mãn $t \ge 0$).
+    \item Vì $f'(t) < 0$ với $t \in [0;\,1)$ và $f'(t) > 0$ với $t \in (1;\,+\infty)$ nên $f(t)$ đạt giá trị nhỏ nhất tại $t = 1$:
+    \[
+        f_{\min} = f(1) = 400(1)^2 - 800(1) + 500 = 100.
+    \]
+    \item Vậy hai tàu gần nhau nhất lúc $t = 1$ giờ và khoảng cách ngắn nhất là $MN_{\min} = \sqrt{100} = 10\text{ km}$.
+\end{itemize}
+
+\section{BÀI TOÁN THỰC TẾ \& LUYỆN TẬP}
+\noindent\fbox{\parbox{0.97\textwidth}{
+\textbf{\color{primary} ĐỀ BÀI TOÁN THỰC TẾ:} Trên vùng biển được gắn hệ trục tọa độ $Oxy$ (đơn vị trên mỗi trục là $\text{km}$, trục $Ox$ hướng sang Đông, trục $Oy$ hướng lên Bắc) với cảng biển tại gốc tọa độ $O(0;\,0)$. Tại thời điểm $t = 0$ (giờ):
+\begin{itemize}[leftmargin=0.6cm, nosep]
+    \item Tàu thủy $A$ ở vị trí $A_0(0;\,30)$ (cách cảng $O$ là $30\text{ km}$ về phía Bắc) đang chạy thẳng đều về phía Nam với vận tốc $18\text{ km/h}$.
+    \item Tàu thủy $B$ ở vị trí $B_0(15;\,0)$ (cách cảng $O$ là $15\text{ km}$ về phía Đông) đang chạy thẳng đều về phía Tây với vận tốc $24\text{ km/h}$.
+\end{itemize}
+}}
+
+\vspace{6pt}
+\textbf{\color{primary} PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+
+\textbf{Câu 1.} Tại thời điểm $t$ giờ ($t \ge 0$), tọa độ của hai tàu $A$ và $B$ lần lượt là:
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\Alph*.}, nosep]
+    \item $A(0;\, 30 - 18t)$ và $B(15 - 24t;\, 0)$
+    \item $A(30 - 18t;\, 0)$ và $B(0;\, 15 - 24t)$
+    \item $A(0;\, 30 + 18t)$ và $B(15 + 24t;\, 0)$
+    \item $A(0;\, 18t - 30)$ và $B(24t - 15;\, 0)$
+\end{enumerate}
+\end{multicols}
+
+\textbf{Câu 2.} Bình phương khoảng cách giữa hai tàu $A$ và $B$ tại thời điểm $t$ là hàm số $f(t) = AB^2(t)$. Biểu thức thu gọn của $f(t)$ là:
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\Alph*.}, nosep]
+    \item $f(t) = 42t^2 - 180t + 1125$
+    \item $f(t) = 900t^2 - 1800t + 1125$
+    \item $f(t) = 900t^2 - 900t + 1125$
+    \item $f(t) = 576t^2 - 1800t + 900$
+\end{enumerate}
+\end{multicols}
+
+\textbf{Câu 3.} Hai tàu $A$ và $B$ ở gần nhau nhất tại thời điểm nào sau thời điểm xuất phát?
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\Alph*.}, nosep]
+    \item $t = 0{,}5$ giờ
+    \item $t = 0{,}75$ giờ
+    \item $t = 1$ giờ
+    \item $t = 1{,}25$ giờ
+\end{enumerate}
+\end{multicols}
+
+\textbf{Câu 4.} Khoảng cách ngắn nhất giữa hai tàu $A$ và $B$ trong suốt quá trình di chuyển là:
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\Alph*.}, nosep]
+    \item $12\text{ km}$
+    \item $15\sqrt{2}\text{ km}$
+    \item $20\text{ km}$
+    \item $15\text{ km}$
+\end{enumerate}
+\end{multicols}
+
+\vspace{4pt}
+\textbf{\color{primary} PHẦN II. Câu trắc nghiệm đúng sai (1 câu -- 4 ý)}
+
+\textbf{Câu 5.} Xét tính đúng, sai của các khẳng định sau (với $t \ge 0$ tính bằng giờ):
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{12.2cm}|c|c|}
+\hline
+\textbf{Mệnh đề} & \textbf{Đúng} & \textbf{Sai} \\
+\hline
+\textbf{a)} Tại thời điểm $t = 0$, khoảng cách ban đầu giữa hai tàu là $15\sqrt{5}\text{ km}$. & $\square$ & $\square$ \\
+\hline
+\textbf{b)} Tàu $B$ đi qua cảng $O$ sớm hơn tàu $A$. & $\square$ & $\square$ \\
+\hline
+\textbf{c)} Khi khoảng cách giữa hai tàu nhỏ nhất, cả hai tàu đều chưa đi qua cảng $O$. & $\square$ & $\square$ \\
+\hline
+\textbf{d)} Nếu hệ thống cảnh báo va chạm kích hoạt khi $AB \le 25\text{ km}$ thì hai tàu nằm trong vùng cảnh báo liên tục trong $80$ phút. & $\square$ & $\square$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\textbf{\color{primary} PHẦN III. Câu trắc nghiệm trả lời ngắn (1 câu)}
+
+\textbf{Câu 6.} Tính khoảng cách (đơn vị: $\text{km}$, viết dưới dạng số thập phân chính xác) giữa hai tàu tại thời điểm tàu $B$ vừa đi qua cảng $O$.
+
+\vspace{6pt}
+\noindent\textbf{Trả lời:} \makebox[5cm]{\dotfill}
+
+\vspace{10pt}
+\begin{center}
+    {\small\color{muted} --- HẾT --- Học sinh nộp đáp án trực tuyến trên trang bài học để đối chiếu kết quả và mở khóa lời giải chi tiết.}
+\end{center}
+
+\end{document}

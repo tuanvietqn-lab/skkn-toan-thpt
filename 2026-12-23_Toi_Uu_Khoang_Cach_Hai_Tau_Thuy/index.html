@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tối ưu khoảng cách nhỏ nhất giữa hai tàu thủy | Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #16223b;
+      --border: #243556;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --ship-a: #38bdf8;
+      --ship-b: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #12203b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(34,197,94,0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    header .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      color: #f8fafc;
+    }
+    header p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .problem-box {
+      background: var(--surface);
+      border: 1px solid #2d4c7a;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .problem-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+    .problem-box p, .problem-box ul { margin: 6px 0; }
+    .problem-box ul { padding-left: 20px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    section.card > h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 16px;
+    }
+    .canvas-wrap {
+      background: #081020;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .canvas-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .controls {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .slider-row label { font-weight: 600; min-width: 145px; }
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(56,189,248,0.45);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn.opt {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: rgba(34,197,94,0.45);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .metric {
+      background: #0d1629;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric .label { font-size: 0.78rem; color: var(--muted); }
+    .metric .val { font-size: 1.04rem; font-weight: 700; margin-top: 2px; color: #f8fafc; }
+    .metric.alert-on { border-color: var(--danger); background: rgba(239,68,68,0.12); }
+    .metric.alert-on .val { color: #fca5a5; }
+    .metric.alert-ok .val { color: #86efac; }
+    .video-note { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; font-style: italic; }
+    .form-meta {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .field label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .field input:focus { outline: 2px solid rgba(56,189,248,0.45); border-color: var(--accent); }
+    .q-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 10px; }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .opt-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #0d1629;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .opt-item:hover { border-color: var(--accent); background: rgba(56,189,248,0.08); }
+    .opt-item input { accent-color: var(--accent); }
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .tf-table th, .tf-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .tf-table th { font-size: 0.85rem; color: var(--muted); }
+    .tf-table td.choice { text-align: center; width: 78px; white-space: nowrap; }
+    .q-feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .ok { color: #4ade80; }
+    .bad { color: #f87171; }
+    .status-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d1629;
+      display: none;
+    }
+    .solution-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(34,197,94,0.45);
+      background: rgba(34,197,94,0.1);
+    }
+    .solution-box h3 { margin: 0 0 8px; color: #86efac; font-size: 1.05rem; }
+    @media (max-width: 820px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .opts-grid { grid-template-columns: 1fr; }
+      .form-meta { grid-template-columns: 1fr; }
+      .tf-table td.choice { width: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="../index.html">&larr; Quay lại danh sách bài học</a>
+
+    <header>
+      <span class="badge">Toán 12 &bull; GDPT 2018 &bull; Ứng dụng đạo hàm</span>
+      <h1>Tối ưu khoảng cách nhỏ nhất giữa hai tàu thủy</h1>
+      <p>Mô phỏng chuyển động trực quan trên hệ trục $Oxy$, đồ thị biến thiên đồng bộ $d(t)$ và phiếu luyện tập tương tác.</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>Trên vùng biển được gắn hệ trục tọa độ $Oxy$ (đơn vị trên mỗi trục là $\text{km}$, trục $Ox$ hướng sang Đông, trục $Oy$ hướng lên Bắc) với cảng biển tại gốc tọa độ $O(0;\,0)$. Tại thời điểm $t = 0$ (giờ):</p>
+      <ul>
+        <li>Tàu thủy $A$ ở vị trí $A_0(0;\,30)$ (cách cảng $O$ là $30\text{ km}$ về phía Bắc) đang chạy thẳng đều về phía Nam với vận tốc $18\text{ km/h}$.</li>
+        <li>Tàu thủy $B$ ở vị trí $B_0(15;\,0)$ (cách cảng $O$ là $15\text{ km}$ về phía Đông) đang chạy thẳng đều về phía Tây với vận tốc $24\text{ km/h}$.</li>
+      </ul>
+      <p>Xác định thời điểm $t \ge 0$ để hai tàu ở gần nhau nhất, tính khoảng cách ngắn nhất giữa hai tàu và thời gian hai tàu nằm trong vùng cảnh báo va chạm khi $AB \le 25\text{ km}$.</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+      <div class="sim-grid">
+        <div class="canvas-wrap">
+          <div class="canvas-title">
+            <span>Mặt phẳng tọa độ $Oxy$ (đơn vị: km)</span>
+            <span id="canvasLegend" style="font-size:0.8rem;">
+              <span style="color:#38bdf8;">&#9679; Tàu $A$</span> &nbsp;
+              <span style="color:#f59e0b;">&#9679; Tàu $B$</span> &nbsp;
+              <span style="color:#22c55e;">&#9632; Ngắn nhất</span>
+            </span>
+          </div>
+          <canvas id="seaCanvas" width="580" height="400"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas-title">
+            <span>Đồ thị khoảng cách $d(t) = AB(t)$</span>
+            <span style="font-size:0.8rem; color:#f87171;">--- Ngưỡng $25\text{ km}$</span>
+          </div>
+          <canvas id="graphCanvas" width="460" height="400"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-row">
+          <label for="timeSlider">Thời điểm $t$: <span id="timeLabel">0,00</span> giờ</label>
+          <input id="timeSlider" type="range" min="0" max="2" step="0.01" value="0" />
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="playBtn">▶ Play</button>
+          <button type="button" class="btn opt" id="optBtn">★ Đặt giá trị tối ưu ($t = 1$ giờ)</button>
+          <button type="button" class="btn secondary" id="resetBtn">↺ Đặt lại ($t = 0$)</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="label">Thời điểm $t$</div>
+          <div class="val" id="mTime">0,00 giờ (0 phút)</div>
+        </div>
+        <div class="metric">
+          <div class="label">Tọa độ tàu $A(t)$</div>
+          <div class="val" id="mPosA" style="color:var(--ship-a);">(0,00 ; 30,00)</div>
+        </div>
+        <div class="metric">
+          <div class="label">Tọa độ tàu $B(t)$</div>
+          <div class="val" id="mPosB" style="color:var(--ship-b);">(15,00 ; 0,00)</div>
+        </div>
+        <div class="metric">
+          <div class="label">Khoảng cách $AB(t)$</div>
+          <div class="val" id="mDist">33,54 km</div>
+        </div>
+        <div class="metric">
+          <div class="label">Tốc độ biến thiên $d'(t)$</div>
+          <div class="val" id="mDeriv">-26,83 km/h</div>
+        </div>
+        <div class="metric alert-ok" id="mStatusCard">
+          <div class="label">Cảnh báo ($AB \le 25\text{ km}$)</div>
+          <div class="val" id="mStatus">An toàn</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Video minh họa trực quan</h2>
+      <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Phiếu học tập &amp; Nộp bài luyện tập</h2>
+      <div style="margin-bottom:14px;">
+        <a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+        <div class="form-meta">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input id="studentName" type="text" required placeholder="VD: Nguyễn Văn An" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input id="studentClass" type="text" required placeholder="VD: 12A1" />
+          </div>
+        </div>
+
+        <div class="q-block" id="qb1">
+          <div class="q-title">Câu 1. Tại thời điểm $t$ giờ ($t \ge 0$), tọa độ của hai tàu $A$ và $B$ lần lượt là:</div>
+          <div class="opts-grid">
+            <label class="opt-item"><input type="radio" name="q1" value="A" required /> <span><strong>A.</strong> $A(0;\,30-18t)$ và $B(15-24t;\,0)$</span></label>
+            <label class="opt-item"><input type="radio" name="q1" value="B" /> <span><strong>B.</strong> $A(30-18t;\,0)$ và $B(0;\,15-24t)$</span></label>
+            <label class="opt-item"><input type="radio" name="q1" value="C" /> <span><strong>C.</strong> $A(0;\,30+18t)$ và $B(15+24t;\,0)$</span></label>
+            <label class="opt-item"><input type="radio" name="q1" value="D" /> <span><strong>D.</strong> $A(0;\,18t-30)$ và $B(24t-15;\,0)$</span></label>
+          </div>
+          <div class="q-feedback" id="fb1"></div>
+        </div>
+
+        <div class="q-block" id="qb2">
+          <div class="q-title">Câu 2. Bình phương khoảng cách giữa hai tàu $A$ và $B$ tại thời điểm $t$ là hàm số $f(t) = AB^2(t)$. Biểu thức thu gọn của $f(t)$ là:</div>
+          <div class="opts-grid">
+            <label class="opt-item"><input type="radio" name="q2" value="A" required /> <span><strong>A.</strong> $f(t) = 42t^2 - 180t + 1125$</span></label>
+            <label class="opt-item"><input type="radio" name="q2" value="B" /> <span><strong>B.</strong> $f(t) = 900t^2 - 1800t + 1125$</span></label>
+            <label class="opt-item"><input type="radio" name="q2" value="C" /> <span><strong>C.</strong> $f(t) = 900t^2 - 900t + 1125$</span></label>
+            <label class="opt-item"><input type="radio" name="q2" value="D" /> <span><strong>D.</strong> $f(t) = 576t^2 - 1800t + 900$</span></label>
+          </div>
+          <div class="q-feedback" id="fb2"></div>
+        </div>
+
+        <div class="q-block" id="qb3">
+          <div class="q-title">Câu 3. Hai tàu $A$ và $B$ ở gần nhau nhất tại thời điểm nào sau thời điểm xuất phát?</div>
+          <div class="opts-grid">
+            <label class="opt-item"><input type="radio" name="q3" value="A" required /> <span><strong>A.</strong> $t = 0{,}5$ giờ</span></label>
+            <label class="opt-item"><input type="radio" name="q3" value="B" /> <span><strong>B.</strong> $t = 0{,}75$ giờ</span></label>
+            <label class="opt-item"><input type="radio" name="q3" value="C" /> <span><strong>C.</strong> $t = 1$ giờ</span></label>
+            <label class="opt-item"><input type="radio" name="q3" value="D" /> <span><strong>D.</strong> $t = 1{,}25$ giờ</span></label>
+          </div>
+          <div class="q-feedback" id="fb3"></div>
+        </div>
+
+        <div class="q-block" id="qb4">
+          <div class="q-title">Câu 4. Khoảng cách ngắn nhất giữa hai tàu $A$ và $B$ trong suốt quá trình di chuyển là:</div>
+          <div class="opts-grid">
+            <label class="opt-item"><input type="radio" name="q4" value="A" required /> <span><strong>A.</strong> $12\text{ km}$</span></label>
+            <label class="opt-item"><input type="radio" name="q4" value="B" /> <span><strong>B.</strong> $15\sqrt{2}\text{ km}$</span></label>
+            <label class="opt-item"><input type="radio" name="q4" value="C" /> <span><strong>C.</strong> $20\text{ km}$</span></label>
+            <label class="opt-item"><input type="radio" name="q4" value="D" /> <span><strong>D.</strong> $15\text{ km}$</span></label>
+          </div>
+          <div class="q-feedback" id="fb4"></div>
+        </div>
+
+        <div class="q-block" id="qb5">
+          <div class="q-title">Câu 5. Xét tính đúng, sai của các khẳng định sau (với $t \ge 0$ tính bằng giờ):</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Mệnh đề</th>
+                <th style="text-align:center;">Đúng</th>
+                <th style="text-align:center;">Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>a)</strong> Tại thời điểm $t = 0$, khoảng cách ban đầu giữa hai tàu là $15\sqrt{5}\text{ km}$.</td>
+                <td class="choice"><input type="radio" name="q5a" value="Đúng" required aria-label="5a Đúng" /></td>
+                <td class="choice"><input type="radio" name="q5a" value="Sai" aria-label="5a Sai" /></td>
+              </tr>
+              <tr>
+                <td><strong>b)</strong> Tàu $B$ đi qua cảng $O$ sớm hơn tàu $A$.</td>
+                <td class="choice"><input type="radio" name="q5b" value="Đúng" required aria-label="5b Đúng" /></td>
+                <td class="choice"><input type="radio" name="q5b" value="Sai" aria-label="5b Sai" /></td>
+              </tr>
+              <tr>
+                <td><strong>c)</strong> Khi khoảng cách giữa hai tàu nhỏ nhất, cả hai tàu đều chưa đi qua cảng $O$.</td>
+                <td class="choice"><input type="radio" name="q5c" value="Đúng" required aria-label="5c Đúng" /></td>
+                <td class="choice"><input type="radio" name="q5c" value="Sai" aria-label="5c Sai" /></td>
+              </tr>
+              <tr>
+                <td><strong>d)</strong> Nếu hệ thống cảnh báo va chạm kích hoạt khi $AB \le 25\text{ km}$ thì hai tàu nằm trong vùng cảnh báo liên tục trong $80$ phút.</td>
+                <td class="choice"><input type="radio" name="q5d" value="Đúng" required aria-label="5d Đúng" /></td>
+                <td class="choice"><input type="radio" name="q5d" value="Sai" aria-label="5d Sai" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="q-feedback" id="fb5"></div>
+        </div>
+
+        <div class="q-block" id="qb6">
+          <div class="q-title">Câu 6. Tính khoảng cách (đơn vị: $\text{km}$, viết dưới dạng số thập phân chính xác) giữa hai tàu tại thời điểm tàu $B$ vừa đi qua cảng $O$.</div>
+          <div class="field" style="max-width:260px;">
+            <input id="q6" type="text" required placeholder="VD: 18,75" />
+          </div>
+          <div class="q-feedback" id="fb6"></div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">📨 Nộp bài &amp; Chấm nhanh</button>
+      </form>
+
+      <div id="submitStatus" class="status-box"></div>
+
+      <div id="solutionUnlockBox" class="solution-box" style="display: none;">
+        <h3>🔓 Đã mở khóa lời giải chi tiết!</h3>
+        <p style="margin:0 0 10px;">Cảm ơn em đã hoàn thành bài nộp. Nhấn nút bên dưới để xem và tải tài liệu lời giải chi tiết.</p>
+        <a class="btn opt" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Xem &amp; Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const TOPIC_ID = "2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy";
+      const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+      const T_MIN = 0, T_MAX = 2, WARN_DIST = 25;
+      const posA = (t) => ({ x: 0, y: 30 - 18 * t });
+      const posB = (t) => ({ x: 15 - 24 * t, y: 0 });
+      const dist = (t) => Math.sqrt(900 * (t - 1) * (t - 1) + 225);
+      const deriv = (t) => (900 * (t - 1)) / dist(t);
+      const fmt = (n, d = 2) => n.toFixed(d).replace(".", ",");
+
+      const seaCanvas = document.getElementById("seaCanvas");
+      const seaCtx = seaCanvas.getContext("2d");
+      const graphCanvas = document.getElementById("graphCanvas");
+      const graphCtx = graphCanvas.getContext("2d");
+
+      const slider = document.getElementById("timeSlider");
+      const playBtn = document.getElementById("playBtn");
+      const optBtn = document.getElementById("optBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const timeLabel = document.getElementById("timeLabel");
+      const mTime = document.getElementById("mTime");
+      const mPosA = document.getElementById("mPosA");
+      const mPosB = document.getElementById("mPosB");
+      const mDist = document.getElementById("mDist");
+      const mDeriv = document.getElementById("mDeriv");
+      const mStatus = document.getElementById("mStatus");
+      const mStatusCard = document.getElementById("mStatusCard");
+
+      let currentT = 0;
+      let playing = false;
+      let lastTs = null;
+      let rafId = null;
+
+      function drawSea(t) {
+        const ctx = seaCtx, W = seaCanvas.width, H = seaCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#061224";
+        ctx.fillRect(0, 0, W, H);
+
+        // World coordinates: x in [-38, 22], y in [-12, 36]
+        const xMin = -38, xMax = 22, yMin = -12, yMax = 36;
+        const pad = 34;
+        const scale = Math.min((W - 2 * pad) / (xMax - xMin), (H - 2 * pad) / (yMax - yMin));
+        const ox = W / 2 - ((xMin + xMax) / 2) * scale;
+        const oy = H / 2 + ((yMin + yMax) / 2) * scale;
+        const toX = (x) => ox + x * scale;
+        const toY = (y) => oy - y * scale;
+
+        // Grid
+        ctx.strokeStyle = "rgba(148,163,184,0.12)";
+        ctx.lineWidth = 1;
+        for (let gx = -35; gx <= 20; gx += 5) {
+          ctx.beginPath();
+          ctx.moveTo(toX(gx), pad / 2);
+          ctx.lineTo(toX(gx), H - pad / 2);
+          ctx.stroke();
+        }
+        for (let gy = -10; gy <= 35; gy += 5) {
+          ctx.beginPath();
+          ctx.moveTo(pad / 2, toY(gy));
+          ctx.lineTo(W - pad / 2, toY(gy));
+          ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = "rgba(226,232,240,0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0));
+        ctx.lineTo(toX(xMax), toY(0));
+        ctx.moveTo(toX(0), toY(yMin));
+        ctx.lineTo(toX(0), toY(yMax));
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.fillText("Đông (x)", toX(xMax) - 52, toY(0) - 8);
+        ctx.fillText("Bắc (y)", toX(0) + 8, toY(yMax) + 12);
+
+        // Full paths
+        const A0 = posA(0), A2 = posA(2), B0 = posB(0), B2 = posB(2);
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = "rgba(56,189,248,0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(toX(A0.x), toY(A0.y));
+        ctx.lineTo(toX(A2.x), toY(A2.y));
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(245,158,11,0.35)";
+        ctx.beginPath();
+        ctx.moveTo(toX(B0.x), toY(B0.y));
+        ctx.lineTo(toX(B2.x), toY(B2.y));
+        ctx.stroke();
+
+        // Optimal segment reference
+        const Aopt = posA(1), Bopt = posB(1);
+        ctx.strokeStyle = "rgba(34,197,94,0.4)";
+        ctx.beginPath();
+        ctx.moveTo(toX(Aopt.x), toY(Aopt.y));
+        ctx.lineTo(toX(Bopt.x), toY(Bopt.y));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Warning radius around ship A
+        const A = posA(t), B = posB(t), d = dist(t);
+        const inWarn = d <= WARN_DIST + 1e-6;
+        ctx.beginPath();
+        ctx.arc(toX(A.x), toY(A.y), WARN_DIST * scale, 0, Math.PI * 2);
+        ctx.strokeStyle = inWarn ? "rgba(239,68,68,0.55)" : "rgba(148,163,184,0.22)";
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (inWarn) {
+          ctx.fillStyle = "rgba(239,68,68,0.08)";
+          ctx.fill();
+        }
+
+        // Traveled wakes
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(toX(A0.x), toY(A0.y));
+        ctx.lineTo(toX(A.x), toY(A.y));
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(toX(B0.x), toY(B0.y));
+        ctx.lineTo(toX(B.x), toY(B.y));
+        ctx.stroke();
+
+        // Port O
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.arc(toX(0), toY(0), 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "bold 12px system-ui, sans-serif";
+        ctx.fillText("O (Cảng)", toX(0) + 8, toY(0) + 15);
+
+        // Current distance segment AB
+        ctx.strokeStyle = Math.abs(t - 1) < 0.015 ? "#22c55e" : (inWarn ? "#ef4444" : "#cbd5e1");
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(toX(A.x), toY(A.y));
+        ctx.lineTo(toX(B.x), toY(B.y));
+        ctx.stroke();
+
+        // Distance label at midpoint
+        const mx = (toX(A.x) + toX(B.x)) / 2;
+        const my = (toY(A.y) + toY(B.y)) / 2;
+        const label = `AB = ${fmt(d)} km`;
+        ctx.font = "bold 12px system-ui, sans-serif";
+        const tw = ctx.measureText(label).width;
+        ctx.fillStyle = "rgba(8,16,32,0.88)";
+        ctx.fillRect(mx - tw / 2 - 6, my - 20, tw + 12, 20);
+        ctx.strokeStyle = Math.abs(t - 1) < 0.015 ? "#22c55e" : (inWarn ? "#ef4444" : "#475569");
+        ctx.lineWidth = 1;
+        ctx.strokeRect(mx - tw / 2 - 6, my - 20, tw + 12, 20);
+        ctx.fillStyle = Math.abs(t - 1) < 0.015 ? "#86efac" : (inWarn ? "#fca5a5" : "#f8fafc");
+        ctx.fillText(label, mx - tw / 2, my - 6);
+
+        // Ship A marker
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(toX(A.x), toY(A.y), 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#e0f2fe";
+        ctx.font = "bold 12px system-ui, sans-serif";
+        ctx.fillText("A", toX(A.x) + 11, toY(A.y) + 4);
+
+        // Ship B marker
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(toX(B.x), toY(B.y), 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fef3c7";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#fef3c7";
+        ctx.fillText("B", toX(B.x) - 18, toY(B.y) - 10);
+
+        // Initial ghost points
+        ctx.fillStyle = "rgba(56,189,248,0.5)";
+        ctx.beginPath(); ctx.arc(toX(A0.x), toY(A0.y), 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText("A₀", toX(A0.x) + 8, toY(A0.y) + 4);
+
+        ctx.fillStyle = "rgba(245,158,11,0.5)";
+        ctx.beginPath(); ctx.arc(toX(B0.x), toY(B0.y), 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText("B₀", toX(B0.x) + 6, toY(B0.y) + 14);
+      }
+
+      function drawGraph(t) {
+        const ctx = graphCtx, W = graphCanvas.width, H = graphCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#061224";
+        ctx.fillRect(0, 0, W, H);
+
+        const padL = 52, padR = 20, padT = 26, padB = 46;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const dMin = 10, dMax = 38;
+        const toX = (tv) => padL + ((tv - T_MIN) / (T_MAX - T_MIN)) * pw;
+        const toY = (dv) => padT + (1 - (dv - dMin) / (dMax - dMin)) * ph;
+
+        // Warning zone shade t in [1/3, 5/3]
+        ctx.fillStyle = "rgba(239,68,68,0.10)";
+        ctx.fillRect(toX(1 / 3), toY(WARN_DIST), toX(5 / 3) - toX(1 / 3), toY(dMin) - toY(WARN_DIST));
+
+        // Grid
+        ctx.strokeStyle = "rgba(148,163,184,0.14)";
+        ctx.lineWidth = 1;
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.fillStyle = "#94a3b8";
+        for (let gv = 10; gv <= 35; gv += 5) {
+          const y = toY(gv);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillText(gv + "", padL - 26, y + 4);
+        }
+        for (let tv = 0; tv <= 2.001; tv += 0.5) {
+          const x = toX(tv);
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+          ctx.fillText(tv.toFixed(1).replace(".", ","), x - 9, H - padB + 18);
+        }
+
+        // Axes
+        ctx.strokeStyle = "rgba(226,232,240,0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, H - padB);
+        ctx.lineTo(W - padR, H - padB);
+        ctx.stroke();
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.fillText("t (giờ)", W / 2 - 18, H - 12);
+        ctx.save();
+        ctx.translate(15, H / 2 + 24);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText("d(t) (km)", 0, 0);
+        ctx.restore();
+
+        // Threshold line d = 25
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "rgba(248,113,113,0.75)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, toY(WARN_DIST));
+        ctx.lineTo(W - padR, toY(WARN_DIST));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#fca5a5";
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.fillText("25 km", padL + 6, toY(WARN_DIST) - 6);
+
+        // Curve d(t)
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        const steps = 160;
+        for (let i = 0; i <= steps; i++) {
+          const tv = T_MIN + (i / steps) * (T_MAX - T_MIN);
+          const px = toX(tv), py = toY(dist(tv));
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Minimum point (1, 15)
+        const minX = toX(1), minY = toY(15);
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath(); ctx.arc(minX, minY, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#86efac";
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.fillText("Min (1 ; 15)", minX - 28, minY + 18);
+
+        // Active vertical guide & point
+        const cx = toX(t), cy = toY(dist(t));
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(250,204,21,0.6)";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(cx, H - padB);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = Math.abs(t - 1) < 0.015 ? "#22c55e" : "#facc15";
+        ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0b1120";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      function render(t) {
+        currentT = Math.max(T_MIN, Math.min(T_MAX, t));
+        slider.value = currentT.toFixed(2);
+        const A = posA(currentT), B = posB(currentT), d = dist(currentT), dv = deriv(currentT);
+        const mins = Math.round(currentT * 60);
+
+        timeLabel.textContent = fmt(currentT);
+        mTime.textContent = `${fmt(currentT)} giờ (${mins} phút)`;
+        mPosA.textContent = `(${fmt(A.x)} ; ${fmt(A.y)})`;
+        mPosB.textContent = `(${fmt(B.x)} ; ${fmt(B.y)})`;
+        mDist.textContent = `${fmt(d)} km`;
+        mDeriv.textContent = `${dv >= 0 ? "+" : ""}${fmt(dv)} km/h`;
+
+        if (d <= WARN_DIST + 1e-6) {
+          mStatusCard.classList.add("alert-on");
+          mStatusCard.classList.remove("alert-ok");
+          mStatus.textContent = "⚠ Cảnh báo va chạm";
+        } else {
+          mStatusCard.classList.remove("alert-on");
+          mStatusCard.classList.add("alert-ok");
+          mStatus.textContent = "✓ An toàn";
+        }
+
+        drawSea(currentT);
+        drawGraph(currentT);
+      }
+
+      function stopPlay() {
+        playing = false;
+        playBtn.textContent = "▶ Play";
+        lastTs = null;
+        if (rafId) cancelAnimationFrame(rafId);
+      }
+
+      function tick(ts) {
+        if (!playing) return;
+        if (lastTs === null) lastTs = ts;
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        let next = currentT + dt * 0.35;
+        if (next >= T_MAX) {
+          render(T_MAX);
+          stopPlay();
+          return;
+        }
+        render(next);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      slider.addEventListener("input", () => {
+        stopPlay();
+        render(parseFloat(slider.value));
+      });
+      playBtn.addEventListener("click", () => {
+        if (playing) {
+          stopPlay();
+        } else {
+          if (currentT >= T_MAX - 0.001) currentT = T_MIN;
+          playing = true;
+          playBtn.textContent = "⏸ Pause";
+          lastTs = null;
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+      optBtn.addEventListener("click", () => { stopPlay(); render(1); });
+      resetBtn.addEventListener("click", () => { stopPlay(); render(0); });
+
+      render(0);
+
+      // Quiz submission & quick grading
+      const form = document.getElementById("quizForm");
+      const statusBox = document.getElementById("submitStatus");
+      const unlockBox = document.getElementById("solutionUnlockBox");
+      const submitBtn = document.getElementById("submitBtn");
+
+      const KEYS = {
+        q1: "A",
+        q2: "B",
+        q3: "C",
+        q4: "D",
+        q5a: "Đúng",
+        q5b: "Đúng",
+        q5c: "Sai",
+        q5d: "Đúng"
+      };
+
+      function normalizeNum(s) {
+        return s.trim().replace(/\s+/g, "").replace(",", ".");
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("studentName").value.trim();
+        const cls = document.getElementById("studentClass").value.trim();
+        const getR = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+        const q1 = getR("q1"), q2 = getR("q2"), q3 = getR("q3"), q4 = getR("q4");
+        const q5a = getR("q5a"), q5b = getR("q5b"), q5c = getR("q5c"), q5d = getR("q5d");
+        const q6 = document.getElementById("q6").value.trim();
+
+        const fd = new URLSearchParams();
+        fd.append("entry.980969918", TOPIC_ID);
+        fd.append("entry.36965356", name);
+        fd.append("entry.100231852", cls);
+        fd.append("entry.963995213", q1);
+        fd.append("entry.630697823", q2);
+        fd.append("entry.1812337632", q3);
+        fd.append("entry.386971324", q4);
+        fd.append("entry.242055718", q5a);
+        fd.append("entry.1875323159", q5b);
+        fd.append("entry.337845801", q5c);
+        fd.append("entry.1886196735", q5d);
+        fd.append("entry.296083013", q6);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Đang gửi bài...";
+
+        let sentOk = true;
+        try {
+          await fetch(FORM_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: fd.toString()
+          });
+        } catch (err) {
+          sentOk = false;
+        }
+
+        // Grade locally
+        let correctParts = 0;
+        const totalParts = 9;
+        [
+          ["fb1", q1, KEYS.q1],
+          ["fb2", q2, KEYS.q2],
+          ["fb3", q3, KEYS.q3],
+          ["fb4", q4, KEYS.q4]
+        ].forEach(([id, val, key]) => {
+          const el = document.getElementById(id);
+          if (val === key) {
+            correctParts++;
+            el.innerHTML = `<span class="ok">✔ Chính xác (Đáp án ${key}).</span>`;
+          } else {
+            el.innerHTML = `<span class="bad">✘ Chưa đúng (Đáp án đúng: ${key}).</span>`;
+          }
+        });
+
+        const tfChecks = [
+          ["a", q5a, KEYS.q5a],
+          ["b", q5b, KEYS.q5b],
+          ["c", q5c, KEYS.q5c],
+          ["d", q5d, KEYS.q5d]
+        ];
+        const tfHtml = tfChecks.map(([label, val, key]) => {
+          if (val === key) {
+            correctParts++;
+            return `<span class="ok">${label}) ✔</span>`;
+          }
+          return `<span class="bad">${label}) ✘ (đáp án: ${key})</span>`;
+        }).join(" &nbsp;|&nbsp; ");
+        document.getElementById("fb5").innerHTML = tfHtml;
+
+        const q6Num = parseFloat(normalizeNum(q6));
+        const fb6 = document.getElementById("fb6");
+        if (!Number.isNaN(q6Num) && Math.abs(q6Num - 18.75) < 1e-2) {
+          correctParts++;
+          fb6.innerHTML = `<span class="ok">✔ Chính xác (18,75 km).</span>`;
+        } else {
+          fb6.innerHTML = `<span class="bad">✘ Chưa đúng (Đáp án đúng: 18,75 km).</span>`;
+        }
+
+        statusBox.style.display = "block";
+        if (sentOk) {
+          statusBox.innerHTML = `<strong>✅ Đã nộp bài thành công cho ${name} (${cls})!</strong><br>Kết quả đối chiếu nhanh: <strong>${correctParts}/${totalParts}</strong> ý đúng.`;
+          unlockBox.style.display = "block";
+        } else {
+          statusBox.innerHTML = `<strong>⚠️ Không thể kết nối gửi Google Form, vui lòng kiểm tra mạng và thử lại.</strong><br>Kết quả đối chiếu tạm thời: <strong>${correctParts}/${totalParts}</strong> ý đúng.`;
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "📨 Nộp lại bài";
+      });
+    })();
+  </script>
+</body>
+</html>

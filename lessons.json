@@ -1,5 +1,13 @@
 [
     {
+        "id":  "2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy",
+        "title":  "Tối ưu khoảng cách nhỏ nhất giữa hai tàu thủy",
+        "date":  "2026-12-23",
+        "summary":  "Ứng dụng đạo hàm tìm thời điểm và khoảng cách nhỏ nhất giữa hai tàu thủy chạy vuông góc về cảng O (dmin = 15 km tại t = 1 giờ, cảnh báo khi AB <= 25 km trong 80 phút).",
+        "path":  "./2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy/index.html",
+        "pdf":  "./2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-23_Toi_Uu_Chieu_Dai_Nep_Gap_To_Giay",
         "title":  "Tối ưu hóa chiều dài nếp gấp tờ giấy hình chữ nhật",
         "date":  "2026-12-23",
