@@ -1,5 +1,13 @@
 [
     {
+        "id":  "2026-12-24_Toi_Uu_Chi_Phi_Chuyen_Van_Tai",
+        "title":  "Tối ưu chi phí chuyến vận tải đường dài",
+        "date":  "2026-12-24",
+        "summary":  "Ứng dụng đạo hàm tìm vận tốc tối ưu để tối thiểu hóa tổng chi phí nhiên liệu và lương tài xế trên quãng đường 360 km (v = 60 km/h, Cmin = 2 160 nghìn đồng).",
+        "path":  "./2026-12-24_Toi_Uu_Chi_Phi_Chuyen_Van_Tai/index.html",
+        "pdf":  "./2026-12-24_Toi_Uu_Chi_Phi_Chuyen_Van_Tai/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-23_Toi_Uu_Thoi_Gian_Cuu_Ho_Bo_Bien",
         "title":  "Tối ưu thời gian cứu hộ trên bờ biển",
         "date":  "2026-12-23",

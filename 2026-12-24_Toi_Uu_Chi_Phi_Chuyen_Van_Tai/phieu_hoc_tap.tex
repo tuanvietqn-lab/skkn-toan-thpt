@@ -1,0 +1,160 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{top=1.8cm, bottom=1.8cm, left=1.8cm, right=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\title{\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\
+\large Chuyên đề: Ứng dụng đạo hàm -- Tối ưu chi phí chuyến vận tải đường dài}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+\begin{center}
+\textbf{Họ và tên:} \dotfill \qquad \textbf{Lớp:} \makebox[2.5cm]{\dotfill} \qquad \textbf{Ngày:} \makebox[2.5cm]{\dotfill}
+\end{center}
+
+\section*{I. Tóm tắt lý thuyết trọng tâm}
+Quy trình giải bài toán tối ưu hóa thực tế bằng đạo hàm (tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y = f(x)$ trên đoạn $[a; b]$):
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Chọn ẩn số và đặt điều kiện:} Xác định đại lượng thay đổi $x$ và miền xác định $[a; b]$ phù hợp thực tế.
+    \item \textbf{Thiết lập hàm mục tiêu:} Biểu diễn đại lượng cần tối ưu (chi phí, lợi nhuận, thời gian, thể tích,\dots) theo $x$: $y = f(x)$.
+    \item \textbf{Khảo sát bằng đạo hàm:}
+    \begin{itemize}
+        \item Tính $f'(x)$, tìm các điểm $x_i \in (a; b)$ sao cho $f'(x_i) = 0$ hoặc $f'(x_i)$ không tồn tại.
+        \item Tính các giá trị $f(a)$, $f(b)$ và $f(x_i)$.
+        \item So sánh để kết luận $\min_{[a; b]} f(x)$ hoặc $\max_{[a; b]} f(x)$.
+    \end{itemize}
+    \item \textbf{Trả lời bài toán thực tế:} Đối chiếu điều kiện và nêu rõ đơn vị.
+\end{enumerate}
+
+\textit{Mẹo kiểm tra nhanh bằng bất đẳng thức AM--GM:} Với $a, b > 0$ và $v > 0$,
+\[
+    \frac{a}{v} + bv \ge 2\sqrt{ab},
+\]
+dấu ``$=$'' xảy ra khi và chỉ khi $\frac{a}{v} = bv \iff v = \sqrt{\frac{a}{b}}$.
+
+\section*{II. Ví dụ minh họa}
+\begin{tcolorbox}[colback=gray!6,colframe=black!60,title=\textbf{Ví dụ}]
+Một xe tải chạy trên quãng đường dài $200\text{ km}$ với vận tốc không đổi $v\text{ (km/h)}$, biết $30 \le v \le 90$. Mức tiêu thụ nhiên liệu là $g(v) = 2 + \frac{v^2}{400}\text{ (lít/giờ)}$. Giá nhiên liệu là $20\,000$ đồng/lít; tiền lương tài xế và chi phí cố định là $85\,000$ đồng/giờ. Tìm vận tốc $v$ để tổng chi phí chuyến đi nhỏ nhất và tính giá trị nhỏ nhất đó.
+\end{tcolorbox}
+
+\textbf{Lời giải:}
+\begin{itemize}
+    \item Thời gian xe đi hết quãng đường $200\text{ km}$ là $t = \frac{200}{v}$ (giờ).
+    \item Quy đổi đơn vị tiền tệ sang \textit{nghìn đồng}. Chi phí nhiên liệu mỗi giờ là:
+    \[
+        20\left(2 + \frac{v^2}{400}\right) = 40 + \frac{v^2}{20}\text{ (nghìn đồng/giờ)}.
+    \]
+    \item Tổng chi phí mỗi giờ (gồm nhiên liệu, lương tài xế và chi phí cố định) là:
+    \[
+        85 + 40 + \frac{v^2}{20} = 125 + \frac{v^2}{20}\text{ (nghìn đồng/giờ)}.
+    \]
+    \item Hàm tổng chi phí chuyến đi trên đoạn $[30; 90]$ là:
+    \[
+        C(v) = \frac{200}{v}\left(125 + \frac{v^2}{20}\right) = \frac{25000}{v} + 10v\text{ (nghìn đồng)}.
+    \]
+    \item Ta có đạo hàm:
+    \[
+        C'(v) = -\frac{25000}{v^2} + 10.
+    \]
+    Giải $C'(v) = 0 \iff v^2 = 2500 \iff v = 50$ (do $v \in [30; 90]$).
+    \item Tính giá trị tại các điểm mút và điểm dừng:
+    \[
+        C(30) \approx 1\,133{,}3;\qquad C(50) = 1\,000;\qquad C(90) \approx 1\,177{,}8\text{ (nghìn đồng)}.
+    \]
+    \item Vậy tổng chi phí nhỏ nhất là $1\,000$ nghìn đồng ($1\,000\,000$ đồng) khi xe chạy với vận tốc $v = 50\text{ km/h}$.
+\end{itemize}
+
+\section*{III. Bài toán thực tế và Phiếu luyện tập}
+\begin{tcolorbox}[colback=blue!4,colframe=blue!65!black,title=\textbf{Đề bài toán thực tế}]
+Một công ty vận tải điều một xe tải chở hàng đi hết quãng đường dài $360\text{ km}$ với vận tốc không đổi $v\text{ (km/h)}$, thỏa mãn $30 \le v \le 100$. Biết rằng:
+\begin{itemize}
+    \item Mức tiêu thụ nhiên liệu của xe (tính theo lít/giờ) phụ thuộc vào vận tốc theo công thức $f(v) = 3 + \frac{v^2}{400}$.
+    \item Giá nhiên liệu là $20\,000$ đồng/lít.
+    \item Tiền lương tài xế cùng chi phí vận hành cố định là $120\,000$ đồng/giờ.
+\end{itemize}
+Gọi $C(v)$ (đơn vị: \textbf{nghìn đồng}) là tổng chi phí cho chuyến vận tải trên.
+\end{tcolorbox}
+
+\subsection*{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn (chọn 1 đáp án đúng)}
+
+\textbf{Câu 1.} Biểu thức hàm tổng chi phí $C(v)$ (đơn vị: nghìn đồng) của chuyến vận tải theo vận tốc $v \in [30; 100]$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $C(v) = \dfrac{64800}{v} + 18v$
+    \item $C(v) = \dfrac{43200}{v} + 18v$
+    \item $C(v) = \dfrac{64800}{v} + 9v$
+    \item $C(v) = \dfrac{21600}{v} + 18v$
+\end{enumerate}
+
+\textbf{Câu 2.} Đạo hàm $C'(v)$ của hàm tổng chi phí $C(v)$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $C'(v) = \dfrac{64800}{v^2} + 18$
+    \item $C'(v) = -\dfrac{64800}{v^2} + 18$
+    \item $C'(v) = -\dfrac{64800}{v} + 18$
+    \item $C'(v) = -\dfrac{32400}{v^2} + 18$
+\end{enumerate}
+
+\textbf{Câu 3.} Để tổng chi phí chuyến vận tải đạt giá trị nhỏ nhất, xe tải cần chạy với vận tốc không đổi bằng:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $v = 45\text{ km/h}$
+    \item $v = 50\text{ km/h}$
+    \item $v = 60\text{ km/h}$
+    \item $v = 72\text{ km/h}$
+\end{enumerate}
+
+\textbf{Câu 4.} Tổng chi phí nhỏ nhất của chuyến vận tải là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $1\,800$ nghìn đồng
+    \item $2\,080$ nghìn đồng
+    \item $2\,250$ nghìn đồng
+    \item $2\,160$ nghìn đồng
+\end{enumerate}
+
+\subsection*{Phần 2. Câu hỏi trắc nghiệm Đúng/Sai}
+
+\textbf{Câu 5.} Xét tính đúng hoặc sai của các khẳng định sau đối với bài toán chuyến vận tải trên ($30 \le v \le 100$):
+
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|c|p{12.2cm}|c|c|}
+\hline
+\textbf{Ý} & \textbf{Nội dung khẳng định} & \textbf{Đúng} & \textbf{Sai} \\
+\hline
+\textbf{a)} & Khi xe chạy với vận tốc $v = 60\text{ km/h}$, tổng lượng nhiên liệu tiêu thụ cho cả chuyến là $72$ lít. & $\square$ & $\square$ \\
+\hline
+\textbf{b)} & Hàm chi phí $C(v)$ nghịch biến trên khoảng $(30; 60)$ và đồng biến trên khoảng $(60; 100)$. & $\square$ & $\square$ \\
+\hline
+\textbf{c)} & Nếu xe chạy với vận tốc $v = 90\text{ km/h}$ thì tổng chi phí chuyến đi thấp hơn khi chạy với vận tốc $v = 40\text{ km/h}$. & $\square$ & $\square$ \\
+\hline
+\textbf{d)} & Để tổng chi phí chuyến vận tải không vượt quá $2\,250$ nghìn đồng thì vận tốc $v$ phải thuộc đoạn $[45; 80]\text{ (km/h)}$. & $\square$ & $\square$ \\
+\hline
+\end{tabular}
+
+\subsection*{Phần 3. Câu hỏi trả lời ngắn}
+
+\textbf{Câu 6.} Giả sử vào ca đêm, tiền lương tài xế và chi phí vận hành cố định tăng lên thành $260\,000$ đồng/giờ (quãng đường $360\text{ km}$, công thức tiêu thụ nhiên liệu $f(v) = 3 + \frac{v^2}{400}$ lít/giờ và giá nhiên liệu $20\,000$ đồng/lít vẫn giữ nguyên, $30 \le v \le 100$). Hỏi tổng chi phí nhỏ nhất cho chuyến vận tải ca đêm là bao nhiêu nghìn đồng?
+
+\vspace{0.4cm}
+\noindent\textbf{Đáp số:} \makebox[5cm]{\dotfill} \textit{(nghìn đồng)}
+
+\vspace{0.5cm}
+\noindent\textit{Phần nháp / Trình bày tóm tắt:}
+\vspace{2.5cm}
+\hrule
+\vspace{0.3cm}
+\noindent{\small\textit{Lưu ý: Sau khi nộp bài trực tuyến trên trang học liệu số, hệ thống sẽ tự động chấm đối chiếu nhanh và mở khóa tài liệu lời giải chi tiết.}}
+
+\end{document}

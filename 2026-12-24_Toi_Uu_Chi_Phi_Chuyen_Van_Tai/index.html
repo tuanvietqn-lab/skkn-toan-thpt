@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tối ưu chi phí chuyến vận tải đường dài | Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2640;
+      --border: #2a3a5e;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    header .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .problem-box {
+      background: linear-gradient(180deg, rgba(56,189,248,0.1) 0%, rgba(19,28,49,0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .problem-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .problem-box ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    section.card > h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 14px;
+    }
+    .canvas-wrap {
+      background: #0a1020;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .canvas-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .controls {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slider-group {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-group label {
+      font-size: 0.94rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #082032;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+    .metrics {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .metric {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .metric .value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .metric.optimal {
+      border-color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .metric.optimal .value { color: #86efac; }
+    .video-caption {
+      margin-top: 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"] {
+      width: 100%;
+      background: #0d1526;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    .q-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt input { accent-color: var(--accent); cursor: pointer; }
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .tf-table th, .tf-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+    }
+    .tf-table th {
+      background: #0d1526;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .tf-table td.center {
+      text-align: center;
+      width: 78px;
+    }
+    .short-input {
+      width: 220px;
+      max-width: 100%;
+      background: #0d1526;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.98rem;
+    }
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .ok { color: #86efac; }
+    .bad { color: #fda4af; }
+    #submitStatus {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: none;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #dcfce7;
+    }
+    #solutionUnlockBox {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(56,189,248,0.12));
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+    #solutionUnlockBox h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: #86efac;
+    }
+    @media (max-width: 820px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .opts-grid { grid-template-columns: 1fr; }
+      .tf-table td.center { width: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">TOÁN 12 · GDPT 2018 · ỨNG DỤNG ĐẠO HÀM</div>
+      <h1>Tối ưu chi phí chuyến vận tải đường dài</h1>
+      <p>Khảo sát hàm chi phí theo vận tốc bằng đạo hàm, mô phỏng trực quan và luyện tập chuẩn cấu trúc TN THPT.</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>Một công ty vận tải điều một xe tải chở hàng đi hết quãng đường dài $360\text{ km}$ với vận tốc không đổi $v\text{ (km/h)}$, thỏa mãn $30 \le v \le 100$. Biết rằng:</p>
+      <ul>
+        <li>Mức tiêu thụ nhiên liệu của xe (tính theo lít/giờ) phụ thuộc vào vận tốc theo công thức $f(v) = 3 + \frac{v^2}{400}$.</li>
+        <li>Giá nhiên liệu là $20\,000$ đồng/lít.</li>
+        <li>Tiền lương tài xế cùng chi phí vận hành cố định là $120\,000$ đồng/giờ.</li>
+      </ul>
+      <p style="margin-bottom:0;">Gọi $C(v)$ (đơn vị: <strong>nghìn đồng</strong>) là tổng chi phí cho chuyến vận tải trên. Hãy xác định vận tốc $v$ để tổng chi phí chuyến vận tải là nhỏ nhất.</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Mô phỏng tương tác &amp; Đồ thị chi phí đồng bộ</h2>
+      <div class="sim-grid">
+        <div class="canvas-wrap">
+          <div class="canvas-title">
+            <span>🚚 Hành trình thực tế ($360\text{ km}$)</span>
+            <span id="tripProgressLabel">0 / 360 km</span>
+          </div>
+          <canvas id="roadCanvas" width="520" height="300"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas-title">
+            <span>📈 Đồ thị $C(v) = \frac{64800}{v} + 18v$</span>
+            <span style="color:#86efac;">Min: $(60;\, 2160)$</span>
+          </div>
+          <canvas id="chartCanvas" width="520" height="300"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-group">
+          <label for="speedSlider">
+            <span>Vận tốc xe tải $v$ (km/h)</span>
+            <strong id="speedValue" style="color:var(--accent);">60 km/h</strong>
+          </label>
+          <input id="speedSlider" type="range" min="30" max="100" step="1" value="60">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="playPauseBtn">⏸ Tạm dừng</button>
+          <button type="button" class="btn btn-success" id="optBtn">🎯 Đặt tối ưu (60 km/h)</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">Thời gian $t = \frac{360}{v}$</div>
+          <div class="value" id="mTime">6,00 giờ</div>
+        </div>
+        <div class="metric">
+          <div class="label">Nhiên liệu / giờ $f(v)$</div>
+          <div class="value" id="mFuelRate">12,00 lít/h</div>
+        </div>
+        <div class="metric">
+          <div class="label">Tổng nhiên liệu</div>
+          <div class="value" id="mFuelTotal">72,00 lít</div>
+        </div>
+        <div class="metric">
+          <div class="label">Chi phí nhiên liệu</div>
+          <div class="value" id="mFuelCost">1 440 nghìn</div>
+        </div>
+        <div class="metric">
+          <div class="label">Lương &amp; cố định</div>
+          <div class="value" id="mWageCost">720 nghìn</div>
+        </div>
+        <div class="metric optimal" id="mTotalCard">
+          <div class="label">Tổng chi phí $C(v)$</div>
+          <div class="value" id="mTotalCost">2 160 nghìn</div>
+        </div>
+        <div class="metric">
+          <div class="label">Đạo hàm $C'(v)$</div>
+          <div class="value" id="mDeriv">0,00</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Video minh họa</h2>
+      <video controls preload="metadata" style="width:100%; border-radius:12px;">
+        <source src="./video_hoan_chinh.mp4" type="video/mp4">
+      </video>
+      <div class="video-caption">Video minh họa trực quan đang được cập nhật</div>
+    </section>
+
+    <section class="card">
+      <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+      <p style="margin-top:0;">
+        <a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+      </p>
+
+      <form id="quizForm">
+        <div class="info-grid">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input id="studentName" name="entry.36965356" type="text" required placeholder="Ví dụ: Nguyễn Minh Anh">
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input id="studentClass" name="entry.100231852" type="text" required placeholder="Ví dụ: 12A1">
+          </div>
+        </div>
+        <input type="hidden" name="entry.980969918" value="2026-12-24_Toi_Uu_Chi_Phi_Chuyen_Van_Tai">
+
+        <div class="q-block" id="q1Block">
+          <div class="q-title">Câu 1. Biểu thức hàm tổng chi phí $C(v)$ (đơn vị: nghìn đồng) của chuyến vận tải theo vận tốc $v \in [30; 100]$ là:</div>
+          <div class="opts-grid">
+            <label class="opt"><input type="radio" name="entry.963995213" value="A" required> <span>A. $C(v) = \frac{64800}{v} + 18v$</span></label>
+            <label class="opt"><input type="radio" name="entry.963995213" value="B"> <span>B. $C(v) = \frac{43200}{v} + 18v$</span></label>
+            <label class="opt"><input type="radio" name="entry.963995213" value="C"> <span>C. $C(v) = \frac{64800}{v} + 9v$</span></label>
+            <label class="opt"><input type="radio" name="entry.963995213" value="D"> <span>D. $C(v) = \frac{21600}{v} + 18v$</span></label>
+          </div>
+          <div class="feedback" id="fb1"></div>
+        </div>
+
+        <div class="q-block" id="q2Block">
+          <div class="q-title">Câu 2. Đạo hàm $C'(v)$ của hàm tổng chi phí $C(v)$ là:</div>
+          <div class="opts-grid">
+            <label class="opt"><input type="radio" name="entry.630697823" value="A" required> <span>A. $C'(v) = \frac{64800}{v^2} + 18$</span></label>
+            <label class="opt"><input type="radio" name="entry.630697823" value="B"> <span>B. $C'(v) = -\frac{64800}{v^2} + 18$</span></label>
+            <label class="opt"><input type="radio" name="entry.630697823" value="C"> <span>C. $C'(v) = -\frac{64800}{v} + 18$</span></label>
+            <label class="opt"><input type="radio" name="entry.630697823" value="D"> <span>D. $C'(v) = -\frac{32400}{v^2} + 18$</span></label>
+          </div>
+          <div class="feedback" id="fb2"></div>
+        </div>
+
+        <div class="q-block" id="q3Block">
+          <div class="q-title">Câu 3. Để tổng chi phí chuyến vận tải đạt giá trị nhỏ nhất, xe tải cần chạy với vận tốc không đổi bằng:</div>
+          <div class="opts-grid">
+            <label class="opt"><input type="radio" name="entry.1812337632" value="A" required> <span>A. $v = 45\text{ km/h}$</span></label>
+            <label class="opt"><input type="radio" name="entry.1812337632" value="B"> <span>B. $v = 50\text{ km/h}$</span></label>
+            <label class="opt"><input type="radio" name="entry.1812337632" value="C"> <span>C. $v = 60\text{ km/h}$</span></label>
+            <label class="opt"><input type="radio" name="entry.1812337632" value="D"> <span>D. $v = 72\text{ km/h}$</span></label>
+          </div>
+          <div class="feedback" id="fb3"></div>
+        </div>
+
+        <div class="q-block" id="q4Block">
+          <div class="q-title">Câu 4. Tổng chi phí nhỏ nhất của chuyến vận tải là:</div>
+          <div class="opts-grid">
+            <label class="opt"><input type="radio" name="entry.386971324" value="A" required> <span>A. $1\,800$ nghìn đồng</span></label>
+            <label class="opt"><input type="radio" name="entry.386971324" value="B"> <span>B. $2\,080$ nghìn đồng</span></label>
+            <label class="opt"><input type="radio" name="entry.386971324" value="C"> <span>C. $2\,250$ nghìn đồng</span></label>
+            <label class="opt"><input type="radio" name="entry.386971324" value="D"> <span>D. $2\,160$ nghìn đồng</span></label>
+          </div>
+          <div class="feedback" id="fb4"></div>
+        </div>
+
+        <div class="q-block" id="q5Block">
+          <div class="q-title">Câu 5. Xét tính đúng hoặc sai của các khẳng định sau đối với bài toán chuyến vận tải trên ($30 \le v \le 100$):</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Ý</th>
+                <th>Nội dung khẳng định</th>
+                <th>Đúng</th>
+                <th>Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><strong>a)</strong></td>
+                <td>Khi xe chạy với vận tốc $v = 60\text{ km/h}$, tổng lượng nhiên liệu tiêu thụ cho cả chuyến là $72$ lít.</td>
+                <td class="center"><input type="radio" name="entry.242055718" value="Đúng" required></td>
+                <td class="center"><input type="radio" name="entry.242055718" value="Sai"></td>
+              </tr>
+              <tr>
+                <td class="center"><strong>b)</strong></td>
+                <td>Hàm chi phí $C(v)$ nghịch biến trên khoảng $(30; 60)$ và đồng biến trên khoảng $(60; 100)$.</td>
+                <td class="center"><input type="radio" name="entry.1875323159" value="Đúng" required></td>
+                <td class="center"><input type="radio" name="entry.1875323159" value="Sai"></td>
+              </tr>
+              <tr>
+                <td class="center"><strong>c)</strong></td>
+                <td>Nếu xe chạy với vận tốc $v = 90\text{ km/h}$ thì tổng chi phí chuyến đi thấp hơn khi chạy với vận tốc $v = 40\text{ km/h}$.</td>
+                <td class="center"><input type="radio" name="entry.337845801" value="Đúng" required></td>
+                <td class="center"><input type="radio" name="entry.337845801" value="Sai"></td>
+              </tr>
+              <tr>
+                <td class="center"><strong>d)</strong></td>
+                <td>Để tổng chi phí chuyến vận tải không vượt quá $2\,250$ nghìn đồng thì vận tốc $v$ phải thuộc đoạn $[45; 80]\text{ (km/h)}$.</td>
+                <td class="center"><input type="radio" name="entry.1886196735" value="Đúng" required></td>
+                <td class="center"><input type="radio" name="entry.1886196735" value="Sai"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="feedback" id="fb5"></div>
+        </div>
+
+        <div class="q-block" id="q6Block">
+          <div class="q-title">Câu 6 (Trả lời ngắn). Giả sử vào ca đêm, tiền lương tài xế và chi phí vận hành cố định tăng lên thành $260\,000$ đồng/giờ (quãng đường $360\text{ km}$, công thức tiêu thụ nhiên liệu $f(v) = 3 + \frac{v^2}{400}$ lít/giờ và giá nhiên liệu $20\,000$ đồng/lít vẫn giữ nguyên, $30 \le v \le 100$). Hỏi tổng chi phí nhỏ nhất cho chuyến vận tải ca đêm là bao nhiêu nghìn đồng?</div>
+          <input class="short-input" type="text" name="entry.296083013" id="q6Input" required placeholder="Nhập số (nghìn đồng)">
+          <div class="feedback" id="fb6"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success" id="submitBtn">✅ Nộp bài &amp; Chấm đối chiếu nhanh</button>
+      </form>
+
+      <div id="submitStatus"></div>
+
+      <div id="solutionUnlockBox" style="display: none;">
+        <h3>🔓 Đã mở khóa lời giải chi tiết!</h3>
+        <p style="margin:0 0 10px;">Cảm ơn em đã hoàn thành bài nộp. Nhấn nút bên dưới để xem và tải bản lời giải chi tiết từng bước.</p>
+        <a class="btn" href="./loi_giai_chi_tiet.pdf" target="_blank">📘 Xem &amp; Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DIST = 360;
+    const V_MIN = 30;
+    const V_MAX = 100;
+    const V_OPT = 60;
+
+    const slider = document.getElementById('speedSlider');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const optBtn = document.getElementById('optBtn');
+    const roadCanvas = document.getElementById('roadCanvas');
+    const chartCanvas = document.getElementById('chartCanvas');
+    const rCtx = roadCanvas.getContext('2d');
+    const cCtx = chartCanvas.getContext('2d');
+
+    let v = Number(slider.value);
+    let playing = true;
+    let progressKm = 0;
+    let lastTs = null;
+
+    function calc(speed) {
+      const time = DIST / speed;
+      const fuelRate = 3 + (speed * speed) / 400;
+      const fuelTotal = time * fuelRate;
+      const fuelCost = fuelTotal * 20;
+      const wageCost = time * 120;
+      const totalCost = 64800 / speed + 18 * speed;
+      const deriv = -64800 / (speed * speed) + 18;
+      return { time, fuelRate, fuelTotal, fuelCost, wageCost, totalCost, deriv };
+    }
+
+    function fmt(n, digits = 2) {
+      return n.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+
+    function updateMetrics() {
+      const m = calc(v);
+      document.getElementById('speedValue').textContent = `${v} km/h`;
+      document.getElementById('mTime').textContent = `${fmt(m.time, 2)} giờ`;
+      document.getElementById('mFuelRate').textContent = `${fmt(m.fuelRate, 2)} lít/h`;
+      document.getElementById('mFuelTotal').textContent = `${fmt(m.fuelTotal, 2)} lít`;
+      document.getElementById('mFuelCost').textContent = `${Math.round(m.fuelCost).toLocaleString('vi-VN')} nghìn`;
+      document.getElementById('mWageCost').textContent = `${Math.round(m.wageCost).toLocaleString('vi-VN')} nghìn`;
+      document.getElementById('mTotalCost').textContent = `${Math.round(m.totalCost).toLocaleString('vi-VN')} nghìn`;
+      document.getElementById('mDeriv').textContent = `${m.deriv > 0 ? '+' : ''}${fmt(m.deriv, 2)}`;
+
+      const card = document.getElementById('mTotalCard');
+      if (v === V_OPT) {
+        card.classList.add('optimal');
+      } else {
+        card.classList.remove('optimal');
+      }
+    }
+
+    function drawRoad() {
+      const w = roadCanvas.width;
+      const h = roadCanvas.height;
+      rCtx.clearRect(0, 0, w, h);
+
+      // Sky gradient
+      const sky = rCtx.createLinearGradient(0, 0, 0, 180);
+      sky.addColorStop(0, '#0f1d38');
+      sky.addColorStop(1, '#1e3a5f');
+      rCtx.fillStyle = sky;
+      rCtx.fillRect(0, 0, w, 185);
+
+      // Distant hills
+      rCtx.fillStyle = '#142642';
+      rCtx.beginPath();
+      rCtx.moveTo(0, 185);
+      rCtx.quadraticCurveTo(95, 118, 210, 168);
+      rCtx.quadraticCurveTo(335, 108, 430, 165);
+      rCtx.quadraticCurveTo(485, 138, 520, 185);
+      rCtx.closePath();
+      rCtx.fill();
+
+      // Grass strip
+      rCtx.fillStyle = '#14532d';
+      rCtx.fillRect(0, 185, w, 18);
+
+      // Road
+      rCtx.fillStyle = '#1f2937';
+      rCtx.fillRect(0, 203, w, 72);
+      rCtx.fillStyle = '#334155';
+      rCtx.fillRect(0, 275, w, 25);
+
+      // Center dashed lane
+      const dashOffset = (progressKm * 18) % 44;
+      rCtx.strokeStyle = '#facc15';
+      rCtx.lineWidth = 3;
+      rCtx.setLineDash([24, 20]);
+      rCtx.lineDashOffset = dashOffset;
+      rCtx.beginPath();
+      rCtx.moveTo(0, 239);
+      rCtx.lineTo(w, 239);
+      rCtx.stroke();
+      rCtx.setLineDash([]);
+
+      // Distance bar
+      const pad = 28;
+      const trackW = w - pad * 2;
+      const ratio = Math.min(1, Math.max(0, progressKm / DIST));
+      rCtx.fillStyle = '#0f172a';
+      rCtx.fillRect(pad, 26, trackW, 8);
+      rCtx.fillStyle = v === V_OPT ? '#22c55e' : '#38bdf8';
+      rCtx.fillRect(pad, 26, trackW * ratio, 8);
+
+      // Endpoints
+      rCtx.fillStyle = '#e2e8f0';
+      rCtx.font = 'bold 12px Segoe UI, sans-serif';
+      rCtx.textAlign = 'left';
+      rCtx.fillText('A (0 km)', pad, 20);
+      rCtx.textAlign = 'right';
+      rCtx.fillText('B (360 km)', w - pad, 20);
+
+      // Truck position along road
+      const truckX = pad + ratio * (trackW - 76);
+      const truckY = 178;
+
+      // Headlight beam
+      const beam = rCtx.createLinearGradient(truckX + 76, truckY + 32, truckX + 145, truckY + 46);
+      beam.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
+      beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      rCtx.fillStyle = beam;
+      rCtx.beginPath();
+      rCtx.moveTo(truckX + 76, truckY + 28);
+      rCtx.lineTo(truckX + 145, truckY + 14);
+      rCtx.lineTo(truckX + 145, truckY + 48);
+      rCtx.closePath();
+      rCtx.fill();
+
+      // Cargo box
+      rCtx.fillStyle = v === V_OPT ? '#22c55e' : '#38bdf8';
+      rCtx.fillRect(truckX, truckY, 50, 34);
+      rCtx.strokeStyle = '#0b1120';
+      rCtx.lineWidth = 1.5;
+      rCtx.strokeRect(truckX, truckY, 50, 34);
+
+      // Cabin
+      rCtx.fillStyle = '#f8fafc';
+      rCtx.beginPath();
+      rCtx.moveTo(truckX + 52, truckY + 10);
+      rCtx.lineTo(truckX + 70, truckY + 10);
+      rCtx.lineTo(truckX + 76, truckY + 22);
+      rCtx.lineTo(truckX + 76, truckY + 34);
+      rCtx.lineTo(truckX + 52, truckY + 34);
+      rCtx.closePath();
+      rCtx.fill();
+
+      // Windshield
+      rCtx.fillStyle = '#0ea5e9';
+      rCtx.beginPath();
+      rCtx.moveTo(truckX + 56, truckY + 13);
+      rCtx.lineTo(truckX + 68, truckY + 13);
+      rCtx.lineTo(truckX + 72, truckY + 22);
+      rCtx.lineTo(truckX + 56, truckY + 22);
+      rCtx.closePath();
+      rCtx.fill();
+
+      // Wheels
+      [truckX + 14, truckX + 42, truckX + 64].forEach(wx => {
+        rCtx.fillStyle = '#0f172a';
+        rCtx.beginPath();
+        rCtx.arc(wx, truckY + 35, 8, 0, Math.PI * 2);
+        rCtx.fill();
+        rCtx.fillStyle = '#94a3b8';
+        rCtx.beginPath();
+        rCtx.arc(wx, truckY + 35, 3.2, 0, Math.PI * 2);
+        rCtx.fill();
+      });
+
+      // Live info badges on canvas
+      const m = calc(v);
+      const elapsedH = progressKm / v;
+      const fuelUsedNow = elapsedH * m.fuelRate;
+      const fuelRatio = Math.min(1, fuelUsedNow / 110);
+
+      rCtx.fillStyle = 'rgba(11, 17, 32, 0.78)';
+      rCtx.fillRect(pad, 48, 220, 56);
+      rCtx.strokeStyle = '#334155';
+      rCtx.strokeRect(pad, 48, 220, 56);
+
+      rCtx.fillStyle = '#e2e8f0';
+      rCtx.textAlign = 'left';
+      rCtx.font = '600 12px Segoe UI, sans-serif';
+      rCtx.fillText(`Tốc độ: ${v} km/h  |  TG: ${fmt(elapsedH, 2)} h`, pad + 10, 68);
+      rCtx.fillStyle = '#fbbf24';
+      rCtx.fillText(`Xăng đã dùng: ${fmt(fuelUsedNow, 1)} / ${fmt(m.fuelTotal, 1)} lít`, pad + 10, 88);
+
+      // Fuel bar inside badge
+      rCtx.fillStyle = '#1e293b';
+      rCtx.fillRect(pad + 10, 94, 200, 5);
+      rCtx.fillStyle = fuelRatio > 0.72 ? '#f43f5e' : '#f59e0b';
+      rCtx.fillRect(pad + 10, 94, 200 * fuelRatio, 5);
+
+      document.getElementById('tripProgressLabel').textContent = `${fmt(progressKm, 0)} / 360 km`;
+    }
+
+    function drawChart() {
+      const w = chartCanvas.width;
+      const h = chartCanvas.height;
+      cCtx.clearRect(0, 0, w, h);
+
+      const padL = 56, padR = 20, padT = 22, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const yMin = 400;
+      const yMax = 2800;
+
+      const xOf = speed => padL + ((speed - V_MIN) / (V_MAX - V_MIN)) * plotW;
+      const yOf = cost => padT + ((yMax - cost) / (yMax - yMin)) * plotH;
+
+      // Grid
+      cCtx.strokeStyle = '#1e293b';
+      cCtx.lineWidth = 1;
+      cCtx.font = '11px Segoe UI, sans-serif';
+      cCtx.fillStyle = '#94a3b8';
+
+      [500, 1000, 1500, 2000, 2160, 2500].forEach(val => {
+        const y = yOf(val);
+        cCtx.beginPath();
+        cCtx.moveTo(padL, y);
+        cCtx.lineTo(w - padR, y);
+        cCtx.stroke();
+        cCtx.textAlign = 'right';
+        cCtx.fillText(val.toString(), padL - 7, y + 4);
+      });
+
+      [30, 45, 60, 80, 100].forEach(sv => {
+        const x = xOf(sv);
+        cCtx.beginPath();
+        cCtx.moveTo(x, padT);
+        cCtx.lineTo(x, h - padB);
+        cCtx.stroke();
+        cCtx.textAlign = 'center';
+        cCtx.fillText(sv.toString(), x, h - padB + 16);
+      });
+
+      // Axes
+      cCtx.strokeStyle = '#475569';
+      cCtx.lineWidth = 1.5;
+      cCtx.beginPath();
+      cCtx.moveTo(padL, padT);
+      cCtx.lineTo(padL, h - padB);
+      cCtx.lineTo(w - padR, h - padB);
+      cCtx.stroke();
+
+      cCtx.fillStyle = '#cbd5e1';
+      cCtx.textAlign = 'center';
+      cCtx.fillText('Vận tốc v (km/h)', padL + plotW / 2, h - 8);
+      cCtx.textAlign = 'left';
+      cCtx.fillText('Nghìn đồng', padL + 4, padT - 6);
+
+      // Threshold y = 2250
+      const yTh = yOf(2250);
+      cCtx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+      cCtx.setLineDash([5, 5]);
+      cCtx.beginPath();
+      cCtx.moveTo(xOf(45), yTh);
+      cCtx.lineTo(xOf(80), yTh);
+      cCtx.stroke();
+      cCtx.setLineDash([]);
+      cCtx.fillStyle = '#fbbf24';
+      cCtx.textAlign = 'left';
+      cCtx.fillText('C = 2250 ([45;80])', xOf(45) + 4, yTh - 6);
+
+      // Component curves (fuel & wage)
+      cCtx.lineWidth = 1.6;
+      cCtx.strokeStyle = 'rgba(244, 63, 94, 0.7)';
+      cCtx.setLineDash([4, 4]);
+      cCtx.beginPath();
+      for (let s = V_MIN; s <= V_MAX; s += 1) {
+        const fc = calc(s).fuelCost;
+        if (s === V_MIN) cCtx.moveTo(xOf(s), yOf(fc));
+        else cCtx.lineTo(xOf(s), yOf(fc));
+      }
+      cCtx.stroke();
+
+      cCtx.strokeStyle = 'rgba(168, 85, 247, 0.75)';
+      cCtx.beginPath();
+      for (let s = V_MIN; s <= V_MAX; s += 1) {
+        const wc = calc(s).wageCost;
+        if (s === V_MIN) cCtx.moveTo(xOf(s), yOf(wc));
+        else cCtx.lineTo(xOf(s), yOf(wc));
+      }
+      cCtx.stroke();
+      cCtx.setLineDash([]);
+
+      // Total cost curve C(v)
+      cCtx.strokeStyle = '#38bdf8';
+      cCtx.lineWidth = 2.8;
+      cCtx.beginPath();
+      for (let s = V_MIN; s <= V_MAX; s += 0.5) {
+        const tc = 64800 / s + 18 * s;
+        if (s === V_MIN) cCtx.moveTo(xOf(s), yOf(tc));
+        else cCtx.lineTo(xOf(s), yOf(tc));
+      }
+      cCtx.stroke();
+
+      // Optimal point (60, 2160)
+      const ox = xOf(V_OPT);
+      const oy = yOf(2160);
+      cCtx.fillStyle = '#22c55e';
+      cCtx.beginPath();
+      cCtx.arc(ox, oy, 5.5, 0, Math.PI * 2);
+      cCtx.fill();
+
+      // Current point
+      const m = calc(v);
+      const cx = xOf(v);
+      const cy = yOf(m.totalCost);
+
+      cCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      cCtx.setLineDash([4, 3]);
+      cCtx.beginPath();
+      cCtx.moveTo(cx, h - padB);
+      cCtx.lineTo(cx, cy);
+      cCtx.lineTo(padL, cy);
+      cCtx.stroke();
+      cCtx.setLineDash([]);
+
+      cCtx.fillStyle = v === V_OPT ? '#22c55e' : '#facc15';
+      cCtx.beginPath();
+      cCtx.arc(cx, cy, 7, 0, Math.PI * 2);
+      cCtx.fill();
+      cCtx.strokeStyle = '#0b1120';
+      cCtx.lineWidth = 2;
+      cCtx.stroke();
+
+      // Legend
+      const lx = padL + plotW - 140;
+      const ly = padT + 14;
+      cCtx.font = '11px Segoe UI, sans-serif';
+      cCtx.textAlign = 'left';
+      cCtx.fillStyle = '#38bdf8'; cCtx.fillRect(lx, ly - 8, 12, 3);
+      cCtx.fillStyle = '#e2e8f0'; cCtx.fillText('Tổng chi phí C(v)', lx + 16, ly - 3);
+      cCtx.fillStyle = '#f43f5e'; cCtx.fillRect(lx, ly + 8, 12, 2);
+      cCtx.fillStyle = '#cbd5e1'; cCtx.fillText('Chi phí nhiên liệu', lx + 16, ly + 12);
+      cCtx.fillStyle = '#a855f7'; cCtx.fillRect(lx, ly + 23, 12, 2);
+      cCtx.fillStyle = '#cbd5e1'; cCtx.fillText('Lương & cố định', lx + 16, ly + 27);
+    }
+
+    function animate(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      if (playing) {
+        progressKm += v * dt * 1.15;
+        if (progressKm > DIST) progressKm = 0;
+      }
+      drawRoad();
+      requestAnimationFrame(animate);
+    }
+
+    slider.addEventListener('input', () => {
+      v = Number(slider.value);
+      updateMetrics();
+      drawChart();
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      playing = !playing;
+      playPauseBtn.textContent = playing ? '⏸ Tạm dừng' : '▶ Chạy mô phỏng';
+    });
+
+    optBtn.addEventListener('click', () => {
+      v = V_OPT;
+      slider.value = String(V_OPT);
+      updateMetrics();
+      drawChart();
+    });
+
+    updateMetrics();
+    drawChart();
+    requestAnimationFrame(animate);
+
+    // Form submit & quick self-grading
+    const form = document.getElementById('quizForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi bài...';
+
+      const formData = new FormData(form);
+      const ans = {
+        q1: formData.get('entry.963995213'),
+        q2: formData.get('entry.630697823'),
+        q3: formData.get('entry.1812337632'),
+        q4: formData.get('entry.386971324'),
+        q5a: formData.get('entry.242055718'),
+        q5b: formData.get('entry.1875323159'),
+        q5c: formData.get('entry.337845801'),
+        q5d: formData.get('entry.1886196735'),
+        q6: (formData.get('entry.296083013') || '').trim().replace(/\s+/g, '').replace(',', '.')
+      };
+
+      const key = {
+        q1: 'A', q2: 'B', q3: 'C', q4: 'D',
+        q5a: 'Đúng', q5b: 'Đúng', q5c: 'Sai', q5d: 'Đúng',
+        q6: '2880'
+      };
+
+      let sentOk = true;
+      try {
+        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+      } catch (err) {
+        sentOk = false;
+      }
+
+      let correct = 0;
+      const checkMC = (id, got, expected) => {
+        const el = document.getElementById(id);
+        if (got === expected) {
+          correct++;
+          el.innerHTML = `<span class="ok">✔ Đúng (Đáp án: ${expected})</span>`;
+        } else {
+          el.innerHTML = `<span class="bad">✘ Chưa đúng — Em chọn ${got}, đáp án đúng là ${expected}</span>`;
+        }
+      };
+
+      checkMC('fb1', ans.q1, key.q1);
+      checkMC('fb2', ans.q2, key.q2);
+      checkMC('fb3', ans.q3, key.q3);
+      checkMC('fb4', ans.q4, key.q4);
+
+      const q5Parts = [
+        ['a', ans.q5a, key.q5a],
+        ['b', ans.q5b, key.q5b],
+        ['c', ans.q5c, key.q5c],
+        ['d', ans.q5d, key.q5d]
+      ];
+      let q5Correct = 0;
+      const q5Notes = q5Parts.map(([lbl, g, exp]) => {
+        if (g === exp) { q5Correct++; return `<span class="ok">${lbl}) Đúng</span>`; }
+        return `<span class="bad">${lbl}) Sai (đáp án: ${exp})</span>`;
+      });
+      if (q5Correct === 4) correct++;
+      document.getElementById('fb5').innerHTML = `Kết quả Câu 5 (${q5Correct}/4 ý): ` + q5Notes.join(' · ');
+
+      const q6Num = Number(ans.q6);
+      if (ans.q6 === key.q6 || q6Num === 2880) {
+        correct++;
+        document.getElementById('fb6').innerHTML = `<span class="ok">✔ Đúng! Chi phí ca đêm nhỏ nhất là 2880 nghìn đồng (khi v = 80 km/h).</span>`;
+      } else {
+        document.getElementById('fb6').innerHTML = `<span class="bad">✘ Chưa đúng — Đáp án đúng là 2880 (nghìn đồng).</span>`;
+      }
+
+      const status = document.getElementById('submitStatus');
+      status.style.display = 'block';
+      status.innerHTML = sentOk
+        ? `🎉 Đã gửi bài thành công! Em trả lời đúng <strong>${correct}/6</strong> câu (riêng Câu 5 đúng <strong>${q5Correct}/4</strong> ý).`
+        : `⚠️ Không thể kết nối Google Form ngay lúc này, nhưng kết quả đối chiếu nhanh đã hiển thị: <strong>${correct}/6</strong> câu đúng.`;
+
+      if (sentOk) {
+        document.getElementById('solutionUnlockBox').style.display = 'block';
+      }
+
+      btn.disabled = false;
+      btn.textContent = '🔁 Nộp lại bài';
+    });
+  </script>
+</body>
+</html>
