@@ -26,3 +26,7 @@
 2026-12-24_Toi_Uu_The_Tich_Hinh_Chop_Tu_Giac_Deu
 2026-12-24_Toi_Uu_The_Tich_Hinh_Non_Noi_Tiep_Hinh_Cau
 2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang
+2026-12-25_Ung_Dung_Tich_Phan_Nghieng_Ly_Hinh_Tru
+2026-12-25_Toi_Uu_Vi_Tri_Tram_Cap_Quang_Oxyz
+
+2026-12-25_Ung_Dung_Tich_Phan_Chuyen_Dong_Tau_Metro

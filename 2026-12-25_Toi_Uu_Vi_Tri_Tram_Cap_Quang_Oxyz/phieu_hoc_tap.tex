@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+\titleformat{\section}{\large\bfseries\color{blue!60!black}}{\thesection.}{0.5em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \bfseries PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\large \bfseries CHỦ ĐỀ: ỨNG DỤNG $Oxyz$ -- TỐI ƯU VỊ TRÍ TRẠM TRUNG CHUYỂN CÁP QUANG}\\[4pt]
+    \textit{Họ và tên: \dotfill \quad Lớp: \dotfill \quad Ngày: 25/12/2026}
+\end{center}
+\hrule
+\vspace{8pt}
+
+\section{TÓM TẮT LÝ THUYẾT}
+Trong không gian $Oxyz$, cho mặt phẳng $(P)$ và hai điểm $A, B$ nằm cùng phía đối với $(P)$. Xét điểm $M$ thay đổi trên mặt phẳng $(P)$:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Điểm đối xứng qua mặt phẳng $(Oxy)$:} Với điểm $B(x_B; y_B; z_B)$, điểm đối xứng của $B$ qua $(Oxy)$ có phương trình $z = 0$ là $B'(x_B; y_B; -z_B)$.
+    \item \textbf{Cực tiểu tổng khoảng cách $MA + MB$:}
+    Do $MB = MB'$ nên theo bất đẳng thức tam giác:
+    \[
+        MA + MB = MA + MB' \ge AB'.
+    \]
+    Dấu ``$=$'' xảy ra khi và chỉ khi $M = M_0 = AB' \cap (Oxy)$ (ba điểm $A, M_0, B'$ thẳng hàng và $M_0$ nằm giữa $A, B'$).
+    Khi đó $M_0$ chia đoạn $AB'$ theo tỉ số $\overrightarrow{AM_0} = t\overrightarrow{AB'}$ với
+    \[
+        t = \frac{z_A}{z_A + z_B} \in (0; 1).
+    \]
+    \item \textbf{Tính chất phản xạ:} Tại vị trí tối ưu $M_0$, các tia $M_0A$ và $M_0B$ tạo với vectơ pháp tuyến $\vec{k}=(0;0;1)$ của mặt đất các góc bằng nhau:
+    \[
+        \cos\theta_A = \frac{z_A}{M_0A} = \frac{z_B}{M_0B} = \cos\theta_B.
+    \]
+    \item \textbf{Cực tiểu tổng bình phương $MA^2 + MB^2$:} Gọi $I$ là trung điểm của đoạn thẳng $AB$. Theo định lý đường trung tuyến:
+    \[
+        MA^2 + MB^2 = 2MI^2 + \frac{AB^2}{2}.
+    \]
+    Do đó $MA^2 + MB^2$ đạt giá trị nhỏ nhất khi $M$ là hình chiếu vuông góc của $I$ lên mặt phẳng $(Oxy)$.
+\end{enumerate}
+
+\section{VÍ DỤ MINH HỌA}
+\textbf{Bài toán:} Trong không gian $Oxyz$ (đơn vị: mét), mặt đất là mặt phẳng $(Oxy)$. Hai điểm nối mạng đặt tại $A(0; 0; 2)$ và $B(3; 6; 4)$. Cần đặt một bộ chia tín hiệu $M$ trên mặt đất $(Oxy)$ sao cho tổng độ dài dây $MA + MB$ ngắn nhất. Tìm tọa độ $M$ và giá trị nhỏ nhất của $MA + MB$.
+
+\textbf{Lời giải:}
+\begin{itemize}[leftmargin=1.5em]
+    \item Hai điểm $A, B$ có $z_A = 2 > 0$, $z_B = 4 > 0$ nên nằm cùng phía đối với mặt phẳng $(Oxy)$.
+    \item Gọi $B'(3; 6; -4)$ là điểm đối xứng với $B$ qua $(Oxy)$. Khi đó $MB = MB'$ với mọi $M \in (Oxy)$.
+    \item Ta có $\overrightarrow{AB'} = (3; 6; -6)$, suy ra:
+    \[
+        MA + MB = MA + MB' \ge AB' = \sqrt{3^2 + 6^2 + (-6)^2} = \sqrt{81} = 9\ (\text{m}).
+    \]
+    \item Dấu bằng xảy ra khi $M = M_0 = AB' \cap (Oxy)$. Phương trình tham số đường thẳng $AB'$:
+    \[
+        \begin{cases} x = 3t \\ y = 6t \\ z = 2 - 6t \end{cases} \quad (t \in \mathbb{R}).
+    \]
+    Cho $z = 0 \Rightarrow 2 - 6t = 0 \Rightarrow t = \dfrac{1}{3}$. Suy ra $M_0(1; 2; 0)$.
+    \item Kiểm tra: $M_0A = \sqrt{1^2+2^2+2^2} = 3\text{ m}$, $M_0B = \sqrt{2^2+4^2+4^2} = 6\text{ m}$, tổng $M_0A + M_0B = 9\text{ m}$.
+\end{itemize}
+
+\section{ĐỀ BÀI TOÁN THỰC TẾ ÁP DỤNG}
+Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), mặt đất được mô hình hóa bởi mặt phẳng $(Oxy)$ có phương trình $z = 0$. Một kỹ sư mạng cần kéo một tuyến cáp quang từ đầu thu $A(2; 1; 6)$ đi xuống một trạm trung chuyển $M$ đặt trên mặt đất $(Oxy)$, rồi tiếp tục kéo từ $M$ lên đầu thu $B(8; 10; 12)$. Gọi $H_A(2; 1; 0)$ và $H_B(8; 10; 0)$ lần lượt là hình chiếu vuông góc của $A$ và $B$ lên mặt đất.
+
+\section{BÀI TẬP LUYỆN TẬP}
+
+\subsection*{Phần I. Câu trắc nghiệm nhiều phương án lựa chọn}
+
+\textbf{Câu 1.} Tọa độ điểm $B'$ đối xứng với $B(8; 10; 12)$ qua mặt phẳng $(Oxy)$ là:
+\begin{enumerate}[label=\textbf{\Alph*.},itemsep=2pt]
+    \item $(8; 10; -12)$
+    \item $(-8; -10; 12)$
+    \item $(-8; -10; -12)$
+    \item $(8; 10; 0)$
+\end{enumerate}
+
+\textbf{Câu 2.} Chiều dài đoạn thẳng nối trực tiếp hai đầu thu $A(2; 1; 6)$ và $B(8; 10; 12)$ bằng:
+\begin{enumerate}[label=\textbf{\Alph*.},itemsep=2pt]
+    \item $21\text{ m}$
+    \item $3\sqrt{17}\text{ m}$
+    \item $3\sqrt{13}\text{ m}$
+    \item $15\text{ m}$
+\end{enumerate}
+
+\textbf{Câu 3.} Tổng chiều dài cáp quang ngắn nhất $L_{\min} = \min_{M \in (Oxy)}(MA + MB)$ bằng:
+\begin{enumerate}[label=\textbf{\Alph*.},itemsep=2pt]
+    \item $18\text{ m}$
+    \item $20\text{ m}$
+    \item $21\text{ m}$
+    \item $24\text{ m}$
+\end{enumerate}
+
+\textbf{Câu 4.} Tọa độ vị trí đặt trạm trung chuyển tối ưu $M_0(x_0; y_0; 0) \in (Oxy)$ để $MA + MB$ đạt giá trị nhỏ nhất là:
+\begin{enumerate}[label=\textbf{\Alph*.},itemsep=2pt]
+    \item $(5; 5{,}5; 0)$
+    \item $(4; 4; 0)$
+    \item $(6; 7; 0)$
+    \item $(3; 2{,}5; 0)$
+\end{enumerate}
+
+\subsection*{Phần II. Câu trắc nghiệm đúng sai}
+
+\textbf{Câu 5.} Với hai đầu thu $A(2; 1; 6)$, $B(8; 10; 12)$, hai hình chiếu $H_A(2; 1; 0)$, $H_B(8; 10; 0)$ và điểm $M$ thay đổi trên mặt phẳng $(Oxy)$, xét tính đúng/sai của các khẳng định sau:
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=3pt]
+    \item Khi $M$ đạt vị trí tối ưu $M_0(4; 4; 0)$ thì độ dài hai nhánh cáp là $M_0A = 7\text{ m}$ và $M_0B = 14\text{ m}$.
+    \item Góc $\theta_A, \theta_B$ tạo bởi hai tia $M_0A, M_0B$ với vectơ pháp tuyến $\vec{k} = (0; 0; 1)$ của mặt đất thỏa mãn $\cos\theta_A = \cos\theta_B = \dfrac{6}{7}$.
+    \item Nếu đặt trạm $M$ tại trung điểm $H_I(5; 5{,}5; 0)$ của đoạn $H_A H_B$ thì tổng chiều dài cáp $MA + MB$ nhỏ hơn $21\text{ m}$.
+    \item Nếu yêu cầu kỹ thuật là tối thiểu hóa tổng bình phương $MA^2 + MB^2$ (thay vì $MA + MB$) thì giá trị nhỏ nhất của $MA^2 + MB^2$ đạt được tại $H_I(5; 5{,}5; 0)$ và bằng $238{,}5$.
+\end{enumerate}
+
+\subsection*{Phần III. Câu trắc nghiệm trả lời ngắn}
+
+\textbf{Câu 6.} Biết chi phí thi công mỗi mét cáp quang nối từ $A$ đến $M$ và từ $M$ đến $B$ đều là $120$ nghìn đồng. Hỏi tổng chi phí thi công cáp quang tối thiểu (đơn vị: nghìn đồng) là bao nhiêu?
+
+\vspace{6pt}
+\textbf{Trả lời:} \rule{4cm}{0.4pt}
+
+\end{document}

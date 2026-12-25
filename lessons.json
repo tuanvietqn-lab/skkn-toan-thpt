@@ -1,5 +1,29 @@
 [
     {
+        "id":  "2026-12-25_Ung_Dung_Tich_Phan_Chuyen_Dong_Tau_Metro",
+        "title":  "Ứng dụng tích phân: Bài toán chuyển động tàu điện Metro giữa hai nhà ga",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng tích phân hàm vận tốc từng khúc (parabol tăng tốc, chạy đều, hãm phanh tuyến tính) tính quãng đường AB = 855 m, vận tốc trung bình 14,25 m/s và tối ưu vận tốc cực đại v₀ = 22,8 m/s.",
+        "path":  "./2026-12-25_Ung_Dung_Tich_Phan_Chuyen_Dong_Tau_Metro/index.html",
+        "pdf":  "./2026-12-25_Ung_Dung_Tich_Phan_Chuyen_Dong_Tau_Metro/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-25_Toi_Uu_Vi_Tri_Tram_Cap_Quang_Oxyz",
+        "title":  "Ứng dụng Oxyz: Tối ưu vị trí trạm trung chuyển cáp quang trên mặt đất",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng phương pháp tọa độ Oxyz và phép đối xứng qua mặt phẳng (Oxy) tìm vị trí đặt trạm M(4; 4; 0) tối thiểu hóa tổng chiều dài cáp MA + MB = 21 m nối hai đầu thu A(2; 1; 6) và B(8; 10; 12).",
+        "path":  "./2026-12-25_Toi_Uu_Vi_Tri_Tram_Cap_Quang_Oxyz/index.html",
+        "pdf":  "./2026-12-25_Toi_Uu_Vi_Tri_Tram_Cap_Quang_Oxyz/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-25_Ung_Dung_Tich_Phan_Nghieng_Ly_Hinh_Tru",
+        "title":  "Ứng dụng tích phân: Thể tích nước khi nghiêng ly hình trụ",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng tích phân theo thiết diện tính thể tích phần nước còn lại khi nghiêng ly hình trụ đứng (R = 3 cm, H = 6 cm), khảo sát mốc 45° (V = 27π cm³) và mốc đường kính đáy α = arctan 2 (V = 36 cm³).",
+        "path":  "./2026-12-25_Ung_Dung_Tich_Phan_Nghieng_Ly_Hinh_Tru/index.html",
+        "pdf":  "./2026-12-25_Ung_Dung_Tich_Phan_Nghieng_Ly_Hinh_Tru/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang",
         "title":  "Ứng dụng tích phân: Thể tích nhiên liệu trong bồn trụ nằm ngang",
         "date":  "2026-12-25",

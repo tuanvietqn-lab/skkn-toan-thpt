@@ -1,0 +1,143 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{softbg}{HTML}{F0F9FF}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\large\bfseries ỨNG DỤNG TÍCH PHÂN: BÀI TOÁN CHUYỂN ĐỘNG TÀU ĐIỆN METRO}\\[6pt]
+    \rule{\textwidth}{0.8pt}
+\end{center}
+
+\noindent\textbf{Họ và tên:} \dotfill \quad \textbf{Lớp:} \makebox[2.5cm]{\dotfill}
+
+\section*{\color{primary} I. TÓM TẮT LÝ THUYẾT}
+\begin{tcolorbox}[colback=softbg,colframe=primary,title=\textbf{Kiến thức trọng tâm},breakable]
+Xét một vật chuyển động thẳng với phương trình vận tốc $v = v(t)$ liên tục trên đoạn $[a; b]$ ($t$ là thời gian, $a \le b$):
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Gia tốc tức thời:} $a(t) = v'(t)$. Nếu vật chuyển động biến đổi đều thì $v(t)$ là hàm bậc nhất và $a(t)$ là hằng số.
+    \item \textbf{Quãng đường đi được} từ thời điểm $t = a$ đến $t = b$ (với $v(t) \ge 0$ trên $[a; b]$):
+    \[
+        s = \int_{a}^{b} v(t)\,dt.
+    \]
+    \item \textbf{Tính chất cộng tích phân cho chuyển động nhiều giai đoạn:} Nếu $[a;b]$ chia thành các khoảng liên tiếp bởi $c, d$ thì
+    \[
+        \int_{a}^{b} v(t)\,dt = \int_{a}^{c} v_1(t)\,dt + \int_{c}^{d} v_2(t)\,dt + \int_{d}^{b} v_3(t)\,dt.
+    \]
+    \item \textbf{Vận tốc trung bình} trên đoạn $[a; b]$:
+    \[
+        v_{\mathrm{tb}} = \frac{1}{b - a} \int_{a}^{b} v(t)\,dt = \frac{s}{b - a}.
+    \]
+    \item \textbf{Lưu ý với hàm vận tốc bậc hai (cung parabol):} Nếu $v(t)$ đạt đỉnh tại $t = t_0$ với giá trị cực đại $v_{\max}$ và đi qua $(0; 0)$ thì $v(t) = \alpha(t - t_0)^2 + v_{\max}$, trong đó $\alpha$ xác định từ điều kiện $v(0) = 0$.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{\color{primary} II. VÍ DỤ MINH HỌA}
+\begin{tcolorbox}[colback=white,colframe=accent,title=\textbf{Ví dụ},breakable]
+Một ô tô điện chuyển động thẳng từ điểm dừng $M$ đến điểm dừng $N$ trong $40\text{ s}$ theo ba giai đoạn:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Từ $0$ đến $10\text{ s}$: Tăng tốc với vận tốc $v_1(t)$ (m/s) có đồ thị là cung parabol đi qua gốc tọa độ và đạt đỉnh $(10; 15)$.
+    \item Từ $10$ đến $30\text{ s}$: Chạy đều với vận tốc không đổi $15\text{ m/s}$.
+    \item Từ $30$ đến $40\text{ s}$: Hãm phanh giảm tốc đều cho đến khi dừng hẳn.
+\end{itemize}
+Tính quãng đường $MN$ và vận tốc trung bình của ô tô điện trên cả hành trình.
+\end{tcolorbox}
+
+\noindent\textbf{\color{accent} Lời giải:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Giai đoạn 1 ($0 \le t \le 10$ s):} Vì parabol có đỉnh $(10; 15)$ nên $v_1(t) = \alpha(t - 10)^2 + 15$. Do $v_1(0) = 0$ suy ra $100\alpha + 15 = 0 \Leftrightarrow \alpha = -\dfrac{3}{20}$. Vậy
+    \[
+        v_1(t) = -\frac{3}{20}(t - 10)^2 + 15 = -\frac{3}{20}t^2 + 3t.
+    \]
+    Quãng đường đi được trong giai đoạn 1:
+    \[
+        s_1 = \int_{0}^{10} \left(-\frac{3}{20}t^2 + 3t\right) dt = \left[-\frac{t^3}{20} + \frac{3t^2}{2}\right]_{0}^{10} = -50 + 150 = 100\text{ m}.
+    \]
+    \item \textbf{Giai đoạn 2 ($10 \le t \le 30$ s):} Quãng đường đi được là $s_2 = \int_{10}^{30} 15\,dt = 15 \cdot 20 = 300\text{ m}$.
+    \item \textbf{Giai đoạn 3 ($30 \le t \le 40$ s):} Đồ thị vận tốc là đoạn thẳng nối $(30; 15)$ và $(40; 0)$, do đó $s_3$ bằng diện tích tam giác vuông:
+    \[
+        s_3 = \frac{1}{2} \cdot (40 - 30) \cdot 15 = 75\text{ m}.
+    \]
+    \item \textbf{Kết luận:} Tổng quãng đường $MN = s_1 + s_2 + s_3 = 100 + 300 + 75 = 475\text{ m}$.\\
+    Vận tốc trung bình trên cả hành trình: $v_{\mathrm{tb}} = \dfrac{475}{40} = 11{,}875\text{ m/s}$.
+\end{enumerate}
+
+\section*{\color{primary} III. BÀI TẬP LUYỆN TẬP}
+\begin{tcolorbox}[colback=softbg,colframe=primary,title=\textbf{Đề bài chung},breakable]
+Một đoàn tàu điện Metro chạy thẳng từ ga $A$ đến ga $B$ trong tổng thời gian $60\text{ s}$ theo ba giai đoạn liên tiếp:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Giai đoạn 1 ($0 \le t \le 15$ s):} Tàu xuất phát từ trạng thái nghỉ ($v(0)=0$) và tăng tốc với vận tốc $v_1(t)$ (m/s) có đồ thị là một cung parabol đạt đỉnh tại $t = 15\text{ s}$ với vận tốc cực đại $v_{\max} = 18\text{ m/s}$.
+    \item \textbf{Giai đoạn 2 ($15 \le t \le 45$ s):} Tàu chuyển động đều với vận tốc không đổi $18\text{ m/s}$.
+    \item \textbf{Giai đoạn 3 ($45 \le t \le 60$ s):} Tàu hãm phanh giảm tốc đều (vận tốc là hàm bậc nhất theo $t$) cho đến khi dừng hẳn tại ga $B$ ($v(60)=0$).
+\end{itemize}
+\end{tcolorbox}
+
+\subsection*{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn (chọn 1 đáp án đúng)}
+
+\noindent\textbf{Câu 1.} Biểu thức vận tốc $v_1(t)$ (đơn vị: m/s) của đoàn tàu trong giai đoạn tăng tốc ($0 \le t \le 15\text{ s}$) là:
+\begin{tabularx}{\textwidth}{XX}
+    \textbf{A.} $v_1(t) = -\dfrac{2}{25}t^2 + \dfrac{12}{5}t$ &
+    \textbf{B.} $v_1(t) = -\dfrac{4}{25}t^2 + \dfrac{12}{5}t$ \\[6pt]
+    \textbf{C.} $v_1(t) = -\dfrac{2}{25}t^2 + \dfrac{6}{5}t$ &
+    \textbf{D.} $v_1(t) = -\dfrac{1}{25}t^2 + \dfrac{12}{5}t$
+\end{tabularx}
+
+\vspace{6pt}
+\noindent\textbf{Câu 2.} Quãng đường tàu đi được trong giai đoạn tăng tốc ($0 \le t \le 15\text{ s}$) bằng:
+\begin{tabularx}{\textwidth}{XXXX}
+    \textbf{A.} $135\text{ m}$ &
+    \textbf{B.} $180\text{ m}$ &
+    \textbf{C.} $200\text{ m}$ &
+    \textbf{D.} $270\text{ m}$
+\end{tabularx}
+
+\vspace{6pt}
+\noindent\textbf{Câu 3.} Tổng chiều dài quãng đường $AB$ giữa hai nhà ga bằng:
+\begin{tabularx}{\textwidth}{XXXX}
+    \textbf{A.} $765\text{ m}$ &
+    \textbf{B.} $810\text{ m}$ &
+    \textbf{C.} $855\text{ m}$ &
+    \textbf{D.} $900\text{ m}$
+\end{tabularx}
+
+\vspace{6pt}
+\noindent\textbf{Câu 4.} Vận tốc trung bình của đoàn tàu trên toàn bộ hành trình từ ga $A$ đến ga $B$ là:
+\begin{tabularx}{\textwidth}{XXXX}
+    \textbf{A.} $13{,}5\text{ m/s}$ &
+    \textbf{B.} $14{,}0\text{ m/s}$ &
+    \textbf{C.} $14{,}25\text{ m/s}$ &
+    \textbf{D.} $15{,}0\text{ m/s}$
+\end{tabularx}
+
+\subsection*{Phần 2. Câu hỏi trắc nghiệm Đúng / Sai}
+\noindent\textbf{Câu 5.} Xét tính đúng/sai của các mệnh đề sau về hành trình của đoàn tàu Metro:
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.8em,itemsep=4pt]
+    \item Trong giai đoạn 3 ($45 \le t \le 60\text{ s}$), gia tốc của đoàn tàu là hằng số bằng $-1{,}2\text{ m/s}^2$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Tại thời điểm $t = 10\text{ s}$, vận tốc của tàu đạt đúng $16\text{ m/s}$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Trong $5\text{ s}$ đầu của giai đoạn hãm phanh ($45 \le t \le 50\text{ s}$), tàu đi được quãng đường là $90\text{ m}$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Thời điểm tàu đi được đúng một nửa quãng đường $AB$ là $t = 28{,}75\text{ s}$. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\subsection*{Phần 3. Câu hỏi trắc nghiệm trả lời ngắn}
+\noindent\textbf{Câu 6.} Nếu vẫn giữ nguyên thời gian tăng tốc parabol ($15\text{ s}$ đầu) và thời gian hãm phanh tuyến tính ($15\text{ s}$ cuối), muốn rút ngắn tổng thời gian hành trình từ ga $A$ đến ga $B$ (dài $855\text{ m}$) xuống còn $50\text{ s}$ thì vận tốc cực đại $v_0$ (đơn vị: m/s) ở giai đoạn chạy đều phải bằng bao nhiêu?
+
+\vspace{8pt}
+\noindent\textbf{Đáp số:} \makebox[4cm]{\dotfill} (m/s)
+
+\end{document}

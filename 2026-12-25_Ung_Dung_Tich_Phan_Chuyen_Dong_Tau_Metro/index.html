@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ứng dụng tích phân: Chuyển động tàu điện Metro</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #19243d;
+      --border: #2a3a5c;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+    header {
+      text-align: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #172554, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    header .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      color: #f8fafc;
+    }
+    .problem-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .problem-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .problem-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    section.card > h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .canvas-wrap {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .canvas-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-accent { background: #059669; color: #fff; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border-color: var(--border); }
+    .btn-warn { background: #b45309; color: #fff; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric .label { font-size: 0.78rem; color: var(--muted); }
+    .metric .value { font-size: 1.08rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .video-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 0;
+    }
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .doc-links .btn { flex: 1 1 240px; }
+    .identity-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .field input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1526;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .q-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .q-grid .q-box { margin-bottom: 0; }
+    .q-title { font-weight: 700; margin-bottom: 8px; font-size: 0.95rem; }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .options label:hover { background: rgba(56, 189, 248, 0.08); }
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .tf-row:last-child { border-bottom: none; }
+    .tf-radios {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .tf-radios label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #submitStatus {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+    #submitStatus.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--accent);
+      color: #d1fae5;
+    }
+    #submitStatus.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid var(--danger);
+      color: #fee2e2;
+    }
+    #solutionUnlockBox {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid var(--accent);
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .canvas-grid, .controls, .q-grid, .identity-row { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .tf-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Toán 12 • GDPT 2018 • Ứng dụng tích phân</div>
+      <h1>Bài toán chuyển động tàu điện Metro giữa hai nhà ga</h1>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p style="margin:0 0 6px;">Một đoàn tàu điện Metro chạy thẳng từ ga $A$ đến ga $B$ trong tổng thời gian $60\text{ s}$ theo ba giai đoạn liên tiếp:</p>
+      <ul>
+        <li><strong>Giai đoạn 1 ($0 \le t \le 15\text{ s}$):</strong> Tàu xuất phát từ trạng thái nghỉ ($v(0)=0$) và tăng tốc với vận tốc $v_1(t)$ (đơn vị: m/s) có đồ thị là một cung parabol đạt đỉnh tại $t = 15\text{ s}$ với vận tốc cực đại $v_{\max} = 18\text{ m/s}$.</li>
+        <li><strong>Giai đoạn 2 ($15 \le t \le 45\text{ s}$):</strong> Tàu chuyển động đều với vận tốc không đổi $18\text{ m/s}$.</li>
+        <li><strong>Giai đoạn 3 ($45 \le t \le 60\text{ s}$):</strong> Tàu hãm phanh giảm tốc đều (vận tốc là hàm bậc nhất theo $t$) cho đến khi dừng hẳn tại ga $B$ ($v(60)=0$).</li>
+      </ul>
+    </div>
+
+    <section class="card">
+      <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+      <div class="canvas-grid">
+        <div class="canvas-wrap">
+          <div class="canvas-title">🚄 Hành trình tàu điện Metro trên tuyến $AB = 855\text{ m}$</div>
+          <canvas id="trainCanvas" width="520" height="270"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas-title">📈 Đồ thị vận tốc $v(t)$ &amp; Diện tích tích phân $s(t) = \int_0^t v(u)\,du$</div>
+          <canvas id="graphCanvas" width="520" height="270"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-group">
+          <label for="timeSlider"><span>Thời điểm $t$</span><strong id="timeLabel">0,00 s</strong></label>
+          <input type="range" id="timeSlider" min="0" max="60" step="0.25" value="0">
+        </div>
+        <div class="slider-group">
+          <label for="vmaxSlider"><span>Vận tốc cực đại $v_0$ (giữ $AB = 855\text{ m}$)</span><strong id="vmaxLabel">18,0 m/s</strong></label>
+          <input type="range" id="vmaxSlider" min="12" max="25" step="0.2" value="18">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="playBtn">▶ Chạy mô phỏng</button>
+        <button type="button" class="btn btn-accent" id="optBtn">🎯 Mốc tối ưu ($v_{\max} = 18\text{ m/s}$, $t = 15\text{ s}$)</button>
+        <button type="button" class="btn btn-ghost" id="halfBtn">📍 Nửa quãng đường ($t = 28{,}75\text{ s}$)</button>
+        <button type="button" class="btn btn-warn" id="fastBtn">⚡ Kịch bản $T = 50\text{ s}$ ($v_0 = 22{,}8\text{ m/s}$)</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="label">Thời điểm $t$</div><div class="value" id="mTime">0,00 s</div></div>
+        <div class="metric"><div class="label">Vận tốc tức thời $v(t)$</div><div class="value" id="mVel">0,00 m/s</div></div>
+        <div class="metric"><div class="label">Gia tốc $a(t) = v'(t)$</div><div class="value" id="mAcc">2,40 m/s²</div></div>
+        <div class="metric"><div class="label">Quãng đường $s(t)$</div><div class="value" id="mDist">0,00 m</div></div>
+        <div class="metric"><div class="label">Tổng thời gian $T$</div><div class="value" id="mTotalT">60,00 s</div></div>
+        <div class="metric"><div class="label">Giai đoạn hiện tại</div><div class="value" id="mStage" style="color:var(--accent)">Tăng tốc (Parabol)</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Video minh họa trực quan</h2>
+      <video controls preload="metadata" style="width:100%; border-radius:12px;">
+        <source src="./video_hoan_chinh.mp4" type="video/mp4">
+      </video>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Phiếu học tập &amp; Nộp bài luyện tập</h2>
+      <div class="doc-links">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+        <div class="identity-row">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" required placeholder="Ví dụ: Nguyễn Văn An">
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" required placeholder="Ví dụ: 12A1">
+          </div>
+        </div>
+
+        <div class="q-grid">
+          <div class="q-box">
+            <div class="q-title">Câu 1. Biểu thức vận tốc $v_1(t)$ (đơn vị: m/s) trong giai đoạn tăng tốc ($0 \le t \le 15\text{ s}$) là:</div>
+            <div class="options">
+              <label><input type="radio" name="q1" value="A" required> A. $v_1(t) = -\frac{2}{25}t^2 + \frac{12}{5}t$</label>
+              <label><input type="radio" name="q1" value="B"> B. $v_1(t) = -\frac{4}{25}t^2 + \frac{12}{5}t$</label>
+              <label><input type="radio" name="q1" value="C"> C. $v_1(t) = -\frac{2}{25}t^2 + \frac{6}{5}t$</label>
+              <label><input type="radio" name="q1" value="D"> D. $v_1(t) = -\frac{1}{25}t^2 + \frac{12}{5}t$</label>
+            </div>
+          </div>
+
+          <div class="q-box">
+            <div class="q-title">Câu 2. Quãng đường tàu đi được trong giai đoạn tăng tốc ($0 \le t \le 15\text{ s}$) bằng:</div>
+            <div class="options">
+              <label><input type="radio" name="q2" value="A" required> A. $135\text{ m}$</label>
+              <label><input type="radio" name="q2" value="B"> B. $180\text{ m}$</label>
+              <label><input type="radio" name="q2" value="C"> C. $200\text{ m}$</label>
+              <label><input type="radio" name="q2" value="D"> D. $270\text{ m}$</label>
+            </div>
+          </div>
+
+          <div class="q-box">
+            <div class="q-title">Câu 3. Tổng chiều dài quãng đường $AB$ giữa hai nhà ga bằng:</div>
+            <div class="options">
+              <label><input type="radio" name="q3" value="A" required> A. $765\text{ m}$</label>
+              <label><input type="radio" name="q3" value="B"> B. $810\text{ m}$</label>
+              <label><input type="radio" name="q3" value="C"> C. $855\text{ m}$</label>
+              <label><input type="radio" name="q3" value="D"> D. $900\text{ m}$</label>
+            </div>
+          </div>
+
+          <div class="q-box">
+            <div class="q-title">Câu 4. Vận tốc trung bình của đoàn tàu trên toàn bộ hành trình từ ga $A$ đến ga $B$ là:</div>
+            <div class="options">
+              <label><input type="radio" name="q4" value="A" required> A. $13{,}5\text{ m/s}$</label>
+              <label><input type="radio" name="q4" value="B"> B. $14{,}0\text{ m/s}$</label>
+              <label><input type="radio" name="q4" value="C"> C. $14{,}25\text{ m/s}$</label>
+              <label><input type="radio" name="q4" value="D"> D. $15{,}0\text{ m/s}$</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-box">
+          <div class="q-title">Câu 5. Xét tính đúng/sai của các mệnh đề sau về hành trình của đoàn tàu Metro:</div>
+          <div class="tf-row">
+            <span><strong>a)</strong> Trong giai đoạn 3 ($45 \le t \le 60\text{ s}$), gia tốc của đoàn tàu là hằng số bằng $-1{,}2\text{ m/s}^2$.</span>
+            <div class="tf-radios">
+              <label><input type="radio" name="q5a" value="Đúng" required> Đúng</label>
+              <label><input type="radio" name="q5a" value="Sai"> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <span><strong>b)</strong> Tại thời điểm $t = 10\text{ s}$, vận tốc của tàu đạt đúng $16\text{ m/s}$.</span>
+            <div class="tf-radios">
+              <label><input type="radio" name="q5b" value="Đúng" required> Đúng</label>
+              <label><input type="radio" name="q5b" value="Sai"> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <span><strong>c)</strong> Trong $5\text{ s}$ đầu của giai đoạn hãm phanh ($45 \le t \le 50\text{ s}$), tàu đi được quãng đường là $90\text{ m}$.</span>
+            <div class="tf-radios">
+              <label><input type="radio" name="q5c" value="Đúng" required> Đúng</label>
+              <label><input type="radio" name="q5c" value="Sai"> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <span><strong>d)</strong> Thời điểm tàu đi được đúng một nửa quãng đường $AB$ là $t = 28{,}75\text{ s}$.</span>
+            <div class="tf-radios">
+              <label><input type="radio" name="q5d" value="Đúng" required> Đúng</label>
+              <label><input type="radio" name="q5d" value="Sai"> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-box">
+          <div class="q-title">Câu 6 (Trả lời ngắn). Nếu vẫn giữ nguyên thời gian tăng tốc parabol ($15\text{ s}$ đầu) và thời gian hãm phanh tuyến tính ($15\text{ s}$ cuối), muốn rút ngắn tổng thời gian hành trình từ ga $A$ đến ga $B$ (dài $855\text{ m}$) xuống còn $50\text{ s}$ thì vận tốc cực đại $v_0$ (đơn vị: m/s) ở giai đoạn chạy đều phải bằng bao nhiêu?</div>
+          <div class="field" style="max-width:260px;">
+            <input type="text" id="q6Input" required placeholder="Nhập đáp số (ví dụ: 22,8)">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; font-size:1rem;">🚀 Nộp bài &amp; Đối chiếu kết quả</button>
+      </form>
+
+      <div id="submitStatus"></div>
+      <div id="solutionUnlockBox" style="display: none;">
+        <p style="margin:0 0 10px; font-weight:600; color:#d1fae5;">🎉 Bạn đã mở khóa tài liệu lời giải chi tiết!</p>
+        <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">🔓 Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TOTAL_DIST = 855;
+    const T1 = 15, T3_DUR = 15;
+    const trainCanvas = document.getElementById('trainCanvas');
+    const tCtx = trainCanvas.getContext('2d');
+    const graphCanvas = document.getElementById('graphCanvas');
+    const gCtx = graphCanvas.getContext('2d');
+
+    const timeSlider = document.getElementById('timeSlider');
+    const vmaxSlider = document.getElementById('vmaxSlider');
+    const playBtn = document.getElementById('playBtn');
+
+    let playing = false;
+    let rafId = null;
+    let lastTs = null;
+
+    function fmt(n, digits = 2) {
+      return n.toFixed(digits).replace('.', ',');
+    }
+
+    function getParams() {
+      const v0 = parseFloat(vmaxSlider.value);
+      const tTotal = 12.5 + TOTAL_DIST / v0;
+      const t2End = tTotal - T3_DUR;
+      return { v0, tTotal, t2End };
+    }
+
+    function evalMotion(t, v0) {
+      const { tTotal, t2End } = getParams();
+      const tc = Math.max(0, Math.min(tTotal, t));
+      const s1Full = 10 * v0;
+      const s2Full = (t2End - T1) * v0;
+      let v, a, s, stage, stageColor;
+      if (tc <= T1) {
+        const k = -v0 / (T1 * T1);
+        v = k * Math.pow(tc - T1, 2) + v0;
+        a = 2 * k * (tc - T1);
+        s = (k / 3) * (Math.pow(tc - T1, 3) + Math.pow(T1, 3)) + v0 * tc;
+        stage = 'Tăng tốc (Parabol)';
+        stageColor = '#38bdf8';
+      } else if (tc <= t2End) {
+        v = v0;
+        a = 0;
+        s = s1Full + v0 * (tc - T1);
+        stage = 'Chuyển động đều';
+        stageColor = '#34d399';
+      } else {
+        const u = tc - t2End;
+        const dec = -v0 / T3_DUR;
+        v = v0 + dec * u;
+        a = dec;
+        s = s1Full + s2Full + v0 * u + 0.5 * dec * u * u;
+        stage = 'Hãm phanh tuyến tính';
+        stageColor = '#fbbf24';
+      }
+      return { t: tc, v, a, s, stage, stageColor, s1Full, s2End: s1Full + s2Full, t2End, tTotal };
+    }
+
+    function drawTrain(state, v0) {
+      const W = trainCanvas.width, H = trainCanvas.height;
+      tCtx.clearRect(0, 0, W, H);
+
+      tCtx.fillStyle = '#0f172a';
+      tCtx.fillRect(0, 0, W, H);
+
+      const x0 = 42, x1 = W - 42, trackY = 165;
+      const span = x1 - x0;
+      const toX = (dist) => x0 + (dist / TOTAL_DIST) * span;
+
+      // Stage color bars along track
+      const xs1 = toX(state.s1Full);
+      const xs2 = toX(state.s2End);
+      tCtx.fillStyle = 'rgba(56,189,248,0.22)';
+      tCtx.fillRect(x0, trackY - 10, xs1 - x0, 12);
+      tCtx.fillStyle = 'rgba(52,211,153,0.22)';
+      tCtx.fillRect(xs1, trackY - 10, xs2 - xs1, 12);
+      tCtx.fillStyle = 'rgba(251,191,36,0.22)';
+      tCtx.fillRect(xs2, trackY - 10, x1 - xs2, 12);
+
+      // Rail line
+      tCtx.strokeStyle = '#64748b';
+      tCtx.lineWidth = 4;
+      tCtx.beginPath();
+      tCtx.moveTo(x0, trackY);
+      tCtx.lineTo(x1, trackY);
+      tCtx.stroke();
+
+      // Sleepers
+      tCtx.strokeStyle = '#334155';
+      tCtx.lineWidth = 2;
+      for (let d = 0; d <= TOTAL_DIST; d += 30) {
+        const x = toX(d);
+        tCtx.beginPath();
+        tCtx.moveTo(x, trackY + 2);
+        tCtx.lineTo(x, trackY + 9);
+        tCtx.stroke();
+      }
+
+      // Station markers
+      const marks = [
+        { d: 0, label: 'Ga A (0 m)', c: '#38bdf8', dy: 28 },
+        { d: state.s1Full, label: Math.round(state.s1Full) + ' m', c: '#38bdf8', dy: 46 },
+        { d: TOTAL_DIST / 2, label: '427,5 m', c: '#e2e8f0', dy: 28 },
+        { d: state.s2End, label: Math.round(state.s2End) + ' m', c: '#fbbf24', dy: 46 },
+        { d: TOTAL_DIST, label: 'Ga B (855 m)', c: '#34d399', dy: 28 }
+      ];
+      tCtx.textAlign = 'center';
+      tCtx.font = '11px system-ui';
+      marks.forEach(m => {
+        const x = toX(m.d);
+        tCtx.fillStyle = m.c;
+        tCtx.beginPath();
+        tCtx.arc(x, trackY, 4.5, 0, Math.PI * 2);
+        tCtx.fill();
+        tCtx.fillText(m.label, x, trackY + m.dy);
+      });
+
+      // Train icon
+      const tx = toX(state.s);
+      const tw = 56, th = 28;
+      tCtx.fillStyle = state.stageColor;
+      tCtx.beginPath();
+      tCtx.roundRect(tx - tw / 2, trackY - th - 6, tw, th, 8);
+      tCtx.fill();
+      tCtx.fillStyle = '#0b1120';
+      tCtx.fillRect(tx - 18, trackY - th + 1, 14, 11);
+      tCtx.fillRect(tx + 2, trackY - th + 1, 16, 11);
+      tCtx.fillStyle = '#e2e8f0';
+      tCtx.beginPath();
+      tCtx.arc(tx - 14, trackY - 5, 4.5, 0, Math.PI * 2);
+      tCtx.arc(tx + 14, trackY - 5, 4.5, 0, Math.PI * 2);
+      tCtx.fill();
+
+      // Speed progress bar at top
+      const barX = 42, barY = 30, barW = W - 84, barH = 16;
+      tCtx.fillStyle = '#1e293b';
+      tCtx.beginPath();
+      tCtx.roundRect(barX, barY, barW, barH, 8);
+      tCtx.fill();
+      tCtx.fillStyle = state.stageColor;
+      tCtx.beginPath();
+      tCtx.roundRect(barX, barY, barW * (state.v / 25), barH, 8);
+      tCtx.fill();
+
+      tCtx.fillStyle = '#f8fafc';
+      tCtx.font = 'bold 13px system-ui';
+      tCtx.textAlign = 'left';
+      tCtx.fillText('v(t) = ' + fmt(state.v) + ' m/s', barX, barY - 8);
+      tCtx.textAlign = 'right';
+      tCtx.fillText('s(t) = ' + fmt(state.s) + ' / 855 m', barX + barW, barY - 8);
+
+      // Legend
+      tCtx.textAlign = 'center';
+      tCtx.font = '12px system-ui';
+      tCtx.fillStyle = state.stageColor;
+      tCtx.fillText('Giai đoạn: ' + state.stage + ' (v₀ = ' + fmt(v0, 1) + ' m/s)', W / 2, 86);
+    }
+
+    function drawGraph(state, v0) {
+      const W = graphCanvas.width, H = graphCanvas.height;
+      gCtx.clearRect(0, 0, W, H);
+      gCtx.fillStyle = '#0f172a';
+      gCtx.fillRect(0, 0, W, H);
+
+      const padL = 46, padR = 18, padT = 20, padB = 34;
+      const gW = W - padL - padR, gH = H - padT - padB;
+      const maxT = Math.max(60, Math.ceil(state.tTotal / 10) * 10);
+      const maxV = 26;
+
+      const xOf = (t) => padL + (t / maxT) * gW;
+      const yOf = (v) => padT + gH - (v / maxV) * gH;
+
+      // Grid
+      gCtx.strokeStyle = '#1e293b';
+      gCtx.lineWidth = 1;
+      for (let v = 0; v <= maxV; v += 5) {
+        const y = yOf(v);
+        gCtx.beginPath(); gCtx.moveTo(padL, y); gCtx.lineTo(W - padR, y); gCtx.stroke();
+        gCtx.fillStyle = '#94a3b8'; gCtx.font = '11px system-ui'; gCtx.textAlign = 'right';
+        gCtx.fillText(v, padL - 6, y + 4);
+      }
+      for (let t = 0; t <= maxT; t += 15) {
+        const x = xOf(t);
+        gCtx.beginPath(); gCtx.moveTo(x, padT); gCtx.lineTo(x, padT + gH); gCtx.stroke();
+        gCtx.fillStyle = '#94a3b8'; gCtx.font = '11px system-ui'; gCtx.textAlign = 'center';
+        gCtx.fillText(t, x, padT + gH + 16);
+      }
+
+      // Shaded integral area from 0 to state.t
+      gCtx.beginPath();
+      gCtx.moveTo(xOf(0), yOf(0));
+      const steps = 120;
+      for (let i = 0; i <= steps; i++) {
+        const tt = (state.t * i) / steps;
+        const st = evalMotion(tt, v0);
+        gCtx.lineTo(xOf(tt), yOf(st.v));
+      }
+      gCtx.lineTo(xOf(state.t), yOf(0));
+      gCtx.closePath();
+      gCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      gCtx.fill();
+
+      // Full curve colored by stage
+      const drawSeg = (ta, tb, color) => {
+        gCtx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const tt = ta + ((tb - ta) * i) / 50;
+          const st = evalMotion(tt, v0);
+          if (i === 0) gCtx.moveTo(xOf(tt), yOf(st.v));
+          else gCtx.lineTo(xOf(tt), yOf(st.v));
+        }
+        gCtx.strokeStyle = color;
+        gCtx.lineWidth = 3;
+        gCtx.stroke();
+      };
+      drawSeg(0, T1, '#38bdf8');
+      drawSeg(T1, state.t2End, '#34d399');
+      drawSeg(state.t2End, state.tTotal, '#fbbf24');
+
+      // Axes
+      gCtx.strokeStyle = '#94a3b8';
+      gCtx.lineWidth = 1.5;
+      gCtx.beginPath();
+      gCtx.moveTo(padL, padT);
+      gCtx.lineTo(padL, padT + gH);
+      gCtx.lineTo(W - padR, padT + gH);
+      gCtx.stroke();
+
+      gCtx.fillStyle = '#cbd5e1';
+      gCtx.font = '11px system-ui';
+      gCtx.textAlign = 'center';
+      gCtx.fillText('t (s)', padL + gW / 2, H - 5);
+      gCtx.textAlign = 'left';
+      gCtx.fillText('v (m/s)', padL + 4, padT + 10);
+
+      // Current cursor point
+      const cx = xOf(state.t), cy = yOf(state.v);
+      gCtx.setLineDash([4, 4]);
+      gCtx.strokeStyle = '#e2e8f0';
+      gCtx.lineWidth = 1;
+      gCtx.beginPath(); gCtx.moveTo(cx, yOf(0)); gCtx.lineTo(cx, cy); gCtx.stroke();
+      gCtx.setLineDash([]);
+
+      gCtx.fillStyle = '#fff';
+      gCtx.beginPath(); gCtx.arc(cx, cy, 5.5, 0, Math.PI * 2); gCtx.fill();
+      gCtx.strokeStyle = state.stageColor;
+      gCtx.lineWidth = 2.5;
+      gCtx.stroke();
+    }
+
+    function render() {
+      const { v0, tTotal } = getParams();
+      timeSlider.max = tTotal.toFixed(2);
+      if (parseFloat(timeSlider.value) > tTotal) timeSlider.value = tTotal.toFixed(2);
+      const t = parseFloat(timeSlider.value);
+      const state = evalMotion(t, v0);
+
+      document.getElementById('timeLabel').textContent = fmt(state.t) + ' s';
+      document.getElementById('vmaxLabel').textContent = fmt(v0, 1) + ' m/s';
+      document.getElementById('mTime').textContent = fmt(state.t) + ' s';
+      document.getElementById('mVel').textContent = fmt(state.v) + ' m/s';
+      document.getElementById('mAcc').textContent = fmt(state.a) + ' m/s²';
+      document.getElementById('mDist').textContent = fmt(state.s) + ' m';
+      document.getElementById('mTotalT').textContent = fmt(state.tTotal) + ' s';
+      const stEl = document.getElementById('mStage');
+      stEl.textContent = state.stage;
+      stEl.style.color = state.stageColor;
+
+      drawTrain(state, v0);
+      drawGraph(state, v0);
+    }
+
+    function tick(ts) {
+      if (!playing) return;
+      if (lastTs === null) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      const { tTotal } = getParams();
+      let next = parseFloat(timeSlider.value) + dt * 8;
+      if (next >= tTotal) {
+        next = tTotal;
+        stopPlay();
+      }
+      timeSlider.value = next.toFixed(2);
+      render();
+      if (playing) rafId = requestAnimationFrame(tick);
+    }
+
+    function stopPlay() {
+      playing = false;
+      lastTs = null;
+      if (rafId) cancelAnimationFrame(rafId);
+      playBtn.textContent = '▶ Chạy mô phỏng';
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        stopPlay();
+      } else {
+        const { tTotal } = getParams();
+        if (parseFloat(timeSlider.value) >= tTotal - 0.1) timeSlider.value = '0';
+        playing = true;
+        playBtn.textContent = '⏸ Tạm dừng';
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+
+    timeSlider.addEventListener('input', () => { stopPlay(); render(); });
+    vmaxSlider.addEventListener('input', () => { render(); });
+
+    document.getElementById('optBtn').addEventListener('click', () => {
+      stopPlay();
+      vmaxSlider.value = '18';
+      timeSlider.value = '15';
+      render();
+    });
+    document.getElementById('halfBtn').addEventListener('click', () => {
+      stopPlay();
+      vmaxSlider.value = '18';
+      timeSlider.value = '28.75';
+      render();
+    });
+    document.getElementById('fastBtn').addEventListener('click', () => {
+      stopPlay();
+      vmaxSlider.value = '22.8';
+      timeSlider.value = '15';
+      render();
+    });
+
+    render();
+
+    // Form submit to Google Form + instant grading
+    const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+    const LESSON_ID = '2026-12-25_Ung_Dung_Tich_Phan_Chuyen_Dong_Tau_Metro';
+    const ANSWER_KEY = {
+      q1: 'A', q2: 'B', q3: 'C', q4: 'C',
+      q5a: 'Đúng', q5b: 'Đúng', q5c: 'Sai', q5d: 'Đúng',
+      q6: 22.8
+    };
+
+    document.getElementById('quizForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value || '';
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value || '';
+      const q3 = document.querySelector('input[name="q3"]:checked')?.value || '';
+      const q4 = document.querySelector('input[name="q4"]:checked')?.value || '';
+      const q5a = document.querySelector('input[name="q5a"]:checked')?.value || '';
+      const q5b = document.querySelector('input[name="q5b"]:checked')?.value || '';
+      const q5c = document.querySelector('input[name="q5c"]:checked')?.value || '';
+      const q5d = document.querySelector('input[name="q5d"]:checked')?.value || '';
+      const q6Raw = document.getElementById('q6Input').value.trim();
+      const q6Num = parseFloat(q6Raw.replace(',', '.'));
+
+      const fd = new URLSearchParams();
+      fd.append('entry.980969918', LESSON_ID);
+      fd.append('entry.36965356', name);
+      fd.append('entry.100231852', cls);
+      fd.append('entry.963995213', q1);
+      fd.append('entry.630697823', q2);
+      fd.append('entry.1812337632', q3);
+      fd.append('entry.386971324', q4);
+      fd.append('entry.242055718', q5a);
+      fd.append('entry.1875323159', q5b);
+      fd.append('entry.337845801', q5c);
+      fd.append('entry.1886196735', q5d);
+      fd.append('entry.296083013', q6Raw);
+
+      let score = 0;
+      const notes = [];
+      if (q1 === ANSWER_KEY.q1) score++; else notes.push('Câu 1 đúng: A');
+      if (q2 === ANSWER_KEY.q2) score++; else notes.push('Câu 2 đúng: B');
+      if (q3 === ANSWER_KEY.q3) score++; else notes.push('Câu 3 đúng: C');
+      if (q4 === ANSWER_KEY.q4) score++; else notes.push('Câu 4 đúng: C');
+      const tfWrong = [];
+      if (q5a === ANSWER_KEY.q5a) score++; else tfWrong.push('5a: Đúng');
+      if (q5b === ANSWER_KEY.q5b) score++; else tfWrong.push('5b: Đúng');
+      if (q5c === ANSWER_KEY.q5c) score++; else tfWrong.push('5c: Sai');
+      if (q5d === ANSWER_KEY.q5d) score++; else tfWrong.push('5d: Đúng');
+      if (tfWrong.length) notes.push('Câu 5 (' + tfWrong.join(', ') + ')');
+      if (!Number.isNaN(q6Num) && Math.abs(q6Num - ANSWER_KEY.q6) <= 0.05) score++;
+      else notes.push('Câu 6 đúng: 22,8');
+
+      const status = document.getElementById('submitStatus');
+      const unlockBox = document.getElementById('solutionUnlockBox');
+      try {
+        await fetch(FORM_ACTION, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: fd.toString()
+        });
+        status.className = 'ok';
+        status.innerHTML = '✅ <strong>Đã gửi bài thành công!</strong> Kết quả đối chiếu nhanh: <strong>' + score + '/9 ý đúng</strong>.' +
+          (notes.length ? '<br>Gợi ý xem lại: ' + notes.join(' • ') : ' Xuất sắc, bạn trả lời đúng tất cả!');
+        unlockBox.style.display = 'block';
+      } catch (err) {
+        status.className = 'err';
+        status.textContent = '⚠️ Chưa gửi được lên biểu mẫu (kiểm tra kết nối mạng). Kết quả đối chiếu tạm thời: ' + score + '/9 ý đúng.';
+      }
+    });
+  </script>
+</body>
+</html>

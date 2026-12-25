@@ -1,0 +1,121 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{top=2cm,bottom=2cm,left=2cm,right=2cm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primary}{RGB}{15,76,129}
+\definecolor{accent}{RGB}{16,133,102}
+
+\newtcolorbox{boxlythuyet}[1]{
+  colback=blue!4!white, colframe=primary, fonttitle=\bfseries,
+  title=#1, breakable
+}
+\newtcolorbox{boxvidu}[1]{
+  colback=green!4!white, colframe=accent, fonttitle=\bfseries,
+  title=#1, breakable
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+  {\large\bfseries ỨNG DỤNG TÍCH PHÂN: THỂ TÍCH NƯỚC KHI NGHIÊNG LY HÌNH TRỤ}\\[6pt]
+  \begin{tabular}{|p{7.8cm}|p{4.2cm}|p{3.2cm}|}
+    \hline
+    \textbf{Họ và tên:} & \textbf{Lớp:} & \textbf{Điểm:}\\
+    \hline
+  \end{tabular}
+\end{center}
+
+\section*{I. TÓM TẮT LÝ THUYẾT}
+\begin{boxlythuyet}{Tính thể tích vật thể theo diện tích thiết diện}
+Cho một vật thể nằm giữa hai mặt phẳng vuông góc với trục $Ox$ tại $x = a$ và $x = b$ ($a < b$). Nếu mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x \in [a; b]$ cắt vật thể theo thiết diện có diện tích là hàm số liên tục $S(x)$, thì thể tích của vật thể là:
+\[
+  V = \int_{a}^{b} S(x)\,dx.
+\]
+\textbf{Công thức đặc biệt (khối nêm hình trụ):} Với hình trụ đứng bán kính đáy $R$, một mặt phẳng qua đường kính đáy và hợp với mặt đáy góc $\alpha \in (0^\circ; 90^\circ)$ cắt hình trụ theo một khối nêm. Chọn trục $Ox$ trùng đường kính đáy, thiết diện vuông góc với $Ox$ là tam giác vuông có hai cạnh góc vuông $\sqrt{R^2 - x^2}$ và $\sqrt{R^2 - x^2}\tan\alpha$:
+\[
+  S(x) = \frac{1}{2}(R^2 - x^2)\tan\alpha \implies V = \int_{-R}^{R} \frac{1}{2}(R^2 - x^2)\tan\alpha\,dx = \frac{2}{3}R^3\tan\alpha.
+\]
+Nếu mặt phẳng đi qua đường kính đáy và điểm cao nhất trên miệng ly (chiều cao $H$) thì $\tan\alpha = \dfrac{H}{R}$, suy ra $V = \dfrac{2}{3}R^2 H$.
+\end{boxlythuyet}
+
+\section*{II. VÍ DỤ MINH HỌA (BÀI TOÁN THỰC TẾ)}
+\begin{boxvidu}{Bài toán nghiêng ly hình trụ}
+Một chiếc ly thủy tinh hình trụ đứng có bán kính đáy $R = 3\text{ cm}$ và chiều cao lòng ly $H = 6\text{ cm}$ (bỏ qua độ dày thành và đáy ly). Ban đầu, ly chứa đầy nước. Người ta từ từ nghiêng ly đi một góc $\alpha$ so với phương ngang ($0^\circ \le \alpha < 90^\circ$) để nước tràn ra ngoài.
+\begin{enumerate}[label=\alph*)]
+  \item Tính thể tích nước ban đầu và thể tích nước còn lại khi $0^\circ \le \alpha \le 45^\circ$.
+  \item Tính thể tích nước còn lại khi mặt nước chạm đúng một đường kính đáy và mép miệng ly đối diện.
+\end{enumerate}
+\textbf{Lời giải:}
+\begin{enumerate}[label=\alph*)]
+  \item Thể tích nước ban đầu là $V_{\text{full}} = \pi R^2 H = \pi \cdot 3^2 \cdot 6 = 54\pi\text{ cm}^3$.\\
+  Mép mặt nước vừa chạm vào một điểm trên đường tròn đáy khi $\tan\alpha = \dfrac{H}{2R} = \dfrac{6}{6} = 1 \Leftrightarrow \alpha = 45^\circ$.\\
+  Khi $0^\circ \le \alpha \le 45^\circ$, phần nước tràn ra có thể tích bằng nửa khối trụ bán kính $R = 3\text{ cm}$, chiều cao $2R\tan\alpha = 6\tan\alpha$. Do đó thể tích nước còn lại là:
+  \[
+    V(\alpha) = \pi R^2 H - \frac{1}{2}\pi R^2(2R\tan\alpha) = \pi R^2(H - R\tan\alpha) = 9\pi(6 - 3\tan\alpha) = 27\pi(2 - \tan\alpha)\ (\text{cm}^3).
+  \]
+  Tại $\alpha = 45^\circ$, $V(45^\circ) = 27\pi \approx 84{,}82\text{ cm}^3$ (đúng bằng $\frac{1}{2}$ thể tích ly).
+  \item Khi mặt nước chạm đúng đường kính đáy và mép miệng ly đối diện, góc nghiêng $\alpha_0$ thỏa mãn $\tan\alpha_0 = \dfrac{H}{R} = \dfrac{6}{3} = 2$ ($\alpha_0 = \arctan 2 \approx 63{,}43^\circ$).\\
+  Chọn hệ trục tọa độ $Oxy$ trên mặt đáy sao cho $O$ là tâm đáy và đường kính biên mặt nước nằm trên trục $Ox$. Cắt khối nước bởi mặt phẳng vuông góc với trục $Ox$ tại $x \in [-3; 3]$, ta được thiết diện là tam giác vuông có cạnh đáy $\sqrt{9 - x^2}$ và chiều cao $\sqrt{9 - x^2}\tan\alpha_0 = 2\sqrt{9 - x^2}$.\\
+  Diện tích thiết diện là $S(x) = \dfrac{1}{2} \cdot \sqrt{9 - x^2} \cdot 2\sqrt{9 - x^2} = 9 - x^2$.\\
+  Thể tích nước còn lại trong ly là:
+  \[
+    V = \int_{-3}^{3} (9 - x^2)\,dx = \left.\left(9x - \frac{x^3}{3}\right)\right|_{-3}^{3} = (27 - 9) - (-27 + 9) = 36\ (\text{cm}^3).
+  \]
+\end{enumerate}
+\end{boxvidu}
+
+\section*{III. LUYỆN TẬP (CẤU TRÚC THI TN THPT)}
+
+\subsection*{Phần 1. Trắc nghiệm nhiều phương án lựa chọn}
+\textbf{Câu 1.} Thể tích nước ban đầu trong ly hình trụ ($R = 3\text{ cm}$, $H = 6\text{ cm}$) là:\\
+A. $18\pi\text{ cm}^3$ \hfill
+B. $36\pi\text{ cm}^3$ \hfill
+C. $54\pi\text{ cm}^3$ \hfill
+D. $108\pi\text{ cm}^3$
+
+\textbf{Câu 2.} Khi nghiêng ly một góc $\alpha$ thỏa mãn $0^\circ \le \alpha \le 45^\circ$, công thức tính thể tích nước còn lại $V(\alpha)$ (đơn vị $\text{cm}^3$) là:\\
+A. $V(\alpha) = 27\pi(2 - \tan\alpha)$ \hfill
+B. $V(\alpha) = 27\pi(2 - \sin\alpha)$\\
+C. $V(\alpha) = 54\pi(1 - \tan\alpha)$ \hfill
+D. $V(\alpha) = 9\pi(6 - 6\tan\alpha)$
+
+\textbf{Câu 3.} Khi nghiêng ly sao cho mặt nước chạm đúng một đường kính đáy và mép miệng ly đối diện (góc nghiêng $\alpha_0$), giá trị $\tan\alpha_0$ bằng:\\
+A. $\dfrac{1}{2}$ \hfill
+B. $1$ \hfill
+C. $\dfrac{3}{2}$ \hfill
+D. $2$
+
+\textbf{Câu 4.} Chọn hệ trục tọa độ $Oxy$ trên mặt đáy sao cho $O$ là tâm đáy và đường kính biên mặt nước nằm trên trục $Ox$. Khi nghiêng góc $\alpha_0 = \arctan 2$, diện tích thiết diện $S(x)$ của khối nước cắt bởi mặt phẳng vuông góc với trục $Ox$ tại $x \in [-3; 3]$ là:\\
+A. $S(x) = \sqrt{9 - x^2}$ \hfill
+B. $S(x) = 9 - x^2$ \hfill
+C. $S(x) = 2(9 - x^2)$ \hfill
+D. $S(x) = \dfrac{1}{2}(9 - x^2)$
+
+\subsection*{Phần 2. Trắc nghiệm đúng / sai}
+\textbf{Câu 5.} Xét quá trình nghiêng chiếc ly đầy nước ($R = 3\text{ cm}$, $H = 6\text{ cm}$) với góc nghiêng $\alpha \in [0^\circ; 90^\circ)$. Trong mỗi ý a), b), c), d) dưới đây, học sinh chọn \textbf{Đúng} hoặc \textbf{Sai}:
+\begin{enumerate}[label=\alph*)]
+  \item Khi $\alpha = 45^\circ$, mép mặt nước vừa chạm vào một điểm trên đường tròn đáy và thể tích nước tràn ra đúng bằng $\dfrac{1}{2}$ thể tích ly. \hfill [$\square$ Đúng \quad $\square$ Sai]
+  \item Nếu muốn giữ lại đúng $\dfrac{2}{3}$ thể tích nước ban đầu thì cần nghiêng ly góc $\alpha$ sao cho $\tan\alpha = \dfrac{1}{3}$. \hfill [$\square$ Đúng \quad $\square$ Sai]
+  \item Khi $\alpha = \arctan 2$, thể tích nước còn lại trong ly bằng $V = \displaystyle\int_{-3}^{3} (9 - x^2)\,dx = 36\text{ cm}^3$. \hfill [$\square$ Đúng \quad $\square$ Sai]
+  \item Tỷ lệ phần trăm thể tích nước còn lại so với ban đầu tại góc nghiêng $\alpha = \arctan 2$ lớn hơn $25\%$. \hfill [$\square$ Đúng \quad $\square$ Sai]
+\end{enumerate}
+
+\subsection*{Phần 3. Trắc nghiệm trả lời ngắn}
+\textbf{Câu 6.} Giả sử người ta dùng một chiếc ly hình trụ khác cùng chiều cao $H = 6\text{ cm}$ nhưng bán kính đáy $R = 4\text{ cm}$. Khi nghiêng ly sao cho mặt nước chạm đúng một đường kính đáy và mép miệng ly đối diện, thể tích nước còn lại trong ly bằng bao nhiêu $\text{cm}^3$?
+
+\vspace{8pt}
+\textbf{Trả lời:} \underline{\hspace{4cm}}
+
+\end{document}
