@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{softbg}{HTML}{F1F5F9}
+
+\title{\textbf{\color{primary}PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\
+\large Chuyên đề: Ứng dụng tích phân -- Thể tích nhiên liệu trong bồn trụ nằm ngang}
+\author{}
+\date{Ngày 25 tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1cm}
+
+\begin{tcolorbox}[colback=softbg,colframe=primary,title=\textbf{I. TÓM TẮT LÝ THUYẾT}]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Diện tích hình phẳng giới hạn bởi đường cong:} Nếu miền phẳng bị giới hạn theo trục $Oy$ bởi hai đường $x = f_1(y)$, $x = f_2(y)$ và hai đường thẳng $y = c$, $y = d$ ($c < d$) thì:
+    \[
+        S = \int_{c}^{d} \left|f_2(y) - f_1(y)\right|\,dy.
+    \]
+    Với hình tròn tâm $O(0;0)$ bán kính $R$: $x^2 + y^2 = R^2 \Rightarrow x = \pm\sqrt{R^2 - y^2}$. Khi mức chất lỏng tính từ đáy thấp nhất là $h$ ($0 \le h \le 2R$), tung độ mặt thoáng là $y_0 = h - R$:
+    \[
+        S(h) = \int_{-R}^{h-R} 2\sqrt{R^2 - y^2}\,dy.
+    \]
+    \item \textbf{Công thức nguyên hàm cơ bản:}
+    \[
+        \int \sqrt{R^2 - y^2}\,dy = \frac{y\sqrt{R^2 - y^2}}{2} + \frac{R^2}{2}\arcsin\!\left(\frac{y}{R}\right) + C.
+    \]
+    \item \textbf{Thể tích bồn trụ nằm ngang dài $L$ và tốc độ biến thiên:}
+    \[
+        V(h) = L \cdot S(h) = 2L \int_{-R}^{h-R} \sqrt{R^2 - y^2}\,dy.
+    \]
+    Theo định lí cơ bản của giải tích:
+    \[
+        V'(h) = \frac{dV}{dh} = 2L\sqrt{R^2 - (h-R)^2} = 2L\sqrt{2Rh - h^2}.
+    \]
+    Giá trị $V'(h)$ chính bằng diện tích mặt thoáng $L \cdot w(h)$ và đạt cực đại khi $h = R$ (mức nửa bồn).
+    \item \textbf{Liên hệ với lưu lượng bơm $Q = \dfrac{dV}{dt}$:} Tốc độ dâng của mực chất lỏng là $\dfrac{dh}{dt} = \dfrac{Q}{V'(h)}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=accent,title=\textbf{II. VÍ DỤ MINH HỌA}]
+\textbf{Bài toán:} Một bồn chứa nước hình trụ đặt nằm ngang có chiều dài $L = 4\text{ m}$ và bán kính đáy $R = 3\text{ m}$. Chọn hệ trục $Oxy$ trên mặt cắt ngang hình tròn với tâm $O(0;0)$ và trục $Oy$ hướng thẳng đứng lên trên (đơn vị: mét). Gọi $h$ ($0 \le h \le 6$) là độ cao mực nước tính từ đáy thấp nhất.
+\begin{enumerate}[label=\alph*),leftmargin=1.5em]
+    \item Thiết lập biểu thức tính $V(h)$ và tính thể tích nước khi $h = 1{,}5\text{ m}$.
+    \item Tìm độ cao $h$ để tốc độ tăng thể tích theo chiều cao $V'(h)$ đạt giá trị lớn nhất.
+\end{enumerate}
+\textbf{Lời giải:}
+\begin{enumerate}[label=\alph*),leftmargin=1.5em]
+    \item Phương trình đường tròn mặt cắt: $x^2 + y^2 = 9 \Rightarrow$ bề rộng dải nước tại tung độ $y$ là $2\sqrt{9 - y^2}$. Do $h = 1{,}5\text{ m}$ nên $y_0 = 1{,}5 - 3 = -1{,}5$.
+    \[
+        S(1{,}5) = \int_{-3}^{-1{,}5} 2\sqrt{9 - y^2}\,dy = \left[y\sqrt{9-y^2} + 9\arcsin\!\left(\frac{y}{3}\right)\right]_{-3}^{-1{,}5}.
+    \]
+    Thay cận ta được:
+    \[
+        S(1{,}5) = \left(-\frac{9\sqrt{3}}{4} - \frac{3\pi}{2}\right) - \left(-\frac{9\pi}{2}\right) = 3\pi - \frac{9\sqrt{3}}{4}\text{ (m}^2).
+    \]
+    Suy ra thể tích nước: $V(1{,}5) = 4\,S(1{,}5) = 12\pi - 9\sqrt{3} \approx 22{,}11\text{ (m}^3)$.
+    \item Ta có $V'(h) = 4 \cdot 2\sqrt{9 - (h-3)^2} = 8\sqrt{6h - h^2} \le 8\sqrt{9} = 24\text{ (m}^3/\text{m})$. Dấu ``$=$'' xảy ra khi và chỉ khi $h = 3\text{ m}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\section*{\color{primary}III. BÀI TOÁN THỰC TẾ \& LUYỆN TẬP}
+
+\noindent\textbf{Đề bài thực tế:} Một bồn chứa nhiên liệu có dạng hình trụ đặt nằm ngang với chiều dài $L = 6\text{ m}$ và bán kính đáy $R = 2\text{ m}$. Người ta đặt hệ trục tọa độ $Oxy$ trên mặt cắt ngang hình tròn của bồn với tâm $O(0; 0)$, trục $Oy$ hướng thẳng đứng lên trên (đơn vị trên mỗi trục là mét). Gọi $h\text{ (m)}$ là độ sâu (chiều cao mức nhiên liệu) tính từ đáy thấp nhất của bồn lên mặt thoáng ($0 \le h \le 4$).
+
+\subsection*{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn}
+
+\noindent\textbf{Câu 1.} Đặt $y = h - 2$. Công thức tích phân tính thể tích nhiên liệu $V(h)$ (đơn vị $\text{m}^3$) trong bồn khi độ cao mức nhiên liệu là $h$ ($0 \le h \le 4$) là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $V(h) = 6\int_{-2}^{h-2}\sqrt{4 - y^2}\,dy$.
+    \item $V(h) = 12\int_{-2}^{h-2}\sqrt{4 - y^2}\,dy$.
+    \item $V(h) = 12\pi\int_{-2}^{h-2}(4 - y^2)\,dy$.
+    \item $V(h) = 6\pi\int_{0}^{h}(4 - y^2)\,dy$.
+\end{enumerate}
+
+\noindent\textbf{Câu 2.} Thể tích toàn bộ bồn chứa (khi đầy $h = 4\text{ m}$) và thể tích khi mức nhiên liệu ngang tâm ($h = 2\text{ m}$) lần lượt là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $12\pi\text{ m}^3$ và $6\pi\text{ m}^3$.
+    \item $24\pi\text{ m}^3$ và $12\pi\text{ m}^3$.
+    \item $48\pi\text{ m}^3$ và $24\pi\text{ m}^3$.
+    \item $24\pi\text{ m}^3$ và $16\pi\text{ m}^3$.
+\end{enumerate}
+
+\noindent\textbf{Câu 3.} Khi mức nhiên liệu đạt độ cao $h = 1\text{ m}$, diện tích mặt cắt ngang phần nhiên liệu $S(1)$ (đơn vị $\text{m}^2$) bằng:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $\dfrac{4\pi}{3} - \sqrt{3}$.
+    \item $\dfrac{4\pi}{3} + \sqrt{3}$.
+    \item $\dfrac{2\pi}{3} - \sqrt{3}$.
+    \item $\dfrac{8\pi}{3} - \sqrt{3}$.
+\end{enumerate}
+
+\noindent\textbf{Câu 4.} Tốc độ biến thiên thể tích theo chiều cao mực nhiên liệu $V'(h) = \dfrac{dV}{dh}$ đạt giá trị lớn nhất khi $h$ bằng bao nhiêu và giá trị lớn nhất đó là bao nhiêu?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $h = 4\text{ m}$, $V'_{\max} = 24\text{ m}^3/\text{m}$.
+    \item $h = 2\text{ m}$, $V'_{\max} = 12\text{ m}^3/\text{m}$.
+    \item $h = 2\text{ m}$, $V'_{\max} = 24\text{ m}^3/\text{m}$.
+    \item $h = 3\text{ m}$, $V'_{\max} = 12\sqrt{3}\text{ m}^3/\text{m}$.
+\end{enumerate}
+
+\subsection*{Phần 2. Câu hỏi trắc nghiệm Đúng/Sai}
+
+\noindent\textbf{Câu 5.} Xét các mệnh đề sau về bồn chứa nhiên liệu hình trụ nằm ngang đã cho ($R = 2\text{ m}$, $L = 6\text{ m}$, $0 \le h \le 4$):
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=2em,itemsep=3pt]
+    \item Chiều rộng mặt thoáng của nhiên liệu tại độ cao $h$ là $w(h) = 2\sqrt{4h - h^2}\text{ (m)}$.
+    \item Thể tích nhiên liệu khi $h = 3\text{ m}$ đúng bằng $75\%$ thể tích toàn bộ bồn chứa.
+    \item Với mọi $h \in [0; 4]$, ta luôn có $V(h) + V(4 - h) = 24\pi\text{ (m}^3)$.
+    \item Nếu bơm nhiên liệu vào bồn với lưu lượng không đổi $0{,}6\text{ m}^3/\text{phút}$, thì khi mức nhiên liệu cao $h = 2\text{ m}$, mực nhiên liệu dâng lên nhanh hơn so với khi $h = 1\text{ m}$.
+\end{enumerate}
+
+\subsection*{Phần 3. Câu hỏi trắc nghiệm trả lời ngắn}
+
+\noindent\textbf{Câu 6.} Khi độ cao mức nhiên liệu đạt $h = 3\text{ m}$, thể tích nhiên liệu có trong bồn là bao nhiêu mét khối? \textit{(Làm tròn kết quả đến hàng phần chục)}.
+
+\medskip
+\noindent\textbf{Trả lời:} \underline{\hspace{4cm}}
+
+\end{document}

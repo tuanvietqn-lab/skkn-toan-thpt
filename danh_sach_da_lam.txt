@@ -22,3 +22,7 @@
 2026-12-23_Toi_Uu_Khoang_Cach_Hai_Tau_Thuy
 2026-12-23_Toi_Uu_Thoi_Gian_Cuu_Ho_Bo_Bien
 2026-12-24_Toi_Uu_Chi_Phi_Chuyen_Van_Tai
+
+2026-12-24_Toi_Uu_The_Tich_Hinh_Chop_Tu_Giac_Deu
+2026-12-24_Toi_Uu_The_Tich_Hinh_Non_Noi_Tiep_Hinh_Cau
+2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang

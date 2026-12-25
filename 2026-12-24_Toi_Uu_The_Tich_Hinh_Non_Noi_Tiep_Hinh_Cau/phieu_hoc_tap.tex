@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+\title{\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\
+\large Tối ưu thể tích hình nón nội tiếp hình cầu}
+\author{Học liệu số Toán 12 -- Ứng dụng đạo hàm}
+\date{Ngày 24 tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!60!black,title=\textbf{ĐỀ BÀI TOÁN THỰC TẾ}]
+Một xưởng chế tác đồ trang trí thiết kế một khoang chứa tinh dầu hình nón nội tiếp trong một quả cầu pha lê rỗng có tâm $O$, bán kính $R = 6\text{ cm}$ (đỉnh $S$ của hình nón nằm trên mặt cầu, đường tròn đáy tâm $H$ nằm hoàn toàn trên mặt cầu). Gọi $h = SH$ (đơn vị: cm, với $0 < h < 12$) là chiều cao của hình nón, $r$ là bán kính đáy và $V(h)$ là thể tích của hình nón. Hãy xác định chiều cao $h$ để thể tích khoang hình nón đạt giá trị lớn nhất và tính giá trị lớn nhất đó.
+\end{tcolorbox}
+
+\section*{I. Tóm tắt lý thuyết}
+\begin{enumerate}
+    \item \textbf{Mô hình hình học hình nón nội tiếp hình cầu bán kính $R$:}
+    Xét hình nón đỉnh $S$, đường tròn đáy tâm $H$, bán kính đáy $r$, chiều cao $h = SH$ với $0 < h < 2R$. Khi đó tâm $O$ của hình cầu nằm trên trục $SH$ và khoảng cách từ $O$ đến mặt phẳng đáy là $OH = |h - R|$.
+    Áp dụng định lí Pythagore trong tam giác vuông $OHA$ (với $A$ thuộc đường tròn đáy, $OA = R$):
+    \[
+        r^2 = R^2 - (h - R)^2 = 2Rh - h^2.
+    \]
+    \item \textbf{Hàm thể tích hình nón:}
+    \[
+        V(h) = \frac{1}{3}\pi r^2 h = \frac{\pi}{3}\left(2Rh^2 - h^3\right), \quad h \in (0; 2R).
+    \]
+    \item \textbf{Quy trình tìm giá trị lớn nhất bằng đạo hàm:}
+    \begin{itemize}
+        \item Tính $V'(h) = \frac{\pi}{3}\left(4Rh - 3h^2\right) = \pi h\left(\frac{4R}{3} - h\right)$.
+        \item Giải $V'(h) = 0$ trên $(0; 2R)$ được nghiệm duy nhất $h = \frac{4R}{3}$.
+        \item Xét dấu $V'(h)$: $V'(h) > 0$ trên $\left(0; \frac{4R}{3}\right)$ và $V'(h) < 0$ trên $\left(\frac{4R}{3}; 2R\right)$.
+        \item Kết luận: Thể tích đạt giá trị lớn nhất tại $h = \frac{4R}{3}$, khi đó
+        \[
+            r = \frac{2\sqrt{2}}{3}R, \qquad V_{\max} = \frac{32\pi R^3}{81} = \frac{8}{27}V_{\text{cầu}}.
+        \]
+    \end{itemize}
+    \item \textbf{Hệ thức đường sinh:} Trong tam giác vuông $SHA$, độ dài đường sinh là $l = \sqrt{r^2 + h^2} = \sqrt{(2Rh - h^2) + h^2} = \sqrt{2Rh}$.
+\end{enumerate}
+
+\section*{II. Ví dụ minh họa}
+\textbf{Ví dụ:} Một hình nón nội tiếp trong hình cầu có bán kính $R = 9\text{ cm}$. Tìm chiều cao $h$, bán kính đáy $r$ và thể tích lớn nhất $V_{\max}$ của hình nón đó.
+
+\textbf{Lời giải:}
+Điều kiện chiều cao: $0 < h < 2R = 18$ (cm).
+Khoảng cách từ tâm cầu $O$ đến mặt phẳng đáy là $OH = |h - 9|$. Theo định lí Pythagore:
+\[
+    r^2 = 9^2 - (h - 9)^2 = 18h - h^2.
+\]
+Thể tích hình nón là:
+\[
+    V(h) = \frac{1}{3}\pi r^2 h = \frac{\pi}{3}\left(18h^2 - h^3\right), \quad h \in (0; 18).
+\]
+Ta có đạo hàm:
+\[
+    V'(h) = \frac{\pi}{3}\left(36h - 3h^2\right) = \pi h(12 - h).
+\]
+Trên khoảng $(0; 18)$, phương trình $V'(h) = 0$ có nghiệm duy nhất $h = 12$.
+Vì $V'(h) > 0$ với $h \in (0; 12)$ và $V'(h) < 0$ với $h \in (12; 18)$, nên $V(h)$ đạt giá trị lớn nhất tại $h = 12\text{ cm}$.
+
+Khi đó:
+\begin{itemize}
+    \item Bán kính đáy: $r = \sqrt{18 \cdot 12 - 12^2} = \sqrt{72} = 6\sqrt{2}\text{ cm}$.
+    \item Thể tích lớn nhất: $V_{\max} = \frac{\pi}{3} \cdot 72 \cdot 12 = 288\pi\text{ cm}^3 \approx 904{,}78\text{ cm}^3$.
+\end{itemize}
+
+\section*{III. Luyện tập (Áp dụng cho bài toán thực tế $R = 6\text{ cm}$)}
+
+\subsection*{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn}
+
+\textbf{Câu 1.} Biểu thức tính bình phương bán kính đáy $r^2$ (đơn vị: $\text{cm}^2$) của hình nón theo chiều cao $h$ ($0 < h < 12$) là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $r^2 = 36 - h^2$
+    \item $r^2 = 12h - h^2$
+    \item $r^2 = 6h - h^2$
+    \item $r^2 = h^2 - 12h + 36$
+\end{enumerate}
+
+\textbf{Câu 2.} Đạo hàm của hàm thể tích $V(h) = \frac{\pi}{3}\left(12h^2 - h^3\right)$ trên khoảng $(0; 12)$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $V'(h) = \pi\left(8h - h^2\right)$
+    \item $V'(h) = \pi\left(12h - h^2\right)$
+    \item $V'(h) = \frac{\pi}{3}\left(24h - h^2\right)$
+    \item $V'(h) = \pi\left(4h - h^2\right)$
+\end{enumerate}
+
+\textbf{Câu 3.} Chiều cao $h$ của khoang hình nón để thể tích đạt giá trị lớn nhất là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $h = 6\text{ cm}$
+    \item $h = 9\text{ cm}$
+    \item $h = 8\text{ cm}$
+    \item $h = 10\text{ cm}$
+\end{enumerate}
+
+\textbf{Câu 4.} Thể tích lớn nhất của khoang chứa tinh dầu hình nón bằng:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $72\pi\text{ cm}^3$
+    \item $144\pi\text{ cm}^3$
+    \item $96\pi\text{ cm}^3$
+    \item $\frac{256\pi}{3}\text{ cm}^3$
+\end{enumerate}
+
+\subsection*{Phần 2. Câu hỏi trắc nghiệm đúng/sai}
+
+\textbf{Câu 5.} Xét tính đúng hoặc sai của các mệnh đề sau đối với khoang hình nón nội tiếp quả cầu bán kính $R = 6\text{ cm}$:
+\begin{enumerate}[label=\textbf{\alph*)}, itemsep=3pt]
+    \item Thể tích hình nón được biểu diễn bởi hàm số $V(h) = \frac{\pi}{3}\left(12h^2 - h^3\right)$ với $h \in (0; 12)$.
+    \item Khi đường tròn đáy của hình nón đi qua tâm $O$ (tức $h = 6\text{ cm}$), hình nón đạt thể tích lớn nhất.
+    \item Khi thể tích đạt cực đại, tỉ số giữa thể tích hình nón và thể tích quả cầu pha lê bằng $\frac{8}{27}$.
+    \item Khi thể tích đạt cực đại, đường sinh của hình nón có độ dài bằng $8\text{ cm}$.
+\end{enumerate}
+
+\subsection*{Phần 3. Câu hỏi trả lời ngắn}
+
+\textbf{Câu 6.} Tính thể tích lớn nhất (đơn vị: $\text{cm}^3$) của khoang chứa tinh dầu hình nón nói trên (làm tròn kết quả đến hàng phần mười).
+
+\vspace{0.5cm}
+\noindent\textbf{Đáp số:} \rule{4cm}{0.4pt}
+
+\end{document}

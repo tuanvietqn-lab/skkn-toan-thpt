@@ -1,5 +1,29 @@
 [
     {
+        "id":  "2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang",
+        "title":  "Ứng dụng tích phân: Thể tích nhiên liệu trong bồn trụ nằm ngang",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng tích phân tính thể tích nhiên liệu theo độ sâu h trong bồn trụ nằm ngang (R = 2 m, L = 6 m), tìm V(3) = 16π + 6√3 ≈ 60,7 m³ và cực đại tốc độ V'(2) = 24 m³/m.",
+        "path":  "./2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang/index.html",
+        "pdf":  "./2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-24_Toi_Uu_The_Tich_Hinh_Non_Noi_Tiep_Hinh_Cau",
+        "title":  "Tối ưu thể tích hình nón nội tiếp hình cầu",
+        "date":  "2026-12-24",
+        "summary":  "Ứng dụng đạo hàm tìm chiều cao để hình nón nội tiếp quả cầu pha lê bán kính 6 cm có thể tích lớn nhất (h = 8 cm, r = 4√2 cm, Vmax = 256π/3 ≈ 268,1 cm³).",
+        "path":  "./2026-12-24_Toi_Uu_The_Tich_Hinh_Non_Noi_Tiep_Hinh_Cau/index.html",
+        "pdf":  "./2026-12-24_Toi_Uu_The_Tich_Hinh_Non_Noi_Tiep_Hinh_Cau/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-24_Toi_Uu_The_Tich_Hinh_Chop_Tu_Giac_Deu",
+        "title":  "Tối ưu thể tích hình chóp tứ giác đều gập từ tấm tôn vuông",
+        "date":  "2026-12-24",
+        "summary":  "Ứng dụng đạo hàm tìm cạnh đáy để gập tấm tôn vuông cạnh 10 dm thành hình chóp tứ giác đều không nắp có thể tích lớn nhất (x = 2 dm, h = √5 dm, Vmax = 16√5/3 ≈ 11,93 lít).",
+        "path":  "./2026-12-24_Toi_Uu_The_Tich_Hinh_Chop_Tu_Giac_Deu/index.html",
+        "pdf":  "./2026-12-24_Toi_Uu_The_Tich_Hinh_Chop_Tu_Giac_Deu/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-24_Toi_Uu_Chi_Phi_Chuyen_Van_Tai",
         "title":  "Tối ưu chi phí chuyến vận tải đường dài",
         "date":  "2026-12-24",
