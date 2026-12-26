@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tối ưu lượng nhiên liệu tàu thủy chạy ngược dòng | Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      text-align: center;
+      padding: 22px 18px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    header .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      margin: 4px 0 6px;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      color: #f8fafc;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .problem-box {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid #38bdf8;
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .problem-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+    .problem-box p { margin: 0; color: #f1f5f9; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    section.card > h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .canvas-wrap {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .canvas-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      display: block;
+      border-radius: 8px;
+      background: #070d19;
+    }
+    .controls {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slider-group {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-group label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #082f49;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .btn-accent:hover { background: rgba(245, 158, 11, 0.25); }
+    .btn-secondary {
+      background: #0f172a;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .metric-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .metric-card.optimal {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+    }
+    .slide-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .doc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .student-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .q-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-label:hover { border-color: var(--primary); }
+    .opt-label input { accent-color: var(--primary); }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+    }
+    .tf-text { flex: 1 1 320px; }
+    .tf-choices {
+      display: flex;
+      gap: 14px;
+      white-space: nowrap;
+    }
+    .tf-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.95rem;
+    }
+    .status-box.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+    .status-box.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .unlock-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Toán 12 · Chương trình GDPT 2018</div>
+      <h1>Ứng dụng đạo hàm: Tối ưu lượng nhiên liệu tàu thủy chạy ngược dòng</h1>
+      <p>Mô phỏng trực quan hành trình ngược dòng, đồ thị hàm tổng nhiên liệu $Q(v)$ và bài tập trắc nghiệm tương tác</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>
+        Một con tàu chở hàng chạy ngược dòng sông từ bến $A$ đến bến $B$ cách nhau $S = 120\text{ km}$. Vận tốc dòng nước chảy là $v_0 = 8\text{ km/h}$. Theo đặc tính kỹ thuật của động cơ, lượng nhiên liệu tiêu thụ trong một giờ của tàu tỉ lệ thuận với lập phương vận tốc riêng $v$ ($\text{km/h}$, $v > 8$) của tàu so với nước yên lặng, tức $f(v) = k v^3$ (lít/giờ). Biết rằng khi tàu chạy với vận tốc riêng $v = 10\text{ km/h}$ thì tiêu thụ hết $25\text{ lít/giờ}$. Hãy tìm vận tốc riêng $v$ của tàu để tổng lượng nhiên liệu tiêu thụ cho cả chuyến đi từ $A$ đến $B$ là nhỏ nhất, và tính lượng nhiên liệu tối thiểu đó.
+      </p>
+    </div>
+
+    <section class="card">
+      <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+      <div class="sim-grid">
+        <div class="canvas-wrap">
+          <div class="canvas-title">
+            <span>Mô phỏng tàu chạy ngược dòng ($S = 120\text{ km}$, $v_0 = 8\text{ km/h}$)</span>
+            <span id="simProgressLabel">0.0 / 120 km</span>
+          </div>
+          <canvas id="riverCanvas" width="560" height="350"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas-title">
+            <span>Đồ thị $Q(v) = \frac{3v^3}{v - 8}$ trên $(8; 24]$</span>
+            <span id="graphStateLabel">Cực tiểu tại $v^* = 12$</span>
+          </div>
+          <canvas id="graphCanvas" width="560" height="350"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-group">
+          <label for="speedSlider">
+            <span>Vận tốc riêng của tàu $v$ ($\text{km/h}$):</span>
+            <span id="speedReadout" style="color: var(--primary);">12.0 km/h</span>
+          </label>
+          <input id="speedSlider" type="range" min="9" max="24" step="0.2" value="12" />
+        </div>
+        <div class="btn-group">
+          <button type="button" id="playPauseBtn" class="btn btn-primary">▶ Play</button>
+          <button type="button" id="optimalBtn" class="btn btn-accent">★ Đặt giá trị tối ưu ($v^* = 12$)</button>
+          <button type="button" id="resetTripBtn" class="btn btn-secondary">↺ Chạy lại từ A</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Vận tốc thực tế $v - 8$</div>
+          <div class="metric-val" id="mNetSpeed">4.0 km/h</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Thời gian đi $t(v) = \frac{120}{v-8}$</div>
+          <div class="metric-val" id="mTime">30.00 giờ</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Tiêu hao mỗi giờ $f(v)$</div>
+          <div class="metric-val" id="mRate">43.20 lít/h</div>
+        </div>
+        <div class="metric-card optimal" id="mTotalCard">
+          <div class="metric-label">Tổng nhiên liệu $Q(v)$</div>
+          <div class="metric-val" id="mTotal">1296.0 lít</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Bài giảng Video Manim tương tác</h2>
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+        <iframe src="./web_slides/index.html" title="Bài giảng Manim tương tác có tiếng" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="slide-bar">
+        <span>Nhấn Bắt đầu trình chiếu để nghe thuyết minh, dùng nút ◀ ▶ hoặc phím mũi tên để chuyển cảnh</span>
+        <a class="btn btn-primary" href="./web_slides/index.html" target="_blank" rel="noopener">⛶ Mở bài giảng ở tab mới</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Phiếu học tập &amp; Nộp bài luyện tập</h2>
+      <div class="doc-bar">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+        <div class="student-info">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" required placeholder="Ví dụ: Nguyễn Văn An" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" required placeholder="Ví dụ: 12A1" />
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">Câu 1. Một con tàu chạy ngược dòng sông từ bến $A$ đến bến $B$ cách nhau $120\text{ km}$. Vận tốc dòng nước là $8\text{ km/h}$. Gọi $v$ ($\text{km/h}$, $v > 8$) là vận tốc riêng của tàu so với nước yên lặng. Thời gian $t(v)$ (tính bằng giờ) để tàu đi hết quãng đường $AB$ là:</div>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="q1" value="A" required /> <span><strong>A.</strong> $t(v) = \frac{120}{v + 8}$</span></label>
+            <label class="opt-label"><input type="radio" name="q1" value="B" /> <span><strong>B.</strong> $t(v) = \frac{120}{v - 8}$</span></label>
+            <label class="opt-label"><input type="radio" name="q1" value="C" /> <span><strong>C.</strong> $t(v) = \frac{120}{v}$</span></label>
+            <label class="opt-label"><input type="radio" name="q1" value="D" /> <span><strong>D.</strong> $t(v) = \frac{v - 8}{120}$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">Câu 2. Biết mức tiêu hao nhiên liệu trong một giờ của tàu được mô hình hóa bởi hàm $f(v) = k v^3$ (lít/giờ), với $k > 0$. Khi tàu chạy với vận tốc riêng $v = 10\text{ km/h}$ thì mức tiêu hao là $25\text{ lít/giờ}$. Tổng lượng nhiên liệu $Q(v)$ (lít) tiêu thụ cho cả chuyến đi ngược dòng từ $A$ đến $B$ (dài $120\text{ km}$, nước chảy $8\text{ km/h}$) là:</div>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="q2" value="A" required /> <span><strong>A.</strong> $Q(v) = \frac{3v^3}{v - 8}$</span></label>
+            <label class="opt-label"><input type="radio" name="q2" value="B" /> <span><strong>B.</strong> $Q(v) = \frac{25v^3}{v - 8}$</span></label>
+            <label class="opt-label"><input type="radio" name="q2" value="C" /> <span><strong>C.</strong> $Q(v) = \frac{3v^2}{v - 8}$</span></label>
+            <label class="opt-label"><input type="radio" name="q2" value="D" /> <span><strong>D.</strong> $Q(v) = \frac{3v^3}{v + 8}$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">Câu 3. Đạo hàm của hàm số $Q(v) = \frac{3v^3}{v - 8}$ trên khoảng $(8; +\infty)$ là:</div>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="q3" value="A" required /> <span><strong>A.</strong> $Q'(v) = \frac{3v^2(v - 12)}{(v - 8)^2}$</span></label>
+            <label class="opt-label"><input type="radio" name="q3" value="B" /> <span><strong>B.</strong> $Q'(v) = \frac{6v^2(v + 12)}{(v - 8)^2}$</span></label>
+            <label class="opt-label"><input type="radio" name="q3" value="C" /> <span><strong>C.</strong> $Q'(v) = \frac{6v^2(v - 12)}{(v - 8)^2}$</span></label>
+            <label class="opt-label"><input type="radio" name="q3" value="D" /> <span><strong>D.</strong> $Q'(v) = \frac{9v^2}{v - 8}$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">Câu 4. Để tổng lượng nhiên liệu tiêu thụ cho chuyến đi ngược dòng từ $A$ đến $B$ là nhỏ nhất, tàu cần chạy với vận tốc riêng bằng bao nhiêu và lượng nhiên liệu tối thiểu đó là bao nhiêu?</div>
+          <div class="options-grid">
+            <label class="opt-label"><input type="radio" name="q4" value="A" required /> <span><strong>A.</strong> $v = 10\text{ km/h}$ và $Q_{\min} = 1500\text{ lít}$</span></label>
+            <label class="opt-label"><input type="radio" name="q4" value="B" /> <span><strong>B.</strong> $v = 12\text{ km/h}$ và $Q_{\min} = 1080\text{ lít}$</span></label>
+            <label class="opt-label"><input type="radio" name="q4" value="C" /> <span><strong>C.</strong> $v = 16\text{ km/h}$ và $Q_{\min} = 1536\text{ lít}$</span></label>
+            <label class="opt-label"><input type="radio" name="q4" value="D" /> <span><strong>D.</strong> $v = 12\text{ km/h}$ và $Q_{\min} = 1296\text{ lít}$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">Câu 5 (Đúng / Sai). Xét bài toán tàu chạy ngược dòng quãng đường $120\text{ km}$ với vận tốc dòng nước $v_0 = 8\text{ km/h}$ và hàm tổng nhiên liệu $Q(v) = \frac{3v^3}{v - 8}$ (lít) với $v > 8$ ($\text{km/h}$). Các mệnh đề sau đây đúng hay sai?</div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Khi tàu tăng vận tốc riêng $v$ trên khoảng $(8; 12)$, tổng lượng nhiên liệu tiêu thụ $Q(v)$ giảm dần.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5a" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5a" value="Sai" /> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Tại phương án tiết kiệm nhiên liệu nhất, vận tốc thực tế của tàu so với bờ là $12\text{ km/h}$.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5b" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5b" value="Sai" /> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Nếu tàu chạy với vận tốc riêng $v = 16\text{ km/h}$ thì thời gian đi hết quãng đường giảm một nửa so với phương án tối ưu nhiên liệu, nhưng lượng nhiên liệu tiêu thụ tăng thêm $240\text{ lít}$.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5c" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5c" value="Sai" /> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row" style="margin-bottom: 0;">
+            <div class="tf-text"><strong>d)</strong> Nếu tàu chạy xuôi dòng từ $B$ về $A$ với cùng công thức tiêu hao $f(v) = 0{,}025 v^3$ thì hàm tổng nhiên liệu $Q_{\text{xuôi}}(v) = \frac{3v^3}{v + 8}$ ($v > 0$) cũng đạt cực tiểu tại $v = 12\text{ km/h}$.</div>
+            <div class="tf-choices">
+              <label><input type="radio" name="q5d" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="q5d" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">Câu 6 (Trả lời ngắn). Giả sử giá nhiên liệu là $25\,000\text{ đồng/lít}$ và ngoài tiền nhiên liệu, chủ tàu còn phải trả chi phí vận hành cố định (lương thuyền viên, khấu hao) là $120\,000\text{ đồng}$ cho mỗi giờ tàu chạy. Nếu tàu chạy ngược dòng quãng đường $120\text{ km}$ (vận tốc dòng nước $8\text{ km/h}$) với vận tốc riêng tối ưu nhiên liệu $v = 12\text{ km/h}$ thì tổng chi phí (tiền nhiên liệu cộng chi phí vận hành theo giờ) của chuyến đi là bao nhiêu triệu đồng?</div>
+          <div class="field" style="max-width: 280px;">
+            <input type="text" id="q6Input" required placeholder="Nhập đáp án (ví dụ: 36)" />
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" id="submitBtn" class="btn btn-primary">📤 Nộp bài &amp; Kiểm tra nhanh</button>
+        </div>
+      </form>
+
+      <div id="submitStatus" class="status-box"></div>
+
+      <div id="solutionUnlockBox" class="unlock-box" style="display: none;">
+        <p style="margin: 0 0 10px; font-weight: 600; color: #f8fafc;">🎉 Bạn đã nộp bài thành công! Bộ lời giải chi tiết đã được mở khóa:</p>
+        <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📘 Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const S = 120;
+      const V0 = 8;
+      const K = 0.025;
+      const OPT_V = 12;
+
+      const slider = document.getElementById('speedSlider');
+      const speedReadout = document.getElementById('speedReadout');
+      const mNetSpeed = document.getElementById('mNetSpeed');
+      const mTime = document.getElementById('mTime');
+      const mRate = document.getElementById('mRate');
+      const mTotal = document.getElementById('mTotal');
+      const mTotalCard = document.getElementById('mTotalCard');
+      const simProgressLabel = document.getElementById('simProgressLabel');
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const optimalBtn = document.getElementById('optimalBtn');
+      const resetTripBtn = document.getElementById('resetTripBtn');
+
+      const riverCanvas = document.getElementById('riverCanvas');
+      const rCtx = riverCanvas.getContext('2d');
+      const graphCanvas = document.getElementById('graphCanvas');
+      const gCtx = graphCanvas.getContext('2d');
+
+      let v = parseFloat(slider.value);
+      let playing = false;
+      let progressKm = 0;
+      let wavePhase = 0;
+      let lastTs = null;
+
+      function calcMetrics(speed) {
+        const net = speed - V0;
+        const time = S / net;
+        const rate = K * Math.pow(speed, 3);
+        const total = rate * time;
+        return { net, time, rate, total };
+      }
+
+      function updateUI() {
+        const m = calcMetrics(v);
+        speedReadout.textContent = v.toFixed(1) + ' km/h';
+        mNetSpeed.textContent = m.net.toFixed(1) + ' km/h';
+        mTime.textContent = m.time.toFixed(2) + ' giờ';
+        mRate.textContent = m.rate.toFixed(2) + ' lít/h';
+        mTotal.textContent = m.total.toFixed(1) + ' lít';
+        simProgressLabel.textContent = progressKm.toFixed(1) + ' / 120 km';
+        if (Math.abs(v - OPT_V) < 0.15) {
+          mTotalCard.classList.add('optimal');
+        } else {
+          mTotalCard.classList.remove('optimal');
+        }
+      }
+
+      function drawRiver() {
+        const w = riverCanvas.width;
+        const h = riverCanvas.height;
+        rCtx.clearRect(0, 0, w, h);
+
+        // Sky & banks
+        rCtx.fillStyle = '#0f172a';
+        rCtx.fillRect(0, 0, w, 72);
+        rCtx.fillStyle = '#1e293b';
+        rCtx.fillRect(0, 72, w, 12);
+        rCtx.fillRect(0, 266, w, 14);
+        rCtx.fillStyle = '#0f172a';
+        rCtx.fillRect(0, 280, w, h - 280);
+
+        // Water
+        const waterGrad = rCtx.createLinearGradient(0, 84, 0, 266);
+        waterGrad.addColorStop(0, '#0c4a6e');
+        waterGrad.addColorStop(1, '#082f49');
+        rCtx.fillStyle = waterGrad;
+        rCtx.fillRect(0, 84, w, 182);
+
+        // Animated water flow arrows (right to left = upstream resists boat going left-to-right)
+        rCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        rCtx.lineWidth = 2;
+        for (let row = 0; row < 4; row++) {
+          const y = 112 + row * 40;
+          for (let col = 0; col < 5; col++) {
+            let x = ((col * 130 - wavePhase * 80) % (w + 60) + (w + 60)) % (w + 60) - 30;
+            rCtx.beginPath();
+            rCtx.moveTo(x + 28, y);
+            rCtx.lineTo(x, y);
+            rCtx.lineTo(x + 7, y - 5);
+            rCtx.moveTo(x, y);
+            rCtx.lineTo(x + 7, y + 5);
+            rCtx.stroke();
+          }
+        }
+
+        // Ports A and B
+        const startX = 56;
+        const endX = w - 56;
+        rCtx.fillStyle = '#38bdf8';
+        rCtx.fillRect(startX - 4, 52, 8, 32);
+        rCtx.fillStyle = '#22c55e';
+        rCtx.fillRect(endX - 4, 52, 8, 32);
+
+        rCtx.fillStyle = '#f8fafc';
+        rCtx.font = 'bold 13px system-ui';
+        rCtx.textAlign = 'center';
+        rCtx.fillText('Bến A (0 km)', startX, 42);
+        rCtx.fillText('Bến B (120 km)', endX, 42);
+
+        // Distance track on bottom bank
+        rCtx.strokeStyle = '#475569';
+        rCtx.lineWidth = 2;
+        rCtx.beginPath();
+        rCtx.moveTo(startX, 305);
+        rCtx.lineTo(endX, 305);
+        rCtx.stroke();
+
+        const ratio = Math.min(1, Math.max(0, progressKm / S));
+        const boatX = startX + ratio * (endX - startX);
+        const boatY = 175;
+
+        // Progress bar
+        rCtx.strokeStyle = '#38bdf8';
+        rCtx.lineWidth = 4;
+        rCtx.beginPath();
+        rCtx.moveTo(startX, 305);
+        rCtx.lineTo(boatX, 305);
+        rCtx.stroke();
+
+        // Boat hull
+        rCtx.save();
+        rCtx.translate(boatX, boatY);
+        rCtx.fillStyle = '#f59e0b';
+        rCtx.beginPath();
+        rCtx.moveTo(-26, -10);
+        rCtx.lineTo(18, -10);
+        rCtx.lineTo(30, 0);
+        rCtx.lineTo(18, 12);
+        rCtx.lineTo(-24, 12);
+        rCtx.closePath();
+        rCtx.fill();
+
+        // Cabin
+        rCtx.fillStyle = '#f8fafc';
+        rCtx.fillRect(-14, -22, 20, 12);
+        rCtx.fillStyle = '#0ea5e9';
+        rCtx.fillRect(-9, -19, 10, 6);
+
+        // Velocity vector
+        const vecLen = 28 + (v - 8) * 3.2;
+        rCtx.strokeStyle = '#22c55e';
+        rCtx.lineWidth = 2.5;
+        rCtx.beginPath();
+        rCtx.moveTo(0, -32);
+        rCtx.lineTo(vecLen, -32);
+        rCtx.lineTo(vecLen - 7, -37);
+        rCtx.moveTo(vecLen, -32);
+        rCtx.lineTo(vecLen - 7, -27);
+        rCtx.stroke();
+
+        rCtx.fillStyle = '#bbf7d0';
+        rCtx.font = 'bold 12px system-ui';
+        rCtx.textAlign = 'left';
+        rCtx.fillText('v_thực = ' + (v - V0).toFixed(1) + ' km/h', 0, -40);
+        rCtx.restore();
+
+        // River current label
+        rCtx.fillStyle = '#7dd3fc';
+        rCtx.font = '12px system-ui';
+        rCtx.textAlign = 'left';
+        rCtx.fillText('← Dòng nước ngược chiều: v₀ = 8 km/h', 18, 254);
+
+        const m = calcMetrics(v);
+        const fuelUsedSoFar = m.total * ratio;
+        rCtx.fillStyle = '#fbbf24';
+        rCtx.textAlign = 'right';
+        rCtx.fillText('Đã tiêu thụ: ' + fuelUsedSoFar.toFixed(0) + ' / ' + m.total.toFixed(0) + ' lít', w - 16, 330);
+      }
+
+      function drawGraph() {
+        const w = graphCanvas.width;
+        const h = graphCanvas.height;
+        gCtx.clearRect(0, 0, w, h);
+
+        const padL = 62, padR = 24, padT = 26, padB = 46;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const vMin = 8, vMax = 24;
+        const qMin = 1000, qMax = 3000;
+
+        const toX = (val) => padL + ((val - vMin) / (vMax - vMin)) * plotW;
+        const toY = (qVal) => padT + plotH - ((Math.min(qMax, Math.max(qMin, qVal)) - qMin) / (qMax - qMin)) * plotH;
+
+        // Grid
+        gCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        gCtx.lineWidth = 1;
+        for (let q = 1000; q <= 3000; q += 500) {
+          const y = toY(q);
+          gCtx.beginPath();
+          gCtx.moveTo(padL, y);
+          gCtx.lineTo(w - padR, y);
+          gCtx.stroke();
+          gCtx.fillStyle = '#94a3b8';
+          gCtx.font = '11px system-ui';
+          gCtx.textAlign = 'right';
+          gCtx.fillText(q.toString(), padL - 8, y + 4);
+        }
+        for (let vv = 8; vv <= 24; vv += 4) {
+          const x = toX(vv);
+          gCtx.beginPath();
+          gCtx.moveTo(x, padT);
+          gCtx.lineTo(x, padT + plotH);
+          gCtx.stroke();
+          gCtx.fillStyle = '#94a3b8';
+          gCtx.font = '11px system-ui';
+          gCtx.textAlign = 'center';
+          gCtx.fillText(vv.toString(), x, padT + plotH + 18);
+        }
+
+        // Axes
+        gCtx.strokeStyle = '#64748b';
+        gCtx.lineWidth = 1.5;
+        gCtx.beginPath();
+        gCtx.moveTo(padL, padT);
+        gCtx.lineTo(padL, padT + plotH);
+        gCtx.lineTo(w - padR, padT + plotH);
+        gCtx.stroke();
+
+        // Axis labels
+        gCtx.fillStyle = '#cbd5e1';
+        gCtx.font = '12px system-ui';
+        gCtx.textAlign = 'center';
+        gCtx.fillText('Vận tốc riêng v (km/h)', padL + plotW / 2, h - 8);
+        gCtx.save();
+        gCtx.translate(16, padT + plotH / 2);
+        gCtx.rotate(-Math.PI / 2);
+        gCtx.fillText('Nhiên liệu Q(v) (lít)', 0, 0);
+        gCtx.restore();
+
+        // Vertical asymptote v = 8
+        gCtx.setLineDash([5, 5]);
+        gCtx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
+        gCtx.beginPath();
+        gCtx.moveTo(toX(8), padT);
+        gCtx.lineTo(toX(8), padT + plotH);
+        gCtx.stroke();
+        gCtx.setLineDash([]);
+
+        // Curve Q(v)
+        gCtx.strokeStyle = '#38bdf8';
+        gCtx.lineWidth = 2.8;
+        gCtx.beginPath();
+        let started = false;
+        for (let vv = 8.6; vv <= 24; vv += 0.1) {
+          const qVal = (3 * Math.pow(vv, 3)) / (vv - 8);
+          if (qVal > qMax) continue;
+          const x = toX(vv);
+          const y = toY(qVal);
+          if (!started) {
+            gCtx.moveTo(x, y);
+            started = true;
+          } else {
+            gCtx.lineTo(x, y);
+          }
+        }
+        gCtx.stroke();
+
+        // Optimal point (12, 1296)
+        const optX = toX(OPT_V);
+        const optY = toY(1296);
+        gCtx.setLineDash([4, 4]);
+        gCtx.strokeStyle = 'rgba(34, 197, 94, 0.5)';
+        gCtx.beginPath();
+        gCtx.moveTo(optX, optY);
+        gCtx.lineTo(optX, padT + plotH);
+        gCtx.moveTo(padL, optY);
+        gCtx.lineTo(optX, optY);
+        gCtx.stroke();
+        gCtx.setLineDash([]);
+
+        gCtx.fillStyle = '#22c55e';
+        gCtx.beginPath();
+        gCtx.arc(optX, optY, 5.5, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.font = 'bold 11px system-ui';
+        gCtx.textAlign = 'left';
+        gCtx.fillText('Min (12; 1296)', optX + 8, optY + 14);
+
+        // Current point
+        const curQ = calcMetrics(v).total;
+        const curX = toX(v);
+        const curY = toY(curQ);
+        gCtx.fillStyle = '#f59e0b';
+        gCtx.beginPath();
+        gCtx.arc(curX, curY, 6.5, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.strokeStyle = '#ffffff';
+        gCtx.lineWidth = 1.5;
+        gCtx.stroke();
+
+        gCtx.fillStyle = '#fde68a';
+        gCtx.font = 'bold 12px system-ui';
+        gCtx.textAlign = curX > w - 140 ? 'right' : 'left';
+        const labelOffset = curX > w - 140 ? -10 : 10;
+        gCtx.fillText('(' + v.toFixed(1) + '; ' + curQ.toFixed(0) + ')', curX + labelOffset, curY - 10);
+      }
+
+      function renderAll() {
+        updateUI();
+        drawRiver();
+        drawGraph();
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (playing) {
+          wavePhase += dt * 1.4;
+          const net = v - V0;
+          // Compressed visual time scale so the 120 km trip takes ~6-15s visually
+          progressKm += net * dt * 2.2;
+          if (progressKm >= S) {
+            progressKm = S;
+            playing = false;
+            playPauseBtn.textContent = '▶ Play';
+          }
+          renderAll();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      slider.addEventListener('input', () => {
+        v = parseFloat(slider.value);
+        renderAll();
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (progressKm >= S) progressKm = 0;
+        playing = !playing;
+        playPauseBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+      });
+
+      optimalBtn.addEventListener('click', () => {
+        v = OPT_V;
+        slider.value = OPT_V;
+        renderAll();
+      });
+
+      resetTripBtn.addEventListener('click', () => {
+        progressKm = 0;
+        renderAll();
+      });
+
+      renderAll();
+      requestAnimationFrame(tick);
+
+      // Quiz submission to Google Form
+      const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+      const TOPIC_ID = '2026-12-25_Toi_Uu_Nhien_Lieu_Tau_Nguoc_Dong';
+
+      const quizForm = document.getElementById('quizForm');
+      const submitStatus = document.getElementById('submitStatus');
+      const solutionUnlockBox = document.getElementById('solutionUnlockBox');
+
+      quizForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('studentName').value.trim();
+        const cls = document.getElementById('studentClass').value.trim();
+        const q1 = quizForm.querySelector('input[name="q1"]:checked')?.value || '';
+        const q2 = quizForm.querySelector('input[name="q2"]:checked')?.value || '';
+        const q3 = quizForm.querySelector('input[name="q3"]:checked')?.value || '';
+        const q4 = quizForm.querySelector('input[name="q4"]:checked')?.value || '';
+        const q5a = quizForm.querySelector('input[name="q5a"]:checked')?.value || '';
+        const q5b = quizForm.querySelector('input[name="q5b"]:checked')?.value || '';
+        const q5c = quizForm.querySelector('input[name="q5c"]:checked')?.value || '';
+        const q5d = quizForm.querySelector('input[name="q5d"]:checked')?.value || '';
+        const q6 = document.getElementById('q6Input').value.trim();
+
+        const payload = new URLSearchParams();
+        payload.append('entry.980969918', TOPIC_ID);
+        payload.append('entry.36965356', name);
+        payload.append('entry.100231852', cls);
+        payload.append('entry.963995213', q1);
+        payload.append('entry.630697823', q2);
+        payload.append('entry.1812337632', q3);
+        payload.append('entry.386971324', q4);
+        payload.append('entry.242055718', q5a);
+        payload.append('entry.1875323159', q5b);
+        payload.append('entry.337845801', q5c);
+        payload.append('entry.1886196735', q5d);
+        payload.append('entry.296083013', q6);
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Đang gửi...';
+
+        try {
+          await fetch(FORM_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: payload.toString()
+          });
+
+          let correctCount = 0;
+          if (q1 === 'B') correctCount++;
+          if (q2 === 'A') correctCount++;
+          if (q3 === 'C') correctCount++;
+          if (q4 === 'D') correctCount++;
+          if (q5a === 'Đúng') correctCount++;
+          if (q5b === 'Sai') correctCount++;
+          if (q5c === 'Đúng') correctCount++;
+          if (q5d === 'Sai') correctCount++;
+          const q6Num = parseFloat(q6.replace(',', '.'));
+          if (!Number.isNaN(q6Num) && Math.abs(q6Num - 36) < 0.01) correctCount++;
+
+          submitStatus.className = 'status-box ok';
+          submitStatus.innerHTML =
+            '<strong>Đã ghi nhận bài nộp của ' + name + ' (' + cls + ')!</strong><br>' +
+            'Kết quả đối chiếu nhanh: <strong>' + correctCount + '/9</strong> ý đúng.<br>' +
+            'Đáp án chuẩn: Câu 1: B | Câu 2: A | Câu 3: C | Câu 4: D | Câu 5: Đúng - Sai - Đúng - Sai | Câu 6: 36.';
+          solutionUnlockBox.style.display = 'block';
+        } catch (err) {
+          submitStatus.className = 'status-box err';
+          submitStatus.textContent = 'Không thể gửi bài lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '📤 Nộp bài & Kiểm tra nhanh';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

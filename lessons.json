@@ -1,5 +1,37 @@
 [
     {
+        "id":  "2026-12-25_Toi_Uu_Dien_Tich_To_Giay_In",
+        "title":  "Ứng dụng đạo hàm: Tối ưu diện tích tờ giấy in ấn theo lề quy định",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng đạo hàm khảo sát hàm diện tích S(x) = 408 + 6x + 1536/x để tìm kích thước phần in tối ưu 16 cm × 24 cm và diện tích tờ giấy nhỏ nhất Smin = 600 cm² khi chừa lề trên dưới 3 cm, lề trái phải 2 cm.",
+        "path":  "./2026-12-25_Toi_Uu_Dien_Tich_To_Giay_In/index.html",
+        "pdf":  "./2026-12-25_Toi_Uu_Dien_Tich_To_Giay_In/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-25_Toi_Uu_Nhien_Lieu_Tau_Nguoc_Dong",
+        "title":  "Ứng dụng đạo hàm: Tối ưu lượng nhiên liệu tàu thủy chạy ngược dòng",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng đạo hàm khảo sát hàm tổng lượng nhiên liệu Q(v) = 3v³/(v - 8) để tìm vận tốc riêng tối ưu v* = 12 km/h và mức tiêu hao nhỏ nhất Qmin = 1296 lít trên hành trình ngược dòng 120 km.",
+        "path":  "./2026-12-25_Toi_Uu_Nhien_Lieu_Tau_Nguoc_Dong/index.html",
+        "pdf":  "./2026-12-25_Toi_Uu_Nhien_Lieu_Tau_Nguoc_Dong/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-25_Toi_Uu_Do_Sang_Den_Ban_Tron",
+        "title":  "Ứng dụng đạo hàm: Tối ưu độ rọi của đèn chiếu sáng trên bàn tròn",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng đạo hàm tìm độ cao treo đèn tối ưu để độ rọi tại mép bàn tròn bán kính 2 m đạt cực đại (h* = √2 m, α ≈ 35,26°, Emax = 10√3 ≈ 17,32 lux).",
+        "path":  "./2026-12-25_Toi_Uu_Do_Sang_Den_Ban_Tron/index.html",
+        "pdf":  "./2026-12-25_Toi_Uu_Do_Sang_Den_Ban_Tron/phieu_hoc_tap.pdf"
+    },
+    {
+        "id":  "2026-12-25_Toi_Uu_Chi_Phi_Dat_Hang_Va_Luu_Kho",
+        "title":  "Ứng dụng đạo hàm: Tối ưu hóa chi phí đặt hàng và lưu kho (EOQ)",
+        "date":  "2026-12-25",
+        "summary":  "Ứng dụng đạo hàm tối ưu hóa tổng chi phí quản lý hàng tồn kho C(x) = 0,02x + 1800/x theo mô hình EOQ (N = 3600 sp/năm, x* = 300 sp/lần, Cmin = 12 triệu đồng).",
+        "path":  "./2026-12-25_Toi_Uu_Chi_Phi_Dat_Hang_Va_Luu_Kho/index.html",
+        "pdf":  "./2026-12-25_Toi_Uu_Chi_Phi_Dat_Hang_Va_Luu_Kho/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-25_Ung_Dung_Tich_Phan_Chuyen_Dong_Tau_Metro",
         "title":  "Ứng dụng tích phân: Bài toán chuyển động tàu điện Metro giữa hai nhà ga",
         "date":  "2026-12-25",

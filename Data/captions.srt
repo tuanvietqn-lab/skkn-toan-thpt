@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,1000
+Một chiếc drone bay xuyên qua vùng phủ sóng trạm M. Bài toán Oxyz này có 2 cái bẫy ở câu Đúng/Sai!
+
+2
+00:00:13,500 --> 00:00:34,033
+Ý a: Đường bay d qua A(1;2;0), VTCP v=(2;-1;2) => x=1+2t, y=2-t, z=2t. Vậy a) ĐÚNG.
+
+3
+00:00:34,033 --> 00:00:55,267
+Ý b: sin(alpha) = 2/3 < sqrt(2)/2 => alpha ≈ 41,8° < 45°. Vậy b) SAI.
+
+4
+00:00:55,867 --> 00:01:13,633
+Ý c: MH vuông góc v <=> 9t - 18 = 0 <=> t = 2 => H(5;0;4), MH = 3m. Vậy c) ĐÚNG.
+
+5
+00:01:13,633 --> 00:01:36,933
+Ý d: Dây cung L = 2*sqrt(5²-3²) = 8m. Tốc độ |v| = 3 m/s => Δt = 8/3 ≈ 2,67s ≠ 2s. Vậy d) SAI.
+
+6
+00:01:37,533 --> 00:01:49,467
+Chốt đáp án: a) ĐÚNG | b) SAI | c) ĐÚNG | d) SAI. Nhớ 2 mẹo tránh bẫy!

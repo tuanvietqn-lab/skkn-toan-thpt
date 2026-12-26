@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tcolorbox}
+\geometry{left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\large\bfseries ỨNG DỤNG ĐẠO HÀM: TỐI ƯU HÓA CHI PHÍ ĐẶT HÀNG VÀ LƯU KHO (MÔ HÌNH EOQ)}
+\end{center}
+\vspace{4pt}
+\noindent\textbf{Họ và tên học sinh:} \dotfill \hspace{1cm} \textbf{Lớp:} \makebox[2.5cm]{\dotfill}
+\hrule
+\vspace{8pt}
+
+\section*{I. Tóm tắt lý thuyết}
+Trong quản trị sản xuất và kinh doanh, bài toán xác định \textbf{số lượng đặt hàng kinh tế tối ưu} (\textit{Economic Order Quantity -- EOQ}) được mô hình hóa như sau:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item $N$: tổng nhu cầu sản phẩm cần bán đều đặn trong một năm ($N > 0$).
+    \item $x$: số lượng sản phẩm trong mỗi lần đặt hàng ($x > 0$). Khi đó số lần đặt hàng trong năm là $n(x) = \dfrac{N}{x}$.
+    \item $A$: chi phí cố định cho mỗi lần đặt hàng. Chi phí đặt hàng cả năm là $C_{\text{đặt}}(x) = A \cdot \dfrac{N}{x}$.
+    \item $h$: chi phí lưu kho cho một sản phẩm trong một năm. Với giả thiết bán đều, lượng tồn kho trung bình là $\dfrac{x}{2}$, nên chi phí lưu kho cả năm là $C_{\text{kho}}(x) = h \cdot \dfrac{x}{2}$.
+    \item \textbf{Hàm tổng chi phí hàng năm:}
+    \[
+        C(x) = \frac{h}{2}x + \frac{AN}{x} \quad (x > 0).
+    \]
+    \item \textbf{Tìm giá trị nhỏ nhất bằng đạo hàm:}
+    \[
+        C'(x) = \frac{h}{2} - \frac{AN}{x^2} = 0 \iff x = x^* = \sqrt{\frac{2AN}{h}}.
+    \]
+    Vì $C''(x) = \dfrac{2AN}{x^3} > 0$ với mọi $x > 0$, nên $C(x)$ nghịch biến trên $(0;\,x^*)$, đồng biến trên $(x^*;\,+\infty)$ và đạt cực tiểu toàn cục tại $x^*$. Đặc biệt, tại $x^*$ luôn có $C_{\text{đặt}}(x^*) = C_{\text{kho}}(x^*)$ và $C_{\min} = \sqrt{2ANh}$.
+    \item \textit{Lưu ý thực tế:} Nếu bài toán có điều kiện ràng buộc $x \in [a;\,b]$, cần xét sự biến thiên của $C(x)$ trên $[a;\,b]$ (nếu $x^* \notin [a;\,b]$ thì giá trị nhỏ nhất đạt tại đầu mút gần $x^*$ nhất).
+\end{itemize}
+
+\section*{II. Ví dụ minh họa}
+\begin{tcolorbox}[colback=gray!6,colframe=black!60,title=\textbf{Ví dụ}]
+Một nhà sách dự kiến bán đều đặn $N = 2\,000$ cuốn sách tham khảo trong một năm. Chi phí cố định cho mỗi lần đặt in là $A = 0{,}4$ triệu đồng ($400$ nghìn đồng), chi phí lưu kho là $h = 0{,}04$ triệu đồng/cuốn/năm ($40$ nghìn đồng/cuốn/năm). Hỏi mỗi lần nhà sách nên đặt in bao nhiêu cuốn để tổng chi phí đặt hàng và lưu kho trong năm đạt nhỏ nhất? Tính chi phí nhỏ nhất đó.
+\end{tcolorbox}
+
+\textbf{Lời giải:}
+Gọi $x$ (cuốn) là số sách mỗi lần đặt in ($x > 0$).
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Số lần đặt trong năm là $\dfrac{2\,000}{x}$, nên chi phí đặt hàng cả năm: $C_{\text{đặt}}(x) = 0{,}4 \cdot \dfrac{2\,000}{x} = \dfrac{800}{x}$ (triệu đồng).
+    \item Lượng sách tồn kho trung bình là $\dfrac{x}{2}$, nên chi phí lưu kho cả năm: $C_{\text{kho}}(x) = 0{,}04 \cdot \dfrac{x}{2} = 0{,}02x$ (triệu đồng).
+    \item Tổng chi phí trong năm: $C(x) = 0{,}02x + \dfrac{800}{x}$ (triệu đồng).
+    \item Đạo hàm: $C'(x) = 0{,}02 - \dfrac{800}{x^2}$. Giải $C'(x) = 0 \iff x^2 = \dfrac{800}{0{,}02} = 40\,000 \iff x = 200$ (vì $x > 0$).
+    \item Ta có $C'(x) < 0$ trên $(0;\,200)$ và $C'(x) > 0$ trên $(200;\,+\infty)$, nên $C(x)$ đạt giá trị nhỏ nhất tại $x = 200$.
+\end{itemize}
+\textbf{Kết luận:} Mỗi lần nhà sách nên đặt in $200$ cuốn ($10$ lần/năm), khi đó tổng chi phí nhỏ nhất là $C(200) = 0{,}02 \cdot 200 + \dfrac{800}{200} = 4 + 4 = 8$ triệu đồng.
+
+\section*{III. Bài tập luyện tập}
+\begin{tcolorbox}[colback=gray!6,colframe=black!60,title=\textbf{Đề bài toán thực tế}]
+Một cửa hàng phân phối điện máy dự kiến bán đều đặn $3\,600$ sản phẩm trong một năm. Mỗi lần đặt hàng từ nhà sản xuất, cửa hàng phải trả chi phí cố định là $500$ nghìn đồng ($0{,}5$ triệu đồng). Chi phí lưu kho cho mỗi sản phẩm trong một năm là $40$ nghìn đồng ($0{,}04$ triệu đồng). Giả sử hàng bán ra đều đặn nên lượng hàng tồn kho trung bình bằng một nửa số lượng hàng $x$ mỗi lần đặt, với $x \in [100;\,1\,200]$.
+\end{tcolorbox}
+
+\textbf{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn} \textit{(Chọn 1 đáp án đúng)}
+
+\textbf{Câu 1.} Hàm tổng chi phí đặt hàng và lưu kho trong một năm $C(x)$ (đơn vị: triệu đồng) theo số lượng sản phẩm $x$ mỗi lần đặt là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $C(x) = 0{,}04x + \dfrac{1800}{x}$
+    \item $C(x) = 0{,}02x + \dfrac{1800}{x}$
+    \item $C(x) = 0{,}02x + \dfrac{3600}{x}$
+    \item $C(x) = 0{,}04x + \dfrac{900}{x}$
+\end{enumerate}
+
+\textbf{Câu 2.} Để tổng chi phí đặt hàng và lưu kho trong năm đạt giá trị nhỏ nhất, cửa hàng cần đặt bao nhiêu sản phẩm trong mỗi lần đặt?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $200$ sản phẩm
+    \item $450$ sản phẩm
+    \item $300$ sản phẩm
+    \item $600$ sản phẩm
+\end{enumerate}
+
+\textbf{Câu 3.} Khi đặt hàng theo số lượng tối ưu, tổng chi phí đặt hàng và lưu kho nhỏ nhất trong một năm là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $12$ triệu đồng
+    \item $6$ triệu đồng
+    \item $15$ triệu đồng
+    \item $18$ triệu đồng
+\end{enumerate}
+
+\textbf{Câu 4.} Nếu cửa hàng chọn đặt $600$ sản phẩm mỗi lần (thay vì số lượng tối ưu) thì tổng chi phí trong năm sẽ tăng thêm bao nhiêu phần trăm so với mức tối ưu?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $15\%$
+    \item $20\%$
+    \item $30\%$
+    \item $25\%$
+\end{enumerate}
+
+\textbf{Phần 2. Câu hỏi trắc nghiệm Đúng/Sai} \textit{(Xác định mỗi ý Đúng hay Sai)}
+
+\textbf{Câu 5.} Xét các mệnh đề sau liên quan đến mô hình quản lý hàng tồn kho trên (với $x \in [100;\,1\,200]$):
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=2em,itemsep=3pt]
+    \item Đạo hàm của hàm chi phí là $C'(x) = 0{,}02 - \dfrac{1800}{x^2}$ và $C'(x) > 0$ với mọi $x \in (300;\,1\,200]$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Khi đặt hàng với số lượng tối ưu, số lần đặt hàng trong năm là $12$ lần và chi phí đặt hàng bằng chi phí lưu kho. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Nếu kho của cửa hàng chỉ có sức chứa tối đa $200$ sản phẩm ($x \le 200$) thì tổng chi phí nhỏ nhất trong năm là $15$ triệu đồng. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Nếu cửa hàng đặt $900$ sản phẩm mỗi lần thì tổng chi phí trong năm bằng đúng tổng chi phí khi đặt $100$ sản phẩm mỗi lần. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\textbf{Phần 3. Câu hỏi trả lời ngắn}
+
+\textbf{Câu 6.} Nếu chi phí cố định mỗi lần đặt hàng tăng gấp $4$ lần (lên $2$ triệu đồng/lần) và các điều kiện khác giữ nguyên ($N = 3\,600$ sản phẩm/năm, $h = 0{,}04$ triệu đồng/sản phẩm/năm, $x \in [100;\,1\,200]$), thì tổng chi phí đặt hàng và lưu kho nhỏ nhất trong năm là bao nhiêu triệu đồng?
+
+\vspace{6pt}
+\textbf{Trả lời:} \makebox[5cm]{\dotfill} \quad (triệu đồng)
+
+\end{document}

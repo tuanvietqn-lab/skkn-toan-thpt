@@ -8,6 +8,9 @@
   :root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--red:#f87171;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:18px;}
+  sup,sub{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;}
+  sup{top:-0.45em;}
+  sub{bottom:-0.25em;}
   .container{max-width:1040px;margin:0 auto;}
   header{text-align:center;margin-bottom:18px;padding:20px 16px;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid var(--border);border-radius:16px;}
   header h1{font-size:1.65rem;color:var(--accent);margin-bottom:4px;}
@@ -21,16 +24,17 @@
   .slider-wrap{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;}
   input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer;}
   .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#0f172a;font-weight:700;padding:9px 15px;border:none;border-radius:10px;cursor:pointer;text-decoration:none;font-size:0.92rem;}
-  .btn:hover{opacity:.9;} .btn-secondary{background:#334155;color:var(--text);} .btn-green{background:var(--green);color:#0f172a;}
+  .btn:hover{opacity:.9;} .btn-secondary{background:#334155;color:var(--text);} .btn-green{background:var(--green);color:#0f172a;} .btn-amber{background:var(--amber);color:#0f172a;}
   table.metrics{width:100%;border-collapse:collapse;margin-top:12px;font-size:0.92rem;}
   table.metrics th,table.metrics td{border:1px solid var(--border);padding:7px 9px;text-align:center;}
   table.metrics th{background:#0f172a;color:var(--muted);} table.metrics td{font-weight:700;}
   .status-opt{color:var(--green);}
   .q-block{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px 15px;margin-bottom:10px;}
   .q-title{font-weight:600;margin-bottom:6px;}
-  .opts{display:grid;gap:5px;}
-  .opts label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 6px;border-radius:6px;}
+  .opts{display:grid;gap:6px;}
+  .opts label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 8px;border-radius:6px;}
   .opts label:hover{background:#1e293b;}
+  .opts label span{display:inline;}
   .tf-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);}
   .tf-row:last-child{border-bottom:none;}
   .tf-choices{display:flex;gap:14px;white-space:nowrap;}
@@ -39,6 +43,8 @@
   #submitStatus{margin-top:12px;font-weight:600;}
   #solutionUnlockBox{margin-top:12px;padding:14px 16px;background:#064e3b;border:1px solid var(--green);border-radius:12px;}
   .caption{color:var(--muted);font-size:0.9rem;margin-top:8px;text-align:center;}
+  .video-embed-frame{width:100%;aspect-ratio:16/9;min-height:460px;border:1px solid var(--border);border-radius:12px;background:#0b1120;display:block;}
+  .embed-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;}
 </style>
 </head>
 <body>
@@ -52,6 +58,16 @@
     <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
     <p>Một tờ giấy hình chữ nhật <em>ABCD</em> có chiều rộng <em>AB</em> = 8 cm và chiều dài <em>AD</em> = 12 cm. Người ta gấp góc <em>A</em> của tờ giấy sao cho đỉnh <em>A</em> trùng với một điểm <em>A'</em> nằm trên cạnh đối diện <em>BC</em>. Đường gấp <em>MN</em> cắt cạnh <em>AB</em> tại <em>M</em> và cắt cạnh <em>AD</em> tại <em>N</em>. Đặt <em>AM</em> = <em>x</em> (cm), với 18 &minus; 6&radic;5 &le; <em>x</em> &le; 8 (xấp xỉ 4,59 &le; <em>x</em> &le; 8). Tìm giá trị của <em>x</em> để độ dài nếp gấp <em>MN</em> đạt giá trị nhỏ nhất và tính độ dài nhỏ nhất đó.</p>
   </div>
+
+  <!-- BỔ SUNG: VIDEO MOTION GRAPHIC MINH HỌA ĐỀ BÀI -->
+  <section>
+    <h2>🎬 Video Motion Graphic minh họa Đề bài</h2>
+    <iframe class="video-embed-frame" src="./gap-to-giay-abcd.html" title="Video Motion Graphic minh họa đề bài gấp tờ giấy ABCD" allowfullscreen></iframe>
+    <div class="embed-actions">
+      <p class="caption" style="margin-top:0;text-align:left;">Trực quan hóa đề bài bằng hoạt hình (không tiết lộ lời giải) &bull; Tệp: <code>gap-to-giay-abcd.html</code></p>
+      <a class="btn btn-amber" href="./gap-to-giay-abcd.html" target="_blank">↗ Mở toàn màn hình</a>
+    </div>
+  </section>
 
   <section>
     <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
@@ -71,10 +87,14 @@
     </table>
   </section>
 
+  <!-- MỤC 2: ĐÃ THAY VIDEO MANIM BẰNG HTML BÀI GIẢI -->
   <section>
-    <h2>2. Video minh họa trực quan</h2>
-    <video controls preload="metadata" style="width:100%; border-radius:12px;"><source src="./video_hoan_chinh.mp4" type="video/mp4"></video>
-    <p class="caption">Video minh họa trực quan đang được cập nhật</p>
+    <h2>2. Video Motion Graphic hướng dẫn giải chi tiết</h2>
+    <iframe class="video-embed-frame" src="./loi-giai-gap-to-giay-abcd.html" title="Video Motion Graphic hướng dẫn giải bài toán gấp tờ giấy ABCD" allowfullscreen></iframe>
+    <div class="embed-actions">
+      <p class="caption" style="margin-top:0;text-align:left;">Tệp hướng dẫn giải: <code>loi-giai-gap-to-giay-abcd.html</code></p>
+      <a class="btn btn-amber" href="./loi-giai-gap-to-giay-abcd.html" target="_blank">↗ Mở Video Lời giải toàn màn hình</a>
+    </div>
   </section>
 
   <section>
@@ -89,40 +109,40 @@
       <div class="q-block">
         <p class="q-title">Câu 1. Biểu thị độ dài đoạn <em>BA'</em> theo <em>x</em> (với 4 &lt; <em>x</em> &le; 8), kết quả nào đúng?</p>
         <div class="opts">
-          <label><input type="radio" name="q1" value="A" required> A. <em>BA'</em> = &radic;(16<em>x</em> &minus; 64)</label>
-          <label><input type="radio" name="q1" value="B"> B. <em>BA'</em> = &radic;(64 &minus; 16<em>x</em>)</label>
-          <label><input type="radio" name="q1" value="C"> C. <em>BA'</em> = &radic;(<em>x</em><sup>2</sup> + (8 &minus; <em>x</em>)<sup>2</sup>)</label>
-          <label><input type="radio" name="q1" value="D"> D. <em>BA'</em> = &radic;(8<em>x</em> &minus; 64)</label>
+          <label><input type="radio" name="q1" value="A" required><span>A. <em>BA'</em> = &radic;(16<em>x</em> &minus; 64)</span></label>
+          <label><input type="radio" name="q1" value="B"><span>B. <em>BA'</em> = &radic;(64 &minus; 16<em>x</em>)</span></label>
+          <label><input type="radio" name="q1" value="C"><span>C. <em>BA'</em> = &radic;(<em>x</em><sup>2</sup> + (8 &minus; <em>x</em>)<sup>2</sup>)</span></label>
+          <label><input type="radio" name="q1" value="D"><span>D. <em>BA'</em> = &radic;(8<em>x</em> &minus; 64)</span></label>
         </div>
       </div>
 
       <div class="q-block">
         <p class="q-title">Câu 2. Dựa vào hệ thức hình học giữa nếp gấp <em>MN</em> và đoạn <em>AA'</em>, công thức biểu diễn độ dài <em>AN</em> = <em>y</em> theo <em>x</em> là:</p>
         <div class="opts">
-          <label><input type="radio" name="q2" value="A" required> A. <em>y</em> = 8<em>x</em> / &radic;(16<em>x</em> &minus; 64)</label>
-          <label><input type="radio" name="q2" value="B"> B. <em>y</em> = 4<em>x</em> / &radic;(16<em>x</em> &minus; 64)</label>
-          <label><input type="radio" name="q2" value="C"> C. <em>y</em> = <em>x</em><sup>2</sup> / &radic;(16<em>x</em> &minus; 64)</label>
-          <label><input type="radio" name="q2" value="D"> D. <em>y</em> = 8 / &radic;(16<em>x</em> &minus; 64)</label>
+          <label><input type="radio" name="q2" value="A" required><span>A. <em>y</em> = 8<em>x</em> / &radic;(16<em>x</em> &minus; 64)</span></label>
+          <label><input type="radio" name="q2" value="B"><span>B. <em>y</em> = 4<em>x</em> / &radic;(16<em>x</em> &minus; 64)</span></label>
+          <label><input type="radio" name="q2" value="C"><span>C. <em>y</em> = <em>x</em><sup>2</sup> / &radic;(16<em>x</em> &minus; 64)</span></label>
+          <label><input type="radio" name="q2" value="D"><span>D. <em>y</em> = 8 / &radic;(16<em>x</em> &minus; 64)</span></label>
         </div>
       </div>
 
       <div class="q-block">
         <p class="q-title">Câu 3. Công thức tính bình phương độ dài nếp gấp <em>L</em><sup>2</sup>(<em>x</em>) = <em>MN</em><sup>2</sup> là:</p>
         <div class="opts">
-          <label><input type="radio" name="q3" value="A" required> A. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>3</sup> / (<em>x</em> &minus; 4)</label>
-          <label><input type="radio" name="q3" value="B"> B. <em>L</em><sup>2</sup>(<em>x</em>) = 2<em>x</em><sup>3</sup> / (<em>x</em> &minus; 4)</label>
-          <label><input type="radio" name="q3" value="C"> C. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>2</sup> / (<em>x</em> &minus; 4)</label>
-          <label><input type="radio" name="q3" value="D"> D. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>3</sup> / (2<em>x</em> &minus; 8)</label>
+          <label><input type="radio" name="q3" value="A" required><span>A. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>3</sup> / (<em>x</em> &minus; 4)</span></label>
+          <label><input type="radio" name="q3" value="B"><span>B. <em>L</em><sup>2</sup>(<em>x</em>) = 2<em>x</em><sup>3</sup> / (<em>x</em> &minus; 4)</span></label>
+          <label><input type="radio" name="q3" value="C"><span>C. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>2</sup> / (<em>x</em> &minus; 4)</span></label>
+          <label><input type="radio" name="q3" value="D"><span>D. <em>L</em><sup>2</sup>(<em>x</em>) = <em>x</em><sup>3</sup> / (2<em>x</em> &minus; 8)</span></label>
         </div>
       </div>
 
       <div class="q-block">
         <p class="q-title">Câu 4. Độ dài nếp gấp <em>MN</em> đạt giá trị nhỏ nhất khi <em>x</em> bằng bao nhiêu cm?</p>
         <div class="opts">
-          <label><input type="radio" name="q4" value="A" required> A. <em>x</em> = 5 cm</label>
-          <label><input type="radio" name="q4" value="B"> B. <em>x</em> = 16/3 cm</label>
-          <label><input type="radio" name="q4" value="C"> C. <em>x</em> = 6 cm</label>
-          <label><input type="radio" name="q4" value="D"> D. <em>x</em> = 4&radic;2 cm</label>
+          <label><input type="radio" name="q4" value="A" required><span>A. <em>x</em> = 5 cm</span></label>
+          <label><input type="radio" name="q4" value="B"><span>B. <em>x</em> = 16/3 cm</span></label>
+          <label><input type="radio" name="q4" value="C"><span>C. <em>x</em> = 6 cm</span></label>
+          <label><input type="radio" name="q4" value="D"><span>D. <em>x</em> = 4&radic;2 cm</span></label>
         </div>
       </div>
 

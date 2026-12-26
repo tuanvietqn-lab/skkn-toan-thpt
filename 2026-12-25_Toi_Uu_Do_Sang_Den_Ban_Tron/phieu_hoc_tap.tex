@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+
+\geometry{left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{boxbg}{HTML}{F1F5F9}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\large\bfseries ỨNG DỤNG ĐẠO HÀM: TỐI ƯU ĐỘ RỌI CỦA ĐÈN CHIẾU SÁNG TRÊN BÀN TRÒN}
+\end{center}
+\noindent\rule{\textwidth}{1pt}
+
+\vspace{4pt}
+{\bfseries\color{primary} I. TÓM TẮT LÝ THUYẾT}
+
+\begin{enumerate}[leftmargin=18pt,itemsep=3pt]
+    \item \textbf{Mô hình vật lí về độ rọi:} Một nguồn sáng điểm $S$ có cường độ sáng $I$ (đơn vị: candela, cd) đặt tại độ cao $h > 0$ phía trên tâm $O$ của mặt bàn tròn bán kính $R$. Tại điểm $A$ trên mép bàn, khoảng cách từ đèn đến $A$ là $SA = \sqrt{h^2 + R^2}$ và góc tạo bởi tia sáng $SA$ với mặt bàn là $\alpha = \widehat{SAO}$ với $\sin\alpha = \dfrac{h}{\sqrt{h^2+R^2}}$. Theo định luật nghịch đảo bình phương và định luật cosin Lambert, độ rọi $E$ (đơn vị: lux) tại $A$ là:
+    \[
+        E = \frac{I \sin\alpha}{SA^2} = \frac{Ih}{\left(h^2 + R^2\right)^{3/2}}.
+    \]
+    \item \textbf{Biểu diễn theo góc chiếu $\alpha \in \left(0;\; \dfrac{\pi}{2}\right)$:} Vì $SA = \dfrac{R}{\cos\alpha}$, ta có:
+    \[
+        E(\alpha) = \frac{I}{R^2}\sin\alpha\cos^2\alpha.
+    \]
+    \item \textbf{Quy trình tối ưu bằng đạo hàm:}
+    \begin{itemize}[leftmargin=14pt,itemsep=2pt]
+        \item Bước 1: Thiết lập hàm mục tiêu $E(h)$ và xác định tập xác định thực tế $[a;b]$ (hoặc $(0;+\infty)$).
+        \item Bước 2: Tính $E'(h) = \dfrac{I\left(R^2 - 2h^2\right)}{\left(h^2+R^2\right)^{5/2}}$, giải $E'(h) = 0 \iff h^* = \dfrac{R}{\sqrt{2}} = \dfrac{R\sqrt{2}}{2}$.
+        \item Bước 3: Lập bảng biến thiên: $E'(h) > 0$ khi $0 < h < h^*$ và $E'(h) < 0$ khi $h > h^*$. Do đó độ rọi tại mép bàn đạt giá trị lớn nhất tại $h^* = \dfrac{R\sqrt{2}}{2}$, tương ứng với $\tan\alpha^* = \dfrac{\sqrt{2}}{2}$ ($\alpha^* \approx 35{,}26^\circ$).
+    \end{itemize}
+\end{enumerate}
+
+\vspace{4pt}
+{\bfseries\color{primary} II. VÍ DỤ MINH HỌA}
+
+\textbf{Ví dụ:} Một chiếc đèn sân khấu có cường độ sáng $I = 270\text{ cd}$ được treo thẳng đứng phía trên tâm $O$ của một mặt bàn tròn bán kính $R = 3\text{ m}$ ở độ cao $h$ (m), với $h \in [1;\; 5]$.
+\begin{enumerate}[label=\alph*),leftmargin=18pt,itemsep=2pt]
+    \item Tính độ rọi tại mép bàn khi $h = 4\text{ m}$.
+    \item Tìm độ cao $h$ để độ rọi tại mép bàn đạt giá trị lớn nhất và tính giá trị lớn nhất đó.
+\end{enumerate}
+
+\textbf{Lời giải:}
+\begin{enumerate}[label=\alph*),leftmargin=18pt,itemsep=2pt]
+    \item Khoảng cách từ đèn đến mép bàn là $SA = \sqrt{h^2 + 9}$, $\sin\alpha = \dfrac{h}{\sqrt{h^2+9}}$. Do đó:
+    \[
+        E(h) = \frac{270h}{\left(h^2 + 9\right)^{3/2}}\text{ (lux)}.
+    \]
+    Tại $h = 4\text{ m}$: $SA = \sqrt{16 + 9} = 5\text{ m}$, suy ra $E(4) = \dfrac{270 \cdot 4}{5^3} = \dfrac{1080}{125} = 8{,}64\text{ lux}$.
+    \item Ta có:
+    \[
+        E'(h) = 270 \cdot \frac{\left(h^2+9\right)^{3/2} - h \cdot \frac{3}{2}\left(h^2+9\right)^{1/2} \cdot 2h}{\left(h^2+9\right)^3} = \frac{270\left(9 - 2h^2\right)}{\left(h^2+9\right)^{5/2}}.
+    \]
+    Cho $E'(h) = 0 \iff 9 - 2h^2 = 0 \iff h = \dfrac{3\sqrt{2}}{2} \approx 2{,}12\text{ m} \in [1;\; 5]$.
+    Vì $E'(h) > 0$ trên $\left(1;\; \dfrac{3\sqrt{2}}{2}\right)$ và $E'(h) < 0$ trên $\left(\dfrac{3\sqrt{2}}{2};\; 5\right)$, nên $E(h)$ đạt giá trị lớn nhất tại $h^* = \dfrac{3\sqrt{2}}{2}\text{ m}$:
+    \[
+        E_{\max} = E\!\left(\frac{3\sqrt{2}}{2}\right) = \frac{270 \cdot \frac{3\sqrt{2}}{2}}{\left(\frac{27}{2}\right)^{3/2}} = \frac{20\sqrt{3}}{3} \approx 11{,}55\text{ lux}.
+    \]
+\end{enumerate}
+
+\vspace{4pt}
+{\bfseries\color{primary} III. BÀI TOÁN THỰC TẾ VÀ BÀI TẬP LUYỆN TẬP}
+
+\noindent\fcolorbox{primary}{boxbg}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Đề bài toán thực tế:} Một chiếc đèn có cường độ sáng $I = 180\text{ cd}$ được treo thẳng đứng phía trên tâm $O$ của một mặt bàn tròn bán kính $R = 2\text{ m}$ (đường kính $4\text{ m}$), ở độ cao $h$ (m) so với mặt bàn. Theo vật lí, độ rọi $E$ (đơn vị: lux) tại một điểm $A$ trên mép bàn được tính bởi
+\[
+    E = \frac{I \sin\alpha}{SA^2},
+\]
+trong đó $S$ là vị trí đèn, $SA$ là khoảng cách từ đèn đến mép bàn và $\alpha = \widehat{SAO}$ là góc tạo bởi tia sáng $SA$ với mặt bàn. Giả thiết cơ cấu dây treo cho phép điều chỉnh độ cao trong đoạn $h \in [0{,}5;\; 4]\text{ (m)}$.
+}}
+
+\vspace{6pt}
+\textbf{\color{accent} Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+
+\textbf{Câu 1.} Biểu thức nào sau đây mô tả đúng độ rọi $E(h)$ (đơn vị: lux) tại mép bàn $A$ theo độ cao treo đèn $h$ (m)?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=22pt,itemsep=2pt]
+    \item $E(h) = \dfrac{180h}{\left(h^2 + 4\right)^{3/2}}$
+    \item $E(h) = \dfrac{180h}{h^2 + 4}$
+    \item $E(h) = \dfrac{360}{\left(h^2 + 4\right)^{3/2}}$
+    \item $E(h) = \dfrac{180}{h^2 + 4}$
+\end{enumerate}
+
+\textbf{Câu 2.} Khi treo đèn ở độ cao $h = 1{,}5\text{ m}$, độ rọi tại mép bàn $A$ bằng bao nhiêu lux?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=22pt,itemsep=2pt]
+    \item $16{,}10\text{ lux}$
+    \item $17{,}28\text{ lux}$
+    \item $15{,}91\text{ lux}$
+    \item $18{,}00\text{ lux}$
+\end{enumerate}
+
+\textbf{Câu 3.} Đạo hàm $E'(h)$ bằng $0$ tại độ cao $h^*$ nào để độ rọi tại mép bàn đạt giá trị lớn nhất?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=22pt,itemsep=2pt]
+    \item $h^* = 1\text{ m}$
+    \item $h^* = \sqrt{2}\text{ m}$
+    \item $h^* = 2\text{ m}$
+    \item $h^* = \sqrt{3}\text{ m}$
+\end{enumerate}
+
+\textbf{Câu 4.} Khi biểu diễn độ rọi theo góc chiếu $\alpha = \widehat{SAO} \in \left(0;\; \dfrac{\pi}{2}\right)$, công thức nào sau đây đúng và giá trị $\tan\alpha^*$ tại vị trí tối ưu bằng bao nhiêu?
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=22pt,itemsep=2pt]
+    \item $E(\alpha) = 45\sin\alpha\cos^2\alpha$ và $\tan\alpha^* = \dfrac{\sqrt{2}}{2}$
+    \item $E(\alpha) = 90\sin\alpha\cos\alpha$ và $\tan\alpha^* = 1$
+    \item $E(\alpha) = 45\sin^2\alpha\cos\alpha$ và $\tan\alpha^* = \sqrt{2}$
+    \item $E(\alpha) = 45\sin\alpha\cos^2\alpha$ và $\tan\alpha^* = \sqrt{2}$
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{\color{accent} Phần 2. Câu hỏi trắc nghiệm Đúng / Sai (1 câu gồm 4 ý)}
+
+\textbf{Câu 5.} Xét hàm độ rọi $E(h) = \dfrac{180h}{\left(h^2 + 4\right)^{3/2}}$ trên đoạn $h \in [0{,}5;\; 4]\text{ (m)}$. Các khẳng định sau đây là Đúng hay Sai?
+\begin{center}
+\begin{tabular}{|p{0.78\textwidth}|c|c|}
+\hline
+\textbf{Nội dung khẳng định} & \textbf{Đúng} & \textbf{Sai} \\
+\hline
+\textbf{a)} Trên khoảng $\left(0{,}5;\; \sqrt{2}\right)$, nếu nâng đèn cao dần thì độ rọi tại mép bàn tăng lên. & $\square$ & $\square$ \\
+\hline
+\textbf{b)} Độ rọi lớn nhất có thể đạt được tại mép bàn bằng $10\sqrt{3}\text{ lux}$. & $\square$ & $\square$ \\
+\hline
+\textbf{c)} Khi nâng đèn từ vị trí tối ưu lên độ cao $h = 2\text{ m}$ (bằng bán kính bàn), độ rọi tại mép bàn giảm hơn $10\%$ so với cực đại. & $\square$ & $\square$ \\
+\hline
+\textbf{d)} Tại độ cao $h = \sqrt{6}\text{ m}$, tốc độ suy giảm độ rọi theo chiều cao $\left|E'(h)\right|$ đạt giá trị lớn nhất trên đoạn $\left[\sqrt{2};\; 4\right]$. & $\square$ & $\square$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{6pt}
+\textbf{\color{accent} Phần 3. Câu hỏi trắc nghiệm trả lời ngắn (1 câu)}
+
+\textbf{Câu 6.} Tính tỉ số $\dfrac{E_O}{E_A}$ giữa độ rọi tại tâm bàn $O$ và độ rọi tại mép bàn $A$ khi đèn được treo ở độ cao tối ưu $h^* = \sqrt{2}\text{ m}$ (làm tròn kết quả đến hàng phần trăm).
+
+\vspace{4pt}
+\noindent\textbf{Đáp số:} \rule{4cm}{0.6pt}
+
+\end{document}

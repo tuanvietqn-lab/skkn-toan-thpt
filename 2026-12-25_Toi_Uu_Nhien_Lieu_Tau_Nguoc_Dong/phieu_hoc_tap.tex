@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\geometry{top=1.8cm, bottom=1.8cm, left=1.8cm, right=1.8cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Toán 12 -- GDPT 2018}
+\lhead{\small Phiếu học tập: Tối ưu lượng nhiên liệu tàu thủy chạy ngược dòng}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\large\bfseries CHUYÊN ĐỀ: ỨNG DỤNG ĐẠO HÀM -- TỐI ƯU LƯỢNG NHIÊN LIỆU TÀU THỦY CHẠY NGƯỢC DÒNG}\\[6pt]
+    \rule{0.9\textwidth}{0.6pt}
+\end{center}
+
+\section*{I. TÓM TẮT LÝ THUYẾT}
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{Chuyển động trên dòng nước:}
+    Nếu tàu có vận tốc riêng so với nước yên lặng là $v$ ($\text{km/h}$) và vận tốc dòng nước chảy là $v_0$ ($\text{km/h}$, $v > v_0$) thì:
+    \begin{itemize}
+        \item Vận tốc thực tế của tàu khi đi \textbf{ngược dòng}: $v_{\text{ngược}} = v - v_0$ ($\text{km/h}$).
+        \item Thời gian đi hết quãng đường $S$ ($\text{km}$) ngược dòng: $t(v) = \dfrac{S}{v - v_0}$ (giờ).
+    \end{itemize}
+    \item \textbf{Hàm tổng lượng nhiên liệu và quy trình tối ưu bằng đạo hàm:}
+    \begin{itemize}
+        \item Nếu mức tiêu hao nhiên liệu trong mỗi giờ là $f(v)$ (lít/giờ) thì tổng lượng nhiên liệu tiêu thụ cho cả chuyến đi là $Q(v) = f(v)\cdot t(v)$ (lít), xác định trên khoảng $(v_0; +\infty)$.
+        \item Tính đạo hàm $Q'(v)$, giải $Q'(v) = 0$ tìm các điểm tới hạn trên $(v_0; +\infty)$ và lập bảng biến thiên để kết luận giá trị nhỏ nhất $\min\limits_{v \in (v_0; +\infty)} Q(v)$.
+    \end{itemize}
+\end{enumerate}
+
+\section*{II. VÍ DỤ MINH HỌA}
+\textbf{Đề bài:} Một con tàu chở hàng chạy ngược dòng sông từ bến $A$ đến bến $B$ cách nhau $S = 120\text{ km}$. Vận tốc dòng nước chảy là $8\text{ km/h}$. Theo đặc tính kỹ thuật của động cơ, lượng nhiên liệu tiêu thụ trong một giờ của tàu tỉ lệ thuận với lập phương vận tốc riêng $v$ ($\text{km/h}$, $v > 8$) của tàu so với nước yên lặng, tức $f(v) = k v^3$ (lít/giờ). Biết rằng khi tàu chạy với vận tốc riêng $v = 10\text{ km/h}$ thì tiêu thụ hết $25\text{ lít/giờ}$. Hãy tìm vận tốc riêng $v$ của tàu để tổng lượng nhiên liệu tiêu thụ cho cả chuyến đi từ $A$ đến $B$ là nhỏ nhất, và tính lượng nhiên liệu tối thiểu đó.
+
+\textbf{Lời giải:}
+\begin{itemize}[leftmargin=*]
+    \item Với $v = 10\text{ km/h}$, ta có $f(10) = k\cdot 10^3 = 25 \Rightarrow k = \dfrac{25}{1000} = 0{,}025$. Do đó $f(v) = 0{,}025 v^3$ (lít/giờ).
+    \item Vận tốc thực tế của tàu khi chạy ngược dòng là $v - 8$ ($\text{km/h}$), thời gian đi từ $A$ đến $B$ là $t(v) = \dfrac{120}{v - 8}$ (giờ).
+    \item Tổng lượng nhiên liệu tiêu thụ cho cả chuyến đi là:
+    \[
+        Q(v) = 0{,}025 v^3 \cdot \frac{120}{v - 8} = \frac{3v^3}{v - 8} \quad (\text{lít}), \quad v \in (8; +\infty).
+    \]
+    \item Đạo hàm:
+    \[
+        Q'(v) = 3 \cdot \frac{3v^2(v - 8) - v^3}{(v - 8)^2} = \frac{6v^2(v - 12)}{(v - 8)^2}.
+    \]
+    \item Với $v > 8$, ta có $Q'(v) = 0 \Leftrightarrow v = 12$.
+    \item Bảng biến thiên trên $(8; +\infty)$: khi $v \in (8; 12)$ thì $Q'(v) < 0$ ($Q$ nghịch biến); khi $v \in (12; +\infty)$ thì $Q'(v) > 0$ ($Q$ đồng biến).
+    \item Vậy $Q(v)$ đạt giá trị nhỏ nhất tại $v^* = 12\text{ km/h}$ với:
+    \[
+        Q_{\min} = Q(12) = \frac{3 \cdot 12^3}{12 - 8} = 1296 \text{ (lít)}.
+    \]
+\end{itemize}
+
+\section*{III. BÀI TẬP LUYỆN TẬP}
+
+\subsection*{Phần 1. Trắc nghiệm nhiều lựa chọn (4 câu)}
+
+\noindent\textbf{Câu 1.} Một con tàu chạy ngược dòng sông từ bến $A$ đến bến $B$ cách nhau $120\text{ km}$. Vận tốc dòng nước là $8\text{ km/h}$. Gọi $v$ ($\text{km/h}$, $v > 8$) là vận tốc riêng của tàu so với nước yên lặng. Thời gian $t(v)$ (tính bằng giờ) để tàu đi hết quãng đường $AB$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $t(v) = \dfrac{120}{v + 8}$
+    \item $t(v) = \dfrac{120}{v - 8}$
+    \item $t(v) = \dfrac{120}{v}$
+    \item $t(v) = \dfrac{v - 8}{120}$
+\end{enumerate}
+
+\noindent\textbf{Câu 2.} Biết mức tiêu hao nhiên liệu trong một giờ của tàu được mô hình hóa bởi hàm $f(v) = k v^3$ (lít/giờ), với $k > 0$. Khi tàu chạy với vận tốc riêng $v = 10\text{ km/h}$ thì mức tiêu hao là $25\text{ lít/giờ}$. Tổng lượng nhiên liệu $Q(v)$ (lít) tiêu thụ cho cả chuyến đi ngược dòng từ $A$ đến $B$ (dài $120\text{ km}$, nước chảy $8\text{ km/h}$) là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $Q(v) = \dfrac{3v^3}{v - 8}$
+    \item $Q(v) = \dfrac{25v^3}{v - 8}$
+    \item $Q(v) = \dfrac{3v^2}{v - 8}$
+    \item $Q(v) = \dfrac{3v^3}{v + 8}$
+\end{enumerate}
+
+\noindent\textbf{Câu 3.} Đạo hàm của hàm số $Q(v) = \dfrac{3v^3}{v - 8}$ trên khoảng $(8; +\infty)$ là:
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $Q'(v) = \dfrac{3v^2(v - 12)}{(v - 8)^2}$
+    \item $Q'(v) = \dfrac{6v^2(v + 12)}{(v - 8)^2}$
+    \item $Q'(v) = \dfrac{6v^2(v - 12)}{(v - 8)^2}$
+    \item $Q'(v) = \dfrac{9v^2}{v - 8}$
+\end{enumerate}
+
+\noindent\textbf{Câu 4.} Để tổng lượng nhiên liệu tiêu thụ cho chuyến đi ngược dòng từ $A$ đến $B$ là nhỏ nhất, tàu cần chạy với vận tốc riêng bằng bao nhiêu và lượng nhiên liệu tối thiểu đó là bao nhiêu?
+\begin{enumerate}[label=\textbf{\Alph*.}, itemsep=2pt]
+    \item $v = 10\text{ km/h}$ và $Q_{\min} = 1500\text{ lít}$
+    \item $v = 12\text{ km/h}$ và $Q_{\min} = 1080\text{ lít}$
+    \item $v = 16\text{ km/h}$ và $Q_{\min} = 1536\text{ lít}$
+    \item $v = 12\text{ km/h}$ và $Q_{\min} = 1296\text{ lít}$
+\end{enumerate}
+
+\subsection*{Phần 2. Trắc nghiệm đúng sai (1 câu -- 4 ý)}
+
+\noindent\textbf{Câu 5.} Xét bài toán tàu chạy ngược dòng quãng đường $120\text{ km}$ với vận tốc dòng nước $v_0 = 8\text{ km/h}$ và hàm tổng nhiên liệu $Q(v) = \dfrac{3v^3}{v - 8}$ (lít) với $v > 8$ ($\text{km/h}$). Các mệnh đề sau đây đúng hay sai?
+\begin{enumerate}[label=\textbf{\alph*)}, itemsep=3pt]
+    \item Khi tàu tăng vận tốc riêng $v$ trên khoảng $(8; 12)$, tổng lượng nhiên liệu tiêu thụ $Q(v)$ giảm dần. \hfill [Đúng / Sai]
+    \item Tại phương án tiết kiệm nhiên liệu nhất, vận tốc thực tế của tàu so với bờ là $12\text{ km/h}$. \hfill [Đúng / Sai]
+    \item Nếu tàu chạy với vận tốc riêng $v = 16\text{ km/h}$ thì thời gian đi hết quãng đường giảm một nửa so với phương án tối ưu nhiên liệu, nhưng lượng nhiên liệu tiêu thụ tăng thêm $240\text{ lít}$. \hfill [Đúng / Sai]
+    \item Nếu tàu chạy xuôi dòng từ $B$ về $A$ với cùng công thức tiêu hao $f(v) = 0{,}025 v^3$ thì hàm tổng nhiên liệu $Q_{\text{xuôi}}(v) = \dfrac{3v^3}{v + 8}$ ($v > 0$) cũng đạt cực tiểu tại $v = 12\text{ km/h}$. \hfill [Đúng / Sai]
+\end{enumerate}
+
+\subsection*{Phần 3. Trả lời ngắn (1 câu)}
+
+\noindent\textbf{Câu 6.} Giả sử giá nhiên liệu là $25\,000\text{ đồng/lít}$ và ngoài tiền nhiên liệu, chủ tàu còn phải trả chi phí vận hành cố định (lương thuyền viên, khấu hao) là $120\,000\text{ đồng}$ cho mỗi giờ tàu chạy. Nếu tàu chạy ngược dòng quãng đường $120\text{ km}$ (vận tốc dòng nước $8\text{ km/h}$) với vận tốc riêng tối ưu nhiên liệu $v = 12\text{ km/h}$ thì tổng chi phí (tiền nhiên liệu cộng chi phí vận hành theo giờ) của chuyến đi là bao nhiêu triệu đồng?
+
+\vspace{6pt}
+\noindent\textit{Trả lời:} \underline{\hspace{4cm}}
+
+\end{document}

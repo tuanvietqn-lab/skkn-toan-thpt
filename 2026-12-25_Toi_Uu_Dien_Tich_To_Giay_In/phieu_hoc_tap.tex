@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textbf{Chuyên đề Toán 12 (GDPT 2018)}}
+\rhead{\small\textit{Ứng dụng đạo hàm giải bài toán tối ưu}}
+\cfoot{\thepage}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}}\\[4pt]
+    {\large\textbf{CHỦ ĐỀ: TỐI ƯU DIỆN TÍCH TỜ GIẤY IN ẤN THEO LỀ QUY ĐỊNH}}\\[6pt]
+    \textit{Họ và tên: ........................................................ \quad Lớp: ....................}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!4!white,colframe=primary,title=\textbf{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}]
+Để giải bài toán tối ưu hóa đại lượng thực tế (diện tích, chi phí, vật liệu, \dots) bằng đạo hàm, ta thực hiện theo 4 bước:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Chọn ẩn và đặt điều kiện:} Đặt biến $x$ biểu thị kích thước đặc trưng (ví dụ chiều rộng phần in) và xác định khoảng giá trị hợp lý của $x$ (thường là $x > 0$ hoặc $x \in (a;b)$).
+    \item \textbf{Thiết lập hàm mục tiêu:} Biểu diễn các đại lượng liên quan theo $x$ để thu được hàm số $S(x)$ cần tìm giá trị lớn nhất hoặc nhỏ nhất.
+    \item \textbf{Khảo sát hàm số:} Tính đạo hàm $S'(x)$, giải phương trình $S'(x) = 0$ để tìm các điểm dừng thuộc miền xác định, lập bảng biến thiên (hoặc dùng dấu $S'(x)$ / $S''(x)$).
+    \item \textbf{Kết luận:} Xác định giá trị tối ưu $x^*$ và giá trị lớn nhất / nhỏ nhất tương ứng của bài toán thực tế.
+\end{enumerate}
+\textbf{Lưu ý thường gặp:} Hàm dạng $S(x) = ax + \dfrac{b}{x} + c$ với $a, b > 0$ và $x > 0$ có $S'(x) = a - \dfrac{b}{x^2} = 0 \iff x = \sqrt{\dfrac{b}{a}}$, tại đó $S(x)$ đạt giá trị nhỏ nhất $S_{\min} = 2\sqrt{ab} + c$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=teal!4!white,colframe=accent,title=\textbf{II. VÍ DỤ MINH HỌA (BÀI TOÁN MÔ PHỎNG)}]
+\textbf{Đề bài:} Một nhà thiết kế cần in một tấm áp phích hình chữ nhật có diện tích phần nội dung (vùng in) cố định là $384\text{ cm}^2$. Theo quy chuẩn trình bày, người ta phải chừa lề trên và lề dưới mỗi lề $3\text{ cm}$, lề trái và lề phải mỗi lề $2\text{ cm}$. Hãy xác định kích thước của tờ giấy để tổng diện tích của tờ giấy dùng để in là nhỏ nhất và tính giá trị nhỏ nhất đó.
+
+\textbf{Lời giải:}
+Gọi $x\text{ (cm)}$ là chiều rộng của phần nội dung in ($x > 0$). Khi đó chiều cao của phần nội dung in là $\dfrac{384}{x}\text{ (cm)}$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Chiều rộng của cả tờ giấy là: $x + 2 + 2 = x + 4\text{ (cm)}$.
+    \item Chiều cao của cả tờ giấy là: $\dfrac{384}{x} + 3 + 3 = \dfrac{384}{x} + 6\text{ (cm)}$.
+\end{itemize}
+Tổng diện tích của tờ giấy là:
+\[
+S(x) = (x + 4)\left(\frac{384}{x} + 6\right) = 384 + 6x + \frac{1536}{x} + 24 = 6x + \frac{1536}{x} + 408 \quad (x > 0).
+\]
+Ta có: $S'(x) = 6 - \dfrac{1536}{x^2}$. Giải $S'(x) = 0 \iff x^2 = 256 \iff x = 16$ (do $x > 0$).\\
+Bảng biến thiên trên $(0; +\infty)$ cho thấy $S'(x) < 0$ trên $(0; 16)$ và $S'(x) > 0$ trên $(16; +\infty)$.\\
+Do đó $S(x)$ đạt giá trị nhỏ nhất tại $x = 16\text{ cm}$, khi đó chiều cao phần in là $\dfrac{384}{16} = 24\text{ cm}$.\\
+\textbf{Kết luận:} Kích thước tờ giấy tối ưu là $20\text{ cm} \times 30\text{ cm}$ và diện tích nhỏ nhất là $S_{\min} = 600\text{ cm}^2$.
+\end{tcolorbox}
+
+\section*{III. BÀI TẬP LUYỆN TẬP}
+
+\noindent\textbf{Phần 1. Trắc nghiệm nhiều lựa chọn (4 câu)}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=6pt]
+    \item Một trang sách hình chữ nhật có diện tích phần chữ in là $200\text{ cm}^2$. Lề trên và lề dưới đều bằng $2\text{ cm}$, lề trái và lề phải đều bằng $1\text{ cm}$. Gọi $x\text{ (cm)}$ ($x > 0$) là chiều rộng của phần chữ in. Biểu thức biểu thị tổng diện tích $S(x)$ của trang sách theo $x$ là:
+    \begin{multicols}{2}
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $S(x) = 4x + \dfrac{400}{x} + 208$
+        \item $S(x) = 2x + \dfrac{200}{x} + 204$
+        \item $S(x) = 4x + \dfrac{400}{x} + 204$
+        \item $S(x) = 2x + \dfrac{400}{x} + 208$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Với giả thiết của Câu 1 (phần chữ in có diện tích $200\text{ cm}^2$, lề trên dưới $2\text{ cm}$, lề trái phải $1\text{ cm}$), diện tích nhỏ nhất của trang sách là bao nhiêu?
+    \begin{multicols}{2}
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $248\text{ cm}^2$
+        \item $288\text{ cm}^2$
+        \item $300\text{ cm}^2$
+        \item $268\text{ cm}^2$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Một tấm thiệp hình chữ nhật có tổng diện tích tờ giấy (tính cả lề) là $300\text{ cm}^2$. Người ta chừa lề trên và lề dưới mỗi lề $1{,}5\text{ cm}$, lề trái và lề phải mỗi lề $2\text{ cm}$. Để diện tích phần nội dung in ở giữa đạt giá trị lớn nhất thì chiều rộng của tờ giấy là bao nhiêu?
+    \begin{multicols}{2}
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $15\text{ cm}$
+        \item $18\text{ cm}$
+        \item $20\text{ cm}$
+        \item $24\text{ cm}$
+    \end{enumerate}
+    \end{multicols}
+
+    \item Một bảng thông báo hình chữ nhật có phần nội dung in diện tích $450\text{ cm}^2$. Người ta chừa lề trên $4\text{ cm}$, lề dưới $4\text{ cm}$, lề trái $2\text{ cm}$ và lề phải $2\text{ cm}$. Để tổng diện tích bảng thông báo nhỏ nhất thì tỉ số giữa chiều cao và chiều rộng của bảng thông báo (tính cả lề) bằng:
+    \begin{multicols}{2}
+    \begin{enumerate}[label=\textbf{\Alph*.}]
+        \item $1$
+        \item $2$
+        \item $\dfrac{3}{2}$
+        \item $\dfrac{4}{3}$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+\noindent\textbf{Phần 2. Trắc nghiệm đúng sai (1 câu -- 4 ý)}
+
+\begin{enumerate}[leftmargin=1.5em,start=5]
+    \item Một xưởng in thiết kế một tờ rơi hình chữ nhật có diện tích phần nội dung in cố định là $216\text{ cm}^2$. Quy định chừa lề trên và lề dưới mỗi lề $2\text{ cm}$; lề trái và lề phải mỗi lề $3\text{ cm}$. Gọi $x\text{ (cm)}$ là chiều rộng của phần nội dung in ($x > 0$). Xét tính đúng sai của các khẳng định sau:
+    \begin{enumerate}[label=\textbf{\alph*)},itemsep=3pt]
+        \item Tổng diện tích của tờ rơi được biểu thị bởi hàm số $S(x) = 4x + \dfrac{1296}{x} + 240$ với $x > 0$. \hfill [Đ / S]
+        \item Phương trình $S'(x) = 0$ có nghiệm duy nhất trên khoảng $(0; +\infty)$ là $x = 18$. \hfill [Đ / S]
+        \item Diện tích nhỏ nhất của tờ rơi là $360\text{ cm}^2$. \hfill [Đ / S]
+        \item Nếu xưởng in giới hạn chiều rộng của cả tờ rơi không vượt quá $18\text{ cm}$ thì diện tích tờ rơi nhỏ nhất đạt được là $396\text{ cm}^2$. \hfill [Đ / S]
+    \end{enumerate}
+\end{enumerate}
+
+\noindent\textbf{Phần 3. Trắc nghiệm trả lời ngắn (1 câu)}
+
+\begin{enumerate}[leftmargin=1.5em,start=6]
+    \item Một công ty muốn làm một tấm pano quảng cáo hình chữ nhật có phần nội dung in diện tích $500\text{ cm}^2$. Lề trên và lề dưới đều rộng $5\text{ cm}$, lề trái và lề phải đều rộng $4\text{ cm}$. Chi phí làm phần giấy (tính cả lề) là $250\text{ đồng/cm}^2$, chi phí mực in chỉ tính trên phần nội dung in là $150\text{ đồng/cm}^2$. Tính chi phí thấp nhất (đơn vị: nghìn đồng) để hoàn thành một tấm pano quảng cáo đó.\\
+    \textbf{Đáp số:} \underline{\hspace{4cm}}
+\end{enumerate}
+
+\end{document}
