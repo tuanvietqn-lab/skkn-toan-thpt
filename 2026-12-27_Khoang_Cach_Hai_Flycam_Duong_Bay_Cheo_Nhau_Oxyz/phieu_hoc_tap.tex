@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,geometry,enumitem,xcolor,tcolorbox}
+\geometry{top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{boxbg}{HTML}{EFF6FF}
+
+\tcbset{colback=boxbg,colframe=primary,arc=2mm,boxrule=0.8pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+    {\large\bfseries Ứng dụng $Oxyz$: Khoảng cách giữa hai Flycam trên hai đường bay chéo nhau}
+\end{center}
+\vspace{2pt}
+\textbf{Họ và tên:} \dotfill \quad \textbf{Lớp:} \dotfill \quad \textbf{Điểm:} \dotfill
+\vspace{6pt}
+
+\section*{\color{primary} I. Tóm tắt lý thuyết trọng tâm}
+\begin{tcolorbox}
+Trong không gian $Oxyz$, xét hai chất điểm chuyển động thẳng đều:
+\begin{itemize}[leftmargin=18pt,itemsep=2pt]
+    \item Chất điểm $F_1$ xuất phát tại $A$ với vectơ vận tốc $\vec{v}_1$ có vị trí $M_1(t)$ thỏa mãn $\overrightarrow{AM_1} = t\vec{v}_1$, chuyển động trên đường thẳng $\Delta_1$.
+    \item Chất điểm $F_2$ xuất phát tại $B$ với vectơ vận tốc $\vec{v}_2$ có vị trí $M_2(t)$ thỏa mãn $\overrightarrow{BM_2} = t\vec{v}_2$, chuyển động trên đường thẳng $\Delta_2$.
+\end{itemize}
+\begin{enumerate}[leftmargin=18pt,itemsep=2pt]
+    \item \textbf{Tốc độ chuyển động:} $|\vec{v}_1| = \sqrt{v_{1x}^2 + v_{1y}^2 + v_{1z}^2}$ và $|\vec{v}_2| = \sqrt{v_{2x}^2 + v_{2y}^2 + v_{2z}^2}$.
+    \item \textbf{Khoảng cách tại cùng thời điểm $t$:}
+    \[
+        d(t) = M_1(t)M_2(t) = \left|\overrightarrow{M_1(t)M_2(t)}\right| = \sqrt{at^2 + bt + c}.
+    \]
+    Biến đổi tam thức bậc hai $at^2 + bt + c = a(t - t_0)^2 + m$ để tìm $d_{\min}$ trên miền thời gian xác định.
+    \item \textbf{Hai đường thẳng chéo nhau và khoảng cách giữa chúng:} Với $\vec{n} = [\vec{v}_1,\vec{v}_2]$:
+    \begin{itemize}[leftmargin=16pt,itemsep=1pt]
+        \item $\Delta_1, \Delta_2$ chéo nhau $\iff \overrightarrow{AB}\cdot [\vec{v}_1,\vec{v}_2] \ne 0$.
+        \item $d(\Delta_1,\Delta_2) = \dfrac{\left|\overrightarrow{AB}\cdot [\vec{v}_1,\vec{v}_2]\right|}{\left|[\vec{v}_1,\vec{v}_2]\right|}$.
+        \item \textit{Lưu ý:} Thường có $d(\Delta_1,\Delta_2) < \min_{t} d(t)$ vì hai chân đường vuông góc chung đạt được tại hai thời điểm $t_1 \ne t_2$.
+    \end{itemize}
+    \item \textbf{Góc giữa hai đường bay:}
+    \[
+        \cos(\Delta_1,\Delta_2) = \frac{|\vec{v}_1\cdot\vec{v}_2|}{|\vec{v}_1|\,|\vec{v}_2|}.
+    \]
+\end{enumerate}
+\end{tcolorbox}
+
+\section*{\color{primary} II. Ví dụ minh họa (Bài toán thực tế)}
+\textbf{Đề bài:} Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét, mặt đất là mặt phẳng $(Oxy)$), tại thời điểm $t = 0$ (giây), hai thiết bị bay không người lái (Flycam) $F_1$ và $F_2$ bắt đầu bay thẳng đều theo hai hướng cố định:
+\begin{itemize}[leftmargin=18pt,itemsep=2pt]
+    \item Flycam $F_1$ xuất phát tại $A(24;\,4;\,4)$ với vectơ vận tốc $\vec{v}_1 = (-4;\,8;\,1)$ (m/s).
+    \item Flycam $F_2$ xuất phát tại $B(16;\,24;\,6)$ với vectơ vận tốc $\vec{v}_2 = (0;\,4;\,3)$ (m/s).
+\end{itemize}
+Hệ thống điều khiển sẽ bật tín hiệu cảnh báo an toàn khi khoảng cách giữa hai Flycam không vượt quá $15\text{ m}$. Khảo sát quá trình bay trong khoảng thời gian $t \in [0;\,6]$ (giây):
+\begin{enumerate}[label=\alph*),leftmargin=20pt,itemsep=1pt]
+    \item Tính khoảng cách ban đầu $AB$ giữa hai Flycam và tốc độ bay của mỗi Flycam.
+    \item Tìm thời điểm $t^*$ để khoảng cách giữa hai Flycam đạt giá trị nhỏ nhất $d_{\min}$ và tính $d_{\min}$.
+    \item Xác định khoảng thời gian hệ thống bật cảnh báo an toàn ($d(t) \le 15\text{ m}$).
+    \item Chứng minh hai đường bay $\Delta_1, \Delta_2$ chéo nhau và tính khoảng cách giữa hai đường thẳng $\Delta_1, \Delta_2$ (làm tròn đến hàng phần trăm).
+\end{enumerate}
+
+\textbf{\color{accent} Lời giải:}
+\begin{enumerate}[label=\alph*),leftmargin=20pt,itemsep=2pt]
+    \item Ta có $\overrightarrow{AB} = (-8;\,20;\,2) \implies AB = \sqrt{(-8)^2 + 20^2 + 2^2} = \sqrt{468} = 6\sqrt{13} \approx 21{,}63\text{ m}$.\\
+    Tốc độ bay: $|\vec{v}_1| = \sqrt{(-4)^2 + 8^2 + 1^2} = \sqrt{81} = 9\text{ m/s}$; $|\vec{v}_2| = \sqrt{0^2 + 4^2 + 3^2} = \sqrt{25} = 5\text{ m/s}$.
+
+    \item Tại thời điểm $t \in [0;\,6]$, vị trí của hai Flycam lần lượt là:
+    \[
+        M_1(t) = (24 - 4t;\; 4 + 8t;\; 4 + t), \qquad M_2(t) = (16;\; 24 + 4t;\; 6 + 3t).
+    \]
+    Suy ra $\overrightarrow{M_1M_2}(t) = (4t - 8;\; 20 - 4t;\; 2 + 2t)$, do đó:
+    \begin{align*}
+        d^2(t) &= (4t - 8)^2 + (20 - 4t)^2 + (2 + 2t)^2 \\
+               &= 36t^2 - 216t + 468 = 36(t - 3)^2 + 144 \ge 144.
+    \end{align*}
+    Vậy $d(t) = 6\sqrt{(t - 3)^2 + 4}$. Khoảng cách nhỏ nhất là $d_{\min} = 12\text{ m}$, đạt được tại $t^* = 3$ giây (lúc đó $M_1(3) = (12;\,28;\,7)$ và $M_2(3) = (16;\,36;\,15)$).
+
+    \item Hệ thống bật cảnh báo khi:
+    \[
+        d(t) \le 15 \iff 6\sqrt{(t - 3)^2 + 4} \le 15 \iff (t - 3)^2 \le \frac{9}{4} \iff 1{,}5 \le t \le 4{,}5.
+    \]
+    Vậy hệ thống bật cảnh báo từ $t = 1{,}5$ giây đến $t = 4{,}5$ giây (tổng thời gian $3$ giây).
+
+    \item Tích có hướng $[\vec{v}_1,\vec{v}_2] = (20;\,12;\,-16) = 4(5;\,3;\,-4)$. Chọn $\vec{n}_0 = (5;\,3;\,-4)$, ta có $|\vec{n}_0| = 5\sqrt{2}$ và
+    \[
+        \overrightarrow{AB}\cdot\vec{n}_0 = (-8)\cdot 5 + 20\cdot 3 + 2\cdot(-4) = 12 \ne 0.
+    \]
+    Do đó hai đường bay $\Delta_1, \Delta_2$ chéo nhau và khoảng cách giữa chúng là:
+    \[
+        d(\Delta_1,\Delta_2) = \frac{|\overrightarrow{AB}\cdot\vec{n}_0|}{|\vec{n}_0|} = \frac{12}{5\sqrt{2}} = \frac{6\sqrt{2}}{5} \approx 1{,}70\text{ m}.
+    \]
+\end{enumerate}
+
+\section*{\color{primary} III. Bài tập luyện tập (Chuẩn cấu trúc TN THPT)}
+
+\textbf{Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+
+\textbf{Câu 1.} Trong bài toán trên, tốc độ bay $|\vec{v}_1|$ và $|\vec{v}_2|$ của hai Flycam $F_1$ và $F_2$ lần lượt bằng:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=24pt,itemsep=1pt]
+    \item $9\text{ m/s}$ và $5\text{ m/s}$.
+    \item $5\text{ m/s}$ và $9\text{ m/s}$.
+    \item $13\text{ m/s}$ và $7\text{ m/s}$.
+    \item $9\text{ m/s}$ và $7\text{ m/s}$.
+\end{enumerate}
+
+\textbf{Câu 2.} Tại thời điểm $t = 3$ giây (lúc hai Flycam gần nhau nhất), vectơ vị trí tương đối $\overrightarrow{M_1(3)M_2(3)}$ có tọa độ là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=24pt,itemsep=1pt]
+    \item $(-4;\,-8;\,-8)$.
+    \item $(4;\,8;\,8)$.
+    \item $(4;\,-4;\,2)$.
+    \item $(-8;\,20;\,2)$.
+\end{enumerate}
+
+\textbf{Câu 3.} Khoảng cách nhỏ nhất $d_{\min}$ giữa hai Flycam trong quá trình bay (xét tại cùng một thời điểm $t \in [0;\,6]$) là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=24pt,itemsep=1pt]
+    \item $15\text{ m}$.
+    \item $6\sqrt{13}\text{ m}$.
+    \item $12\text{ m}$.
+    \item $\dfrac{6\sqrt{2}}{5}\text{ m}$.
+\end{enumerate}
+
+\textbf{Câu 4.} Một cặp Flycam khác cũng bay thẳng đều trong không gian $Oxyz$ với vị trí tại thời điểm $t \ge 0$ (giây) là $P(t) = (8 + t;\,2 + 2t;\,1 + 2t)$ và $Q(t) = (6 + 3t;\,10;\,3 + 3t)$. Khoảng cách nhỏ nhất giữa hai Flycam $P$ và $Q$ bằng:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=24pt,itemsep=1pt]
+    \item $4\text{ m}$.
+    \item $6\sqrt{2}\text{ m}$.
+    \item $9\text{ m}$.
+    \item $6\text{ m}$.
+\end{enumerate}
+
+\textbf{Phần 2. Trắc nghiệm đúng sai (1 câu)}
+
+\textbf{Câu 5.} Xét lại hai Flycam $F_1, F_2$ trong bài toán thực tế trên với $t \in [0;\,6]$ (giây). Xét tính đúng hoặc sai của mỗi mệnh đề sau:
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=24pt,itemsep=2pt]
+    \item Côsin góc giữa hai đường bay $\Delta_1$ và $\Delta_2$ bằng $\dfrac{7}{9}$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Tổng thời gian hệ thống bật tín hiệu cảnh báo an toàn ($d(t) \le 15\text{ m}$) trong khoảng $t \in [0;\,6]$ là $1{,}5$ giây. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Hai đường bay $\Delta_1$ và $\Delta_2$ chéo nhau và khoảng cách giữa hai đường thẳng đó bằng $\dfrac{6\sqrt{2}}{5}\text{ m}$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Nếu một trạm radar đặt tại $I(12;\,36;\,15)$ thì tại thời điểm $t = 3$ giây, Flycam $F_1$ nằm gần trạm radar hơn Flycam $F_2$. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\textbf{Phần 3. Trắc nghiệm trả lời ngắn (1 câu)}
+
+\textbf{Câu 6.} Xét hai đường bay thẳng $\Delta_1$ (ứng với tham số $t_1 \in \mathbb{R}$) và $\Delta_2$ (ứng với tham số $t_2 \in \mathbb{R}$) trong đề bài. Gọi $P_1 \in \Delta_1$ và $P_2 \in \Delta_2$ là hai điểm sao cho đoạn thẳng $P_1P_2$ là đoạn vuông góc chung của hai đường thẳng chéo nhau $\Delta_1, \Delta_2$. Tính tổng $t_1 + t_2$ (viết kết quả dưới dạng số thập phân).
+
+\vspace{4pt}
+\textbf{Đáp số:} \rule{4cm}{0.4pt}
+
+\end{document}

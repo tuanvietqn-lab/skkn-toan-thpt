@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ứng dụng Oxyz: Khoảng cách giữa hai Flycam trên hai đường bay chéo nhau</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root{
+      --bg:#0b1120;--card:#111827;--panel:#172033;--border:#2b3a55;
+      --text:#e5e7eb;--muted:#94a3b8;--primary:#38bdf8;--accent:#14b8a6;
+      --warn:#f59e0b;--danger:#f43f5e;--ok:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 48px}
+    mjx-container{margin:0 2px !important;vertical-align:baseline !important;}
+    header{background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+    .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--primary);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+    h1{margin:0 0 6px;font-size:clamp(20px,3vw,28px);line-height:1.25}
+    header p{margin:0;color:var(--muted);font-size:14px}
+    .problem-box{background:#0f1b2e;border:1px solid #334e77;border-left:4px solid var(--primary);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+    .problem-box h2{margin:0 0 8px;font-size:16px;color:var(--primary)}
+    .problem-box ul,.problem-box ol{margin:6px 0 6px 20px;padding:0}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+    .sec-title{margin:0 0 12px;font-size:18px;color:#f8fafc;display:flex;align-items:center;gap:8px}
+    .sim-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+    .canvas-box{background:#0b1324;border:1px solid var(--border);border-radius:12px;padding:10px}
+    .canvas-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px;gap:8px;flex-wrap:wrap}
+    canvas{display:block;width:100%;height:340px;border-radius:8px;background:#070d19}
+    #sceneCanvas{cursor:grab;touch-action:none}
+    #sceneCanvas:active{cursor:grabbing}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+    .slider-wrap{flex:1;min-width:210px;display:flex;align-items:center;gap:10px}
+    .slider-wrap input[type=range]{flex:1;accent-color:var(--primary)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid var(--border);background:#1e293b;color:#f8fafc;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:.15s}
+    .btn:hover{filter:brightness(1.12)}
+    .btn-primary{background:#0284c7;border-color:#38bdf8}
+    .btn-accent{background:#0d9488;border-color:#2dd4bf}
+    .btn-warn{background:#b45309;border-color:#f59e0b}
+    .btn.active{background:#0284c7;border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.28)}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+    .stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+    .stat .lbl{font-size:12px;color:var(--muted)}
+    .stat .val{font-size:15px;font-weight:700;margin-top:2px;color:#f8fafc}
+    .stat.warn-on{border-color:var(--danger);background:rgba(244,63,94,.12)}
+    .stat.opt-on{border-color:var(--ok);background:rgba(34,197,94,.12)}
+    .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+    .tab-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .video-utils{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
+    .doc-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+    .form-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+    .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:600}
+    .field input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1324;color:var(--text);font-size:14px}
+    .q-block{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    .q-title{font-weight:600;margin:0 0 10px;color:#f8fafc}
+    .opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .opt{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:#0f172a;cursor:pointer;font-size:14px}
+    .opt:hover{border-color:var(--primary)}
+    .opt input{margin-top:3px;accent-color:var(--primary)}
+    .tf-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(43,58,85,.6)}
+    .tf-row:last-child{border-bottom:none}
+    .tf-text{flex:1;font-size:14px}
+    .tf-radios{display:flex;gap:10px;flex-shrink:0}
+    .tf-radios label{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--border);border-radius:7px;background:#0f172a;cursor:pointer;font-size:13px}
+    .short-input{width:100%;max-width:260px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1324;color:var(--text);font-size:15px}
+    #quizResult{margin-top:14px;padding:14px;border-radius:10px;border:1px solid var(--border);background:#0f1b2e;display:none;font-size:14px}
+    #quizResult ul{margin:8px 0 0 18px;padding:0}
+    .ok-txt{color:#4ade80;font-weight:700}
+    .bad-txt{color:#fb7185;font-weight:700}
+    .unlock-box{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--accent);background:rgba(20,184,166,.12)}
+    .unlock-box p{margin:0 0 10px;font-weight:600;color:#99f6e4}
+    .back-link{display:inline-block;margin-bottom:10px;color:var(--primary);text-decoration:none;font-size:13px}
+    @media(max-width:860px){
+      .sim-grid{grid-template-columns:1fr}
+      canvas{height:300px}
+    }
+    @media(max-width:640px){
+      .opts-grid,.form-meta{grid-template-columns:1fr}
+      .tf-row{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../index.html">← Quay lại trang chủ học liệu</a>
+
+  <header>
+    <span class="tag">TOÁN 12 · GDPT 2018 · PHƯƠNG PHÁP TỌA ĐỘ Oxyz</span>
+    <h1>Khoảng cách giữa hai Flycam trên hai đường bay chéo nhau</h1>
+    <p>Mô phỏng quỹ đạo 3D, khảo sát hàm khoảng cách theo thời gian và phân biệt cực tiểu đồng thời với khoảng cách giữa hai đường thẳng chéo nhau.</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p style="margin:0 0 6px">Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét, mặt đất là mặt phẳng $(Oxy)$), tại thời điểm $t = 0$ (giây), hai thiết bị bay không người lái (Flycam) $F_1$ và $F_2$ bắt đầu bay thẳng đều theo hai hướng cố định:</p>
+    <ul>
+      <li>Flycam $F_1$ xuất phát tại $A(24;\,4;\,4)$ với vectơ vận tốc $\vec{v}_1 = (-4;\,8;\,1)$ (m/s).</li>
+      <li>Flycam $F_2$ xuất phát tại $B(16;\,24;\,6)$ với vectơ vận tốc $\vec{v}_2 = (0;\,4;\,3)$ (m/s).</li>
+    </ul>
+    <p style="margin:6px 0 4px">Hệ thống điều khiển sẽ bật tín hiệu cảnh báo an toàn khi khoảng cách giữa hai Flycam không vượt quá $15\text{ m}$. Khảo sát quá trình bay trong khoảng thời gian $t \in [0;\,6]$ (giây):</p>
+    <ol>
+      <li>Tính khoảng cách ban đầu $AB$ giữa hai Flycam và tốc độ bay của mỗi Flycam.</li>
+      <li>Tìm thời điểm $t^*$ để khoảng cách giữa hai Flycam đạt giá trị nhỏ nhất $d_{\min}$ và tính $d_{\min}$.</li>
+      <li>Xác định khoảng thời gian hệ thống bật cảnh báo an toàn ($d(t) \le 15\text{ m}$).</li>
+      <li>Chứng minh hai đường bay $\Delta_1, \Delta_2$ chéo nhau và tính khoảng cách giữa hai đường thẳng $\Delta_1, \Delta_2$ (làm tròn đến hàng phần trăm).</li>
+    </ol>
+  </div>
+
+  <!-- MỤC 1: MÔ PHỎNG TƯƠNG TÁC -->
+  <section class="card">
+    <h2 class="sec-title">1. Mô phỏng tương tác 3D $Oxyz$ &amp; Đồ thị khoảng cách $d(t)$</h2>
+    <div class="sim-grid">
+      <div class="canvas-box">
+        <div class="canvas-head">
+          <span><strong style="color:#38bdf8">● $F_1$ ($\Delta_1$)</strong> &nbsp; <strong style="color:#f59e0b">● $F_2$ ($\Delta_2$)</strong> &nbsp; <span style="color:#f43f5e">--- $M_1(t)M_2(t)$</span></span>
+          <span>Kéo chuột để xoay góc nhìn 3D</span>
+        </div>
+        <canvas id="sceneCanvas"></canvas>
+      </div>
+      <div class="canvas-box">
+        <div class="canvas-head">
+          <span>Đồ thị $d(t) = 6\sqrt{(t - 3)^2 + 4}$</span>
+          <span style="color:#fb7185">Vùng cảnh báo: $d \le 15\text{ m}$</span>
+        </div>
+        <canvas id="graphCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="slider-wrap">
+        <label for="timeSlider" style="font-size:13px;font-weight:700;white-space:nowrap">Thời điểm $t$:</label>
+        <input type="range" id="timeSlider" min="0" max="6" step="0.05" value="0" />
+        <span id="timeVal" style="font-weight:700;color:var(--primary);min-width:56px;text-align:right">0,00 s</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="playBtn">▶ Phát</button>
+      <button type="button" class="btn btn-accent" id="optBtn">🎯 Đặt tối ưu ($t^* = 3$ s)</button>
+      <label class="chk"><input type="checkbox" id="showSkewChk" /> Hiện đoạn vuông góc chung $P_1P_2$</label>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="lbl">Tọa độ $M_1(t)$ ($F_1$)</div><div class="val" id="stM1" style="color:#38bdf8">(24,0; 4,0; 4,0)</div></div>
+      <div class="stat"><div class="lbl">Tọa độ $M_2(t)$ ($F_2$)</div><div class="val" id="stM2" style="color:#f59e0b">(16,0; 24,0; 6,0)</div></div>
+      <div class="stat" id="stDistBox"><div class="lbl">Khoảng cách $d(t)$</div><div class="val" id="stDist">21,63 m</div></div>
+      <div class="stat" id="stStateBox"><div class="lbl">Trạng thái cảnh báo</div><div class="val" id="stState">An toàn</div></div>
+      <div class="stat"><div class="lbl">Tốc độ $|\vec{v}_1|$ / $|\vec{v}_2|$</div><div class="val">9 m/s &nbsp;/&nbsp; 5 m/s</div></div>
+      <div class="stat"><div class="lbl">Khoảng cách hai đường $\Delta_1, \Delta_2$</div><div class="val" style="color:#2dd4bf">1,70 m ($\frac{6\sqrt{2}}{5}$)</div></div>
+    </div>
+  </section>
+
+  <!-- MỤC 2: VIDEO BÀI GIẢNG -->
+  <section class="card">
+    <h2 class="sec-title">2. Video bài giảng Motion Graphic tương tác</h2>
+    <div class="tab-bar">
+      <button type="button" class="btn active" id="tabDeBai" onclick="switchVideo('./de_bai.html', this)">🎬 Video Minh họa Đề bài</button>
+      <button type="button" class="btn" id="tabLoiGiai" onclick="switchVideo('./loi_giai.html', this)">🧮 Video Lời giải chi tiết</button>
+    </div>
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="video-utils">
+      <span>Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</span>
+      <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+    </div>
+  </section>
+
+  <!-- MỤC 3: PHIẾU & NỘP BÀI -->
+  <section class="card">
+    <h2 class="sec-title">3. Phiếu học tập &amp; Nộp bài luyện tập</h2>
+    <div class="doc-bar">
+      <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+      <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+    </div>
+
+    <form id="quizForm" novalidate>
+      <div class="form-meta">
+        <div class="field">
+          <label for="hoTen">Họ và tên học sinh *</label>
+          <input id="hoTen" type="text" placeholder="Ví dụ: Nguyễn Minh An" required />
+        </div>
+        <div class="field">
+          <label for="lop">Lớp *</label>
+          <input id="lop" type="text" placeholder="Ví dụ: 12A1" required />
+        </div>
+      </div>
+
+      <!-- Câu 1 -->
+      <div class="q-block">
+        <p class="q-title">Câu 1. Trong bài toán trên, tốc độ bay $|\vec{v}_1|$ và $|\vec{v}_2|$ của hai Flycam $F_1$ và $F_2$ lần lượt bằng:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q1" value="A" /><span><strong>A.</strong> $9\text{ m/s}$ và $5\text{ m/s}$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="B" /><span><strong>B.</strong> $5\text{ m/s}$ và $9\text{ m/s}$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="C" /><span><strong>C.</strong> $13\text{ m/s}$ và $7\text{ m/s}$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="D" /><span><strong>D.</strong> $9\text{ m/s}$ và $7\text{ m/s}$</span></label>
+        </div>
+      </div>
+
+      <!-- Câu 2 -->
+      <div class="q-block">
+        <p class="q-title">Câu 2. Tại thời điểm $t = 3$ giây (lúc hai Flycam gần nhau nhất), vectơ vị trí tương đối $\overrightarrow{M_1(3)M_2(3)}$ có tọa độ là:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q2" value="A" /><span><strong>A.</strong> $(-4;\,-8;\,-8)$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="B" /><span><strong>B.</strong> $(4;\,8;\,8)$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="C" /><span><strong>C.</strong> $(4;\,-4;\,2)$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="D" /><span><strong>D.</strong> $(-8;\,20;\,2)$</span></label>
+        </div>
+      </div>
+
+      <!-- Câu 3 -->
+      <div class="q-block">
+        <p class="q-title">Câu 3. Khoảng cách nhỏ nhất $d_{\min}$ giữa hai Flycam trong quá trình bay (xét tại cùng một thời điểm $t \in [0;\,6]$) là:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q3" value="A" /><span><strong>A.</strong> $15\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="B" /><span><strong>B.</strong> $6\sqrt{13}\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="C" /><span><strong>C.</strong> $12\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="D" /><span><strong>D.</strong> $\dfrac{6\sqrt{2}}{5}\text{ m}$</span></label>
+        </div>
+      </div>
+
+      <!-- Câu 4 -->
+      <div class="q-block">
+        <p class="q-title">Câu 4. Một cặp Flycam khác cũng bay thẳng đều trong không gian $Oxyz$ với vị trí tại thời điểm $t \ge 0$ (giây) là $P(t) = (8 + t;\,2 + 2t;\,1 + 2t)$ và $Q(t) = (6 + 3t;\,10;\,3 + 3t)$. Khoảng cách nhỏ nhất giữa hai Flycam $P$ và $Q$ bằng:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q4" value="A" /><span><strong>A.</strong> $4\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="B" /><span><strong>B.</strong> $6\sqrt{2}\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="C" /><span><strong>C.</strong> $9\text{ m}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="D" /><span><strong>D.</strong> $6\text{ m}$</span></label>
+        </div>
+      </div>
+
+      <!-- Câu 5 -->
+      <div class="q-block">
+        <p class="q-title">Câu 5 (Đúng / Sai). Xét lại hai Flycam $F_1, F_2$ trong bài toán thực tế trên với $t \in [0;\,6]$ (giây). Chọn Đúng hoặc Sai cho mỗi ý sau:</p>
+        <div class="tf-row">
+          <div class="tf-text"><strong>a)</strong> Côsin góc giữa hai đường bay $\Delta_1$ và $\Delta_2$ bằng $\dfrac{7}{9}$.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5a" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5a" value="Sai" /> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>b)</strong> Tổng thời gian hệ thống bật tín hiệu cảnh báo an toàn ($d(t) \le 15\text{ m}$) trong khoảng $t \in [0;\,6]$ là $1{,}5$ giây.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5b" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5b" value="Sai" /> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>c)</strong> Hai đường bay $\Delta_1$ và $\Delta_2$ chéo nhau và khoảng cách giữa hai đường thẳng đó bằng $\dfrac{6\sqrt{2}}{5}\text{ m}$.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5c" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5c" value="Sai" /> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>d)</strong> Nếu một trạm radar đặt tại $I(12;\,36;\,15)$ thì tại thời điểm $t = 3$ giây, Flycam $F_1$ nằm gần trạm radar hơn Flycam $F_2$.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5d" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5d" value="Sai" /> Sai</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Câu 6 -->
+      <div class="q-block">
+        <p class="q-title">Câu 6 (Trả lời ngắn). Xét hai đường bay thẳng $\Delta_1$ (ứng với tham số $t_1 \in \mathbb{R}$) và $\Delta_2$ (ứng với tham số $t_2 \in \mathbb{R}$) trong đề bài. Gọi $P_1 \in \Delta_1$ và $P_2 \in \Delta_2$ là hai điểm sao cho đoạn thẳng $P_1P_2$ là đoạn vuông góc chung của hai đường thẳng chéo nhau $\Delta_1, \Delta_2$. Tính tổng $t_1 + t_2$ (viết kết quả dưới dạng số thập phân).</p>
+        <input class="short-input" id="q6" type="text" placeholder="Ví dụ: 2,08" />
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn" style="padding:11px 22px;font-size:15px">📨 Nộp bài &amp; Đối chiếu đáp án</button>
+    </form>
+
+    <div id="quizResult"></div>
+
+    <div id="solutionUnlockBox" class="unlock-box" style="display: none;">
+      <p>🔓 Bạn đã hoàn thành nộp bài! Dưới đây là tệp lời giải chi tiết cả 6 câu hỏi luyện tập:</p>
+      <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📥 Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOPIC_ID = "2026-12-27_Khoang_Cach_Hai_Flycam_Duong_Bay_Cheo_Nhau_Oxyz";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+
+function switchVideo(src, btn){
+  document.getElementById("videoFrame").src = src;
+  document.getElementById("openVideoTab").href = src;
+  document.querySelectorAll(".tab-bar .btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+// ===== MÔ PHỎNG 3D Oxyz & ĐỒ THỊ d(t) =====
+const sceneCanvas = document.getElementById("sceneCanvas");
+const graphCanvas = document.getElementById("graphCanvas");
+const sCtx = sceneCanvas.getContext("2d");
+const gCtx = graphCanvas.getContext("2d");
+const timeSlider = document.getElementById("timeSlider");
+const timeVal = document.getElementById("timeVal");
+const playBtn = document.getElementById("playBtn");
+const optBtn = document.getElementById("optBtn");
+const showSkewChk = document.getElementById("showSkewChk");
+
+let tCur = 0;
+let playing = false;
+let lastTs = 0;
+let az = 0.56;
+let el = 0.36;
+let dragging = false, dragX = 0, dragY = 0;
+
+const M1 = t => [24 - 4*t, 4 + 8*t, 4 + t];
+const M2 = t => [16, 24 + 4*t, 6 + 3*t];
+const distAt = t => 6 * Math.sqrt((t - 3)*(t - 3) + 4);
+const P1 = [14.8, 22.4, 6.3];
+const P2 = [16, 23.12, 5.34];
+
+function fmt(n, d=1){ return n.toFixed(d).replace(".", ","); }
+
+function fitCanvas(c){
+  const r = c.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = Math.max(1, Math.round(r.width * dpr));
+  c.height = Math.max(1, Math.round(r.height * dpr));
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {w: r.width, h: r.height};
+}
+
+function project(p, w, h){
+  const cx = 13, cy = 27, cz = 9;
+  const dx = p[0] - cx, dy = p[1] - cy, dz = p[2] - cz;
+  const rx = dy*Math.cos(az) - dx*Math.sin(az);
+  const depth = dx*Math.cos(az) + dy*Math.sin(az);
+  const ry = dz*Math.cos(el) - depth*Math.sin(el);
+  const scale = Math.min(w, h) / 48;
+  return [w*0.5 + rx*scale, h*0.55 - ry*scale, depth];
+}
+
+function drawLine3D(a, b, w, h, color, width=1.5, dash=[]){
+  const p1 = project(a, w, h), p2 = project(b, w, h);
+  sCtx.save();
+  sCtx.beginPath();
+  sCtx.setLineDash(dash);
+  sCtx.moveTo(p1[0], p1[1]);
+  sCtx.lineTo(p2[0], p2[1]);
+  sCtx.strokeStyle = color;
+  sCtx.lineWidth = width;
+  sCtx.stroke();
+  sCtx.restore();
+}
+
+function drawDot3D(p, w, h, r, color, label="", ox=8, oy=-6){
+  const s = project(p, w, h);
+  sCtx.beginPath();
+  sCtx.arc(s[0], s[1], r, 0, Math.PI*2);
+  sCtx.fillStyle = color;
+  sCtx.fill();
+  if(label){
+    sCtx.font = "600 12px system-ui, sans-serif";
+    sCtx.fillStyle = color;
+    sCtx.fillText(label, s[0] + ox, s[1] + oy);
+  }
+}
+
+function drawScene(){
+  const {w, h} = fitCanvas(sceneCanvas);
+  sCtx.clearRect(0, 0, w, h);
+
+  // Lưới mặt đất (Oxy)
+  for(let x = 0; x <= 28; x += 4){
+    drawLine3D([x, 0, 0], [x, 52, 0], w, h, "rgba(148,163,184,0.12)", 1);
+  }
+  for(let y = 0; y <= 52; y += 8){
+    drawLine3D([0, y, 0], [28, y, 0], w, h, "rgba(148,163,184,0.12)", 1);
+  }
+
+  // Trục Oxyz
+  drawLine3D([0,0,0], [30,0,0], w, h, "#64748b", 1.8);
+  drawLine3D([0,0,0], [0,56,0], w, h, "#64748b", 1.8);
+  drawLine3D([0,0,0], [0,0,26], w, h, "#64748b", 1.8);
+  drawDot3D([0,0,0], w, h, 3, "#cbd5e1", "O", -14, 14);
+  drawDot3D([30,0,0], w, h, 2.5, "#94a3b8", "x", -10, 14);
+  drawDot3D([0,56,0], w, h, 2.5, "#94a3b8", "y", 6, 4);
+  drawDot3D([0,0,26], w, h, 2.5, "#94a3b8", "z", 6, -4);
+
+  // Đường bay đầy đủ [0; 6]
+  drawLine3D(M1(0), M1(6), w, h, "rgba(56,189,248,0.45)", 2, [5,4]);
+  drawLine3D(M2(0), M2(6), w, h, "rgba(245,158,11,0.45)", 2, [5,4]);
+
+  // Đoạn đã bay [0; tCur]
+  drawLine3D(M1(0), M1(tCur), w, h, "#38bdf8", 3);
+  drawLine3D(M2(0), M2(tCur), w, h, "#f59e0b", 3);
+
+  // Đoạn vuông góc chung nếu bật
+  if(showSkewChk.checked){
+    drawLine3D(M2(-0.5), M2(0), w, h, "rgba(245,158,11,0.35)", 1.5, [3,3]);
+    drawLine3D(P1, P2, w, h, "#2dd4bf", 3);
+    drawDot3D(P1, w, h, 4.5, "#2dd4bf", "P₁", -20, -6);
+    drawDot3D(P2, w, h, 4.5, "#2dd4bf", "P₂", 6, 12);
+  }
+
+  // Vị trí hiện tại & hình chiếu xuống (Oxy)
+  const p1 = M1(tCur), p2 = M2(tCur);
+  drawLine3D(p1, [p1[0], p1[1], 0], w, h, "rgba(56,189,248,0.35)", 1.2, [3,3]);
+  drawLine3D(p2, [p2[0], p2[1], 0], w, h, "rgba(245,158,11,0.35)", 1.2, [3,3]);
+  drawDot3D([p1[0], p1[1], 0], w, h, 2.5, "rgba(56,189,248,0.6)");
+  drawDot3D([p2[0], p2[1], 0], w, h, 2.5, "rgba(245,158,11,0.6)");
+
+  // Đoạn nối M1(t)M2(t)
+  const d = distAt(tCur);
+  const segCol = Math.abs(tCur - 3) < 0.06 ? "#22c55e" : (d <= 15.001 ? "#f43f5e" : "#cbd5e1");
+  drawLine3D(p1, p2, w, h, segCol, 2.6, [6,4]);
+  const mid = [(p1[0]+p2[0])/2, (p1[1]+p2[1])/2, (p1[2]+p2[2])/2];
+  const ms = project(mid, w, h);
+  sCtx.font = "700 12px system-ui, sans-serif";
+  sCtx.fillStyle = segCol;
+  sCtx.fillText(`d = ${fmt(d,2)} m`, ms[0] + 6, ms[1] - 6);
+
+  // Điểm đầu A, B và Flycam hiện tại
+  drawDot3D(M1(0), w, h, 3.5, "#7dd3fc", "A", -14, -6);
+  drawDot3D(M2(0), w, h, 3.5, "#fcd34d", "B", 6, -6);
+  drawDot3D(p1, w, h, 6, "#38bdf8", "F₁", -20, -8);
+  drawDot3D(p2, w, h, 6, "#f59e0b", "F₂", 8, -8);
+}
+
+function drawGraph(){
+  const {w, h} = fitCanvas(graphCanvas);
+  gCtx.clearRect(0, 0, w, h);
+  const padL = 44, padR = 16, padT = 18, padB = 34;
+  const pw = w - padL - padR, ph = h - padT - padB;
+  const tx = t => padL + (t / 6) * pw;
+  const dy = d => padT + (1 - d / 24) * ph;
+
+  // Vùng cảnh báo t in [1.5, 4.5]
+  gCtx.fillStyle = "rgba(244,63,94,0.14)";
+  gCtx.fillRect(tx(1.5), dy(15), tx(4.5) - tx(1.5), dy(0) - dy(15));
+
+  // Lưới ngang
+  gCtx.font = "11px system-ui, sans-serif";
+  gCtx.textAlign = "right";
+  gCtx.textBaseline = "middle";
+  for(let v = 0; v <= 24; v += 6){
+    gCtx.beginPath();
+    gCtx.moveTo(padL, dy(v));
+    gCtx.lineTo(padL + pw, dy(v));
+    gCtx.strokeStyle = "rgba(148,163,184,0.15)";
+    gCtx.stroke();
+    gCtx.fillStyle = "#94a3b8";
+    gCtx.fillText(String(v), padL - 6, dy(v));
+  }
+
+  // Đường ngưỡng cảnh báo d = 15 m
+  gCtx.save();
+  gCtx.beginPath();
+  gCtx.setLineDash([5,4]);
+  gCtx.moveTo(padL, dy(15));
+  gCtx.lineTo(padL + pw, dy(15));
+  gCtx.strokeStyle = "#f43f5e";
+  gCtx.lineWidth = 1.6;
+  gCtx.stroke();
+  gCtx.fillStyle = "#fb7185";
+  gCtx.textAlign = "left";
+  gCtx.fillText("15 m (cảnh báo)", padL + 6, dy(15) - 9);
+
+  // Đường d(Delta1, Delta2) = 1.70 m
+  const dSkew = 6*Math.SQRT2/5;
+  gCtx.beginPath();
+  gCtx.moveTo(padL, dy(dSkew));
+  gCtx.lineTo(padL + pw, dy(dSkew));
+  gCtx.strokeStyle = "#2dd4bf";
+  gCtx.lineWidth = 1.4;
+  gCtx.stroke();
+  gCtx.fillStyle = "#2dd4bf";
+  gCtx.fillText("d(Δ₁,Δ₂) ≈ 1,70 m", padL + 6, dy(dSkew) - 9);
+  gCtx.restore();
+
+  // Trục t
+  gCtx.strokeStyle = "#64748b";
+  gCtx.lineWidth = 1.4;
+  gCtx.beginPath();
+  gCtx.moveTo(padL, padT);
+  gCtx.lineTo(padL, dy(0));
+  gCtx.lineTo(padL + pw, dy(0));
+  gCtx.stroke();
+  gCtx.fillStyle = "#94a3b8";
+  gCtx.textAlign = "center";
+  gCtx.textBaseline = "top";
+  for(let t = 0; t <= 6; t += 1){
+    gCtx.fillText(String(t), tx(t), dy(0) + 6);
+  }
+  gCtx.fillText("t (giây)", padL + pw/2, dy(0) + 20);
+  gCtx.save();
+  gCtx.translate(12, padT + ph/2);
+  gCtx.rotate(-Math.PI/2);
+  gCtx.textAlign = "center";
+  gCtx.fillText("d (m)", 0, 0);
+  gCtx.restore();
+
+  // Đường cong d(t)
+  gCtx.beginPath();
+  for(let i = 0; i <= 120; i++){
+    const t = i * 6 / 120;
+    const x = tx(t), y = dy(distAt(t));
+    if(i === 0) gCtx.moveTo(x, y); else gCtx.lineTo(x, y);
+  }
+  gCtx.strokeStyle = "#38bdf8";
+  gCtx.lineWidth = 2.6;
+  gCtx.stroke();
+
+  // Điểm cực tiểu (3; 12)
+  gCtx.beginPath();
+  gCtx.arc(tx(3), dy(12), 4.5, 0, Math.PI*2);
+  gCtx.fillStyle = "#22c55e";
+  gCtx.fill();
+  gCtx.fillStyle = "#4ade80";
+  gCtx.font = "600 11px system-ui, sans-serif";
+  gCtx.textAlign = "center";
+  gCtx.fillText("min (3; 12)", tx(3), dy(12) + 8);
+
+  // Vạch dọc + chấm động tại tCur
+  const dc = distAt(tCur);
+  gCtx.save();
+  gCtx.beginPath();
+  gCtx.setLineDash([4,3]);
+  gCtx.moveTo(tx(tCur), dy(0));
+  gCtx.lineTo(tx(tCur), dy(dc));
+  gCtx.strokeStyle = "#f8fafc";
+  gCtx.stroke();
+  gCtx.restore();
+
+  gCtx.beginPath();
+  gCtx.arc(tx(tCur), dy(dc), 6, 0, Math.PI*2);
+  gCtx.fillStyle = dc <= 15.001 ? "#f43f5e" : "#38bdf8";
+  gCtx.fill();
+  gCtx.strokeStyle = "#fff";
+  gCtx.lineWidth = 1.6;
+  gCtx.stroke();
+}
+
+function updateStats(){
+  const p1 = M1(tCur), p2 = M2(tCur), d = distAt(tCur);
+  timeVal.textContent = fmt(tCur, 2) + " s";
+  timeSlider.value = String(tCur);
+  document.getElementById("stM1").textContent = `(${fmt(p1[0])}; ${fmt(p1[1])}; ${fmt(p1[2])})`;
+  document.getElementById("stM2").textContent = `(${fmt(p2[0])}; ${fmt(p2[1])}; ${fmt(p2[2])})`;
+  document.getElementById("stDist").textContent = `${fmt(d, 2)} m`;
+  const stDistBox = document.getElementById("stDistBox");
+  const stStateBox = document.getElementById("stStateBox");
+  const stState = document.getElementById("stState");
+  stDistBox.classList.remove("warn-on", "opt-on");
+  stStateBox.classList.remove("warn-on", "opt-on");
+  if(Math.abs(tCur - 3) < 0.06){
+    stDistBox.classList.add("opt-on");
+    stStateBox.classList.add("opt-on");
+    stState.textContent = "Tối ưu (gần nhất) · Cảnh báo";
+    stState.style.color = "#4ade80";
+  } else if(d <= 15.001){
+    stDistBox.classList.add("warn-on");
+    stStateBox.classList.add("warn-on");
+    stState.textContent = "⚠️ Cảnh báo va chạm";
+    stState.style.color = "#fb7185";
+  } else {
+    stState.textContent = "An toàn";
+    stState.style.color = "#e5e7eb";
+  }
+}
+
+function renderAll(){
+  updateStats();
+  drawScene();
+  drawGraph();
+}
+
+function tick(ts){
+  if(!playing) return;
+  if(!lastTs) lastTs = ts;
+  const dt = (ts - lastTs) / 1000;
+  lastTs = ts;
+  tCur += dt * 0.85;
+  if(tCur >= 6){ tCur = 6; playing = false; playBtn.textContent = "▶ Phát"; }
+  renderAll();
+  if(playing) requestAnimationFrame(tick);
+}
+
+timeSlider.addEventListener("input", e => {
+  playing = false; playBtn.textContent = "▶ Phát";
+  tCur = parseFloat(e.target.value);
+  renderAll();
+});
+playBtn.addEventListener("click", () => {
+  if(playing){ playing = false; playBtn.textContent = "▶ Phát"; return; }
+  if(tCur >= 6) tCur = 0;
+  playing = true; lastTs = 0; playBtn.textContent = "⏸ Tạm dừng";
+  requestAnimationFrame(tick);
+});
+optBtn.addEventListener("click", () => {
+  playing = false; playBtn.textContent = "▶ Phát";
+  tCur = 3; renderAll();
+});
+showSkewChk.addEventListener("change", drawScene);
+
+// Kéo xoay 3D
+sceneCanvas.addEventListener("pointerdown", e => { dragging = true; dragX = e.clientX; dragY = e.clientY; sceneCanvas.setPointerCapture(e.pointerId); });
+sceneCanvas.addEventListener("pointermove", e => {
+  if(!dragging) return;
+  az -= (e.clientX - dragX) * 0.008;
+  el = Math.max(0.08, Math.min(1.28, el + (e.clientY - dragY) * 0.007));
+  dragX = e.clientX; dragY = e.clientY;
+  drawScene();
+});
+sceneCanvas.addEventListener("pointerup", () => { dragging = false; });
+sceneCanvas.addEventListener("pointercancel", () => { dragging = false; });
+
+window.addEventListener("resize", renderAll);
+renderAll();
+
+// ===== CHẤM ĐIỂM & GỬI GOOGLE FORM =====
+const KEY = {
+  q1: "A", q2: "B", q3: "C", q4: "D",
+  q5a: "Đúng", q5b: "Sai", q5c: "Đúng", q5d: "Sai",
+  q6: 2.08
+};
+
+function getRadio(name){
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : "";
+}
+
+document.getElementById("quizForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const hoTen = document.getElementById("hoTen").value.trim();
+  const lop = document.getElementById("lop").value.trim();
+  const a1 = getRadio("q1"), a2 = getRadio("q2"), a3 = getRadio("q3"), a4 = getRadio("q4");
+  const a5a = getRadio("q5a"), a5b = getRadio("q5b"), a5c = getRadio("q5c"), a5d = getRadio("q5d");
+  const a6Raw = document.getElementById("q6").value.trim();
+
+  if(!hoTen || !lop){
+    alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài.");
+    return;
+  }
+  if(!a1 || !a2 || !a3 || !a4 || !a5a || !a5b || !a5c || !a5d || !a6Raw){
+    alert("Vui lòng hoàn thành tất cả 6 câu hỏi trước khi nộp bài.");
+    return;
+  }
+
+  const fd = new FormData();
+  fd.append("entry.980969918", TOPIC_ID);
+  fd.append("entry.36965356", hoTen);
+  fd.append("entry.100231852", lop);
+  fd.append("entry.963995213", a1);
+  fd.append("entry.630697823", a2);
+  fd.append("entry.1812337632", a3);
+  fd.append("entry.386971324", a4);
+  fd.append("entry.242055718", a5a);
+  fd.append("entry.1875323159", a5b);
+  fd.append("entry.337845801", a5c);
+  fd.append("entry.1886196735", a5d);
+  fd.append("entry.296083013", a6Raw);
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Đang gửi bài...";
+
+  let sentOk = true;
+  try {
+    await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: fd });
+  } catch (err) {
+    sentOk = false;
+  }
+
+  const a6Num = parseFloat(a6Raw.replace(",", "."));
+  const q6Ok = !isNaN(a6Num) && Math.abs(a6Num - KEY.q6) < 0.015;
+  const checks = [
+    ["Câu 1", a1 === KEY.q1, `Đáp án đúng: <strong>${KEY.q1}</strong>`],
+    ["Câu 2", a2 === KEY.q2, `Đáp án đúng: <strong>${KEY.q2}</strong>`],
+    ["Câu 3", a3 === KEY.q3, `Đáp án đúng: <strong>${KEY.q3}</strong>`],
+    ["Câu 4", a4 === KEY.q4, `Đáp án đúng: <strong>${KEY.q4}</strong>`],
+    ["Câu 5a", a5a === KEY.q5a, `Đáp án đúng: <strong>${KEY.q5a}</strong>`],
+    ["Câu 5b", a5b === KEY.q5b, `Đáp án đúng: <strong>${KEY.q5b}</strong> (tổng $3$ giây)`],
+    ["Câu 5c", a5c === KEY.q5c, `Đáp án đúng: <strong>${KEY.q5c}</strong>`],
+    ["Câu 5d", a5d === KEY.q5d, `Đáp án đúng: <strong>${KEY.q5d}</strong> ($IM_2 = 4 < 8\\sqrt{2} = IM_1$)`],
+    ["Câu 6", q6Ok, `Đáp án đúng: <strong>2,08</strong> ($t_1 = 2{,}3$, $t_2 = -0{,}22$)`]
+  ];
+  const score = checks.filter(c => c[1]).length;
+  const resBox = document.getElementById("quizResult");
+  resBox.style.display = "block";
+  resBox.innerHTML =
+    `<div>${sentOk ? "✅ Đã ghi nhận bài nộp của" : "⚠️ Không kết nối được máy chủ Google Form (đã chấm tại máy) cho"} <strong>${hoTen}</strong> (${lop}) — Kết quả đối chiếu nhanh: <strong>${score}/${checks.length} ý đúng</strong>.</div>` +
+    `<ul>${checks.map(c => `<li>${c[0]}: <span class="${c[1]?"ok-txt":"bad-txt"}">${c[1]?"Đúng":"Chưa đúng"}</span> — ${c[2]}</li>`).join("")}</ul>`;
+  if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([resBox]);
+
+  if(sentOk){
+    document.getElementById("solutionUnlockBox").style.display = "block";
+  }
+  btn.disabled = false;
+  btn.textContent = "📨 Nộp lại bài";
+});
+</script>
+</body>
+</html>

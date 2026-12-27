@@ -1,5 +1,13 @@
 [
     {
+        "id":  "2026-12-27_Khoang_Cach_Hai_Flycam_Duong_Bay_Cheo_Nhau_Oxyz",
+        "title":  "Ứng dụng Oxyz: Khoảng cách giữa hai Flycam trên hai đường bay chéo nhau",
+        "date":  "2026-12-27",
+        "summary":  "Ứng dụng phương pháp tọa độ Oxyz khảo sát hàm khoảng cách d(t) = 6√((t - 3)² + 4) giữa hai Flycam, tìm dmin = 12 m tại t* = 3 s, khoảng cảnh báo [1,5; 4,5] s và khoảng cách giữa hai đường bay chéo nhau d(Δ₁, Δ₂) = 6√2/5 ≈ 1,70 m.",
+        "path":  "./2026-12-27_Khoang_Cach_Hai_Flycam_Duong_Bay_Cheo_Nhau_Oxyz/index.html",
+        "pdf":  "./2026-12-27_Khoang_Cach_Hai_Flycam_Duong_Bay_Cheo_Nhau_Oxyz/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-25_Toi_Uu_Dien_Tich_To_Giay_In",
         "title":  "Ứng dụng đạo hàm: Tối ưu diện tích tờ giấy in ấn theo lề quy định",
         "date":  "2026-12-25",
