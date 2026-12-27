@@ -61,8 +61,8 @@
 
       <!-- Nhãn chỉ đọc hiển thị chế độ âm thanh -->
       <div id="audioModeBadge" class="px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-200">
-        <span id="audioModeDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
-        <span id="audioModeText">Chế độ: Ưu tiên Gemini AI</span>
+        <span id="audioModeDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+        <span id="audioModeText">Ưu tiên GitHub (.wav)</span>
       </div>
     </header>
 
@@ -78,7 +78,6 @@
           <p id="statusDesc" class="text-sm sm:text-base text-slate-300 mt-1 max-w-md">
             Vui lòng chờ giây lát, hệ thống chỉ gọi AI 1 lần duy nhất cho toàn bộ 6 phân cảnh.
           </p>
-          <!-- Thanh tiến trình xuất MP4 -->
           <div id="exportProgressWrap" class="hidden w-full max-w-md bg-slate-800 rounded-full h-3 mt-4 overflow-hidden border border-slate-700">
             <div id="exportProgressBar" class="bg-emerald-400 h-full w-0 transition-all duration-150"></div>
           </div>
@@ -97,7 +96,6 @@
           <div id="timelineFill" class="h-full bg-gradient-to-r from-sky-400 via-pink-400 to-emerald-400 w-0 rounded-full transition-all duration-75"></div>
         </div>
 
-        <!-- 6 nút nhảy nhanh đến từng cảnh -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="sceneButtons">
           <button data-scene="0" class="scene-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border border-sky-400/60 bg-sky-500/20 text-sky-200 hover:bg-sky-500/30 transition cursor-pointer">
             1. Định hướng
@@ -122,7 +120,6 @@
 
       <!-- Thanh điều khiển dành cho giáo viên -->
       <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800/70 p-3.5 rounded-2xl border border-slate-700/80">
-        <!-- Bộ chọn giọng đọc -->
         <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-600">
           <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Giọng đọc:</span>
           <select id="voiceSelect" class="text-sm font-bold text-slate-100 bg-slate-900 focus:outline-none cursor-pointer pr-1">
@@ -131,7 +128,6 @@
           </select>
         </div>
 
-        <!-- Các nút chức năng -->
         <div class="flex flex-wrap items-center gap-2.5">
           <button id="btnPlay" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-display font-bold text-base shadow-md transition active:scale-95 flex items-center gap-2 cursor-pointer">
             <span id="btnPlayIcon">▶</span> <span id="btnPlayLabel">Phát Video</span>
@@ -153,18 +149,21 @@
         </div>
       </div>
 
-      <!-- Hộp thông báo trạng thái (KHÔNG dùng alert) -->
       <div id="toastBox" class="hidden rounded-xl px-4 py-2.5 text-sm font-semibold border transition-all"></div>
     </main>
   </div>
 
   <script>
-    const AUDIO_MODE = 'github_first'; // mặc định khi chạy trong Gemini; đổi thành 'github_first' khi đưa lên GitHub Pages
+    const AUDIO_MODE = 'github_first'; // đổi thành 'gemini_first' nếu muốn tạo lại file .wav trong Gemini
     const apiKey = ""; // KHÔNG tạo ô nhập API Key trên giao diện để tránh lộ khóa khi đăng web
-    const LOCAL_AUDIO_FILE = 'am-thanh-lg-gap-to-giay.wav';
+
+    // Danh sách 2 file âm thanh cục bộ đặt cùng thư mục khi đăng lên GitHub Pages
+    const LOCAL_AUDIO_FILES = {
+      female: 'am-thanh-lg-gap-to-giay-nu.wav',
+      male: 'am-thanh-lg-gap-to-giay-nam.wav'
+    };
     const EXPORT_MP4_FILENAME = 'Loi giai - Gap to giay ABCD.mp4';
 
-    // Cập nhật nhãn chỉ đọc chế độ âm thanh
     const audioModeText = document.getElementById('audioModeText');
     const audioModeDot = document.getElementById('audioModeDot');
     if (AUDIO_MODE === 'github_first') {
@@ -175,7 +174,6 @@
       audioModeDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block';
     }
 
-    // Dữ liệu 6 phân cảnh chuẩn kịch bản lg-canva đã duyệt
     const SCENES = [
       {
         id: 0,
@@ -215,21 +213,13 @@
       }
     ];
 
-    // Bảng màu đồng bộ 100% với đề bài
     const THEME = {
-      bg: '#0f172a',
-      paperFill: '#0e3a4c',
-      paperStroke: '#38bdf8',
-      crease: '#f472b6',
-      angleAp: '#facc15',
-      minGreen: '#34d399',
-      cardBg: 'rgba(30, 41, 59, 0.88)',
-      cardBorder: 'rgba(56, 189, 248, 0.35)',
-      textMain: '#f8fafc',
-      textMuted: '#cbd5e1'
+      bg: '#0f172a', paperFill: '#0e3a4c', paperStroke: '#38bdf8',
+      crease: '#f472b6', angleAp: '#facc15', minGreen: '#34d399',
+      cardBg: 'rgba(30, 41, 59, 0.88)', cardBorder: 'rgba(56, 189, 248, 0.35)',
+      textMain: '#f8fafc', textMuted: '#cbd5e1'
     };
 
-    // Quản lý thời gian các cảnh
     let sceneTimings = [];
     let totalDuration = 0;
 
@@ -244,7 +234,6 @@
     }
     resetDefaultTimings();
 
-    // DOM elements
     const canvas = document.getElementById('videoCanvas');
     const ctx = canvas.getContext('2d');
     const btnPlay = document.getElementById('btnPlay');
@@ -268,19 +257,16 @@
     const exportProgressText = document.getElementById('exportProgressText');
     const toastBox = document.getElementById('toastBox');
 
-    // Bộ nhớ đệm âm thanh theo giọng đọc
     const audioCache = { female: null, male: null };
     let activeAudioState = null;
-    let currentSourceType = 'none'; // 'wav' | 'speech' | 'none'
+    let currentSourceType = 'none';
 
-    // Trạng thái phát lại
     let isPlaying = false;
     let isPaused = false;
     let currentTime = 0;
     let lastRafTime = 0;
     let rafId = null;
 
-    // Web Audio API
     let audioCtx = null;
     let audioSourceNode = null;
     let audioStartCtxTime = 0;
@@ -362,11 +348,8 @@
       return new Blob([buffer], { type: 'audio/wav' });
     }
 
-    // Tự động dò khoảng lặng chia mốc start/end cho 6 cảnh (dự phòng theo tỉ lệ số từ)
     function detectSceneTimingsFromBuffer(audioBuffer) {
-      const dur = audioBuffer.duration;
-      const sr = audioBuffer.sampleRate;
-      const data = audioBuffer.getChannelData(0);
+      const dur = audioBuffer.duration, sr = audioBuffer.sampleRate, data = audioBuffer.getChannelData(0);
 
       function fallbackByWordCount() {
         const counts = SCENES.map(s => s.text.split(/\s+/).length);
@@ -401,9 +384,7 @@
           inSilence = false;
           const gapLenSec = (i - startIdx) * 0.04;
           const midSec = ((startIdx + i) / 2) * 0.04;
-          if (gapLenSec >= 0.35 && midSec > 2.5 && midSec < dur - 2.5) {
-            gaps.push({ midSec, gapLenSec });
-          }
+          if (gapLenSec >= 0.35 && midSec > 2.5 && midSec < dur - 2.5) gaps.push({ midSec, gapLenSec });
         }
       }
 
@@ -416,7 +397,6 @@
       return [0, 1, 2, 3, 4, 5].map(i => ({ start: cuts[i], end: cuts[i + 1], duration: cuts[i + 1] - cuts[i] }));
     }
 
-    // Gọi Gemini TTS 1 lần duy nhất cho cả 6 cảnh
     async function fetchGeminiTTS(voiceKey) {
       const voiceName = voiceKey === 'male' ? 'Charon' : 'Aoede';
       const styleHint = voiceKey === 'male'
@@ -462,16 +442,20 @@
       throw lastErr;
     }
 
-    async function fetchLocalWav() {
-      const response = await fetch(LOCAL_AUDIO_FILE, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`Không tìm thấy ${LOCAL_AUDIO_FILE}`);
+    // Nạp file âm thanh cục bộ theo đúng giọng đọc (nữ / nam)
+    async function fetchLocalWav(voiceKey) {
+      const fileName = LOCAL_AUDIO_FILES[voiceKey] || LOCAL_AUDIO_FILES.female;
+      const response = await fetch(fileName, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Không tìm thấy ${fileName}`);
       const wavBlob = await response.blob();
       const audioBuffer = await getAudioCtx().decodeAudioData(await wavBlob.arrayBuffer());
       const timings = detectSceneTimingsFromBuffer(audioBuffer);
-      return { wavBlob, audioBuffer, timings, totalDuration: audioBuffer.duration, sourceLabel: LOCAL_AUDIO_FILE };
+      return { wavBlob, audioBuffer, timings, totalDuration: audioBuffer.duration, sourceLabel: fileName };
     }
 
     async function ensureAudioReady(voiceKey) {
+      const targetFile = LOCAL_AUDIO_FILES[voiceKey] || LOCAL_AUDIO_FILES.female;
+
       if (audioCache[voiceKey]) {
         activeAudioState = audioCache[voiceKey];
         sceneTimings = activeAudioState.timings;
@@ -492,12 +476,12 @@
           currentSourceType = 'wav';
           setDownloadWavReady(true);
           hideOverlay();
-          showToast('✅ Đã tạo giọng đọc AI thành công! Bấm "Tải âm thanh (.wav)" để lưu file dùng cho GitHub Pages.', 'success');
+          showToast(`✅ Đã tạo giọng đọc AI thành công! Bấm "Tải âm thanh (.wav)" để lưu file ${targetFile}.`, 'success');
           return true;
         } catch (err) {
-          showOverlay('Đang kiểm tra file cục bộ...', `Tìm ${LOCAL_AUDIO_FILE} trong cùng thư mục.`);
+          showOverlay('Đang kiểm tra file cục bộ...', `Tìm ${targetFile} trong cùng thư mục.`);
           try {
-            const localData = await fetchLocalWav();
+            const localData = await fetchLocalWav(voiceKey);
             audioCache[voiceKey] = localData;
             activeAudioState = localData;
             sceneTimings = localData.timings;
@@ -505,7 +489,7 @@
             currentSourceType = 'wav';
             setDownloadWavReady(true);
             hideOverlay();
-            showToast(`✅ Đã nạp thành công file cục bộ: ${LOCAL_AUDIO_FILE}.`, 'success');
+            showToast(`✅ Đã nạp thành công file cục bộ: ${targetFile}.`, 'success');
             return true;
           } catch (e2) {
             hideOverlay();
@@ -518,9 +502,9 @@
           }
         }
       } else {
-        showOverlay('Đang nạp âm thanh cục bộ...', `Đang tìm file ${LOCAL_AUDIO_FILE}.`);
+        showOverlay('Đang nạp âm thanh cục bộ...', `Đang tìm file ${targetFile}.`);
         try {
-          const localData = await fetchLocalWav();
+          const localData = await fetchLocalWav(voiceKey);
           audioCache[voiceKey] = localData;
           activeAudioState = localData;
           sceneTimings = localData.timings;
@@ -528,11 +512,11 @@
           currentSourceType = 'wav';
           setDownloadWavReady(true);
           hideOverlay();
-          showToast(`✅ Đã nạp thành công ${LOCAL_AUDIO_FILE}.`, 'success');
+          showToast(`✅ Đã nạp thành công ${targetFile}.`, 'success');
           return true;
         } catch (err) {
           if (apiKey && apiKey.trim() !== '') {
-            showOverlay('Đang gọi Gemini TTS dự phòng...', 'Không thấy file cục bộ.');
+            showOverlay('Đang gọi Gemini TTS dự phòng...', `Không thấy ${targetFile}.`);
             try {
               const data = await fetchGeminiTTS(voiceKey);
               audioCache[voiceKey] = data;
@@ -551,7 +535,7 @@
           resetDefaultTimings();
           currentSourceType = 'speech';
           setDownloadWavReady(false);
-          showToast(`ℹ️ Không tìm thấy ${LOCAL_AUDIO_FILE}, đang dùng giọng đọc Offline (Web Speech API vi-VN).`, 'warning');
+          showToast(`ℹ️ Không tìm thấy ${targetFile}, đang dùng giọng đọc Offline (Web Speech API vi-VN).`, 'warning');
           return false;
         }
       }
@@ -667,27 +651,20 @@
       });
     }
 
-    // ==================== TIỆN ÍCH VẼ HÌNH & HÌNH HỌC ====================
     function roundRectPath(c, x, y, w, h, r) {
       c.beginPath();
-      c.moveTo(x + r, y);
-      c.lineTo(x + w - r, y);
-      c.quadraticCurveTo(x + w, y, x + w, y + r);
-      c.lineTo(x + w, y + h - r);
-      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      c.lineTo(x + r, y + h);
-      c.quadraticCurveTo(x, y + h, x, y + h - r);
-      c.lineTo(x, y + r);
-      c.quadraticCurveTo(x, y, x + r, y);
-      c.closePath();
+      c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
     }
 
     function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
     function computeFold(xVal) {
       const x = Math.max(4.583, Math.min(8, xVal));
-      const y = Math.sqrt(Math.max(0.001, 16 * x - 64)); // A'B = 4√(x-4)
-      const n = (x * x) / (2 * Math.sqrt(Math.max(0.001, 4 * x - 16))); // AN
+      const y = Math.sqrt(Math.max(0.001, 16 * x - 64));
+      const n = (x * x) / (2 * Math.sqrt(Math.max(0.001, 4 * x - 16)));
       return {
         A: { x: 0, y: 0 }, B: { x: 8, y: 0 }, C: { x: 8, y: 12 }, D: { x: 0, y: 12 },
         M: { x: x, y: 0 }, N: { x: 0, y: Math.min(12, n) }, Ap: { x: 8, y: y }
@@ -699,160 +676,82 @@
     }
 
     function drawBgAndHeader(sceneNum, title) {
-      ctx.fillStyle = THEME.bg;
-      ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = THEME.bg; ctx.fillRect(0, 0, 1280, 720);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)'; ctx.lineWidth = 1;
+      for (let gx = 0; gx <= 1280; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 560); ctx.stroke(); }
+      for (let gy = 0; gy <= 560; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1280, gy); ctx.stroke(); }
 
-      // Lưới tinh tế nền tối
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-      ctx.lineWidth = 1;
-      for (let gx = 0; gx <= 1280; gx += 48) {
-        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 560); ctx.stroke();
-      }
-      for (let gy = 0; gy <= 560; gy += 48) {
-        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1280, gy); ctx.stroke();
-      }
-
-      // Header bar
       ctx.save();
       roundRectPath(ctx, 36, 20, 1208, 52, 16);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
 
-      // Badge số cảnh
       roundRectPath(ctx, 50, 29, 118, 34, 17);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
-      ctx.fill();
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '800 18px "Baloo 2", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.2)'; ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.font = '800 18px "Baloo 2", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(`CẢNH ${sceneNum} / 6`, 109, 47);
 
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '700 24px "Baloo 2", sans-serif';
-      ctx.textAlign = 'left';
+      ctx.fillStyle = '#f8fafc'; ctx.font = '700 24px "Baloo 2", sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(title, 188, 47);
       ctx.restore();
     }
 
     function drawPointDot(x, y, label, color, ox = 0, oy = 0) {
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(x, y, 6.5, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#0f172a';
-      ctx.stroke();
-
-      ctx.fillStyle = color;
-      ctx.font = '800 23px "Baloo 2", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.beginPath(); ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+      ctx.fillStyle = color; ctx.font = '800 23px "Baloo 2", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(label, x + ox, y + oy);
       ctx.restore();
     }
 
-    // Vẽ tờ giấy ABCD chuẩn màu sắc đề bài
     function drawFoldedPaper(ox, oy, scale, xVal, opts = {}) {
-      const {
-        showDims = true,
-        highlightTri = false,
-        showAAp = false,
-        showRightAngle = false,
-        highlightSimilarAngles = false,
-        showOptLabel = false,
-        pulse = 0
-      } = opts;
-
+      const { showDims = true, highlightTri = false, showAAp = false, showRightAngle = false, highlightSimilarAngles = false, showOptLabel = false, pulse = 0 } = opts;
       const geo = computeFold(xVal);
-      const A = toScreen(geo.A, ox, oy, scale);
-      const B = toScreen(geo.B, ox, oy, scale);
-      const C = toScreen(geo.C, ox, oy, scale);
-      const D = toScreen(geo.D, ox, oy, scale);
-      const M = toScreen(geo.M, ox, oy, scale);
-      const N = toScreen(geo.N, ox, oy, scale);
+      const A = toScreen(geo.A, ox, oy, scale), B = toScreen(geo.B, ox, oy, scale);
+      const C = toScreen(geo.C, ox, oy, scale), D = toScreen(geo.D, ox, oy, scale);
+      const M = toScreen(geo.M, ox, oy, scale), N = toScreen(geo.N, ox, oy, scale);
       const Ap = toScreen(geo.Ap, ox, oy, scale);
 
-      // Thân tờ giấy xanh ngọc tối #0e3a4c viền #38bdf8
       ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(D.x, D.y);
-      ctx.lineTo(C.x, C.y);
-      ctx.lineTo(B.x, B.y);
-      ctx.lineTo(M.x, M.y);
-      ctx.lineTo(N.x, N.y);
-      ctx.closePath();
-      ctx.fillStyle = THEME.paperFill;
-      ctx.fill();
-      ctx.strokeStyle = THEME.paperStroke;
-      ctx.lineWidth = 2.8;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(C.x, C.y); ctx.lineTo(B.x, B.y);
+      ctx.lineTo(M.x, M.y); ctx.lineTo(N.x, N.y); ctx.closePath();
+      ctx.fillStyle = THEME.paperFill; ctx.fill(); ctx.strokeStyle = THEME.paperStroke; ctx.lineWidth = 2.8; ctx.stroke();
       ctx.restore();
 
-      // Nét đứt góc A ban đầu
       ctx.save();
-      ctx.setLineDash([7, 6]);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(N.x, N.y); ctx.lineTo(A.x, A.y); ctx.lineTo(M.x, M.y);
-      ctx.stroke();
+      ctx.setLineDash([7, 6]); ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(N.x, N.y); ctx.lineTo(A.x, A.y); ctx.lineTo(M.x, M.y); ctx.stroke();
       ctx.restore();
 
-      // Tam giác gấp M-N-A' vàng mờ #facc15
       ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(M.x, M.y); ctx.lineTo(N.x, N.y); ctx.lineTo(Ap.x, Ap.y);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(250, 204, 21, 0.20)';
-      ctx.fill();
-      ctx.strokeStyle = THEME.angleAp;
-      ctx.lineWidth = 2.6;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(M.x, M.y); ctx.lineTo(N.x, N.y); ctx.lineTo(Ap.x, Ap.y); ctx.closePath();
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.20)'; ctx.fill(); ctx.strokeStyle = THEME.angleAp; ctx.lineWidth = 2.6; ctx.stroke();
       ctx.restore();
 
-      // Highlight tam giác vuông A'BM ở Cảnh 2
       if (highlightTri) {
         ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(Ap.x, Ap.y); ctx.lineTo(B.x, B.y); ctx.lineTo(M.x, M.y);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
-        ctx.fill();
-        ctx.strokeStyle = THEME.angleAp;
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        // Ký hiệu góc vuông tại B
+        ctx.beginPath(); ctx.moveTo(Ap.x, Ap.y); ctx.lineTo(B.x, B.y); ctx.lineTo(M.x, M.y); ctx.closePath();
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.28)'; ctx.fill(); ctx.strokeStyle = THEME.angleAp; ctx.lineWidth = 3; ctx.stroke();
         ctx.strokeRect(B.x - 14, B.y - 14, 14, 14);
         ctx.restore();
       }
 
-      // Đoạn AA' nét đứt
       if (showAAp) {
         ctx.save();
-        ctx.setLineDash([8, 6]);
-        ctx.strokeStyle = '#94a3b8';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(A.x, A.y); ctx.lineTo(Ap.x, Ap.y);
-        ctx.stroke();
+        ctx.setLineDash([8, 6]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(Ap.x, Ap.y); ctx.stroke();
         ctx.restore();
       }
 
-      // Ký hiệu góc vuông tại giao điểm H của MN và AA' (MN ⊥ AA')
       if (showRightAngle && showAAp) {
         const H = { x: (A.x + Ap.x) / 2, y: (A.y + Ap.y) / 2 };
-        const ux = (Ap.x - A.x) / Math.hypot(Ap.x - A.x, Ap.y - A.y);
-        const uy = (Ap.y - A.y) / Math.hypot(Ap.x - A.x, Ap.y - A.y);
-        const vx = -uy, vy = ux;
-        const sz = 12;
+        const dist = Math.hypot(Ap.x - A.x, Ap.y - A.y);
+        const ux = (Ap.x - A.x) / dist, uy = (Ap.y - A.y) / dist, vx = -uy, vy = ux, sz = 12;
         ctx.save();
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.moveTo(H.x + ux * sz, H.y + uy * sz);
         ctx.lineTo(H.x + ux * sz + vx * sz, H.y + uy * sz + vy * sz);
@@ -861,54 +760,28 @@
         ctx.restore();
       }
 
-      // Tô cùng màu xanh lá #34d399 cho cặp góc bằng nhau ∠AMN và ∠AA'B
       if (highlightSimilarAngles) {
         ctx.save();
-        ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
-        ctx.strokeStyle = THEME.minGreen;
-        ctx.lineWidth = 3;
-        // Góc ∠AMN tại M
-        const angMA = Math.atan2(A.y - M.y, A.x - M.x);
-        const angMN = Math.atan2(N.y - M.y, N.x - M.x);
-        ctx.beginPath();
-        ctx.moveTo(M.x, M.y);
-        ctx.arc(M.x, M.y, 28, angMA, angMN, false);
-        ctx.closePath();
-        ctx.fill(); ctx.stroke();
-
-        // Góc ∠AA'B tại A'
-        const angApB = Math.atan2(B.y - Ap.y, B.x - Ap.x);
-        const angApA = Math.atan2(A.y - Ap.y, A.x - Ap.x);
-        ctx.beginPath();
-        ctx.moveTo(Ap.x, Ap.y);
-        ctx.arc(Ap.x, Ap.y, 28, angApB, angApA, false);
-        ctx.closePath();
-        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.35)'; ctx.strokeStyle = THEME.minGreen; ctx.lineWidth = 3;
+        const angMA = Math.atan2(A.y - M.y, A.x - M.x), angMN = Math.atan2(N.y - M.y, N.x - M.x);
+        ctx.beginPath(); ctx.moveTo(M.x, M.y); ctx.arc(M.x, M.y, 28, angMA, angMN, false); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const angApB = Math.atan2(B.y - Ap.y, B.x - Ap.x), angApA = Math.atan2(A.y - Ap.y, A.x - Ap.x);
+        ctx.beginPath(); ctx.moveTo(Ap.x, Ap.y); ctx.arc(Ap.x, Ap.y, 28, angApB, angApA, false); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.restore();
       }
 
-      // Đường nếp gấp MN màu hồng đậm #f472b6
       ctx.save();
-      ctx.strokeStyle = THEME.crease;
-      ctx.lineWidth = 5.5 + Math.sin(pulse * 5) * 0.8;
-      ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(244, 114, 182, 0.5)';
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      ctx.moveTo(M.x, M.y); ctx.lineTo(N.x, N.y);
-      ctx.stroke();
+      ctx.strokeStyle = THEME.crease; ctx.lineWidth = 5.5 + Math.sin(pulse * 5) * 0.8; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(244, 114, 182, 0.5)'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(M.x, M.y); ctx.lineTo(N.x, N.y); ctx.stroke();
       ctx.restore();
 
-      // Nhãn MN
       const mnLen = Math.sqrt((xVal ** 3) / (xVal - 4));
       ctx.save();
-      ctx.fillStyle = THEME.crease;
-      ctx.font = '800 20px "Baloo 2", sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = THEME.crease; ctx.font = '800 20px "Baloo 2", sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(showOptLabel ? `MN = 6√3 ≈ 10,39 cm` : `MN = ${mnLen.toFixed(2).replace('.', ',')} cm`, (M.x + N.x) / 2 + 24, (M.y + N.y) / 2 - 14);
       ctx.restore();
 
-      // Các đỉnh
       drawPointDot(A.x, A.y, 'A', '#94a3b8', -20, 16);
       drawPointDot(B.x, B.y, 'B', '#f8fafc', 20, 16);
       drawPointDot(C.x, C.y, 'C', '#f8fafc', 20, -16);
@@ -919,13 +792,10 @@
 
       if (showDims) {
         ctx.save();
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '700 18px "Quicksand", sans-serif';
-        ctx.textAlign = 'center';
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '700 18px "Quicksand", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(`x = ${xVal.toFixed(2).replace('.', ',')} cm`, (A.x + M.x) / 2, A.y + 40);
         ctx.fillText('AB = 8 cm', (A.x + B.x) / 2, A.y + 62);
-        ctx.textAlign = 'right';
-        ctx.fillText('AD = 12', D.x - 14, (D.y + A.y) / 2);
+        ctx.textAlign = 'right'; ctx.fillText('AD = 12', D.x - 14, (D.y + A.y) / 2);
         ctx.restore();
       }
     }
@@ -933,11 +803,7 @@
     function drawCard(x, y, w, h, borderColor = THEME.cardBorder, bgColor = THEME.cardBg) {
       ctx.save();
       roundRectPath(ctx, x, y, w, h, 18);
-      ctx.fillStyle = bgColor;
-      ctx.fill();
-      ctx.strokeStyle = borderColor;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      ctx.fillStyle = bgColor; ctx.fill(); ctx.strokeStyle = borderColor; ctx.lineWidth = 2.5; ctx.stroke();
       ctx.restore();
     }
 
@@ -945,58 +811,37 @@
       ctx.save();
       const bx = 42, by = 568, bw = 1196, bh = 128;
       roundRectPath(ctx, bx, by, bw, bh, 20);
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.88)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.88)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.font = '700 24px "Quicksand", sans-serif'; ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-      ctx.font = '700 24px "Quicksand", sans-serif';
-      ctx.fillStyle = '#f8fafc';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const maxW = bw - 64;
-      const words = text.split(' ');
-      const lines = [];
+      const maxW = bw - 64, words = text.split(' '), lines = [];
       let cur = '';
       for (const w of words) {
         const test = cur ? `${cur} ${w}` : w;
-        if (ctx.measureText(test).width > maxW && cur) {
-          lines.push(cur);
-          cur = w;
-        } else {
-          cur = test;
-        }
+        if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else { cur = test; }
       }
       if (cur) lines.push(cur);
 
-      const lh = 31;
-      const sy = by + bh / 2 - ((lines.length - 1) * lh) / 2;
+      const lh = 31, sy = by + bh / 2 - ((lines.length - 1) * lh) / 2;
       lines.forEach((l, i) => ctx.fillText(l, 640, sy + i * lh));
       ctx.restore();
     }
 
-    // ==================== VẼ ĐỒ THỊ L(x) ĐỒNG BỘ ====================
     function drawGraph(gx, gy, gw, gh, activeX) {
-      // Nền thẻ đồ thị
       drawCard(gx, gy, gw, gh, 'rgba(56, 189, 248, 0.35)', 'rgba(15, 23, 42, 0.92)');
       ctx.save();
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '800 20px "Baloo 2", sans-serif';
-      ctx.textAlign = 'left';
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '800 20px "Baloo 2", sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('Đồ thị độ dài nếp gấp L(x) = √[x³ / (x − 4)]', gx + 24, gy + 36);
 
       const padL = 56, padR = 30, padT = 62, padB = 46;
-      const plotX = gx + padL, plotY = gy + padT;
-      const plotW = gw - padL - padR, plotH = gh - padT - padB;
+      const plotX = gx + padL, plotY = gy + padT, plotW = gw - padL - padR, plotH = gh - padT - padB;
       const xMin = 4.4, xMax = 8.2, yMin = 10.0, yMax = 13.0;
       const mapX = x => plotX + ((x - xMin) / (xMax - xMin)) * plotW;
       const mapY = y => plotY + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
 
-      // Lưới
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)'; ctx.lineWidth = 1;
       [10.5, 11.0, 11.5, 12.0, 12.5].forEach(yv => {
         ctx.beginPath(); ctx.moveTo(plotX, mapY(yv)); ctx.lineTo(plotX + plotW, mapY(yv)); ctx.stroke();
         ctx.fillStyle = '#94a3b8'; ctx.font = '600 14px "Quicksand", sans-serif';
@@ -1007,15 +852,10 @@
         ctx.textAlign = 'center'; ctx.fillText(String(xv), mapX(xv), plotY + plotH + 22);
       });
 
-      // Trục
       ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(plotX, plotY); ctx.lineTo(plotX, plotY + plotH); ctx.lineTo(plotX + plotW, plotY + plotH);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(plotX, plotY); ctx.lineTo(plotX, plotY + plotH); ctx.lineTo(plotX + plotW, plotY + plotH); ctx.stroke();
 
-      // Đường cong L(x)
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
       ctx.beginPath();
       let started = false;
       for (let x = 4.59; x <= 8.0; x += 0.04) {
@@ -1027,42 +867,28 @@
       }
       ctx.stroke();
 
-      // Đường gióng Min (6; 10,39)
       const minX = mapX(6), minY = mapY(Math.sqrt(108));
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = THEME.minGreen;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(plotX, minY); ctx.lineTo(minX, minY); ctx.lineTo(minX, plotY + plotH);
-      ctx.stroke();
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = THEME.minGreen; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(plotX, minY); ctx.lineTo(minX, minY); ctx.lineTo(minX, plotY + plotH); ctx.stroke();
       ctx.setLineDash([]);
 
-      // Điểm Min cố định
-      ctx.beginPath(); ctx.arc(minX, minY, 7, 0, Math.PI * 2);
-      ctx.fillStyle = THEME.minGreen; ctx.fill();
+      ctx.beginPath(); ctx.arc(minX, minY, 7, 0, Math.PI * 2); ctx.fillStyle = THEME.minGreen; ctx.fill();
       ctx.fillStyle = THEME.minGreen; ctx.font = '800 17px "Baloo 2", sans-serif';
       ctx.textAlign = 'center'; ctx.fillText('Min (6; 10,39)', minX, minY + 26);
 
-      // Điểm sáng đang chạy
       const cy = Math.sqrt((activeX ** 3) / (activeX - 4));
       ctx.beginPath(); ctx.arc(mapX(activeX), mapY(cy), 9, 0, Math.PI * 2);
-      ctx.fillStyle = Math.abs(activeX - 6) < 0.08 ? THEME.minGreen : THEME.angleAp;
-      ctx.fill();
+      ctx.fillStyle = Math.abs(activeX - 6) < 0.08 ? THEME.minGreen : THEME.angleAp; ctx.fill();
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.stroke();
       ctx.restore();
     }
 
-    // ==================== KẾT XUẤT 6 PHÂN CẢNH ====================
     function renderFrame(t) {
-      const sc = getSceneAtTime(t);
-      const p = sc.progress;
+      const sc = getSceneAtTime(t), p = sc.progress;
       drawBgAndHeader(sc.index + 1, SCENES[sc.index].title);
 
       if (sc.index === 0) {
-        // CẢNH 1: Tóm tắt & 3 thẻ chiến lược
-        const xDemo = 5.6 + Math.sin(t * 2) * 0.6;
-        drawFoldedPaper(145, 452, 26, xDemo, { showDims: true, pulse: t });
-
+        drawFoldedPaper(145, 452, 26, 5.6 + Math.sin(t * 2) * 0.6, { showDims: true, pulse: t });
         const cards = [
           { n: '1', title: 'Tính các cạnh theo x', desc: 'Biểu diễn MB, A\'B, AA\' qua biến x = AM', col: '#38bdf8' },
           { n: '2', title: 'Biểu diễn MN theo x', desc: 'Dùng tam giác đồng dạng lập hàm L(x)', col: '#f472b6' },
@@ -1071,8 +897,7 @@
         cards.forEach((c, i) => {
           const appear = Math.min(1, Math.max(0, (p - i * 0.22) / 0.3));
           const slideX = (1 - easeOutCubic(appear)) * 60;
-          ctx.save();
-          ctx.globalAlpha = appear;
+          ctx.save(); ctx.globalAlpha = appear;
           drawCard(545 + slideX, 130 + i * 134, 675, 110, c.col);
           roundRectPath(ctx, 568 + slideX, 155 + i * 134, 58, 58, 16);
           ctx.fillStyle = c.col; ctx.fill();
@@ -1084,17 +909,12 @@
           ctx.fillText(c.desc, 646 + slideX, 208 + i * 134);
           ctx.restore();
         });
-
       } else if (sc.index === 1) {
-        // CẢNH 2: Tính MB, A'B, AA' theo x
         drawFoldedPaper(145, 456, 26, 6.0, { highlightTri: true, showAAp: true, pulse: t });
-
         drawCard(535, 108, 695, 424, '#facc15');
-        ctx.save();
-        ctx.textAlign = 'left';
+        ctx.save(); ctx.textAlign = 'left';
         ctx.fillStyle = '#facc15'; ctx.font = '800 24px "Baloo 2", sans-serif';
         ctx.fillText('BƯỚC 1: TÍNH CÁC CẠNH THEO x', 568, 152);
-
         const lines = [
           { t: '•  MB = AB − AM = 8 − x', col: '#f8fafc', delay: 0.05 },
           { t: '•  Do phép gấp:  A\'M = AM = x', col: '#f8fafc', delay: 0.2 },
@@ -1104,32 +924,21 @@
           { t: '    AA\' = √(8² + A\'B²) = √(16x) = 4√x', col: '#34d399', delay: 0.75 }
         ];
         lines.forEach((l, i) => {
-          const a = Math.min(1, Math.max(0, (p - l.delay) / 0.2));
-          ctx.globalAlpha = a;
-          ctx.fillStyle = l.col;
-          ctx.font = '700 26px "Quicksand", sans-serif';
+          ctx.globalAlpha = Math.min(1, Math.max(0, (p - l.delay) / 0.2));
+          ctx.fillStyle = l.col; ctx.font = '700 26px "Quicksand", sans-serif';
           ctx.fillText(l.t, 568, 212 + i * 50);
         });
         ctx.restore();
-
       } else if (sc.index === 2) {
-        // CẢNH 3: Tam giác đồng dạng & công thức MN
         drawFoldedPaper(145, 456, 26, 6.0, { showAAp: true, showRightAngle: true, highlightSimilarAngles: true, pulse: t });
-
-        // Nhãn cảnh báo bẫy
         drawCard(95, 95, 385, 48, '#34d399', 'rgba(6, 78, 59, 0.85)');
-        ctx.save();
-        ctx.fillStyle = '#34d399'; ctx.font = '700 18px "Quicksand", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('⚠ Cẩn thận cạnh tương ứng!', 288, 125);
-        ctx.restore();
+        ctx.save(); ctx.fillStyle = '#34d399'; ctx.font = '700 18px "Quicksand", sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText('⚠ Cẩn thận cạnh tương ứng!', 288, 125); ctx.restore();
 
         drawCard(535, 108, 695, 424, '#f472b6');
-        ctx.save();
-        ctx.textAlign = 'left';
+        ctx.save(); ctx.textAlign = 'left';
         ctx.fillStyle = '#f472b6'; ctx.font = '800 24px "Baloo 2", sans-serif';
         ctx.fillText('BƯỚC 2: LẬP CÔNG THỨC MN', 568, 152);
-
         const lines = [
           { t: '•  MN là trung trực AA\'  ⇒  MN ⊥ AA\'', col: '#f8fafc', delay: 0.05 },
           { t: '•  ∠AMN = ∠AA\'B  (cùng phụ ∠BAA\')', col: '#34d399', delay: 0.22 },
@@ -1139,19 +948,15 @@
           { t: '     ⇒  MN  =  √[ x³ / (x − 4) ]', col: '#f472b6', delay: 0.82 }
         ];
         lines.forEach((l, i) => {
-          const a = Math.min(1, Math.max(0, (p - l.delay) / 0.18));
-          ctx.globalAlpha = a;
+          ctx.globalAlpha = Math.min(1, Math.max(0, (p - l.delay) / 0.18));
           ctx.fillStyle = l.col;
           ctx.font = i === 5 ? '800 30px "Baloo 2", sans-serif' : '700 25px "Quicksand", sans-serif';
           ctx.fillText(l.t, 568, 210 + i * 50);
         });
         ctx.restore();
-
       } else if (sc.index === 3) {
-        // CẢNH 4: Mẹo bình phương hóa & Đạo hàm f(x)
         drawCard(60, 108, 1160, 116, '#38bdf8', 'rgba(14, 58, 76, 0.75)');
-        ctx.save();
-        ctx.textAlign = 'center';
+        ctx.save(); ctx.textAlign = 'center';
         ctx.fillStyle = '#94a3b8'; ctx.font = '700 22px "Quicksand", sans-serif';
         ctx.fillText('MẸO TRÁNH ĐẠO HÀM CĂN THỨC:', 640, 144);
         ctx.fillStyle = '#f8fafc'; ctx.font = '800 32px "Baloo 2", sans-serif';
@@ -1159,8 +964,7 @@
         ctx.restore();
 
         drawCard(60, 250, 1160, 280, '#34d399');
-        ctx.save();
-        ctx.textAlign = 'left';
+        ctx.save(); ctx.textAlign = 'left';
         const steps = [
           { t: 'f\'(x)  =  [ 3x²(x − 4) − x³ ] / (x − 4)²', col: '#f8fafc', delay: 0.15 },
           { t: '        =  [ 2x³ − 12x² ] / (x − 4)²', col: '#38bdf8', delay: 0.35 },
@@ -1174,22 +978,17 @@
           ctx.fillText(s.t, 120, 310 + i * 56);
         });
         ctx.restore();
-
       } else if (sc.index === 4) {
-        // CẢNH 5: Bảng biến thiên & Đồ thị đồng bộ
         drawCard(48, 108, 540, 424, '#38bdf8');
         ctx.save();
         ctx.fillStyle = '#38bdf8'; ctx.font = '800 22px "Baloo 2", sans-serif';
         ctx.textAlign = 'center'; ctx.fillText('BẢNG BIẾN THIÊN', 318, 152);
-
-        // Khung BBT
         ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
         ctx.strokeRect(76, 184, 484, 290);
         ctx.beginPath();
         ctx.moveTo(76, 240); ctx.lineTo(560, 240);
         ctx.moveTo(76, 300); ctx.lineTo(560, 300);
-        ctx.moveTo(156, 184); ctx.lineTo(156, 474);
-        ctx.stroke();
+        ctx.moveTo(156, 184); ctx.lineTo(156, 474); ctx.stroke();
 
         ctx.fillStyle = '#f8fafc'; ctx.font = '700 20px "Quicksand", sans-serif';
         ctx.fillText('x', 116, 214); ctx.fillText('f\'(x)', 116, 272); ctx.fillText('L(x)', 116, 390);
@@ -1198,7 +997,6 @@
         ctx.fillStyle = '#f8fafc'; ctx.fillText('0', 358, 272);
         ctx.fillStyle = '#34d399'; ctx.fillText('+', 438, 272);
 
-        // Mũi tên giảm / tăng
         ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.moveTo(212, 338); ctx.lineTo(334, 424); ctx.stroke();
         ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5;
@@ -1208,17 +1006,12 @@
         ctx.fillText('10,39', 358, 444);
         ctx.restore();
 
-        // Điểm sáng chạy từ 4.7 đến 6.0
         const activeX = p < 0.7 ? 4.7 + (6.0 - 4.7) * easeOutCubic(p / 0.7) : 6.0;
         drawGraph(616, 108, 616, 424, activeX);
-
       } else {
-        // CẢNH 6: Tổng hợp & Đáp số
         drawFoldedPaper(145, 456, 26, 6.0, { showDims: true, showOptLabel: true, pulse: t });
-
         drawCard(535, 112, 690, 290, THEME.minGreen, 'rgba(6, 78, 59, 0.45)');
-        ctx.save();
-        ctx.textAlign = 'center';
+        ctx.save(); ctx.textAlign = 'center';
         ctx.fillStyle = THEME.minGreen; ctx.font = '800 28px "Baloo 2", sans-serif';
         ctx.fillText('✓  ĐÁP SỐ BÀI TOÁN', 880, 166);
         ctx.fillStyle = '#f8fafc'; ctx.font = '800 40px "Baloo 2", sans-serif';
@@ -1228,8 +1021,7 @@
         ctx.restore();
 
         drawCard(535, 426, 690, 104, '#38bdf8');
-        ctx.save();
-        ctx.textAlign = 'center';
+        ctx.save(); ctx.textAlign = 'center';
         ctx.fillStyle = '#38bdf8'; ctx.font = '800 20px "Baloo 2", sans-serif';
         ctx.fillText('💡 MẸO GHI NHỚ', 880, 462);
         ctx.fillStyle = '#e2e8f0'; ctx.font = '700 20px "Quicksand", sans-serif';
@@ -1240,7 +1032,6 @@
       drawSubtitleBar(SCENES[sc.index].text);
     }
 
-    // ==================== SỰ KIỆN GIAO DIỆN ====================
     btnPlay.addEventListener('click', async () => {
       if (isPlaying) { pausePlayback(); return; }
       if (isPaused && currentTime < totalDuration - 0.1) { startPlaybackFrom(currentTime); return; }
@@ -1254,15 +1045,11 @@
     });
 
     sceneButtons.forEach(btn => {
-      btn.addEventListener('click', async () => {
+      btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.scene, 10);
         const targetTime = sceneTimings[idx]?.start || 0;
         if (isPlaying) startPlaybackFrom(targetTime);
-        else {
-          currentTime = targetTime;
-          renderFrame(currentTime);
-          updateUIProgress(currentTime);
-        }
+        else { currentTime = targetTime; renderFrame(currentTime); updateUIProgress(currentTime); }
       });
     });
 
@@ -1293,18 +1080,19 @@
       else { currentTime = targetTime; renderFrame(currentTime); updateUIProgress(currentTime); }
     });
 
+    // Tải file âm thanh .wav đúng tên theo giọng đang chọn (nu / nam)
     btnDownloadWav.addEventListener('click', () => {
       if (!activeAudioState?.wavBlob) return;
+      const fileName = LOCAL_AUDIO_FILES[voiceSelect.value] || LOCAL_AUDIO_FILES.female;
       const url = URL.createObjectURL(activeAudioState.wavBlob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = LOCAL_AUDIO_FILE;
+      a.download = fileName;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`✅ Đã tải xuống ${LOCAL_AUDIO_FILE}. Hãy đặt cùng thư mục với file HTML khi đăng lên GitHub Pages.`, 'success');
+      showToast(`✅ Đã tải xuống ${fileName}. Hãy đặt cùng thư mục với file HTML khi đăng lên GitHub Pages.`, 'success');
     });
 
-    // ==================== XUẤT VIDEO MP4 CHUẨN POWERPOINT ====================
     btnExportMp4.addEventListener('click', async () => {
       pausePlayback();
       if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') {
@@ -1322,8 +1110,7 @@
       exportProgressText.textContent = '0%';
 
       try {
-        const fps = 30, width = 1280, height = 720;
-        const duration = totalDuration;
+        const fps = 30, width = 1280, height = 720, duration = totalDuration;
         const totalFrames = Math.ceil(duration * fps);
         const hasAudio = Boolean(activeAudioState?.audioBuffer);
 
