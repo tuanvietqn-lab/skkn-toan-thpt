@@ -98,6 +98,7 @@
     </p>
     <form id="quizForm">
       <input type="hidden" name="entry.980969918" value="2026-12-20_Toi_Uu_The_Tich_Hinh_Tru_Noi_Tiep_Hinh_Non">
+      <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
       <div class="form-row">
         <div><label style="font-size:13px;color:var(--muted)">Họ và tên</label><input type="text" name="entry.36965356" required placeholder="Nguyễn Văn A"></div>
         <div><label style="font-size:13px;color:var(--muted)">Lớp</label><input type="text" name="entry.100231852" required placeholder="12A1"></div>
@@ -304,12 +305,48 @@ document.getElementById('quizForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=document.getElementById('submitBtn'), st=document.getElementById('submitStatus');
   btn.disabled=true; btn.textContent='Đang gửi...';
+  const fd=new FormData(e.target);
+
+  // Tự động chấm điểm (thang 10) trước khi gửi về Google Form
+  const q1=fd.get('entry.963995213');
+  const q2=fd.get('entry.630697823');
+  const q3=fd.get('entry.1812337632');
+  const q4=fd.get('entry.386971324');
+  const q5a=fd.get('entry.242055718');
+  const q5b=fd.get('entry.1875323159');
+  const q5c=fd.get('entry.337845801');
+  const q5d=fd.get('entry.1886196735');
+  const q6Raw=String(fd.get('entry.296083013')||'').trim().replace(',','.');
+
+  let part1Score=0;
+  if(q1==='A') part1Score+=1.0; // h = 12 - 2r
+  if(q2==='C') part1Score+=1.0; // r = 4 m
+  if(q3==='B') part1Score+=1.0; // 4/9
+  if(q4==='D') part1Score+=1.0; // Từ dương sang âm
+
+  let tfCorrect=0;
+  if(q5a==='Đúng') tfCorrect++; // V(r) = π(12r² - 2r³)
+  if(q5b==='Sai') tfCorrect++;  // h = 12 - 2(4) = 4 m, không phải 6 m
+  if(q5c==='Đúng') tfCorrect++; // 64π ≈ 201.1 m³
+  if(q5d==='Đúng') tfCorrect++; // S_xq = 4π(6r - r²) max tại r = 3 m
+  const part2Score=tfCorrect===4?4.0:tfCorrect===3?2.0:tfCorrect===2?1.0:tfCorrect===1?0.4:0.0;
+
+  const q6Val=parseFloat(q6Raw);
+  const part3Score=(!Number.isNaN(q6Val)&&Math.abs(q6Val-565)<1.0)?2.0:0.0; // 180π ≈ 565 m³
+
+  const totalScore=part1Score+part2Score+part3Score;
+  const totalScoreStr=totalScore.toFixed(1);
+
+  const tsEl=document.getElementById('entryTotalScore');
+  if(tsEl) tsEl.value=totalScoreStr;
+  fd.set('entry.180077858',totalScoreStr);
+
   try{
     await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse',{
-      method:'POST',mode:'no-cors',body:new FormData(e.target)
+      method:'POST',mode:'no-cors',body:fd
     });
     st.className='status ok';
-    st.textContent='✅ Đã nộp bài thành công! Hệ thống đã ghi nhận câu trả lời của em.';
+    st.innerHTML=`✅ Đã nộp bài thành công! Tổng điểm: <strong>${totalScoreStr} / 10</strong> (P1: ${part1Score.toFixed(1)}/4.0đ · P2: ${part2Score.toFixed(1)}/4.0đ · P3: ${part3Score.toFixed(1)}/2.0đ)`;
     document.getElementById('solutionUnlockBox').style.display='block';
     btn.textContent='Đã nộp bài';
   }catch(err){

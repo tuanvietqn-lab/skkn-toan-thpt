@@ -505,7 +505,13 @@
       .sim-grid { grid-template-columns: 1fr; }
       .options-grid, .form-grid-info { grid-template-columns: 1fr; }
     }
-  </style>
+  
+  .btn-primary{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff}
+  .video-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .video-tab{background:#0b1220;color:#cbd5e1;border:1px solid #334155;border-radius:9px;padding:8px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
+  .video-tab.active{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:transparent}
+  .video-util{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+</style>
 </head>
 <body>
   <div class="container">
@@ -640,27 +646,21 @@
     <!-- KHU VỰC 2: VIDEO BÀI GIẢNG MANIM -->
     <section id="khu-vuc-2" class="card">
       <div class="section-header">
-        <h2>2. Video Bài giảng Minh họa Manim (Có giọng đọc &amp; Phụ đề)</h2>
-        <span class="section-sub">Xem lời giảng trực quan trước khi làm bài tập tự chấm điểm</span>
-      </div>
+        <h2>2. Video bài giảng Motion Graphic tương tác</h2>
+    <div class="video-tabs">
+      <button type="button" class="video-tab active" data-src="./de_bai.html">🎬 Video Minh họa Đề bài</button>
+      <button type="button" class="video-tab" data-src="./loi_giai.html">🧮 Video Lời giải chi tiết</button>
+    </div>
+    <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="video-util">
+      <span class="caption" style="margin:0;text-align:left;">Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</span>
+      <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+    </div>
+  </section>
 
-      <div class="video-wrapper">
-        <!-- HƯỚNG DẪN GIÁO VIÊN: Dán ID video YouTube sau khi tải file video_hoan_chinh.mp4 lên YouTube -->
-        <iframe
-          id="youtube-iframe"
-          src="https://www.youtube.com/embed/PASTE_YOUTUBE_VIDEO_ID_HERE"
-          title="Video bài giảng Manim - Ứng dụng tích phân Cổng Parabol"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      </div>
-
-
-    </section>
-
-    <!-- KHU VỰC 3: PHIẾU HỌC TẬP & NỘP BÀI TỰ CHẤM ĐIỂM -->
-    <section id="khu-vuc-3" class="card">
-      <div class="section-header">
+  
         <h2>3. Phiếu học tập &amp; Nộp bài Tự chấm điểm (Thang 10)</h2>
         <span class="section-sub">Hệ thống tự động chấm điểm ngay và lưu kết quả về Google Form</span>
       </div>
@@ -683,7 +683,8 @@
       <form id="homeworkForm">
         <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
 
-        <div class="form-grid-info">
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="form-grid-info">
           <div class="field-group">
             <label for="studentName">Họ và tên học sinh *</label>
             <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Trần Minh Anh" required />
@@ -1189,6 +1190,12 @@
       // 6. Gửi ngầm dữ liệu về Google Form (mode: no-cors, không chuyển trang)
       const syncNote = document.getElementById("syncNote");
       try {
+      if (typeof totalScore !== 'undefined') {
+        formData.set("entry.180077858", Number(totalScore).toFixed(1));
+        const _tsEl = document.getElementById("entryTotalScore");
+        if (_tsEl) _tsEl.value = Number(totalScore).toFixed(1);
+      }
+
         await fetch(GOOGLE_FORM_ACTION_URL, {
           method: "POST",
           mode: "no-cors",
@@ -1205,6 +1212,51 @@
         gradingPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
-  </script>
+  
+// === VIDEO MOTION GRAPHIC TỰ ĐỘNG CO GIÃN KHÔNG THANH TRƯỢT ===
+(function() {
+  const videoFrame = document.getElementById('videoFrame');
+  const openVideoTab = document.getElementById('openVideoTab');
+  const videoTabs = document.querySelectorAll('.video-tab');
+  if (!videoFrame || !videoTabs.length) return;
+  let frameResizeObserver = null;
+
+  function adjustVideoFrameHeight() {
+    try {
+      const doc = videoFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      doc.documentElement.style.overflow = 'hidden';
+      doc.body.style.overflow = 'hidden';
+      const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 100) videoFrame.style.height = h + 'px';
+    } catch (e) {}
+  }
+
+  videoFrame.addEventListener('load', () => {
+    adjustVideoFrameHeight();
+    try {
+      const doc = videoFrame.contentDocument;
+      if (frameResizeObserver) frameResizeObserver.disconnect();
+      if (window.ResizeObserver && doc && doc.body) {
+        frameResizeObserver = new ResizeObserver(adjustVideoFrameHeight);
+        frameResizeObserver.observe(doc.body);
+      }
+    } catch (e) {}
+  });
+
+  window.addEventListener('resize', adjustVideoFrameHeight);
+
+  videoTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      videoTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const src = tab.getAttribute('data-src');
+      videoFrame.src = src;
+      if (openVideoTab) openVideoTab.href = src;
+    });
+  });
+})();
+
+</script>
 </body>
 </html>

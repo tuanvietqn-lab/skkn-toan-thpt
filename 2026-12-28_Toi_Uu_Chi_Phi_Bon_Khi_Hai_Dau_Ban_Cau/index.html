@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tối ưu chi phí bồn khí LPG hình trụ hai đầu bán cầu | Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111b2e;
+      --surface-2: #17233b;
+      --border: #2a3a58;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #14b8a6;
+      --accent-2: #f59e0b;
+      --danger: #f43f5e;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    mjx-container{margin:0 2px !important;vertical-align:baseline !important;}
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56,189,248,0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56,189,248,0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      margin: 4px 0 6px;
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      line-height: 1.3;
+    }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.96rem; }
+
+    .problem-box {
+      background: linear-gradient(180deg, #162238 0%, #111b2e 100%);
+      border: 1px solid var(--primary-dark);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .problem-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: #7dd3fc;
+      letter-spacing: 0.3px;
+    }
+    .problem-box p { margin: 6px 0; }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    section.card > h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .canvas-panel {
+      background: #0b1324;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .canvas-title {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin: 0 0 6px 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #070d19;
+    }
+    .controls {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .slider-row label { font-weight: 600; min-width: 185px; }
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .r-pill {
+      background: rgba(56,189,248,0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+      text-align: center;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.18s, border-color 0.18s;
+      color: #f8fafc;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary-dark); border-color: #38bdf8; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-accent { background: #0f766e; border-color: #2dd4bf; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-amber { background: #b45309; border-color: #f59e0b; }
+    .btn-amber:hover { background: #92400e; }
+    .btn-ghost { background: #1e293b; border-color: #475569; color: #cbd5e1; }
+    .btn-ghost.active { background: var(--primary-dark); border-color: #38bdf8; color: #fff; }
+
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #0d1628;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .metrics-table th, .metrics-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #1f2d47;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    .metrics-table th { background: #17243d; color: #93c5fd; font-weight: 600; }
+    .metrics-table tr:last-child td { border-bottom: none; }
+    .val-highlight { color: #fde68a; font-weight: 700; }
+    .val-opt { color: #4ade80; font-weight: 700; }
+    .status-note {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(20,184,166,0.1);
+      border: 1px solid rgba(45,212,191,0.3);
+    }
+
+    .video-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .video-util {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .docs-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .student-info {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label { display: block; font-size: 0.88rem; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0b1324;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .field input:focus { outline: none; border-color: var(--primary); }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .q-card h3 { margin: 0 0 10px; font-size: 0.97rem; color: #f1f5f9; }
+    .opt-list { display: grid; gap: 7px; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #0d1628;
+      border: 1px solid #24334d;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .opt-label:hover { border-color: var(--primary); }
+    .opt-label input { margin-top: 4px; accent-color: var(--primary); }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.92rem;
+    }
+    .tf-table th, .tf-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #24334d;
+      vertical-align: middle;
+    }
+    .tf-table th { color: #93c5fd; text-align: left; }
+    .tf-table td.center, .tf-table th.center { text-align: center; width: 78px; }
+
+    .short-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .short-row input {
+      width: 180px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b1324;
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .submit-bar { margin-top: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .result-box {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: #0d1628;
+      border: 1px solid #334155;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .res-item { padding: 5px 0; border-bottom: 1px dashed #24334d; font-size: 0.92rem; }
+    .res-item:last-child { border-bottom: none; }
+    .tag-ok { color: var(--ok); font-weight: 700; }
+    .tag-bad { color: var(--danger); font-weight: 700; }
+    #solutionUnlockBox {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(20,184,166,0.16), rgba(2,132,199,0.16));
+      border: 1px solid #2dd4bf;
+    }
+    #solutionUnlockBox p { margin: 0 0 10px; font-weight: 600; color: #ccfbf1; }
+
+    .back-link { display: inline-block; margin-bottom: 12px; color: #7dd3fc; text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+    .back-link:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .sim-grid, .mcq-grid, .student-info { grid-template-columns: 1fr; }
+      .slider-row label { min-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .metrics-table th, .metrics-table td { padding: 7px 8px; font-size: 0.84rem; }
+      .tf-table td.center, .tf-table th.center { width: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="../index.html">← Quay lại Trang chủ học liệu Toán 12</a>
+
+    <header>
+      <span class="badge">Toán 12 · GDPT 2018 · Ứng dụng đạo hàm</span>
+      <h1>Tối ưu chi phí chế tạo bồn chứa khí LPG hình trụ hai đầu bán cầu</h1>
+      <p>Khảo sát hàm chi phí thực tế bằng đạo hàm, mô phỏng mặt cắt trực quan và đồ thị đồng bộ thời gian thực.</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>
+        Một doanh nghiệp năng lượng cần thiết kế một <strong>bồn chứa khí hóa lỏng (LPG)</strong> đặt nằm ngang gồm phần thân là hình trụ có bán kính đáy $r\ (\text{m})$ và chiều dài $h\ (\text{m})$, hai đầu được hàn kín bằng hai chỏm bán cầu có cùng bán kính $r\ (\text{m})$, sao cho <strong>tổng thể tích chứa khí cố định là $V = 144\pi\ (\text{m}^3)$</strong>.
+      </p>
+      <p>
+        Do yêu cầu kỹ thuật gia công chịu áp lực, đơn giá vật liệu và chế tạo <strong>phần vỏ trụ</strong> là <strong>$3$ triệu đồng/$\text{m}^2$</strong>, còn đơn giá chế tạo <strong>hai chỏm bán cầu</strong> là <strong>$6$ triệu đồng/$\text{m}^2$</strong> (bỏ qua độ dày thành bồn). Hãy xác định bán kính $r$ và chiều dài thân trụ $h$ để tổng chi phí chế tạo $C(r)$ đạt giá trị nhỏ nhất.
+      </p>
+    </div>
+
+    <!-- MỤC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section class="card" id="mo-phong">
+      <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+
+      <div class="sim-grid">
+        <div class="canvas-panel">
+          <div class="canvas-title">
+            <span>Mặt cắt dọc bồn khí LPG ($V = 144\pi\ \text{m}^3$)</span>
+            <span style="color:#94a3b8;font-weight:400;">Xanh lam: vỏ trụ · Cam: 2 bán cầu</span>
+          </div>
+          <canvas id="tankCanvas" width="560" height="330"></canvas>
+        </div>
+        <div class="canvas-panel">
+          <div class="canvas-title">
+            <span>Đồ thị $C(r)/\pi$ và hai thành phần chi phí</span>
+            <span style="color:#94a3b8;font-weight:400;">Đơn vị trục tung: $\pi$ triệu đồng</span>
+          </div>
+          <canvas id="chartCanvas" width="520" height="330"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-row">
+          <label for="rSlider">Bán kính $r$ ($1{,}80 \le r \le 4{,}76\ \text{m}$):</label>
+          <input id="rSlider" type="range" min="1.80" max="4.7622" step="0.01" value="2.20" />
+          <span class="r-pill" id="rReadout">r = 2,20 m</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="playBtn">▶ Play</button>
+          <button type="button" class="btn btn-accent" id="optBtn">★ Đặt giá trị tối ưu ($r^* = 3\ \text{m}$)</button>
+          <button type="button" class="btn btn-amber" id="sphereBtn">● Bồn hình cầu ($h = 0$)</button>
+        </div>
+      </div>
+
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Đại lượng</th>
+            <th>Giá trị hiện tại</th>
+            <th>Phương án tối ưu ($r^* = 3\ \text{m}$)</th>
+            <th>Chênh lệch so với tối ưu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chiều dài thân trụ $h$ / Tổng dài $L = h+2r$</td>
+            <td id="mGeom">--</td>
+            <td>$12{,}00\ \text{m}$ / $18{,}00\ \text{m}$</td>
+            <td id="mGeomDiff">--</td>
+          </tr>
+          <tr>
+            <td>Diện tích vỏ trụ $S_{\text{trụ}}$ / Hai bán cầu $S_{\text{cầu}}$</td>
+            <td id="mArea">--</td>
+            <td>$72\pi$ / $36\pi$ ($108\pi\ \text{m}^2$)</td>
+            <td id="mAreaDiff">--</td>
+          </tr>
+          <tr>
+            <td>Chi phí vỏ trụ ($3$ tr/$\text{m}^2$) / Hai bán cầu ($6$ tr/$\text{m}^2$)</td>
+            <td id="mCostParts">--</td>
+            <td>$216\pi$ / $216\pi$ (cân bằng $50\% - 50\%$)</td>
+            <td id="mRatio">--</td>
+          </tr>
+          <tr>
+            <td><strong>Tổng chi phí $C(r)$</strong></td>
+            <td id="mCostTotal" class="val-highlight">--</td>
+            <td class="val-opt">$432\pi \approx 1357{,}17$ triệu đồng</td>
+            <td id="mCostDiff">--</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="status-note" id="simInsight">--</div>
+    </section>
+
+    <!-- MỤC 2: VIDEO BÀI GIẢNG MOTION GRAPHIC -->
+    <section class="card" id="video-bai-giang">
+      <h2>2. Video Bài giảng Motion Graphic tương tác</h2>
+      <div class="video-tabs">
+        <button type="button" class="btn btn-ghost active" id="tabDeBai" data-src="./de_bai.html">🎬 Video Minh họa Đề bài</button>
+        <button type="button" class="btn btn-ghost" id="tabLoiGiai" data-src="./loi_giai.html">🧮 Video Lời giải chi tiết</button>
+      </div>
+      <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+        <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="video-util">
+        <span>Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng</span>
+        <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+      </div>
+    </section>
+
+    <!-- MỤC 3: PHIẾU & NỘP BÀI GOOGLE FORM -->
+    <section class="card" id="phieu-va-nop-bai">
+      <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+      <div class="docs-row">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="student-info">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input id="studentName" name="studentName" type="text" required placeholder="Ví dụ: Nguyễn Minh Anh" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input id="studentClass" name="studentClass" type="text" required placeholder="Ví dụ: 12A1" />
+          </div>
+        </div>
+
+        <div class="mcq-grid">
+          <div class="q-card">
+            <h3>Câu 1. Trong bài toán thiết kế bồn chứa khí LPG thể tích $V = 144\pi\ (\text{m}^3)$, điều kiện xác định của bán kính $r\ (\text{m})$ để tồn tại phần thân trụ ($h \ge 0$) là:</h3>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="q1" value="A" required /><span><strong>A.</strong> $0 &lt; r \le 3\sqrt[3]{4}$</span></label>
+              <label class="opt-label"><input type="radio" name="q1" value="B" /><span><strong>B.</strong> $0 &lt; r \le 3\sqrt[3]{2}$</span></label>
+              <label class="opt-label"><input type="radio" name="q1" value="C" /><span><strong>C.</strong> $0 &lt; r \le 6$</span></label>
+              <label class="opt-label"><input type="radio" name="q1" value="D" /><span><strong>D.</strong> $0 &lt; r \le 4\sqrt[3]{3}$</span></label>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <h3>Câu 2. Biểu thức chiều dài phần thân trụ $h(r)$ (đơn vị: m) và tổng chi phí chế tạo $C(r)$ (đơn vị: triệu đồng) theo bán kính $r$ lần lượt là:</h3>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="q2" value="A" required /><span><strong>A.</strong> $h(r) = \frac{144}{r^2} - \frac{4}{3}r;\ C(r) = 16\pi\left(\frac{54}{r} + r^2\right)$</span></label>
+              <label class="opt-label"><input type="radio" name="q2" value="B" /><span><strong>B.</strong> $h(r) = \frac{144}{r^2} - \frac{2}{3}r;\ C(r) = 16\pi\left(\frac{54}{r} + 2r^2\right)$</span></label>
+              <label class="opt-label"><input type="radio" name="q2" value="C" /><span><strong>C.</strong> $h(r) = \frac{72}{r^2} - \frac{4}{3}r;\ C(r) = 12\pi\left(\frac{36}{r} + r^2\right)$</span></label>
+              <label class="opt-label"><input type="radio" name="q2" value="D" /><span><strong>D.</strong> $h(r) = \frac{144}{r^2} - \frac{4}{3}r;\ C(r) = 16\pi\left(\frac{27}{r} + r^2\right)$</span></label>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <h3>Câu 3. Tại phương án có chi phí chế tạo nhỏ nhất, tỉ số giữa chiều dài toàn bộ bồn $L^* = h^* + 2r^*$ và đường kính đáy $2r^*$ bằng bao nhiêu?</h3>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="q3" value="A" required /><span><strong>A.</strong> $2$</span></label>
+              <label class="opt-label"><input type="radio" name="q3" value="B" /><span><strong>B.</strong> $3$</span></label>
+              <label class="opt-label"><input type="radio" name="q3" value="C" /><span><strong>C.</strong> $\frac{5}{2}$</span></label>
+              <label class="opt-label"><input type="radio" name="q3" value="D" /><span><strong>D.</strong> $4$</span></label>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <h3>Câu 4. Nếu một nhà sản xuất giữ nguyên thể tích $V = 144\pi\ (\text{m}^3)$ nhưng đơn giá phần vỏ trụ là $c_1 = 2$ triệu đồng/$\text{m}^2$ và đơn giá hai chỏm bán cầu là $c_2 = 6$ triệu đồng/$\text{m}^2$ (gấp $3$ lần phần vỏ trụ), thì bán kính tối ưu $r_1\ (\text{m})$ bằng:</h3>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="q4" value="A" required /><span><strong>A.</strong> $r_1 = \sqrt[3]{\frac{108}{7}}$</span></label>
+              <label class="opt-label"><input type="radio" name="q4" value="B" /><span><strong>B.</strong> $r_1 = 3$</span></label>
+              <label class="opt-label"><input type="radio" name="q4" value="C" /><span><strong>C.</strong> $r_1 = \sqrt[3]{12}$</span></label>
+              <label class="opt-label"><input type="radio" name="q4" value="D" /><span><strong>D.</strong> $r_1 = \sqrt[3]{\frac{54}{5}}$</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-card" style="margin-bottom:14px;">
+          <h3>Câu 5 (Đúng / Sai). Xét mô hình bồn chứa khí LPG thể tích $V = 144\pi\ (\text{m}^3)$ với đơn giá vỏ trụ $3$ triệu đồng/$\text{m}^2$ và đơn giá hai chỏm bán cầu $6$ triệu đồng/$\text{m}^2$ trên miền $r \in (0; 3\sqrt[3]{4}]$.</h3>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Mệnh đề</th>
+                <th class="center">Đúng</th>
+                <th class="center">Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>a)</strong> Khi $r = 3\ \text{m}$, chi phí làm phần vỏ trụ đúng bằng chi phí làm hai chỏm bán cầu và đều bằng $216\pi$ triệu đồng.</td>
+                <td class="center"><input type="radio" name="q5a" value="Đúng" required /></td>
+                <td class="center"><input type="radio" name="q5a" value="Sai" /></td>
+              </tr>
+              <tr>
+                <td><strong>b)</strong> Hàm tổng chi phí $C(r)$ đồng biến trên khoảng $(0; 3)$ và nghịch biến trên khoảng $(3; 3\sqrt[3]{4})$.</td>
+                <td class="center"><input type="radio" name="q5b" value="Đúng" required /></td>
+                <td class="center"><input type="radio" name="q5b" value="Sai" /></td>
+              </tr>
+              <tr>
+                <td><strong>c)</strong> Nếu chế tạo bồn thành một hình cầu trọn vẹn ($h = 0$), tổng diện tích bề mặt vỏ bồn sẽ nhỏ hơn so với phương án tối ưu chi phí ($r = 3\ \text{m}$), nhưng tổng chi phí chế tạo lại cao hơn $432\pi(\sqrt[3]{2} - 1)$ triệu đồng.</td>
+                <td class="center"><input type="radio" name="q5c" value="Đúng" required /></td>
+                <td class="center"><input type="radio" name="q5c" value="Sai" /></td>
+              </tr>
+              <tr>
+                <td><strong>d)</strong> Với ngân sách chế tạo không vượt quá $496\pi$ triệu đồng, bán kính $r$ chỉ có thể chọn trong đoạn $[2; 4]\ (\text{m})$.</td>
+                <td class="center"><input type="radio" name="q5d" value="Đúng" required /></td>
+                <td class="center"><input type="radio" name="q5d" value="Sai" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="q-card">
+          <h3>Câu 6 (Trả lời ngắn). Nếu đơn vị thi công chọn bán kính bồn $r = 4\ \text{m}$ thay vì bán kính tối ưu $r^* = 3\ \text{m}$ (giữ nguyên thể tích $V = 144\pi\ \text{m}^3$ và đơn giá đã cho), thì tổng chi phí chế tạo sẽ <strong>tăng thêm</strong> bao nhiêu triệu đồng? <em>(Làm tròn kết quả đến hàng đơn vị)</em></h3>
+          <div class="short-row">
+            <input id="q6Input" name="q6" type="text" inputmode="numeric" required placeholder="Nhập số nguyên..." />
+            <span style="color:#94a3b8;font-size:0.9rem;">(triệu đồng)</span>
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn btn-accent" id="submitBtn">📨 Nộp bài &amp; Xem kết quả nhanh</button>
+          <span id="submitStatus" style="font-size:0.92rem;color:#94a3b8;"></span>
+        </div>
+      </form>
+
+      <div id="resultBox" class="result-box"></div>
+      <div id="solutionUnlockBox" style="display: none;">
+        <p>🔓 Bạn đã nộp bài thành công! Hãy tải tệp lời giải chi tiết 6 câu luyện tập bên dưới để tự đối chiếu:</p>
+        <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📥 Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const R_MAX = Math.cbrt(108); // ~4.762203 m
+      const R_OPT = 3;
+      const R_MIN_SLIDER = 1.80;
+      const COST_OPT_PI = 432;
+      const AREA_OPT_PI = 108;
+
+      const rSlider = document.getElementById('rSlider');
+      const rReadout = document.getElementById('rReadout');
+      const playBtn = document.getElementById('playBtn');
+      const optBtn = document.getElementById('optBtn');
+      const sphereBtn = document.getElementById('sphereBtn');
+      const tankCanvas = document.getElementById('tankCanvas');
+      const chartCanvas = document.getElementById('chartCanvas');
+      const tCtx = tankCanvas.getContext('2d');
+      const cCtx = chartCanvas.getContext('2d');
+
+      const mGeom = document.getElementById('mGeom');
+      const mGeomDiff = document.getElementById('mGeomDiff');
+      const mArea = document.getElementById('mArea');
+      const mAreaDiff = document.getElementById('mAreaDiff');
+      const mCostParts = document.getElementById('mCostParts');
+      const mRatio = document.getElementById('mRatio');
+      const mCostTotal = document.getElementById('mCostTotal');
+      const mCostDiff = document.getElementById('mCostDiff');
+      const simInsight = document.getElementById('simInsight');
+
+      let animId = null;
+      let animDir = 1;
+
+      function fmt(n, d = 2) {
+        return n.toFixed(d).replace('.', ',');
+      }
+      function signed(n, d = 2, unit = '') {
+        const prefix = n > 0.004 ? '+' : '';
+        return prefix + fmt(n, d) + unit;
+      }
+
+      function compute(r) {
+        const rr = Math.min(Math.max(r, R_MIN_SLIDER), R_MAX);
+        const h = Math.max(0, 144 / (rr * rr) - (4 / 3) * rr);
+        const L = h + 2 * rr;
+        const sCylPi = 2 * rr * h;
+        const sSphPi = 4 * rr * rr;
+        const sTotPi = sCylPi + sSphPi;
+        const cCylPi = 3 * sCylPi;
+        const cSphPi = 6 * sSphPi;
+        const cTotPi = cCylPi + cSphPi;
+        return { r: rr, h, L, sCylPi, sSphPi, sTotPi, cCylPi, cSphPi, cTotPi };
+      }
+
+      function drawTank(state) {
+        const w = tankCanvas.width, ht = tankCanvas.height;
+        tCtx.clearRect(0, 0, w, ht);
+
+        // Subtle engineering grid
+        tCtx.strokeStyle = 'rgba(148,163,184,0.08)';
+        tCtx.lineWidth = 1;
+        for (let x = 28; x < w; x += 28) {
+          tCtx.beginPath(); tCtx.moveTo(x, 0); tCtx.lineTo(x, ht); tCtx.stroke();
+        }
+        for (let y = 28; y < ht; y += 28) {
+          tCtx.beginPath(); tCtx.moveTo(0, y); tCtx.lineTo(w, y); tCtx.stroke();
+        }
+
+        // Fixed scale so visual resizing reflects real change
+        // Max L occurs at r=1.80 -> L ≈ 45.64 m; choose auto-clamped scale to keep readable
+        const pxPerM = Math.min((w - 110) / Math.max(state.L, 18), (ht - 115) / (2 * Math.max(state.r, 4.76)));
+        const rPx = state.r * pxPerM;
+        const hPx = state.h * pxPerM;
+        const cx = w / 2;
+        const cy = ht / 2 - 4;
+        const xLeft = cx - hPx / 2;
+        const xRight = cx + hPx / 2;
+
+        // Ground shadow & support saddles
+        const groundY = cy + rPx + 22;
+        tCtx.strokeStyle = '#334155';
+        tCtx.lineWidth = 2;
+        tCtx.beginPath(); tCtx.moveTo(36, groundY); tCtx.lineTo(w - 36, groundY); tCtx.stroke();
+
+        if (hPx > 14) {
+          tCtx.fillStyle = '#475569';
+          const s1 = xLeft + hPx * 0.22;
+          const s2 = xRight - hPx * 0.22;
+          [s1, s2].forEach(sx => {
+            tCtx.beginPath();
+            tCtx.moveTo(sx - 12, groundY);
+            tCtx.lineTo(sx - 8, cy + rPx - 2);
+            tCtx.lineTo(sx + 8, cy + rPx - 2);
+            tCtx.lineTo(sx + 12, groundY);
+            tCtx.closePath();
+            tCtx.fill();
+          });
+        } else {
+          tCtx.fillStyle = '#475569';
+          tCtx.fillRect(cx - 18, cy + rPx - 2, 36, 24);
+        }
+
+        // Cylinder body fill
+        if (hPx > 0.5) {
+          const gradCyl = tCtx.createLinearGradient(0, cy - rPx, 0, cy + rPx);
+          gradCyl.addColorStop(0, '#0ea5e9');
+          gradCyl.addColorStop(0.28, '#bae6fd');
+          gradCyl.addColorStop(0.55, '#0284c7');
+          gradCyl.addColorStop(1, '#0c4a6e');
+          tCtx.fillStyle = gradCyl;
+          tCtx.fillRect(xLeft, cy - rPx, hPx, 2 * rPx);
+        }
+
+        // Left hemisphere cap
+        const gradCapL = tCtx.createRadialGradient(xLeft - rPx * 0.35, cy - rPx * 0.35, 3, xLeft, cy, rPx);
+        gradCapL.addColorStop(0, '#fef3c7');
+        gradCapL.addColorStop(0.45, '#f59e0b');
+        gradCapL.addColorStop(1, '#78350f');
+        tCtx.fillStyle = gradCapL;
+        tCtx.beginPath();
+        tCtx.arc(xLeft, cy, rPx, Math.PI / 2, Math.PI * 1.5, false);
+        tCtx.closePath();
+        tCtx.fill();
+
+        // Right hemisphere cap
+        const gradCapR = tCtx.createRadialGradient(xRight + rPx * 0.15, cy - rPx * 0.35, 3, xRight, cy, rPx);
+        gradCapR.addColorStop(0, '#fef3c7');
+        gradCapR.addColorStop(0.45, '#f59e0b');
+        gradCapR.addColorStop(1, '#78350f');
+        tCtx.fillStyle = gradCapR;
+        tCtx.beginPath();
+        tCtx.arc(xRight, cy, rPx, -Math.PI / 2, Math.PI / 2, false);
+        tCtx.closePath();
+        tCtx.fill();
+
+        // Liquid gas subtle level inside cutaway highlight
+        tCtx.strokeStyle = 'rgba(226,232,240,0.85)';
+        tCtx.lineWidth = 2;
+        tCtx.beginPath();
+        tCtx.arc(xLeft, cy, rPx, Math.PI / 2, Math.PI * 1.5);
+        tCtx.lineTo(xRight, cy - rPx);
+        tCtx.arc(xRight, cy, rPx, -Math.PI / 2, Math.PI / 2);
+        tCtx.closePath();
+        tCtx.stroke();
+
+        // Seam ellipses
+        tCtx.setLineDash([4, 3]);
+        tCtx.strokeStyle = '#fde68a';
+        tCtx.lineWidth = 1.6;
+        [xLeft, xRight].forEach(sx => {
+          tCtx.beginPath(); tCtx.moveTo(sx, cy - rPx); tCtx.lineTo(sx, cy + rPx); tCtx.stroke();
+        });
+        tCtx.setLineDash([]);
+
+        // Dimension arrow: h
+        if (hPx > 18) {
+          const yDimH = cy - rPx - 20;
+          tCtx.strokeStyle = '#38bdf8';
+          tCtx.lineWidth = 1.6;
+          tCtx.beginPath(); tCtx.moveTo(xLeft, yDimH); tCtx.lineTo(xRight, yDimH); tCtx.stroke();
+          tCtx.beginPath(); tCtx.moveTo(xLeft, yDimH - 5); tCtx.lineTo(xLeft, yDimH + 5); tCtx.stroke();
+          tCtx.beginPath(); tCtx.moveTo(xRight, yDimH - 5); tCtx.lineTo(xRight, yDimH + 5); tCtx.stroke();
+          tCtx.fillStyle = '#7dd3fc';
+          tCtx.font = 'bold 13px Segoe UI, sans-serif';
+          tCtx.textAlign = 'center';
+          tCtx.fillText(`h = ${fmt(state.h)} m`, cx, yDimH - 7);
+        } else {
+          tCtx.fillStyle = '#fcd34d';
+          tCtx.font = 'bold 13px Segoe UI, sans-serif';
+          tCtx.textAlign = 'center';
+          tCtx.fillText('Hình cầu trọn vẹn (h ≈ 0 m)', cx, cy - rPx - 14);
+        }
+
+        // Dimension arrow: r
+        tCtx.strokeStyle = '#fcd34d';
+        tCtx.lineWidth = 2;
+        tCtx.beginPath(); tCtx.moveTo(xRight, cy); tCtx.lineTo(xRight + rPx, cy); tCtx.stroke();
+        tCtx.fillStyle = '#fef08a';
+        tCtx.beginPath(); tCtx.arc(xRight, cy, 3.2, 0, Math.PI * 2); tCtx.fill();
+        tCtx.font = 'bold 12px Segoe UI, sans-serif';
+        tCtx.textAlign = 'left';
+        const rTextX = Math.min(xRight + rPx + 8, w - 72);
+        tCtx.fillText(`r = ${fmt(state.r)} m`, rTextX, cy - 6);
+
+        // Total length dimension L
+        const yDimL = groundY + 24;
+        tCtx.strokeStyle = '#cbd5e1';
+        tCtx.lineWidth = 1.4;
+        tCtx.beginPath(); tCtx.moveTo(xLeft - rPx, yDimL); tCtx.lineTo(xRight + rPx, yDimL); tCtx.stroke();
+        tCtx.beginPath(); tCtx.moveTo(xLeft - rPx, yDimL - 5); tCtx.lineTo(xLeft - rPx, yDimL + 5); tCtx.stroke();
+        tCtx.beginPath(); tCtx.moveTo(xRight + rPx, yDimL - 5); tCtx.lineTo(xRight + rPx, yDimL + 5); tCtx.stroke();
+        tCtx.fillStyle = '#e2e8f0';
+        tCtx.font = 'bold 12px Segoe UI, sans-serif';
+        tCtx.textAlign = 'center';
+        tCtx.fillText(`L = h + 2r = ${fmt(state.L)} m  |  Thể tích cố định V = 144π m³`, cx, yDimL + 16);
+
+        // Top-left status tag
+        const isOpt = Math.abs(state.r - R_OPT) < 0.025;
+        tCtx.fillStyle = isOpt ? 'rgba(34,197,94,0.2)' : 'rgba(56,189,248,0.14)';
+        tCtx.strokeStyle = isOpt ? '#22c55e' : '#38bdf8';
+        tCtx.lineWidth = 1;
+        tCtx.fillRect(14, 12, isOpt ? 198 : 168, 26);
+        tCtx.strokeRect(14, 12, isOpt ? 198 : 168, 26);
+        tCtx.fillStyle = isOpt ? '#86efac' : '#bae6fd';
+        tCtx.font = 'bold 12px Segoe UI, sans-serif';
+        tCtx.textAlign = 'left';
+        tCtx.fillText(isOpt ? '★ Đạt chi phí tối ưu!' : `Tỉ lệ L / 2r = ${fmt(state.L / (2 * state.r))}`, 22, 29);
+      }
+
+      function drawChart(state) {
+        const w = chartCanvas.width, ht = chartCanvas.height;
+        cCtx.clearRect(0, 0, w, ht);
+
+        const padL = 54, padR = 20, padT = 24, padB = 46;
+        const pw = w - padL - padR;
+        const ph = ht - padT - padB;
+        const rLo = 1.75, rHi = 4.95;
+        const yLo = 0, yHi = 620;
+
+        const tx = r => padL + ((r - rLo) / (rHi - rLo)) * pw;
+        const ty = y => padT + ph - ((y - yLo) / (yHi - yLo)) * ph;
+
+        // Grid
+        cCtx.strokeStyle = 'rgba(148,163,184,0.12)';
+        cCtx.lineWidth = 1;
+        [100, 216, 300, 432, 500, 600].forEach(yv => {
+          const py = ty(yv);
+          cCtx.beginPath(); cCtx.moveTo(padL, py); cCtx.lineTo(w - padR, py); cCtx.stroke();
+          cCtx.fillStyle = '#94a3b8';
+          cCtx.font = '11px Segoe UI, sans-serif';
+          cCtx.textAlign = 'right';
+          cCtx.fillText(`${yv}π`, padL - 6, py + 4);
+        });
+        [2, 3, 4, R_MAX].forEach(rv => {
+          const px = tx(rv);
+          cCtx.beginPath(); cCtx.moveTo(px, padT); cCtx.lineTo(px, padT + ph); cCtx.stroke();
+          cCtx.fillStyle = rv === R_OPT ? '#4ade80' : (Math.abs(rv - R_MAX) < 0.01 ? '#fcd34d' : '#94a3b8');
+          cCtx.font = rv === R_OPT ? 'bold 11px Segoe UI, sans-serif' : '11px Segoe UI, sans-serif';
+          cCtx.textAlign = 'center';
+          cCtx.fillText(Math.abs(rv - R_MAX) < 0.01 ? '4,76' : rv.toString(), px, padT + ph + 16);
+        });
+
+        // Axes
+        cCtx.strokeStyle = '#64748b';
+        cCtx.lineWidth = 1.5;
+        cCtx.beginPath();
+        cCtx.moveTo(padL, padT); cCtx.lineTo(padL, padT + ph); cCtx.lineTo(w - padR, padT + ph);
+        cCtx.stroke();
+
+        // Axis label
+        cCtx.fillStyle = '#cbd5e1';
+        cCtx.font = '12px Segoe UI, sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('Bán kính r (m)', padL + pw / 2, ht - 10);
+
+        // Plot helper
+        function plotCurve(fn, color, width, dash = []) {
+          cCtx.save();
+          cCtx.strokeStyle = color;
+          cCtx.lineWidth = width;
+          cCtx.setLineDash(dash);
+          cCtx.beginPath();
+          const steps = 120;
+          for (let i = 0; i <= steps; i++) {
+            const rv = R_MIN_SLIDER + (i / steps) * (R_MAX - R_MIN_SLIDER);
+            const yv = fn(rv);
+            if (yv > yHi) continue;
+            const px = tx(rv), py = ty(yv);
+            if (i === 0 || fn(R_MIN_SLIDER + ((i - 1) / steps) * (R_MAX - R_MIN_SLIDER)) > yHi) cCtx.moveTo(px, py);
+            else cCtx.lineTo(px, py);
+          }
+          cCtx.stroke();
+          cCtx.restore();
+        }
+
+        // Component cost curves
+        plotCurve(rv => 3 * (288 / rv - (8 / 3) * rv * rv), '#38bdf8', 1.8, [5, 4]);
+        plotCurve(rv => 6 * (4 * rv * rv), '#f59e0b', 1.8, [5, 4]);
+        // Total cost curve
+        plotCurve(rv => 16 * (54 / rv + rv * rv), '#2dd4bf', 2.8);
+
+        // Horizontal optimum line
+        cCtx.save();
+        cCtx.strokeStyle = 'rgba(74,222,128,0.5)';
+        cCtx.setLineDash([4, 4]);
+        cCtx.beginPath(); cCtx.moveTo(padL, ty(COST_OPT_PI)); cCtx.lineTo(w - padR, ty(COST_OPT_PI)); cCtx.stroke();
+        cCtx.restore();
+
+        // Optimal point (3, 432π) and equality point (3, 216π)
+        cCtx.fillStyle = '#4ade80';
+        cCtx.beginPath(); cCtx.arc(tx(R_OPT), ty(COST_OPT_PI), 5, 0, Math.PI * 2); cCtx.fill();
+        cCtx.font = 'bold 11px Segoe UI, sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('Min (3; 432π)', tx(R_OPT), ty(COST_OPT_PI) - 10);
+
+        cCtx.fillStyle = '#e2e8f0';
+        cCtx.beginPath(); cCtx.arc(tx(R_OPT), ty(216), 3.6, 0, Math.PI * 2); cCtx.fill();
+        cCtx.fillStyle = '#cbd5e1';
+        cCtx.font = '10px Segoe UI, sans-serif';
+        cCtx.fillText('C_trụ = C_cầu (216π)', tx(R_OPT) + 6, ty(216) - 9);
+
+        // Current vertical marker
+        const curX = tx(state.r);
+        cCtx.strokeStyle = 'rgba(248,250,252,0.35)';
+        cCtx.lineWidth = 1.2;
+        cCtx.beginPath(); cCtx.moveTo(curX, padT); cCtx.lineTo(curX, padT + ph); cCtx.stroke();
+
+        // Current points
+        const curPts = [
+          { y: state.cCylPi, color: '#38bdf8' },
+          { y: state.cSphPi, color: '#f59e0b' },
+          { y: state.cTotPi, color: '#f43f5e' }
+        ];
+        curPts.forEach(pt => {
+          if (pt.y <= yHi) {
+            cCtx.fillStyle = pt.color;
+            cCtx.beginPath(); cCtx.arc(curX, ty(pt.y), pt.color === '#f43f5e' ? 6.5 : 4.5, 0, Math.PI * 2); cCtx.fill();
+            cCtx.strokeStyle = '#0f172a';
+            cCtx.lineWidth = 1.5;
+            cCtx.stroke();
+          }
+        });
+
+        // Legend
+        const ly = 14;
+        cCtx.font = '11px Segoe UI, sans-serif';
+        cCtx.textAlign = 'left';
+        const items = [
+          { x: padL + 2, c: '#2dd4bf', t: 'Tổng C(r)/π' },
+          { x: padL + 92, c: '#38bdf8', t: 'Vỏ trụ' },
+          { x: padL + 150, c: '#f59e0b', t: '2 bán cầu' },
+          { x: padL + 225, c: '#f43f5e', t: 'r hiện tại' }
+        ];
+        items.forEach(it => {
+          cCtx.fillStyle = it.c;
+          cCtx.fillRect(it.x, ly - 8, 12, 4);
+          cCtx.fillStyle = '#e2e8f0';
+          cCtx.fillText(it.t, it.x + 16, ly - 2);
+        });
+      }
+
+      function render(r) {
+        const s = compute(r);
+        rReadout.textContent = `r = ${fmt(s.r)} m`;
+        const vnd = s.cTotPi * Math.PI;
+        const diffPi = s.cTotPi - COST_OPT_PI;
+        const diffVnd = diffPi * Math.PI;
+
+        mGeom.textContent = `${fmt(s.h)} m / ${fmt(s.L)} m`;
+        mGeomDiff.textContent = `Δh = ${signed(s.h - 12, 2, ' m')} | ΔL = ${signed(s.L - 18, 2, ' m')}`;
+        mArea.textContent = `${fmt(s.sCylPi, 1)}π / ${fmt(s.sSphPi, 1)}π (${fmt(s.sTotPi, 1)}π m²)`;
+        mAreaDiff.textContent = `ΔS = ${signed(s.sTotPi - AREA_OPT_PI, 1)}π m²`;
+        mCostParts.textContent = `${fmt(s.cCylPi, 1)}π / ${fmt(s.cSphPi, 1)}π triệu`;
+        const pctCyl = (s.cCylPi / s.cTotPi) * 100;
+        mRatio.textContent = `Trụ ${fmt(pctCyl, 1)}% | Cầu ${fmt(100 - pctCyl, 1)}%`;
+        mCostTotal.textContent = `${fmt(s.cTotPi, 2)}π ≈ ${fmt(vnd, 2)} triệu đồng`;
+        mCostDiff.textContent = diffPi < 0.05 ? 'Tối ưu!' : `+${fmt(diffPi, 2)}π (+${fmt(diffVnd, 2)} tr)`;
+
+        if (Math.abs(s.r - R_OPT) < 0.025) {
+          simInsight.textContent = '★ Đang ở phương án tối ưu r* = 3 m, h* = 12 m: chi phí vỏ trụ bằng đúng chi phí hai chỏm bán cầu (216π triệu đồng mỗi phần), tổng chi phí nhỏ nhất Cmin = 432π ≈ 1357,17 triệu đồng.';
+        } else if (s.r < R_OPT) {
+          simInsight.textContent = 'Bán kính nhỏ hơn 3 m: bồn dài và tốn nhiều chi phí phần vỏ trụ hơn hai chỏm bán cầu → tăng r để giảm tổng chi phí.';
+        } else if (s.h < 0.05) {
+          simInsight.textContent = 'Bồn hình cầu trọn vẹn (h ≈ 0): diện tích bề mặt nhỏ nhất (≈ 90,71π m²) nhưng do đơn giá mặt cầu đắt gấp đôi nên chi phí tăng thêm ≈ 352,76 triệu đồng so với tối ưu!';
+        } else {
+          simInsight.textContent = 'Bán kính lớn hơn 3 m: chi phí hai chỏm bán cầu tăng nhanh hơn phần giảm của vỏ trụ → giảm r về 3 m để tối ưu chi phí.';
+        }
+
+        drawTank(s);
+        drawChart(s);
+      }
+
+      rSlider.addEventListener('input', () => render(parseFloat(rSlider.value)));
+      optBtn.addEventListener('click', () => {
+        stopAnim();
+        rSlider.value = '3.00';
+        render(3.0);
+      });
+      sphereBtn.addEventListener('click', () => {
+        stopAnim();
+        rSlider.value = R_MAX.toFixed(4);
+        render(R_MAX);
+      });
+
+      function stopAnim() {
+        if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+          playBtn.textContent = '▶ Play';
+        }
+      }
+      function tick() {
+        let v = parseFloat(rSlider.value) + animDir * 0.012;
+        if (v >= R_MAX) { v = R_MAX; animDir = -1; }
+        if (v <= R_MIN_SLIDER) { v = R_MIN_SLIDER; animDir = 1; }
+        rSlider.value = v.toFixed(4);
+        render(v);
+        animId = requestAnimationFrame(tick);
+      }
+      playBtn.addEventListener('click', () => {
+        if (animId !== null) stopAnim();
+        else {
+          playBtn.textContent = '⏸ Pause';
+          animId = requestAnimationFrame(tick);
+        }
+      });
+
+      render(parseFloat(rSlider.value));
+
+      // MỤC 2: Video iframe auto-resize (NO scrollbars)
+      const videoFrame = document.getElementById('videoFrame');
+      const openVideoTab = document.getElementById('openVideoTab');
+      const tabDeBai = document.getElementById('tabDeBai');
+      const tabLoiGiai = document.getElementById('tabLoiGiai');
+      let frameObserver = null;
+
+      function syncIframeHeight() {
+        try {
+          const doc = videoFrame.contentDocument;
+          if (!doc || !doc.body) return;
+          doc.documentElement.style.overflow = 'hidden';
+          doc.body.style.overflow = 'hidden';
+          const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+          if (h > 100) videoFrame.style.height = h + 'px';
+        } catch (e) {}
+      }
+
+      videoFrame.addEventListener('load', () => {
+        try {
+          if (frameObserver) { frameObserver.disconnect(); frameObserver = null; }
+          const doc = videoFrame.contentDocument;
+          if (doc && doc.body) {
+            doc.documentElement.style.overflow = 'hidden';
+            doc.body.style.overflow = 'hidden';
+            syncIframeHeight();
+            if (typeof ResizeObserver !== 'undefined') {
+              frameObserver = new ResizeObserver(() => syncIframeHeight());
+              frameObserver.observe(doc.body);
+            }
+          }
+        } catch (e) {}
+      });
+      window.addEventListener('resize', syncIframeHeight);
+
+      function switchVideoTab(activeBtn, inactiveBtn) {
+        const src = activeBtn.dataset.src;
+        activeBtn.classList.add('active');
+        inactiveBtn.classList.remove('active');
+        videoFrame.src = src;
+        openVideoTab.href = src;
+      }
+      tabDeBai.addEventListener('click', () => switchVideoTab(tabDeBai, tabLoiGiai));
+      tabLoiGiai.addEventListener('click', () => switchVideoTab(tabLoiGiai, tabDeBai));
+
+      // MỤC 3: Google Form submission & quick grading
+      const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+      const TOPIC_ID = '2026-12-28_Toi_Uu_Chi_Phi_Bon_Khi_Hai_Dau_Ban_Cau';
+      const ANSWERS = {
+        q1: 'A',
+        q2: 'A',
+        q3: 'B',
+        q4: 'A',
+        q5a: 'Đúng',
+        q5b: 'Sai',
+        q5c: 'Đúng',
+        q5d: 'Sai',
+        q6: '126'
+      };
+
+      const quizForm = document.getElementById('quizForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitStatus = document.getElementById('submitStatus');
+      const resultBox = document.getElementById('resultBox');
+      const unlockBox = document.getElementById('solutionUnlockBox');
+
+      quizForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(quizForm);
+        const name = (fd.get('studentName') || '').trim();
+        const cls = (fd.get('studentClass') || '').trim();
+        const q6Raw = (fd.get('q6') || '').trim().replace(',', '.');
+        const q6Val = q6Raw.replace(/\s+/g, '');
+
+        const payload = new URLSearchParams();
+        payload.append('entry.980969918', TOPIC_ID);
+        payload.append('entry.36965356', name);
+        payload.append('entry.100231852', cls);
+        payload.append('entry.963995213', fd.get('q1') || '');
+        payload.append('entry.630697823', fd.get('q2') || '');
+        payload.append('entry.1812337632', fd.get('q3') || '');
+        payload.append('entry.386971324', fd.get('q4') || '');
+        payload.append('entry.242055718', fd.get('q5a') || '');
+        payload.append('entry.1875323159', fd.get('q5b') || '');
+        payload.append('entry.337845801', fd.get('q5c') || '');
+        payload.append('entry.1886196735', fd.get('q5d') || '');
+        payload.append('entry.296083013', q6Val);
+
+        submitBtn.disabled = true;
+        submitStatus.textContent = 'Đang gửi bài...';
+
+        try {
+      // --- TỰ ĐỘNG TÍNH TỔNG ĐIỂM (THANG 10) NẾU CÓ ---
+      try {
+        let _score = null;
+        if (typeof totalScore !== "undefined") _score = Number(totalScore);
+        else if (typeof score !== "undefined") _score = Number(score);
+        else if (typeof part1Score !== "undefined" && typeof part2Score !== "undefined" && typeof part3Score !== "undefined") {
+          _score = Number(part1Score) + Number(part2Score) + Number(part3Score);
+        }
+        if (_score !== null && !Number.isNaN(_score)) {
+          const _sStr = _score.toFixed(1);
+          const _tsEl = document.getElementById("entryTotalScore");
+          if (_tsEl) _tsEl.value = _sStr;
+          if (typeof payload !== "undefined" && payload.set) {
+            payload.set("entry.180077858", _sStr);
+          } else if (typeof payload !== "undefined" && payload.append) {
+            payload.append("entry.180077858", _sStr);
+          }
+        }
+      } catch (_err) {}
+
+          await fetch(FORM_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: payload
+          });
+          submitStatus.textContent = '✅ Đã ghi nhận bài nộp!';
+          submitStatus.style.color = '#4ade80';
+          unlockBox.style.display = 'block';
+        } catch (err) {
+          submitStatus.textContent = '⚠️ Chưa gửi được lên Google Form (kiểm tra kết nối mạng). Bạn vẫn xem được chấm nhanh bên dưới.';
+          submitStatus.style.color = '#fbbf24';
+        } finally {
+          submitBtn.disabled = false;
+        }
+
+        // Quick self-check
+        const checks = [
+          { label: 'Câu 1', u: fd.get('q1'), a: ANSWERS.q1 },
+          { label: 'Câu 2', u: fd.get('q2'), a: ANSWERS.q2 },
+          { label: 'Câu 3', u: fd.get('q3'), a: ANSWERS.q3 },
+          { label: 'Câu 4', u: fd.get('q4'), a: ANSWERS.q4 },
+          { label: 'Câu 5a', u: fd.get('q5a'), a: ANSWERS.q5a },
+          { label: 'Câu 5b', u: fd.get('q5b'), a: ANSWERS.q5b },
+          { label: 'Câu 5c', u: fd.get('q5c'), a: ANSWERS.q5c },
+          { label: 'Câu 5d', u: fd.get('q5d'), a: ANSWERS.q5d },
+          { label: 'Câu 6', u: q6Val, a: ANSWERS.q6, ok: q6Val === '126' || parseFloat(q6Val) === 126 }
+        ];
+        let score = 0;
+        const rows = checks.map(c => {
+          const ok = typeof c.ok === 'boolean' ? c.ok : (c.u === c.a);
+          if (ok) score++;
+          return `<div class="res-item"><strong>${c.label}:</strong> Bạn chọn <em>${c.u || '(trống)'}</em> — Đáp án: <strong>${c.a}</strong> · <span class="${ok ? 'tag-ok' : 'tag-bad'}">${ok ? '✓ Đúng' : '✗ Chưa đúng'}</span></div>`;
+        }).join('');
+
+        resultBox.innerHTML = `<div style="margin-bottom:8px;font-size:1.02rem;"><strong>Kết quả đối chiếu nhanh (${name} - ${cls}):</strong> <span style="color:#4ade80;font-weight:700;">${score}/${checks.length} ý đúng</span></div>${rows}`;
+        resultBox.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>

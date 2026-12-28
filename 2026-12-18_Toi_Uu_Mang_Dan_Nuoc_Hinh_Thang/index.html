@@ -90,7 +90,8 @@
     <h3>3. Phiếu học tập &amp; Nộp bài</h3>
     <p><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
     <form id="quizForm">
-      <div class="form-row">
+              <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="form-row">
         <div><label>Họ và tên học sinh *</label><input type="text" id="studentName" required placeholder="Nguyễn Văn A"></div>
         <div><label>Lớp *</label><input type="text" id="studentClass" required placeholder="12A1"></div>
       </div>
@@ -291,6 +292,26 @@ document.getElementById('quizForm').addEventListener('submit', function(e) {
   fd.append('entry.242055718', q5a); fd.append('entry.1875323159', q5b);
   fd.append('entry.337845801', q5c); fd.append('entry.1886196735', q5d);
   fd.append('entry.296083013', q6);
+      // --- TỰ ĐỘNG GỬI TỔNG ĐIỂM (THANG 10) TRƯỚC KHI FETCH ---
+      try {
+        let _score = null;
+        if (typeof totalScore !== "undefined") _score = Number(totalScore);
+        else if (typeof score !== "undefined") _score = Number(score);
+        else if (typeof part1Score !== "undefined" && typeof part2Score !== "undefined" && typeof part3Score !== "undefined") {
+          _score = Number(part1Score) + Number(part2Score) + Number(part3Score);
+        }
+        if (_score !== null && !Number.isNaN(_score)) {
+          const _sStr = _score.toFixed(1);
+          const _tsEl = document.getElementById("entryTotalScore");
+          if (_tsEl) _tsEl.value = _sStr;
+          if (typeof fd !== "undefined" && fd.set) {
+            fd.set("entry.180077858", _sStr);
+          } else if (typeof fd !== "undefined" && fd.append) {
+            fd.append("entry.180077858", _sStr);
+          }
+        }
+      } catch (_err) {}
+
 
   fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', {
     method: 'POST', mode: 'no-cors', body: fd

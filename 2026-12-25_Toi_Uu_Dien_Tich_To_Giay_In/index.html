@@ -386,7 +386,8 @@
 
       <form id="quizForm" novalidate>
         <input type="hidden" name="entry.980969918" value="2026-12-25_Toi_Uu_Dien_Tich_To_Giay_In">
-        <div class="student-info">
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="student-info">
           <div class="field-group">
             <label for="studentName">Họ và tên học sinh *</label>
             <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required>
@@ -814,6 +815,26 @@
 
         const fd = new FormData(quizForm);
         try {
+      // --- TỰ ĐỘNG TÍNH TỔNG ĐIỂM (THANG 10) NẾU CÓ ---
+      try {
+        let _score = null;
+        if (typeof totalScore !== "undefined") _score = Number(totalScore);
+        else if (typeof score !== "undefined") _score = Number(score);
+        else if (typeof part1Score !== "undefined" && typeof part2Score !== "undefined" && typeof part3Score !== "undefined") {
+          _score = Number(part1Score) + Number(part2Score) + Number(part3Score);
+        }
+        if (_score !== null && !Number.isNaN(_score)) {
+          const _sStr = _score.toFixed(1);
+          const _tsEl = document.getElementById("entryTotalScore");
+          if (_tsEl) _tsEl.value = _sStr;
+          if (typeof fd !== "undefined" && fd.set) {
+            fd.set("entry.180077858", _sStr);
+          } else if (typeof fd !== "undefined" && fd.append) {
+            fd.append("entry.180077858", _sStr);
+          }
+        }
+      } catch (_err) {}
+
           await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd });
         } catch (err) {
           // no-cors requests still resolve in browser; ignore network anomalies cleanly

@@ -380,7 +380,8 @@
 
       <form id="quizForm">
         <input type="hidden" name="entry.980969918" value="2026-12-25_Ung_Dung_Tich_Phan_The_Tich_Nhien_Lieu_Bon_Tru_Nam_Ngang" />
-        <div class="form-meta">
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="form-meta">
           <div class="field">
             <label for="studentName">Họ và tên học sinh *</label>
             <input id="studentName" name="entry.36965356" type="text" required placeholder="Nhập họ và tên..." />
@@ -833,6 +834,26 @@
       const url = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
 
       try {
+      // --- TỰ ĐỘNG GỬI TỔNG ĐIỂM (THANG 10) TRƯỚC KHI FETCH ---
+      try {
+        let _score = null;
+        if (typeof totalScore !== "undefined") _score = Number(totalScore);
+        else if (typeof score !== "undefined") _score = Number(score);
+        else if (typeof part1Score !== "undefined" && typeof part2Score !== "undefined" && typeof part3Score !== "undefined") {
+          _score = Number(part1Score) + Number(part2Score) + Number(part3Score);
+        }
+        if (_score !== null && !Number.isNaN(_score)) {
+          const _sStr = _score.toFixed(1);
+          const _tsEl = document.getElementById("entryTotalScore");
+          if (_tsEl) _tsEl.value = _sStr;
+          if (typeof fd !== "undefined" && fd.set) {
+            fd.set("entry.180077858", _sStr);
+          } else if (typeof fd !== "undefined" && fd.append) {
+            fd.append("entry.180077858", _sStr);
+          }
+        }
+      } catch (_err) {}
+
         await fetch(url, { method: 'POST', mode: 'no-cors', body: fd });
         const a1 = fd.get('entry.963995213');
         const a2 = fd.get('entry.630697823');

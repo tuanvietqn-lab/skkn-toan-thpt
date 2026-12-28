@@ -1,0 +1,180 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+
+\geometry{left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{softbg}{HTML}{F0F9FF}
+\definecolor{boxborder}{HTML}{3B82F6}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (CT GDPT 2018)}\\[4pt]
+    {\large\bfseries ỨNG DỤNG ĐẠO HÀM: TỐI ƯU THỂ TÍCH PHÒNG TRIỂN LÃM HÌNH TRỤ}\\[2pt]
+    {\large\bfseries BÊN TRONG MÁI VÒM BÁN CẦU}
+\end{center}
+
+\vspace{4pt}
+\noindent\textbf{Họ và tên:} \dotfill \quad \textbf{Lớp:} \makebox[2.5cm]{\dotfill}
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+\section*{\color{primary}I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}
+
+\begin{tcolorbox}[colback=softbg,colframe=boxborder,title=\textbf{1. Quy trình giải bài toán tối ưu thực tế bằng đạo hàm}]
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Chọn ẩn và tìm điều kiện:} Đặt đại lượng hình học cần tối ưu theo một biến $x$ và xác định khoảng/đoạn giá trị thực tế $D$ của $x$.
+    \item \textbf{Lập hàm mục tiêu:} Biểu diễn đại lượng cần tìm GTLN/GTNN dưới dạng hàm số $f(x)$ trên $D$ (dùng định lý Pitago, tam giác đồng dạng, công thức diện tích/thể tích).
+    \item \textbf{Khảo sát hàm số:} Tính $f'(x)$, tìm nghiệm $x_0 \in D$ của phương trình $f'(x)=0$ và lập bảng biến thiên (hoặc so sánh giá trị tại các điểm tới hạn và đầu mút nếu $D$ là đoạn đóng).
+    \item \textbf{Kết luận:} Suy ra giá trị tối ưu và trả lời đúng yêu cầu thực tế (kèm đơn vị đo).
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{2. Công thức hình học liên quan (hình trụ nội tiếp bán cầu bán kính $R$):}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Quan hệ Pitago trong mặt cắt qua trục (bán kính đáy $r$, chiều cao $h$ với $0<h<R$):
+    \[
+        r^2 + h^2 = R^2 \implies r = \sqrt{R^2 - h^2}.
+    \]
+    \item Thể tích hình trụ: $V = \pi r^2 h = \pi(R^2 h - h^3)$.
+    \item Diện tích xung quanh hình trụ: $S_{\mathrm{xq}} = 2\pi r h = 2\pi h\sqrt{R^2 - h^2}$.
+    \item Thể tích khối bán cầu bán kính $R$: $V_{\mathrm{vòm}} = \dfrac{1}{2}\cdot \dfrac{4}{3}\pi R^3 = \dfrac{2}{3}\pi R^3$.
+    \item Bất đẳng thức AM--GM hỗ trợ tìm nhanh GTLN diện tích xung quanh:
+    \[
+        h\sqrt{R^2 - h^2} = \sqrt{h^2(R^2 - h^2)} \le \frac{h^2 + (R^2 - h^2)}{2} = \frac{R^2}{2}.
+    \]
+    Dấu bằng xảy ra khi và chỉ khi $h = r = \dfrac{R\sqrt{2}}{2}$.
+\end{itemize}
+
+\section*{\color{primary}II. VÍ DỤ MINH HỌA}
+
+\begin{tcolorbox}[colback=white,colframe=accent,title=\textbf{Ví dụ minh họa}]
+Một nhà kính hình bán cầu có bán kính $R = 3\sqrt{3}\text{ m}$ đặt úp trên mặt đất bằng phẳng. Bên trong nhà kính, người ta xây một kho ươm cây hình trụ đứng có đáy dưới nằm trên mặt đất và đường tròn đáy trên tiếp xúc với mặt trong của mái vòm kính (bỏ qua độ dày vách kính). Gọi $h\text{ (m)}$ là chiều cao của kho ươm.
+\begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=1pt]
+    \item Tìm $h$ và bán kính đáy $r$ để thể tích $V$ của kho ươm lớn nhất; tính $V_{\max}$ và tỉ số $\dfrac{V_{\max}}{V_{\mathrm{vòm}}}$.
+    \item Tìm $h$ để diện tích xung quanh $S_{\mathrm{xq}}$ của kho ươm đạt giá trị lớn nhất và tính $S_{\mathrm{xq},\max}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Lời giải:}
+\begin{enumerate}[label=\alph*),leftmargin=1.5em,itemsep=3pt]
+    \item Điều kiện: $0 < h < 3\sqrt{3}$. Theo định lý Pitago: $r^2 + h^2 = R^2 = (3\sqrt{3})^2 = 27 \implies r = \sqrt{27 - h^2}$.
+
+    Thể tích kho ươm là hàm số:
+    \[
+        V(h) = \pi r^2 h = \pi(27 - h^2)h = \pi(27h - h^3), \quad h \in (0; 3\sqrt{3}).
+    \]
+    Đạo hàm:
+    \[
+        V'(h) = \pi(27 - 3h^2) = 3\pi(9 - h^2).
+    \]
+    Cho $V'(h) = 0 \implies h = 3$ (vì $h > 0$ và $3 < 3\sqrt{3}$).
+
+    Xét dấu $V'(h)$ trên $(0; 3\sqrt{3})$:
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+        \item Với $h \in (0; 3)$: $V'(h) > 0$, hàm số $V(h)$ đồng biến.
+        \item Với $h \in (3; 3\sqrt{3})$: $V'(h) < 0$, hàm số $V(h)$ nghịch biến.
+    \end{itemize}
+    Do đó, $V(h)$ đạt giá trị lớn nhất tại $h = 3\text{ m}$. Khi đó:
+    \[
+        r = \sqrt{27 - 3^2} = \sqrt{18} = 3\sqrt{2}\text{ m}, \qquad V_{\max} = V(3) = \pi \cdot 18 \cdot 3 = 54\pi\text{ m}^3.
+    \]
+    Thể tích không gian bên trong mái vòm bán cầu là:
+    \[
+        V_{\mathrm{vòm}} = \frac{2}{3}\pi R^3 = \frac{2}{3}\pi (3\sqrt{3})^3 = \frac{2}{3}\pi \cdot 81\sqrt{3} = 54\sqrt{3}\pi\text{ m}^3.
+    \]
+    Tỉ số thể tích:
+    \[
+        \frac{V_{\max}}{V_{\mathrm{vòm}}} = \frac{54\pi}{54\sqrt{3}\pi} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3} \approx 57{,}74\%.
+    \]
+
+    \item Diện tích xung quanh kho ươm:
+    \[
+        S_{\mathrm{xq}}(h) = 2\pi r h = 2\pi h\sqrt{27 - h^2} \le 2\pi \cdot \frac{h^2 + (27 - h^2)}{2} = 27\pi\text{ m}^2.
+    \]
+    Dấu bằng xảy ra khi $h^2 = 27 - h^2 \iff h^2 = \dfrac{27}{2} \iff h = \dfrac{3\sqrt{6}}{2}\text{ m} \in (0; 3\sqrt{3})$.
+
+    Vậy $S_{\mathrm{xq},\max} = 27\pi\text{ m}^2$, đạt được tại $h = r = \dfrac{3\sqrt{6}}{2}\text{ m}$.
+\end{enumerate}
+
+\section*{\color{primary}III. BÀI TẬP LUYỆN TẬP}
+
+\begin{tcolorbox}[colback=softbg,colframe=primary,title=\textbf{Đề bài toán thực tế chung cho 6 câu hỏi}]
+Một trung tâm khoa học thiết kế một mái vòm kính hình bán cầu có bán kính $R = 6\sqrt{3}\text{ m}$ đặt úp trên mặt phẳng nằm ngang. Bên trong mái vòm, kiến trúc sư xây dựng một \textbf{phòng triển lãm hình trụ} đặt thẳng đứng sao cho đáy dưới nằm hoàn toàn trên mặt sàn phẳng của mái vòm và đường tròn đáy trên tiếp xúc sát với mặt trong của mái vòm kính (bỏ qua độ dày tường và mái kính). Gọi $h\text{ (m)}$ là chiều cao của phòng triển lãm ($0 < h < 6\sqrt{3}$) và $r\text{ (m)}$ là bán kính đáy của nó.
+\end{tcolorbox}
+
+\subsection*{Phần 1. Câu hỏi trắc nghiệm nhiều phương án lựa chọn}
+
+\textbf{Câu 1.} Biểu thức thể tích $V(h)$ (theo đơn vị $\text{m}^3$) của phòng triển lãm hình trụ nói trên là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $V(h) = \pi(108h - h^3)$
+    \item $V(h) = \pi(108 - h^2)$
+    \item $V(h) = \pi(36h - h^3)$
+    \item $V(h) = 2\pi(108h - h^3)$
+\end{enumerate}
+
+\textbf{Câu 2.} Chiều cao $h$ (theo đơn vị mét) để thể tích phòng triển lãm đạt giá trị lớn nhất là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $h = 3\sqrt{3}$
+    \item $h = 6$
+    \item $h = 6\sqrt{2}$
+    \item $h = 3\sqrt{6}$
+\end{enumerate}
+
+\textbf{Câu 3.} Khi thể tích phòng triển lãm đạt giá trị lớn nhất, bán kính đáy $r$ và thể tích lớn nhất $V_{\max}$ lần lượt là:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $r = 6\sqrt{2}\text{ m}$, $V_{\max} = 432\pi\text{ m}^3$
+    \item $r = 6\text{ m}$, $V_{\max} = 216\pi\text{ m}^3$
+    \item $r = 3\sqrt{6}\text{ m}$, $V_{\max} = 324\pi\text{ m}^3$
+    \item $r = 6\sqrt{2}\text{ m}$, $V_{\max} = 144\pi\text{ m}^3$
+\end{enumerate}
+
+\textbf{Câu 4.} Diện tích xung quanh lớn nhất $S_{\mathrm{xq},\max}$ của bức tường kính hình trụ bên trong mái vòm bán cầu $R = 6\sqrt{3}\text{ m}$ bằng:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=2em,itemsep=2pt]
+    \item $72\sqrt{2}\pi\text{ m}^2$
+    \item $54\pi\text{ m}^2$
+    \item $108\pi\text{ m}^2$
+    \item $216\pi\text{ m}^2$
+\end{enumerate}
+
+\subsection*{Phần 2. Câu hỏi trắc nghiệm Đúng / Sai}
+
+\textbf{Câu 5.} Xét mô hình mái vòm bán cầu bán kính $R = 6\sqrt{3}\text{ m}$ và phòng triển lãm hình trụ chiều cao $h \in (0; 6\sqrt{3})$ nói trên. Mỗi khẳng định sau là \textbf{Đúng} hay \textbf{Sai}?
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|p{0.73\textwidth}|c|c|}
+\hline
+\textbf{Khẳng định} & \textbf{Đúng} & \textbf{Sai} \\
+\hline
+\textbf{a)} Hàm số thể tích $V(h) = \pi(108h - h^3)$ đồng biến trên khoảng $(0; 6)$ và nghịch biến trên khoảng $(6; 6\sqrt{3})$. & $\square$ & $\square$ \\
+\hline
+\textbf{b)} Khi thể tích của phòng triển lãm đạt cực đại thì diện tích xung quanh $S_{\mathrm{xq}}$ của nó cũng đạt giá trị lớn nhất. & $\square$ & $\square$ \\
+\hline
+\textbf{c)} Tỉ số giữa thể tích lớn nhất của phòng triển lãm và thể tích không gian bên trong mái vòm bán cầu bằng $\dfrac{\sqrt{3}}{3}$. & $\square$ & $\square$ \\
+\hline
+\textbf{d)} Nếu chiều cao phòng triển lãm bằng $h = 9\text{ m}$ thì thể tích của phòng lớn hơn một nửa thể tích lớn nhất $V_{\max}$. & $\square$ & $\square$ \\
+\hline
+\end{tabular}
+
+\subsection*{Phần 3. Câu hỏi trắc nghiệm trả lời ngắn}
+
+\textbf{Câu 6.} Để đảm bảo yêu cầu không gian trưng bày treo, ban quản lý quy định chiều cao $h$ của phòng triển lãm hình trụ (trong mái vòm bán cầu bán kính $R = 6\sqrt{3}\text{ m}$) phải thỏa mãn $8 \le h < 6\sqrt{3}$. Khi đó, thể tích lớn nhất có thể đạt được của phòng triển lãm bằng $k\pi\text{ (m}^3\text{)}$. Tìm giá trị của $k$.
+
+\vspace{8pt}
+\noindent\textbf{Đáp số:} \makebox[4cm]{\hrulefill}
+
+\end{document}

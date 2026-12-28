@@ -302,7 +302,8 @@
       <form id="homeworkForm">
         <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
 
-        <div class="form-grid-info">
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="form-grid-info">
           <div class="field-group">
             <label for="studentName">Họ và tên học sinh *</label>
             <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required />
@@ -605,6 +606,41 @@
 
       const formData = new FormData(homeworkForm);
       formData.set("entry.980969918", CURRENT_TOPIC_NAME);
+
+      // --- TỰ ĐỘNG CHẤM TỔNG ĐIỂM (THANG 10) TRƯỚC KHI GỬI GOOGLE FORM ---
+      const _q1 = formData.get("entry.963995213");
+      const _q2 = formData.get("entry.630697823");
+      const _q3 = formData.get("entry.1812337632");
+      const _q4 = formData.get("entry.386971324");
+      const _q5a = formData.get("entry.242055718");
+      const _q5b = formData.get("entry.1875323159");
+      const _q5c = formData.get("entry.337845801");
+      const _q5d = formData.get("entry.1886196735");
+      const q6Raw = (formData.get("entry.296083013") || "").trim().replace(",", ".");
+
+      let _mc = 0;
+      if (_q1 === "C") _mc++;
+      if (_q2 === "B") _mc++;
+      if (_q3 === "C") _mc++;
+      if (_q4 === "A") _mc++;
+
+      let _tf = 0;
+      if (_q5a === "Đúng") _tf++;
+      if (_q5b === "Đúng") _tf++;
+      if (_q5c === "Sai") _tf++;
+      if (_q5d === "Đúng") _tf++;
+
+      const q6Correct = false;
+      const _part1Score = _mc * 1.0;
+      const _part2Score = _tf === 4 ? 4.0 : _tf === 3 ? 2.0 : _tf === 2 ? 1.0 : _tf === 1 ? 0.4 : 0.0;
+      const _part3Score = (typeof q6Correct !== "undefined" && q6Correct) ? 2.0 : 0.0;
+      const _totalScoreStr = (_part1Score + _part2Score + _part3Score).toFixed(1);
+
+      const _totalEl = document.getElementById("entryTotalScore");
+      if (_totalEl) _totalEl.value = _totalScoreStr;
+      formData.set("entry.180077858", _totalScoreStr);
+      // -----------------------------------------------------------------
+
 
       try {
         await fetch(GOOGLE_FORM_ACTION_URL, {

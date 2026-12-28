@@ -23,6 +23,11 @@
   .btn:hover{filter:brightness(1.08)}
   .btn-sec{background:#334155;color:var(--text)}
   .btn-ok{background:var(--ok);color:#052e16}
+  .btn-primary{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff}
+  .video-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .video-tab{background:#0b1220;color:#cbd5e1;border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
+  .video-tab.active{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:transparent}
+  .video-util{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
   .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:10px}
   .m-item{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
   .m-item small{display:block;color:var(--muted);font-size:.78rem}
@@ -72,17 +77,25 @@
   </div>
 
   <div class="card">
-    <h2>2. Video minh họa</h2>
-    <video controls preload="metadata" style="width:100%; border-radius:12px;">
-      <source src="./video_hoan_chinh.mp4" type="video/mp4">
-    </video>
-    <p class="caption">Video minh họa trực quan đang được cập nhật</p>
+    <h2>2. Video bài giảng Motion Graphic tương tác</h2>
+    <div class="video-tabs">
+      <button type="button" class="video-tab active" data-src="./de_bai.html">🎬 Video Minh họa Đề bài</button>
+      <button type="button" class="video-tab" data-src="./loi_giai.html">🧮 Video Lời giải chi tiết</button>
+    </div>
+    <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="video-util">
+      <span class="caption" style="margin:0;text-align:left;">Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</span>
+      <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+    </div>
   </div>
 
   <div class="card">
     <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
     <p><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
     <form id="quizForm">
+      <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
       <div class="row2">
         <div><label>Họ và tên</label><input type="text" id="studentName" required placeholder="Nguyễn Văn A"></div>
         <div><label>Lớp</label><input type="text" id="studentClass" required placeholder="12A1"></div>
@@ -139,6 +152,48 @@
 </div>
 
 <script>
+// === VIDEO MOTION GRAPHIC TỰ ĐỘNG CO GIÃN KHÔNG THANH TRƯỢT ===
+const videoFrame = document.getElementById('videoFrame');
+const openVideoTab = document.getElementById('openVideoTab');
+const videoTabs = document.querySelectorAll('.video-tab');
+let frameResizeObserver = null;
+
+function adjustVideoFrameHeight() {
+  try {
+    const doc = videoFrame.contentDocument;
+    if (!doc || !doc.body) return;
+    doc.documentElement.style.overflow = 'hidden';
+    doc.body.style.overflow = 'hidden';
+    const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+    if (h > 100) videoFrame.style.height = h + 'px';
+  } catch (e) {}
+}
+
+videoFrame.addEventListener('load', () => {
+  adjustVideoFrameHeight();
+  try {
+    const doc = videoFrame.contentDocument;
+    if (frameResizeObserver) frameResizeObserver.disconnect();
+    if (window.ResizeObserver && doc && doc.body) {
+      frameResizeObserver = new ResizeObserver(adjustVideoFrameHeight);
+      frameResizeObserver.observe(doc.body);
+    }
+  } catch (e) {}
+});
+
+window.addEventListener('resize', adjustVideoFrameHeight);
+
+videoTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    videoTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const src = tab.getAttribute('data-src');
+    videoFrame.src = src;
+    openVideoTab.href = src;
+  });
+});
+
+// === MÔ PHỎNG TƯƠNG TÁC ===
 const A = 2.7, B = 6.4;
 const THETA_OPT_DEG = Math.atan(0.75) * 180 / Math.PI;
 const L_MIN = 12.5;
@@ -308,7 +363,7 @@ optBtn.addEventListener('click', () => {
 slider.addEventListener('input', () => updateUI(parseFloat(slider.value)));
 updateUI(parseFloat(slider.value));
 
-// Google Form submission
+// === CHẤM ĐIỂM THANG 10 & GỬI GOOGLE FORM ===
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
 document.getElementById('quizForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -316,22 +371,57 @@ document.getElementById('quizForm').addEventListener('submit', async (e) => {
   btn.disabled = true; btn.textContent = 'Đang gửi...';
   const fd = new FormData();
   const val = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+
+  const q1 = val('q1');
+  const q2 = val('q2');
+  const q3 = val('q3');
+  const q4 = val('q4');
+  const q5a = val('q5a');
+  const q5b = val('q5b');
+  const q5c = val('q5c');
+  const q5d = val('q5d');
+  const q6Raw = document.getElementById('q6').value.trim();
+
+  // Tự động chấm điểm thang 10
+  let part1Score = 0;
+  if (q1 === 'A') part1Score += 1.0; // L(θ) = 2.7/sinθ + 6.4/cosθ
+  if (q2 === 'B') part1Score += 1.0; // tanθ_0 = (2.7/6.4)^(1/3) = 3/4
+  if (q3 === 'C') part1Score += 1.0; // L_min = 12.5 m
+  if (q4 === 'A') part1Score += 1.0; // OA = 10 m; OB = 7.5 m
+
+  let tfCorrect = 0;
+  if (q5a === 'Đúng') tfCorrect++;
+  if (q5b === 'Sai') tfCorrect++;  // Nghịch biến trên (0; θ0) và đồng biến trên (θ0; π/2)
+  if (q5c === 'Sai') tfCorrect++;  // 12.8 > 12.5 nên không đi qua được
+  if (q5d === 'Sai') tfCorrect++;  // Không tăng gấp 2 lần
+  const part2Score = tfCorrect === 4 ? 4.0 : tfCorrect === 3 ? 2.0 : tfCorrect === 2 ? 1.0 : tfCorrect === 1 ? 0.4 : 0.0;
+
+  const q6Num = parseFloat(q6Raw.replace(',', '.'));
+  const part3Score = (!Number.isNaN(q6Num) && Math.abs(q6Num - 34.56) < 0.05) ? 2.0 : 0.0; // S_min = 2*a*b = 2*2.7*6.4 = 34.56 m²
+
+  const totalScore = part1Score + part2Score + part3Score;
+  const totalScoreStr = totalScore.toFixed(1);
+
+  document.getElementById('entryTotalScore').value = totalScoreStr;
+
   fd.append('entry.980969918', '2026-12-20_Toi_Uu_Thanh_Thep_Qua_Goc_Hanh_Lang');
+  fd.append('entry.180077858', totalScoreStr);
   fd.append('entry.36965356', document.getElementById('studentName').value.trim());
   fd.append('entry.100231852', document.getElementById('studentClass').value.trim());
-  fd.append('entry.963995213', val('q1'));
-  fd.append('entry.630697823', val('q2'));
-  fd.append('entry.1812337632', val('q3'));
-  fd.append('entry.386971324', val('q4'));
-  fd.append('entry.242055718', val('q5a'));
-  fd.append('entry.1875323159', val('q5b'));
-  fd.append('entry.337845801', val('q5c'));
-  fd.append('entry.1886196735', val('q5d'));
-  fd.append('entry.296083013', document.getElementById('q6').value.trim());
+  fd.append('entry.963995213', q1);
+  fd.append('entry.630697823', q2);
+  fd.append('entry.1812337632', q3);
+  fd.append('entry.386971324', q4);
+  fd.append('entry.242055718', q5a);
+  fd.append('entry.1875323159', q5b);
+  fd.append('entry.337845801', q5c);
+  fd.append('entry.1886196735', q5d);
+  fd.append('entry.296083013', q6Raw);
+
   try {
     await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd });
     msg.style.color = '#4ade80';
-    msg.textContent = 'Nộp bài thành công! Hệ thống đã gửi kết quả về giáo viên.';
+    msg.innerHTML = `✅ Nộp bài thành công! Tổng điểm: <strong style="color:#fbbf24;">${totalScoreStr} / 10</strong> (P1: ${part1Score.toFixed(1)}/4.0đ · P2: ${part2Score.toFixed(1)}/4.0đ · P3: ${part3Score.toFixed(1)}/2.0đ)`;
     document.getElementById('solutionUnlockBox').style.display = 'block';
     btn.textContent = 'Đã nộp bài';
   } catch (err) {

@@ -1,0 +1,156 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textbf{TOÁN 12 (GDPT 2018) -- ỨNG DỤNG ĐẠO HÀM}}
+\rhead{\small\textbf{Phiếu học tập}}
+\cfoot{\small Trang \thepage}
+\setlength{\headheight}{15pt}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+
+\tcbset{
+  colback=blue!3!white,
+  colframe=primary,
+  fonttitle=\bfseries,
+  arc=3pt,
+  boxrule=0.8pt
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12}\\[6pt]
+  {\large\bfseries TỐI ƯU CHI PHÍ CHẾ TẠO BỒN KHÍ LPG HÌNH TRỤ HAI ĐẦU BÁN CẦU}\\[8pt]
+  \begin{tabular}{|p{7.5cm}|p{4.5cm}|p{3.5cm}|}
+    \hline
+    \textbf{Họ và tên:} & \textbf{Lớp:} & \textbf{Điểm:} \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[title=I. TÓM TẮT LÝ THUYẾT]
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Mô hình hình học bồn hình trụ gắn hai đầu bán cầu} (bán kính $r > 0$, chiều dài phần thân trụ $h \ge 0$):
+    \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+      \item Hai chỏm bán cầu ghép lại thành một hình cầu bán kính $r$.
+      \item Tổng thể tích: $V = \pi r^2 h + \dfrac{4}{3}\pi r^3$.
+      \item Diện tích phần vỏ trụ (không tính đáy): $S_{\text{trụ}} = 2\pi r h$.
+      \item Diện tích hai chỏm bán cầu: $S_{\text{cầu}} = 4\pi r^2$.
+      \item Tổng chiều dài bồn: $L = h + 2r$.
+    \end{itemize}
+  \item \textbf{Quy trình tìm giá trị nhỏ nhất của hàm chi phí thực tế:}
+    \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+      \item \textit{Bước 1:} Từ điều kiện thể tích cố định $V$, biểu diễn $h$ theo $r$ và xác định miền xác định ($r > 0,\ h \ge 0$).
+      \item \textit{Bước 2:} Thiết lập hàm tổng chi phí $C(r) = c_1 S_{\text{trụ}}(r) + c_2 S_{\text{cầu}}(r)$, trong đó $c_1, c_2 > 0$ là đơn giá vật liệu và gia công tương ứng.
+      \item \textit{Bước 3:} Tính đạo hàm $C'(r)$, giải phương trình $C'(r) = 0$ trên miền xác định, lập bảng biến thiên để kết luận điểm đạt cực tiểu và giá trị nhỏ nhất $C_{\min}$.
+    \end{itemize}
+  \item \textbf{Nhận xét nhanh (trường hợp tổng quát):} Với $V = \pi k$ cố định ($r_{\max} = \sqrt[3]{\frac{3k}{4}}$), hàm $C(r)$ đạt giá trị nhỏ nhất tại
+    $$r^* = \sqrt[3]{\frac{c_1}{3c_2 - 2c_1}} \cdot r_{\max} \quad (c_2 \ge c_1).$$
+    Khi $c_2 = c_1$ thì $r^* = r_{\max}$ ($h^* = 0$, bồn hình cầu có diện tích bề mặt nhỏ nhất).
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[title=II. VÍ DỤ MINH HỌA, colframe=accent, colback=teal!3!white]
+\textbf{Bài toán.} Một doanh nghiệp năng lượng cần thiết kế một bồn chứa khí hóa lỏng (LPG) đặt nằm ngang gồm phần thân hình trụ bán kính đáy $r\ (\text{m})$, chiều dài $h\ (\text{m})$ và hai đầu hàn kín bằng hai chỏm bán cầu cùng bán kính $r\ (\text{m})$, với tổng thể tích cố định $V = 144\pi\ (\text{m}^3)$. Biết đơn giá vật liệu và gia công phần vỏ trụ là $3$ triệu đồng/$\text{m}^2$, đơn giá chế tạo hai chỏm bán cầu là $6$ triệu đồng/$\text{m}^2$ (bỏ qua độ dày thành bồn). Tìm $r$ và $h$ để tổng chi phí chế tạo $C(r)$ nhỏ nhất, và tính chi phí tối thiểu đó.
+
+\medskip
+\textbf{Lời giải.}
+\begin{itemize}[leftmargin=1.3em,itemsep=3pt]
+  \item Từ $V = \pi r^2 h + \dfrac{4}{3}\pi r^3 = 144\pi$, suy ra $h = \dfrac{144}{r^2} - \dfrac{4}{3}r$.
+  \item Điều kiện thực tế: $r > 0$ và $h \ge 0 \iff \dfrac{4}{3}r^3 \le 144 \iff r^3 \le 108 \iff 0 < r \le 3\sqrt[3]{4}$.
+  \item Diện tích phần vỏ trụ và hai chỏm bán cầu lần lượt là:
+    $$S_{\text{trụ}} = 2\pi r\left(\frac{144}{r^2} - \frac{4}{3}r\right) = \pi\left(\frac{288}{r} - \frac{8}{3}r^2\right), \qquad S_{\text{cầu}} = 4\pi r^2.$$
+  \item Hàm tổng chi phí (đơn vị: triệu đồng):
+    $$C(r) = 3S_{\text{trụ}} + 6S_{\text{cầu}} = \pi\left(\frac{864}{r} - 8r^2 + 24r^2\right) = 16\pi\left(\frac{54}{r} + r^2\right).$$
+  \item Đạo hàm:
+    $$C'(r) = 16\pi\left(-\frac{54}{r^2} + 2r\right) = \frac{32\pi(r^3 - 27)}{r^2}.$$
+    Trên $(0; 3\sqrt[3]{4}]$, $C'(r) = 0 \iff r = 3$.
+    Ta có $C'(r) < 0$ với $r \in (0; 3)$ và $C'(r) > 0$ với $r \in (3; 3\sqrt[3]{4}]$.
+  \item Do đó, $C(r)$ đạt giá trị nhỏ nhất duy nhất tại $r^* = 3\ (\text{m})$, suy ra
+    $$h^* = \frac{144}{3^2} - \frac{4}{3}\cdot 3 = 12\ (\text{m}), \qquad L^* = h^* + 2r^* = 18\ (\text{m}).$$
+  \item Chi phí tối thiểu:
+    $$C_{\min} = C(3) = 16\pi\left(\frac{54}{3} + 3^2\right) = 432\pi \approx 1357{,}17\ (\text{triệu đồng}).$$
+    Đặc biệt, tại $r^* = 3\ \text{m}$, chi phí vỏ trụ và chi phí hai chỏm bán cầu bằng nhau ($216\pi$ triệu đồng mỗi phần).
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\section*{\color{primary} III. BÀI TẬP LUYỆN TẬP}
+
+\subsection*{Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+
+\noindent\textbf{Câu 1.} Trong bài toán thiết kế bồn chứa khí LPG thể tích $V = 144\pi\ (\text{m}^3)$, điều kiện xác định của bán kính $r\ (\text{m})$ để tồn tại phần thân trụ ($h \ge 0$) là:
+
+\begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+  \textbf{A.} $0 < r \le 3\sqrt[3]{4}$. & \textbf{B.} $0 < r \le 3\sqrt[3]{2}$. \\[4pt]
+  \textbf{C.} $0 < r \le 6$. & \textbf{D.} $0 < r \le 4\sqrt[3]{3}$. \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\textbf{Câu 2.} Biểu thức chiều dài phần thân trụ $h(r)$ (đơn vị: m) và tổng chi phí chế tạo $C(r)$ (đơn vị: triệu đồng) theo bán kính $r$ lần lượt là:
+
+\begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+  \textbf{A.} $h(r) = \dfrac{144}{r^2} - \dfrac{4}{3}r;\ C(r) = 16\pi\left(\dfrac{54}{r} + r^2\right)$. & \textbf{B.} $h(r) = \dfrac{144}{r^2} - \dfrac{2}{3}r;\ C(r) = 16\pi\left(\dfrac{54}{r} + 2r^2\right)$. \\[10pt]
+  \textbf{C.} $h(r) = \dfrac{72}{r^2} - \dfrac{4}{3}r;\ C(r) = 12\pi\left(\dfrac{36}{r} + r^2\right)$. & \textbf{D.} $h(r) = \dfrac{144}{r^2} - \dfrac{4}{3}r;\ C(r) = 16\pi\left(\dfrac{27}{r} + r^2\right)$. \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\textbf{Câu 3.} Tại phương án có chi phí chế tạo nhỏ nhất, tỉ số giữa chiều dài toàn bộ bồn $L^* = h^* + 2r^*$ và đường kính đáy $2r^*$ bằng bao nhiêu?
+
+\begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+  \textbf{A.} $2$. & \textbf{B.} $3$. \\[4pt]
+  \textbf{C.} $\dfrac{5}{2}$. & \textbf{D.} $4$. \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\textbf{Câu 4.} Nếu một nhà sản xuất giữ nguyên thể tích $V = 144\pi\ (\text{m}^3)$ nhưng đơn giá phần vỏ trụ là $c_1 = 2$ triệu đồng/$\text{m}^2$ và đơn giá hai chỏm bán cầu là $c_2 = 6$ triệu đồng/$\text{m}^2$ (gấp $3$ lần phần vỏ trụ), thì bán kính tối ưu $r_1\ (\text{m})$ bằng:
+
+\begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+  \textbf{A.} $r_1 = \sqrt[3]{\dfrac{108}{7}}$. & \textbf{B.} $r_1 = 3$. \\[8pt]
+  \textbf{C.} $r_1 = \sqrt[3]{12}$. & \textbf{D.} $r_1 = \sqrt[3]{\dfrac{54}{5}}$. \\
+\end{tabular}
+
+\subsection*{Phần 2. Trắc nghiệm đúng sai (1 câu -- 4 ý)}
+
+\noindent\textbf{Câu 5.} Xét mô hình bồn chứa khí LPG thể tích $V = 144\pi\ (\text{m}^3)$ với đơn giá vỏ trụ $3$ triệu đồng/$\text{m}^2$ và đơn giá hai chỏm bán cầu $6$ triệu đồng/$\text{m}^2$ trên miền $r \in (0; 3\sqrt[3]{4}]$. Xét tính đúng hoặc sai của mỗi mệnh đề sau:
+
+\medskip
+\begin{tabular}{|c|p{11.8cm}|c|c|}
+  \hline
+  \textbf{Ý} & \textbf{Mệnh đề} & \textbf{Đúng} & \textbf{Sai} \\
+  \hline
+  \textbf{a)} & Khi $r = 3\ \text{m}$, chi phí làm phần vỏ trụ đúng bằng chi phí làm hai chỏm bán cầu và đều bằng $216\pi$ triệu đồng. & $\square$ & $\square$ \\
+  \hline
+  \textbf{b)} & Hàm tổng chi phí $C(r)$ đồng biến trên khoảng $(0; 3)$ và nghịch biến trên khoảng $(3; 3\sqrt[3]{4})$. & $\square$ & $\square$ \\
+  \hline
+  \textbf{c)} & Nếu chế tạo bồn thành một hình cầu trọn vẹn ($h = 0$), tổng diện tích bề mặt vỏ bồn sẽ nhỏ hơn so với phương án tối ưu chi phí ($r = 3\ \text{m}$), nhưng tổng chi phí chế tạo lại cao hơn $432\pi(\sqrt[3]{2} - 1)$ triệu đồng. & $\square$ & $\square$ \\
+  \hline
+  \textbf{d)} & Với ngân sách chế tạo không vượt quá $496\pi$ triệu đồng, bán kính $r$ chỉ có thể chọn trong đoạn $[2; 4]\ (\text{m})$. & $\square$ & $\square$ \\
+  \hline
+\end{tabular}
+
+\subsection*{Phần 3. Trắc nghiệm trả lời ngắn (1 câu)}
+
+\noindent\textbf{Câu 6.} Nếu đơn vị thi công chọn bán kính bồn $r = 4\ \text{m}$ thay vì bán kính tối ưu $r^* = 3\ \text{m}$ (giữ nguyên thể tích $V = 144\pi\ \text{m}^3$ và đơn giá đã cho), thì tổng chi phí chế tạo sẽ \textbf{tăng thêm} bao nhiêu triệu đồng? \textit{(Làm tròn kết quả đến hàng đơn vị)}
+
+\medskip
+\noindent\textbf{Đáp số:} \rule{4cm}{0.4pt} (triệu đồng)
+
+\end{document}

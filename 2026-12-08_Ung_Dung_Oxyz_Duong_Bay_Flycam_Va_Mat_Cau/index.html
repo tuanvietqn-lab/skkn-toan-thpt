@@ -465,7 +465,8 @@
       <form id="homeworkForm">
         <input type="hidden" id="entryTopic" name="entry.980969918" value="" />
 
-        <div class="form-grid-info">
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="form-grid-info">
           <div class="field-group">
             <label for="studentName">Họ và tên học sinh *</label>
             <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Lê Hoàng Nam" required />
@@ -1005,6 +1006,12 @@
 
       const syncNote = document.getElementById("syncNote");
       try {
+      if (typeof totalScore !== 'undefined') {
+        formData.set("entry.180077858", Number(totalScore).toFixed(1));
+        const _tsEl = document.getElementById("entryTotalScore");
+        if (_tsEl) _tsEl.value = Number(totalScore).toFixed(1);
+      }
+
         await fetch(GOOGLE_FORM_ACTION_URL, {
           method: "POST",
           mode: "no-cors",

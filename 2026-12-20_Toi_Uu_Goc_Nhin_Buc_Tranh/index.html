@@ -103,7 +103,8 @@
     <h2>3. Phiếu học tập &amp; Nộp bài trực tuyến</h2>
     <p style="margin:0 0 12px"><a class="btn" href="./phieu_hoc_tap.pdf" target="_blank">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a></p>
     <form id="quizForm">
-      <div class="meta-row">
+              <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="meta-row">
         <div><label for="hoTen"><strong>Họ và tên *</strong></label><input id="hoTen" type="text" required placeholder="Nhập họ và tên"></div>
         <div><label for="lop"><strong>Lớp *</strong></label><input id="lop" type="text" required placeholder="Ví dụ: 12A1"></div>
       </div>
@@ -285,6 +286,26 @@ document.getElementById('quizForm').addEventListener('submit', async e => {
   });
   btn.disabled = true; btn.textContent = '⏳ Đang gửi...';
   try {
+      // --- TỰ ĐỘNG TÍNH TỔNG ĐIỂM (THANG 10) NẾU CÓ ---
+      try {
+        let _score = null;
+        if (typeof totalScore !== "undefined") _score = Number(totalScore);
+        else if (typeof score !== "undefined") _score = Number(score);
+        else if (typeof part1Score !== "undefined" && typeof part2Score !== "undefined" && typeof part3Score !== "undefined") {
+          _score = Number(part1Score) + Number(part2Score) + Number(part3Score);
+        }
+        if (_score !== null && !Number.isNaN(_score)) {
+          const _sStr = _score.toFixed(1);
+          const _tsEl = document.getElementById("entryTotalScore");
+          if (_tsEl) _tsEl.value = _sStr;
+          if (typeof data !== "undefined" && data.set) {
+            data.set("entry.180077858", _sStr);
+          } else if (typeof data !== "undefined" && data.append) {
+            data.append("entry.180077858", _sStr);
+          }
+        }
+      } catch (_err) {}
+
     await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse', {
       method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString()
     });

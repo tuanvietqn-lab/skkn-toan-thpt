@@ -1,0 +1,58 @@
+Thực hiện quy trình tạo khung học liệu số Toán 12 (GDPT 2018) siêu tiết kiệm token tại thư mục `C:\Users\Vietnam\.gemini\antigravity\scratch`.
+QUY TẮC TỐI ƯU TOKEN: Tuyệt đối KHÔNG chạy python/manim render video, KHÔNG chạy pdflatex biên dịch PDF, KHÔNG chạy kiểm thử trình duyệt, KHÔNG chạy lệnh git trên terminal. Chỉ tạo mã nguồn tệp văn bản và cập nhật JSON.
+
+1. Chọn chủ đề & Tạo thư mục chuẩn:
+- Đọc `danh_sach_da_lam.txt` (tạo mới nếu chưa có). Kiểm tra ưu tiên theo thứ tự:
+  + Nếu tồn tại tệp ảnh `bai_toan_moi.png` (hoặc `bai_toan_moi.jpg`): Mở đọc trực tiếp nội dung đề bài và hình vẽ từ ảnh này để làm chủ đề chính, sau đó đổi tên/xóa tệp ảnh này để tránh lặp lại ở lần chạy sau.
+  + Nếu không có ảnh nhưng tệp `bai_toan_moi.txt` có nội dung: Lấy bài toán từ tệp đó và xóa trắng `bai_toan_moi.txt` sau khi hoàn tất.
+  + Nếu cả hai đều trống: Tự chọn 01 bài toán Toán 12 thực tế hoặc phân hóa cao (thi TN THPT) chưa có trong `danh_sach_da_lam.txt`.
+- Tạo thư mục mới dạng `YYYY-MM-DD_Ten_Chu_De_Khong_Dau` và ghi tên chủ đề vào cuối `danh_sach_da_lam.txt`.
+
+2. Tạo 2 tệp mã nguồn gọn nhẹ (KHÔNG đọc tệp mẫu cũ để tiết kiệm token):
+- Tệp 1: `phieu_hoc_tap.tex`
+  + Viết mã LaTeX chuẩn UTF-8/T5/babel[vietnamese] gồm: tóm tắt lý thuyết, 1 ví dụ minh họa có lời giải và 6 câu hỏi luyện tập (4 câu trắc nghiệm 4 lựa chọn, 1 câu đúng/sai 4 ý, 1 câu trả lời ngắn) khớp 100% với bộ câu hỏi trên web. Không biên dịch PDF, không ghi ngày trên phiếu.
+
+- Tệp 2: `index.html` (CSS dark-mode gọn nhẹ, hiển thị đẹp trên máy tính và điện thoại, LƯU CHUẨN UTF-8)
+  + CÔNG THỨC TOÁN HỌC (BẮT BUỘC):
+    * Trong thẻ `<head>`, nhúng cấu hình MathJax v3 hỗ trợ `$ ... $` và `$$ ... $$`:
+      `<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>`
+      `<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>`
+    * Trong thẻ `<style>`, bắt buộc thêm dòng chống lệch chân chữ công thức:
+      `mjx-container{margin:0 2px !important;vertical-align:baseline !important;}`
+    * Toàn bộ công thức toán trong đề bài và 6 câu trắc nghiệm PHẢI viết bằng LaTeX chuẩn đặt trong cặp dấu `$ ... $` (như `$\overrightarrow{AB}$`, `$\sqrt{x^2+16}$`, `$\frac{32}{3}$`, `$\le$`, `$\in$`), KHÔNG gõ ký tự thô như `√` hay `x²`.
+  + Đầu trang: `<header>` tên chuyên đề, ngay bên dưới đặt khung độc lập `<div class="problem-box">` tiêu đề `📌 ĐỀ BÀI TOÁN THỰC TẾ` ghi đầy đủ đề bài.
+  + Mục 1 (Mô phỏng tương tác): Canvas HTML5 trực quan + thanh trượt tham số khớp số liệu đề bài, có nút **Play/Pause** chạy tự động, nút đặt giá trị tối ưu, bảng chỉ số thời gian thực và **đồ thị biến thiên đồng bộ** bên cạnh hình vẽ hình học.
+  + Mục 2 (Video Bài giảng Motion Graphic tương tác - chuẩn GitHub Pages, TỰ ĐỘNG CO GIÃN KHÔNG THANH TRƯỢT):
+    * Tạo thanh chọn nhanh 2 nút chuyển đổi nguồn phát cho iframe:
+      1) `🎬 Video Minh họa Đề bài` (mặc định, nạp `./de_bai.html`)
+      2) `🧮 Video Lời giải chi tiết` (nạp `./loi_giai.html`)
+    * KHÔNG ép cứng khung tỉ lệ 16:9 (`padding-bottom: 56.25%`) vì file `de_bai.html` và `loi_giai.html` còn chứa thanh điều khiển bên dưới video. Thay vào đó, tạo khung bọc `<div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">` chứa thẻ:
+      `<iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+    * Viết đoạn JavaScript tự động co giãn chiều cao `videoFrame` khớp 100% nội dung bên trong và loại bỏ hoàn toàn thanh trượt:
+      - Khi sự kiện `videoFrame.onload` kích hoạt (kể cả lúc mới mở trang lẫn lúc bấm chuyển tab giữa `./de_bai.html` và `./loi_giai.html`), truy cập `doc = videoFrame.contentDocument` (trong khối `try { ... } catch(e) {}` để an toàn khi chạy cục bộ):
+        + Gán `doc.documentElement.style.overflow = 'hidden'; doc.body.style.overflow = 'hidden';` để chắc chắn không hiện thanh trượt bên trong iframe.
+        + Tính chiều cao thực tế `h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight)` và gán `videoFrame.style.height = h + 'px'`.
+        + Gắn `new ResizeObserver(...)` lên `doc.body` và lắng nghe sự kiện `window.addEventListener('resize', ...)` để tự động cập nhật lại `videoFrame.style.height` mỗi khi màn hình co giãn (PC / điện thoại) hoặc khi nội dung bên trong đổi chiều cao.
+    * Ngay bên dưới khung chiếu, đặt thanh tiện ích gọn gàng gồm dòng hướng dẫn cho học sinh ("Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng") và 1 nút mở rộng tự cập nhật theo tab đang chọn: `<a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>`.
+    * Tuyệt đối KHÔNG hiện ghi chú giáo viên hay hướng dẫn biên dịch.
+  + Mục 3 (Phiếu & Nộp bài Google Form + Tự động chấm Tổng điểm thang 10):
+    * Thanh nút tài liệu đặt cạnh nhau gồm đúng 2 nút (KHÔNG gắn link `.tex`):
+      1) `<a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem & Tải Phiếu học tập (.pdf)</a>`
+      2) `<a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>`
+    * Bộ 6 câu hỏi trắc nghiệm (4 câu ABCD chia lưới 2 cột, 1 câu Đúng/Sai 4 ý dùng nút chọn radio Đúng/Sai, 1 câu trả lời ngắn) gửi POST no-cors về `https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse` với các trường:
+      - Chủ đề: `entry.980969918` (gán tên thư mục mới)
+      - Tổng điểm (thang 10): `<input type="hidden" id="entryTotalScore" name="entry.180077858" value="">`
+      - Họ tên: `entry.36965356`, Lớp: `entry.100231852`
+      - Câu 1: `entry.963995213`, Câu 2: `entry.630697823`, Câu 3: `entry.1812337632`, Câu 4: `entry.386971324`
+      - Câu 5a: `entry.242055718`, Câu 5b: `entry.1875323159`, Câu 5c: `entry.337845801`, Câu 5d: `entry.1886196735`
+      - Câu 6: `entry.296083013`
+    * BẮT BUỘC tính tổng điểm TRƯỚC khi gọi `fetch(...)` để tự động gửi kèm về Google Form:
+      - Thang điểm 10: **Phần 1** (4 câu ABCD, mỗi câu đúng `1.0` điểm, tối đa `4.0`đ); **Phần 2** (Câu 5 Đúng/Sai: đúng 1 ý `0.4`đ, 2 ý `1.0`đ, 3 ý `2.0`đ, 4 ý `4.0`đ, tối đa `4.0`đ); **Phần 3** (Câu 6 trả lời ngắn đúng `2.0`đ).
+      - Gán `totalScoreStr = totalScore.toFixed(1)` vào `document.getElementById('entryTotalScore').value` và `formData.set('entry.180077858', totalScoreStr)` trước khi đóng gói `URLSearchParams` và gửi `POST`.
+      - Hiển thị rõ **Tổng điểm: X.X / 10** kèm điểm chi tiết từng phần và đối chiếu từng câu (có MathJax render lại).
+    * Khung mở khóa bài giải (`id="solutionUnlockBox"`, mặc định `style="display: none;"`) đặt dưới thông báo nộp bài, chứa nút tải `./loi_giai_chi_tiet.pdf`, chỉ hiện `display: block` sau khi nộp bài thành công.
+
+3. Cập nhật Trang chủ:
+- Chèn bài mới lên VỊ TRÍ ĐẦU TIÊN (index 0) của tệp `lessons.json` tại thư mục gốc (ĐẢM BẢO LƯU CHUẨN UTF-8 không BOM để không lỗi font tiếng Việt):
+  `{"id": "[Ten_Thu_Muc]", "title": "[Tên bài tiếng Việt]", "date": "[YYYY-MM-DD]", "summary": "[Tóm tắt 1 câu]", "path": "./[Ten_Thu_Muc]/index.html", "pdf": "./[Ten_Thu_Muc]/phieu_hoc_tap.pdf"}`
+- Dừng lại sau khi lưu xong tệp để người dùng tự đẩy lên GitHub qua GitHub Desktop.
