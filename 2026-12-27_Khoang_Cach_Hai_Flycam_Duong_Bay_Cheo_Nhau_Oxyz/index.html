@@ -156,8 +156,8 @@
       <button type="button" class="btn active" id="tabDeBai" onclick="switchVideo('./de_bai.html', this)">🎬 Video Minh họa Đề bài</button>
       <button type="button" class="btn" id="tabLoiGiai" onclick="switchVideo('./loi_giai.html', this)">🧮 Video Lời giải chi tiết</button>
     </div>
-    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
-      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
     <div class="video-utils">
       <span>Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</span>
@@ -717,6 +717,45 @@ document.getElementById("quizForm").addEventListener("submit", async e => {
   btn.disabled = false;
   btn.textContent = "📨 Nộp lại bài";
 });
+
+// === TỰ ĐỘNG CO GIÃN CHIỀU CAO IFRAME VIDEO (KHÔNG THANH KÉO) ===
+(function() {
+  const videoFrame = document.getElementById('videoFrame');
+  if (!videoFrame) return;
+  let frameResizeObserver = null;
+
+  function adjustVideoFrameHeight() {
+    try {
+      const doc = videoFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      doc.documentElement.style.overflow = 'hidden';
+      doc.body.style.overflow = 'hidden';
+      const h = Math.max(
+        doc.body.scrollHeight,
+        doc.documentElement.scrollHeight,
+        doc.body.offsetHeight
+      );
+      if (h > 100) videoFrame.style.height = (h + 8) + 'px';
+    } catch (e) {}
+  }
+
+  videoFrame.addEventListener('load', () => {
+    adjustVideoFrameHeight();
+    setTimeout(adjustVideoFrameHeight, 250);
+    setTimeout(adjustVideoFrameHeight, 800);
+    try {
+      const doc = videoFrame.contentDocument;
+      if (frameResizeObserver) frameResizeObserver.disconnect();
+      if (window.ResizeObserver && doc && doc.body) {
+        frameResizeObserver = new ResizeObserver(adjustVideoFrameHeight);
+        frameResizeObserver.observe(doc.body);
+      }
+    } catch (e) {}
+  });
+
+  window.addEventListener('resize', adjustVideoFrameHeight);
+})();
+
 </script>
 </body>
 </html>
