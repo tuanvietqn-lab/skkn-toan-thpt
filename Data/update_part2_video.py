@@ -1,5 +1,6 @@
 import os
 import re
+import shutil
 
 NEW_CSS = """
   .btn-primary{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff}
@@ -9,8 +10,7 @@ NEW_CSS = """
   .video-util{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
 """
 
-NEW_PART2_INNER = """<h2>2. Video bài giảng Motion Graphic tương tác</h2>
-    <div class="video-tabs">
+VIDEO_BODY = """    <div class="video-tabs">
       <button type="button" class="video-tab active" data-src="./de_bai.html">🎬 Video Minh họa Đề bài</button>
       <button type="button" class="video-tab" data-src="./loi_giai.html">🧮 Video Lời giải chi tiết</button>
     </div>
@@ -68,10 +68,56 @@ NEW_JS = """
 })();
 """
 
-PART2_PATTERN = re.compile(
-    r'(<(?:section|div)\s+class=["\']card["\']>\s*)<h2>\s*2\.[^<]*</h2>.*?(</(?:section|div)>)',
-    re.IGNORECASE | re.DOTALL
-)
+def find_matching_close(html, tag_name, content_start):
+    """Đếm độ sâu thẻ lồng nhau để tìm đúng thẻ đóng của khối card."""
+    depth = 1
+    token_re = re.compile(rf'<(/?){tag_name}\b[^>]*>', re.IGNORECASE)
+    for m in token_re.finditer(html, content_start):
+        if m.group(1) == '/':
+            depth -= 1
+        else:
+            depth += 1
+        if depth == 0:
+            return m.start()
+    return None
+
+def replace_part2(html):
+    # 1. Tìm tiêu đề Phần 2: <h2>2. ...</h2> hoặc <h3>2. ...</h3>
+    m_h2 = re.search(r'<h[23][^>]*>\s*2\.', html, re.IGNORECASE)
+    if not m_h2:
+        return html, False
+
+    # 2. Lùi lại tìm đúng thẻ card (<section ... class="...card..."> hoặc <div ... class="...card...">) bao ngoài
+    card_open_re = re.compile(
+        r'<(section|div)\b[^>]*class=["\'][^"\']*\bcard\b[^"\']*["\'][^>]*>',
+        re.IGNORECASE
+    )
+    candidates = list(card_open_re.finditer(html, 0, m_h2.start()))
+    if not candidates:
+        return html, False
+
+    m_card = candidates[-1]
+    tag_name = m_card.group(1).lower()
+    content_start = m_card.end()
+    end_idx = find_matching_close(html, tag_name, content_start)
+    if end_idx is None:
+        return html, False
+
+    old_inner = html[content_start:end_idx]
+    has_section_header = 'class="section-header"' in old_inner or "class='section-header'" in old_inner
+
+    if has_section_header:
+        header_html = (
+            '\n      <div class="section-header">\n'
+            '        <h2>2. Video bài giảng Motion Graphic tương tác</h2>\n'
+            '        <span class="section-sub">Xem minh họa đề bài và lời giải chi tiết có giọng đọc</span>\n'
+            '      </div>\n'
+        )
+    else:
+        header_html = '\n    <h2>2. Video bài giảng Motion Graphic tương tác</h2>\n'
+
+    new_html = html[:content_start] + header_html + VIDEO_BODY + "\n  " + html[end_idx:]
+    return new_html, True
 
 def main():
     index_path = os.path.join(os.getcwd(), "index.html")
@@ -86,22 +132,21 @@ def main():
         print("[SKIP] File index.html này đã có sẵn Phần 2 chuẩn mới.")
         return
 
-    if not PART2_PATTERN.search(content):
-        print("[WARN] Không tìm thấy khối Phần 2 (<h2>2. ...</h2>) trong index.html.")
+    # Tạo bản sao lưu an toàn trước khi sửa
+    backup_path = index_path + ".bak"
+    if not os.path.exists(backup_path):
+        shutil.copy2(index_path, backup_path)
+
+    content, ok = replace_part2(content)
+    if not ok:
+        print("[WARN] Không tìm thấy khối card chứa <h2>2. ...</h2> trong index.html.")
         return
 
-    # 1. Thay thế HTML Phần 2 (không thanh trượt)
-    content = PART2_PATTERN.sub(
-        lambda m: f"{m.group(1)}{NEW_PART2_INNER}\n  {m.group(2)}",
-        content,
-        count=1
-    )
-
-    # 2. Chèn CSS trước </style>
+    # Chèn CSS trước </style>
     if ".video-tabs" not in content and "</style>" in content:
         content = content.replace("</style>", NEW_CSS + "</style>", 1)
 
-    # 3. Chèn JS trước thẻ </script> cuối cùng
+    # Chèn JS trước </script> cuối cùng
     if "adjustVideoFrameHeight" not in content:
         last_script_close = content.rfind("</script>")
         if last_script_close != -1:
@@ -112,7 +157,8 @@ def main():
     with open(index_path, "w", encoding="utf-8") as f:
         f.write(content)
 
-    print("[OK] Đã cập nhật thành công Phần 2 cho index.html trong thư mục này!")
+    print("[OK] Đã cập nhật Phần 2 chuẩn mới (không thanh trượt, giữ nguyên bố cục)!")
+    print("     (Bản gốc đã được sao lưu tại: index.html.bak)")
 
 if __name__ == "__main__":
     main()
