@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minh họa đề bài: Dây đèn LED ngắn nhất (Oxyz)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --amber: #d97706;
+      --red: #dc2626;
+      --emerald: #059669;
+      --wav-ready: #10b981;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Quicksand', 'Baloo 2', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-mode {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .badge-mode.github {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .badge-status {
+      background: #f1f5f9;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .badge-status.ready {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .badge-status.busy {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    /* Stage */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      line-height: 0;
+    }
+
+    #stage {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      padding: 16px;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .overlay-box {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 16px 22px;
+      min-width: 260px;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+      line-height: 1.4;
+    }
+
+    .overlay-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .overlay-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Controls area */
+    .controls {
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #ffffff;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #seekBar {
+      flex: 1;
+      height: 6px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .time-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 82px;
+      text-align: right;
+    }
+
+    .scene-jumps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .scene-jumps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .btn-scene {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-scene:hover {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .btn-scene.active {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #60a5fa;
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .actions-left,
+    .actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voice-select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-play {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-play:hover:not(:disabled) {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .btn-wav {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .btn-wav.ready {
+      background: var(--wav-ready);
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 3px 10px -2px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-wav.ready:hover:not(:disabled) {
+      background: #059669;
+    }
+
+    .ready-tag {
+      display: none;
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .btn-wav.ready .ready-tag {
+      display: inline-block;
+    }
+
+    .btn-mp4 {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .btn-mp4:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    /* Partial error banner */
+    .error-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #991b1b;
+    }
+
+    .error-bar.show {
+      display: flex;
+    }
+
+    .error-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-err {
+      appearance: none;
+      border: 1px solid #fca5a5;
+      background: #ffffff;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-err:hover {
+      background: #fee2e2;
+    }
+
+    .notice-bar {
+      display: none;
+      font-size: 0.78rem;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+      padding: 6px 10px;
+    }
+
+    .notice-bar.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="card">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="title-group">
+          <h1>Minh họa đề bài: Dây đèn LED ngắn nhất (Oxyz)</h1>
+          <span class="badge badge-mode" id="modeBadge">Ưu tiên Gemini AI</span>
+        </div>
+        <span class="badge badge-status" id="statusBadge">Sẵn sàng phát</span>
+      </header>
+
+      <!-- Canvas 1280x720 -->
+      <div class="stage-wrap">
+        <canvas id="stage" width="1280" height="720"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-box">
+            <p class="overlay-title" id="overlayTitle">Đang xử lý...</p>
+            <div class="prog-track">
+              <div class="prog-fill" id="overlayProg"></div>
+            </div>
+            <p class="overlay-sub" id="overlaySub">Vui lòng chờ trong giây lát</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="timeline-row">
+          <input type="range" id="seekBar" min="0" max="36" step="0.02" value="0" aria-label="Thanh tua tiến trình" />
+          <span class="time-label" id="timeLabel">0:00 / 0:36</span>
+        </div>
+
+        <div class="scene-jumps">
+          <button type="button" class="btn-scene active" data-scene="0" id="btnScene0">Cảnh 1 · Bối cảnh</button>
+          <button type="button" class="btn-scene" data-scene="1" id="btnScene1">Cảnh 2 · Cây trái</button>
+          <button type="button" class="btn-scene" data-scene="2" id="btnScene2">Cảnh 3 · Cây phải</button>
+          <button type="button" class="btn-scene" data-scene="3" id="btnScene3">Cảnh 4 · Câu hỏi</button>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <select id="voiceSelect" class="voice-select" aria-label="Chọn giọng đọc">
+              <option value="female">Cô giáo (Aoede)</option>
+              <option value="male">Thầy giáo (Charon)</option>
+            </select>
+            <button type="button" class="btn btn-play" id="btnPlay">▶ Phát Video</button>
+            <button type="button" class="btn" id="btnPause">⏸ Tạm dừng</button>
+            <button type="button" class="btn" id="btnReplay">↺ Xem lại</button>
+          </div>
+
+          <div class="actions-right">
+            <button type="button" class="btn btn-wav" id="btnWav">
+              ⬇ Tải âm thanh (.wav) <span class="ready-tag">Sẵn sàng</span>
+            </button>
+            <button type="button" class="btn btn-mp4" id="btnMp4">⬇ Xuất Video MP4 (Chèn PowerPoint)</button>
+          </div>
+        </div>
+
+        <div class="error-bar" id="errorBar">
+          <span id="errorText">Một số cảnh âm thanh AI chưa tạo được.</span>
+          <div class="error-actions">
+            <button type="button" class="btn-err" id="btnRetryFailed">⟳ Thử lại cảnh lỗi</button>
+            <button type="button" class="btn-err" id="btnUseFallback">Dùng giọng trình duyệt dự phòng</button>
+          </div>
+        </div>
+
+        <div class="notice-bar" id="noticeBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH ÂM THANH (Chỉnh 1 dòng khi đưa lên GitHub Pages)
+    // =========================================================================
+    const AUDIO_MODE = 'github_first'; // Mặc định 'gemini_first' trong Gemini; đổi thành 'github_first' khi đăng GitHub Pages
+    const GAP_SECONDS = 0.75;          // Khoảng lặng chuẩn chèn giữa hai cảnh liên tiếp (giây)
+    const apiKey = "";                 // Giữ trống "" khi đưa lên GitHub để tránh lộ khóa API
+
+    // Ánh xạ 2 file âm thanh cục bộ đặt cùng thư mục với file HTML trên GitHub
+    const LOCAL_WAV_FILES = {
+      female: 'am-thanh-day-den-led-oxyz-nu.wav',
+      male: 'am-thanh-day-den-led-oxyz-nam.wav'
+    };
+
+    const MP4_FILENAME = 'Minh họa đề bài Dây đèn LED ngắn nhất (Oxyz).mp4';
+
+    // =========================================================================
+    // KỊCH BẢN 4 CẢNH CHUẨN XÁC (CHỈ MINH HỌA ĐỀ BÀI — KHÔNG GIẢI BÀI)
+    // =========================================================================
+    const SCENES = [
+      {
+        label: 'Cảnh 1 · Bối cảnh',
+        shortTitle: 'Bối cảnh',
+        defaultDuration: 8.5,
+        subtitle: 'Chào các em! Trong một căn phòng hình hộp chữ nhật gắn hệ trục tọa độ Oxyz với đơn vị là mét, người ta trang trí hai cây thông Noel tuyệt đẹp ở gần hai bức tường Oxz và Oyz.',
+        ttsText: 'Chào các em! Trong một căn phòng hình hộp chữ nhật gắn hệ trục tọa độ Ô ích y dét với đơn vị là mét, người ta trang trí hai cây thông Nô-en tuyệt đẹp ở gần hai bức tường Ô ích dét và Ô y dét.'
+      },
+      {
+        label: 'Cảnh 2 · Cây trái',
+        shortTitle: 'Cây trái',
+        defaultDuration: 8.0,
+        subtitle: 'Cây thông bên trái, có ngôi sao A trên đỉnh, được đặt cách mép tường Oxz 0,5 m, cách mép tường Oyz 3 m, và có chiều cao 2 m.',
+        ttsText: 'Cây thông bên trái, có ngôi sao A trên đỉnh, được đặt cách mép tường Ô ích dét không phẩy năm mét, cách mép tường Ô y dét ba mét, và có chiều cao hai mét.'
+      },
+      {
+        label: 'Cảnh 3 · Cây phải',
+        shortTitle: 'Cây phải',
+        defaultDuration: 9.0,
+        subtitle: 'Cây thông bên phải có ngôi sao B trên đỉnh, đặt cách mép tường Oxz 1,5 m, cách mép tường Oyz 0,3 m, và cao 2,5 m — nhỉnh hơn cây bên trái một chút.',
+        ttsText: 'Cây thông bên phải có ngôi sao B trên đỉnh, đặt cách mép tường Ô ích dét một phẩy năm mét, cách mép tường Ô y dét không phẩy ba mét, và cao hai phẩy năm mét, nhỉnh hơn cây bên trái một chút.'
+      },
+      {
+        label: 'Cảnh 4 · Câu hỏi',
+        shortTitle: 'Câu hỏi',
+        defaultDuration: 10.5,
+        subtitle: 'Từ hai ngôi sao A và B, người ta nối hai dây đèn LED kéo thẳng xuống cùng một điểm P trên mặt sàn tạo thành chữ V. Đố các em, tổng độ dài dây LED ngắn nhất cần dùng là bao nhiêu mét, làm tròn đến hàng phần trăm? Các em cùng suy nghĩ nhé!',
+        ttsText: 'Từ hai ngôi sao A và B, người ta nối hai dây đèn LED kéo thẳng xuống cùng một điểm P trên mặt sàn tạo thành chữ Vê. Đố các em, tổng độ dài dây LED ngắn nhất cần dùng là bao nhiêu mét, làm tròn đến hàng phần trăm? Các em cùng suy nghĩ nhé!'
+      }
+    ];
+
+    const VOICE_MAP = {
+      female: 'Aoede',
+      male: 'Charon'
+    };
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & CACHE ÂM THANH THEO GIỌNG
+    // =========================================================================
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const W = 1280;
+    const H = 720;
+
+    const sceneBufferCache = {
+      female: [null, null, null, null],
+      male: [null, null, null, null]
+    };
+
+    const mergedCache = {
+      female: null, // { mergedBuffer, sceneRanges, source: 'ai' | 'local' }
+      male: null
+    };
+
+    let audioCtx = null;
+    let activeSource = null;
+    let currentVoice = 'female';
+    let playbackMode = 'none'; // 'buffer' | 'speech' | 'silent'
+    let isPlaying = false;
+    let isPaused = false;
+    let isExporting = false;
+    let isGenerating = false;
+    let failedSceneIndices = [];
+
+    let currentTime = 0;
+    let totalDuration = computeDefaultRanges().total;
+    let sceneRanges = computeDefaultRanges().ranges;
+    let playStartPerf = 0;
+    let playStartOffset = 0;
+    let rafId = null;
+    let speechCancelled = false;
+    let speechTimer = null;
+
+    // Snowflakes deterministic array
+    const SNOWFLAKES = Array.from({ length: 46 }, (_, i) => ({
+      seedX: (i * 197.3) % 1000,
+      seedY: (i * 131.7) % 1000,
+      speed: 22 + (i % 5) * 9,
+      size: 1.8 + (i % 3) * 0.9,
+      sway: 10 + (i % 4) * 5,
+      side: i % 2 === 0 ? 'left' : 'right'
+    }));
+
+    // DOM refs
+    const modeBadge = document.getElementById('modeBadge');
+    const statusBadge = document.getElementById('statusBadge');
+    const overlay = document.getElementById('overlay');
+    const overlayTitle = document.getElementById('overlayTitle');
+    const overlayProg = document.getElementById('overlayProg');
+    const overlaySub = document.getElementById('overlaySub');
+    const seekBar = document.getElementById('seekBar');
+    const timeLabel = document.getElementById('timeLabel');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const btnPlay = document.getElementById('btnPlay');
+    const btnPause = document.getElementById('btnPause');
+    const btnReplay = document.getElementById('btnReplay');
+    const btnWav = document.getElementById('btnWav');
+    const btnMp4 = document.getElementById('btnMp4');
+    const errorBar = document.getElementById('errorBar');
+    const errorText = document.getElementById('errorText');
+    const btnRetryFailed = document.getElementById('btnRetryFailed');
+    const btnUseFallback = document.getElementById('btnUseFallback');
+    const noticeBar = document.getElementById('noticeBar');
+    const sceneBtns = [0, 1, 2, 3].map((i) => document.getElementById('btnScene' + i));
+
+    // =========================================================================
+    // TIỆN ÍCH CHUNG & CẬP NHẬT GIAO DIỆN
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function computeDefaultRanges() {
+      let cursor = 0;
+      const ranges = [];
+      for (let i = 0; i < SCENES.length; i++) {
+        const start = cursor;
+        const speechEnd = start + SCENES[i].defaultDuration;
+        const end = i < SCENES.length - 1 ? speechEnd + GAP_SECONDS * 0.5 : speechEnd;
+        const nextStart = i < SCENES.length - 1 ? speechEnd + GAP_SECONDS : speechEnd;
+        ranges.push({ start, speechStart: start, speechEnd, end, duration: end - start });
+        cursor = nextStart;
+      }
+      return { ranges, total: cursor };
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function setStatus(text, kind = '') {
+      statusBadge.textContent = text;
+      statusBadge.className = 'badge badge-status' + (kind ? ' ' + kind : '');
+    }
+
+    function showNotice(msg) {
+      if (!msg) {
+        noticeBar.classList.remove('show');
+        noticeBar.textContent = '';
+        return;
+      }
+      noticeBar.textContent = msg;
+      noticeBar.classList.add('show');
+    }
+
+    function showOverlay(title, pct, sub = '') {
+      overlayTitle.textContent = title;
+      overlayProg.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      overlaySub.textContent = sub;
+      overlay.classList.add('show');
+    }
+
+    function hideOverlay() {
+      overlay.classList.remove('show');
+    }
+
+    function updateSceneButtons() {
+      const curIdx = getSceneAtTime(currentTime).index;
+      sceneBtns.forEach((btn, i) => {
+        btn.classList.toggle('active', i === curIdx);
+        const r = sceneRanges[i];
+        const hasReal = !!mergedCache[currentVoice];
+        if (hasReal && r) {
+          btn.textContent = `Cảnh ${i + 1} · ${Math.round(r.speechEnd - r.speechStart)}s`;
+        } else {
+          btn.textContent = SCENES[i].label;
+        }
+      });
+    }
+
+    function updateWavButton() {
+      const cached = mergedCache[currentVoice];
+      if (cached && cached.mergedBuffer) {
+        btnWav.classList.add('ready');
+      } else {
+        btnWav.classList.remove('ready');
+      }
+    }
+
+    function updateTimelineUI() {
+      seekBar.max = totalDuration.toFixed(2);
+      seekBar.value = Math.min(totalDuration, Math.max(0, currentTime)).toFixed(2);
+      timeLabel.textContent = `${formatTime(currentTime)} / ${formatTime(totalDuration)}`;
+      updateSceneButtons();
+    }
+
+    function notifyIframeHeight() {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'resize-iframe', height: document.documentElement.scrollHeight }, '*');
+        }
+      } catch (_) {}
+    }
+
+    function applyModeBadge() {
+      if (AUDIO_MODE === 'github_first') {
+        modeBadge.textContent = 'Ưu tiên GitHub (.wav)';
+        modeBadge.classList.add('github');
+      } else {
+        modeBadge.textContent = 'Ưu tiên Gemini AI';
+        modeBadge.classList.remove('github');
+      }
+    }
+
+    // =========================================================================
+    // HỆ THỐNG DSP ÂM THANH (CẮT LẶNG, GHÉP CẢNH, DÒ KHOẢNG LẶNG, MÃ HÓA WAV)
+    // =========================================================================
+    function trimSilenceAndFade(ctxA, buffer, threshold = 0.008, padSec = 0.04, fadeSec = 0.015) {
+      const sr = buffer.sampleRate;
+      const data = buffer.getChannelData(0);
+      const len = data.length;
+      let start = 0;
+      let end = len - 1;
+
+      while (start < len && Math.abs(data[start]) < threshold) start++;
+      while (end > start && Math.abs(data[end]) < threshold) end--;
+
+      if (start >= end) {
+        return buffer;
+      }
+
+      const padSamples = Math.floor(padSec * sr);
+      start = Math.max(0, start - padSamples);
+      end = Math.min(len - 1, end + padSamples);
+      const outLen = Math.max(1, end - start + 1);
+      const out = ctxA.createBuffer(1, outLen, sr);
+      const outData = out.getChannelData(0);
+
+      for (let i = 0; i < outLen; i++) {
+        outData[i] = data[start + i];
+      }
+
+      const fadeSamples = Math.min(Math.floor(fadeSec * sr), Math.floor(outLen * 0.25));
+      for (let i = 0; i < fadeSamples; i++) {
+        const gain = i / Math.max(1, fadeSamples);
+        outData[i] *= gain;
+        outData[outLen - 1 - i] *= gain;
+      }
+      return out;
+    }
+
+    function mergeSceneBuffers(ctxA, buffers, gapSec = GAP_SECONDS) {
+      const sr = buffers[0].sampleRate;
+      const gapSamples = Math.round(gapSec * sr);
+      let totalSamples = 0;
+      for (let i = 0; i < buffers.length; i++) {
+        totalSamples += buffers[i].length;
+        if (i < buffers.length - 1) totalSamples += gapSamples;
+      }
+
+      const merged = ctxA.createBuffer(1, totalSamples, sr);
+      const out = merged.getChannelData(0);
+      const ranges = [];
+      let cursor = 0;
+
+      for (let i = 0; i < buffers.length; i++) {
+        const bData = buffers[i].getChannelData(0);
+        const speechStartSample = cursor;
+        out.set(bData, cursor);
+        cursor += bData.length;
+        const speechEndSample = cursor;
+
+        const speechStart = speechStartSample / sr;
+        const speechEnd = speechEndSample / sr;
+        const start = i === 0 ? 0 : speechStart - gapSec * 0.5;
+        const end = i < buffers.length - 1 ? speechEnd + gapSec * 0.5 : totalSamples / sr;
+
+        ranges.push({
+          start,
+          speechStart,
+          speechEnd,
+          end,
+          duration: end - start
+        });
+
+        if (i < buffers.length - 1) {
+          cursor += gapSamples;
+        }
+      }
+
+      return { mergedBuffer: merged, sceneRanges: ranges };
+    }
+
+    function detectSilenceSplits(buffer, numScenes = 4) {
+      const sr = buffer.sampleRate;
+      const data = buffer.getChannelData(0);
+      const totalSec = buffer.duration;
+      const winSize = Math.max(1, Math.floor(0.02 * sr)); // 20ms
+      const numWins = Math.floor(data.length / winSize);
+      const rms = new Float32Array(numWins);
+      let maxRms = 0;
+
+      for (let i = 0; i < numWins; i++) {
+        let sum = 0;
+        const offset = i * winSize;
+        for (let j = 0; j < winSize; j++) {
+          const v = data[offset + j];
+          sum += v * v;
+        }
+        const r = Math.sqrt(sum / winSize);
+        rms[i] = r;
+        if (r > maxRms) maxRms = r;
+      }
+
+      const silThresh = Math.max(0.008, maxRms * 0.045);
+      const charCounts = SCENES.map((s) => s.ttsText.length);
+      const sumChars = charCounts.reduce((a, b) => a + b, 0);
+      const expected = [];
+      let acc = 0;
+      for (let i = 0; i < numScenes - 1; i++) {
+        acc += charCounts[i];
+        expected.push((acc / sumChars) * totalSec);
+      }
+
+      // Collect silence runs >= 0.25s
+      const runs = [];
+      let inSil = false;
+      let runStart = 0;
+      for (let i = 0; i < numWins; i++) {
+        if (rms[i] < silThresh) {
+          if (!inSil) { inSil = true; runStart = i; }
+        } else if (inSil) {
+          inSil = false;
+          const dur = (i - runStart) * 0.02;
+          if (dur >= 0.25) {
+            runs.push({ start: runStart * 0.02, end: i * 0.02, mid: ((runStart + i) * 0.5) * 0.02, dur });
+          }
+        }
+      }
+
+      const splits = [];
+      let prev = 0;
+      for (let k = 0; k < expected.length; k++) {
+        const exp = expected[k];
+        let best = null;
+        let bestScore = -1;
+        for (const r of runs) {
+          if (r.mid <= prev + 1.0 || r.mid >= totalSec - 1.0) continue;
+          const dist = Math.abs(r.mid - exp);
+          if (dist > totalSec * 0.22) continue;
+          const score = r.dur * 2.5 - dist * 0.35;
+          if (score > bestScore) {
+            bestScore = score;
+            best = r;
+          }
+        }
+        const splitTime = best ? best.mid : exp;
+        splits.push(splitTime);
+        prev = splitTime;
+      }
+
+      const ranges = [];
+      let st = 0;
+      for (let i = 0; i < numScenes; i++) {
+        const en = i < numScenes - 1 ? splits[i] : totalSec;
+        ranges.push({
+          start: st,
+          speechStart: st,
+          speechEnd: en,
+          end: en,
+          duration: Math.max(0.5, en - st)
+        });
+        st = en;
+      }
+      return ranges;
+    }
+
+    function audioBufferToWavBlob(buffer) {
+      const numChannels = 1;
+      const sampleRate = buffer.sampleRate;
+      const samples = buffer.getChannelData(0);
+      const dataLength = samples.length * 2;
+      const arrayBuf = new ArrayBuffer(44 + dataLength);
+      const view = new DataView(arrayBuf);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataLength, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataLength, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        offset += 2;
+      }
+      return new Blob([arrayBuf], { type: 'audio/wav' });
+    }
+
+    function base64ToArrayBuffer(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // =========================================================================
+    // LỚP 1 & 2: NẠP FILE WAV CỤC BỘ HOẶC GỌI GEMINI TTS TÁCH CỤM
+    // =========================================================================
+    async function fetchLocalWav(voiceKey) {
+      const file = LOCAL_WAV_FILES[voiceKey];
+      const ctxA = getAudioCtx();
+      const res = await fetch(file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`Không tìm thấy file ${file}`);
+      const arr = await res.arrayBuffer();
+      const decoded = await ctxA.decodeAudioData(arr);
+      const ranges = detectSilenceSplits(decoded, SCENES.length);
+      mergedCache[voiceKey] = { mergedBuffer: decoded, sceneRanges: ranges, source: 'local' };
+      return mergedCache[voiceKey];
+    }
+
+    async function fetchGeminiSceneTTS(sceneIdx, voiceKey) {
+      const voiceName = VOICE_MAP[voiceKey] || 'Aoede';
+      const prompt = `Đọc bằng giọng giáo viên Toán tiếng Việt rõ ràng, ấm áp, truyền cảm, nhấn nhá tự nhiên, tốc độ vừa phải: ${SCENES[sceneIdx].ttsText}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName }
+            }
+          }
+        },
+        model: 'gemini-2.5-flash-preview-tts'
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      const part = data?.candidates?.[0]?.content?.parts?.[0];
+      const b64 = part?.inlineData?.data;
+      const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+      if (!b64) throw new Error('Không có dữ liệu âm thanh trả về');
+
+      const ctxA = getAudioCtx();
+      const rawBuf = base64ToArrayBuffer(b64);
+
+      if (mimeType.includes('L16') || mimeType.includes('pcm')) {
+        const rateMatch = mimeType.match(/rate=(\d+)/);
+        const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        const int16 = new Int16Array(rawBuf);
+        const buf = ctxA.createBuffer(1, int16.length, sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < int16.length; i++) {
+          ch[i] = int16[i] / 32768.0;
+        }
+        return trimSilenceAndFade(ctxA, buf);
+      } else {
+        const decoded = await ctxA.decodeAudioData(rawBuf);
+        return trimSilenceAndFade(ctxA, decoded);
+      }
+    }
+
+    async function generateAllGeminiScenes(voiceKey, onlyIndices = null) {
+      if (isGenerating) return false;
+      isGenerating = true;
+      errorBar.classList.remove('show');
+      showNotice('');
+
+      const targets = onlyIndices ? onlyIndices.slice() : [0, 1, 2, 3].filter((i) => !sceneBufferCache[voiceKey][i]);
+      const newlyFailed = [];
+
+      for (let k = 0; k < targets.length; k++) {
+        const idx = targets[k];
+        const doneCount = sceneBufferCache[voiceKey].filter(Boolean).length;
+        const pct = (doneCount / 4) * 100;
+        showOverlay(`Đang tạo cảnh ${idx + 1}/4...`, pct, `Giọng: ${voiceKey === 'female' ? 'Cô giáo (Aoede)' : 'Thầy giáo (Charon)'}`);
+        setStatus(`Đang tạo cảnh ${idx + 1}/4...`, 'busy');
+
+        try {
+          const buf = await fetchGeminiSceneTTS(idx, voiceKey);
+          sceneBufferCache[voiceKey][idx] = buf;
+        } catch (err) {
+          newlyFailed.push(idx);
+        }
+
+        if (k < targets.length - 1) {
+          await sleep(350);
+        }
+      }
+
+      isGenerating = false;
+      hideOverlay();
+
+      const buffers = sceneBufferCache[voiceKey];
+      if (buffers.every(Boolean)) {
+        const ctxA = getAudioCtx();
+        const { mergedBuffer, sceneRanges: ranges } = mergeSceneBuffers(ctxA, buffers, GAP_SECONDS);
+        mergedCache[voiceKey] = { mergedBuffer, sceneRanges: ranges, source: 'ai' };
+        failedSceneIndices = [];
+        applyActiveAudioData(mergedCache[voiceKey]);
+        setStatus(`Đã ghép 4/4 cảnh AI · ${formatTime(totalDuration)}`, 'ready');
+        updateWavButton();
+        return true;
+      } else {
+        failedSceneIndices = newlyFailed.length ? newlyFailed : [0, 1, 2, 3].filter((i) => !buffers[i]);
+        const okCount = buffers.filter(Boolean).length;
+        errorText.textContent = `Đã tạo ${okCount}/4 cảnh. Lỗi ở cảnh: ${failedSceneIndices.map((i) => i + 1).join(', ')}.`;
+        errorBar.classList.add('show');
+        setStatus(`Lỗi cảnh ${failedSceneIndices.map((i) => i + 1).join(', ')}`, '');
+        return false;
+      }
+    }
+
+    function applyActiveAudioData(cached) {
+      if (!cached) {
+        const def = computeDefaultRanges();
+        sceneRanges = def.ranges;
+        totalDuration = def.total;
+      } else {
+        sceneRanges = cached.sceneRanges;
+        totalDuration = cached.mergedBuffer.duration;
+      }
+      currentTime = Math.min(currentTime, totalDuration);
+      updateTimelineUI();
+      updateWavButton();
+    }
+
+    async function ensureAudioForPlayback(voiceKey) {
+      if (mergedCache[voiceKey]) {
+        applyActiveAudioData(mergedCache[voiceKey]);
+        return 'buffer';
+      }
+
+      if (AUDIO_MODE === 'github_first') {
+        setStatus('Đang nạp file cục bộ...', 'busy');
+        try {
+          const loaded = await fetchLocalWav(voiceKey);
+          applyActiveAudioData(loaded);
+          setStatus(`File cục bộ (.wav) · ${formatTime(totalDuration)}`, 'ready');
+          return 'buffer';
+        } catch (_) {
+          // Fallback to Gemini TTS
+          const ok = await generateAllGeminiScenes(voiceKey);
+          if (ok) return 'buffer';
+          return 'speech';
+        }
+      } else {
+        // gemini_first
+        const ok = await generateAllGeminiScenes(voiceKey);
+        if (ok) return 'buffer';
+        // Fallback to local wav if exists
+        try {
+          const loaded = await fetchLocalWav(voiceKey);
+          errorBar.classList.remove('show');
+          applyActiveAudioData(loaded);
+          setStatus(`File cục bộ (.wav) · ${formatTime(totalDuration)}`, 'ready');
+          return 'buffer';
+        } catch (_) {
+          return 'none';
+        }
+      }
+    }
+
+    // =========================================================================
+    // ĐIỀU KHIỂN PHÁT / TẠM DỪNG / TUA / WEB SPEECH FALLBACK
+    // =========================================================================
+    function stopAudioSource() {
+      if (activeSource) {
+        try { activeSource.stop(); } catch (_) {}
+        try { activeSource.disconnect(); } catch (_) {}
+        activeSource = null;
+      }
+      speechCancelled = true;
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function startBufferPlayback(offsetSec) {
+      const cached = mergedCache[currentVoice];
+      if (!cached || !cached.mergedBuffer) return;
+      stopAudioSource();
+      const ctxA = getAudioCtx();
+      const src = ctxA.createBufferSource();
+      src.buffer = cached.mergedBuffer;
+      src.connect(ctxA.destination);
+      const safeOffset = Math.max(0, Math.min(cached.mergedBuffer.duration - 0.01, offsetSec));
+      src.start(0, safeOffset);
+      activeSource = src;
+      playbackMode = 'buffer';
+      playStartPerf = performance.now();
+      playStartOffset = safeOffset;
+      isPlaying = true;
+      isPaused = false;
+      btnPause.textContent = '⏸ Tạm dừng';
+      startLoop();
+    }
+
+    function startSpeechFallback(startIdx = 0) {
+      stopAudioSource();
+      speechCancelled = false;
+      playbackMode = 'speech';
+      isPlaying = true;
+      isPaused = false;
+      btnPause.textContent = '⏸ Tạm dừng';
+      setStatus('Giọng trình duyệt dự phòng', '');
+
+      const def = computeDefaultRanges();
+      sceneRanges = def.ranges;
+      totalDuration = def.total;
+      currentTime = sceneRanges[startIdx].start;
+      playStartPerf = performance.now();
+      playStartOffset = currentTime;
+      startLoop();
+
+      const speakOne = (idx) => {
+        if (speechCancelled || !isPlaying || isPaused || idx >= SCENES.length) {
+          if (idx >= SCENES.length && !speechCancelled) {
+            isPlaying = false;
+            currentTime = totalDuration;
+            updateTimelineUI();
+            renderFrame(currentTime);
+          }
+          return;
+        }
+        currentTime = sceneRanges[idx].start;
+        playStartPerf = performance.now();
+        playStartOffset = currentTime;
+
+        if (!('speechSynthesis' in window)) {
+          speechTimer = setTimeout(() => speakOne(idx + 1), (SCENES[idx].defaultDuration + GAP_SECONDS) * 1000);
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance(SCENES[idx].ttsText);
+        utter.lang = 'vi-VN';
+        utter.rate = 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes('vi'));
+        if (viVoice) utter.voice = viVoice;
+        utter.onend = () => {
+          if (speechCancelled || !isPlaying || isPaused) return;
+          speechTimer = setTimeout(() => speakOne(idx + 1), GAP_SECONDS * 1000);
+        };
+        utter.onerror = () => {
+          if (speechCancelled || !isPlaying || isPaused) return;
+          speechTimer = setTimeout(() => speakOne(idx + 1), 1500);
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakOne(startIdx);
+    }
+
+    function startSilentPlayback(offsetSec) {
+      stopAudioSource();
+      playbackMode = 'silent';
+      playStartPerf = performance.now();
+      playStartOffset = offsetSec;
+      isPlaying = true;
+      isPaused = false;
+      btnPause.textContent = '⏸ Tạm dừng';
+      startLoop();
+    }
+
+    async function handlePlay() {
+      if (isExporting || isGenerating) return;
+      if (currentTime >= totalDuration - 0.1) currentTime = 0;
+
+      const mode = await ensureAudioForPlayback(currentVoice);
+      if (mode === 'buffer') {
+        startBufferPlayback(currentTime);
+      } else if (mode === 'speech') {
+        startSpeechFallback(getSceneAtTime(currentTime).index);
+      }
+    }
+
+    function handlePauseToggle() {
+      if (isExporting || isGenerating) return;
+      if (isPlaying && !isPaused) {
+        isPaused = true;
+        isPlaying = false;
+        stopAudioSource();
+        btnPause.textContent = '▶ Tiếp tục';
+      } else if (isPaused) {
+        if (playbackMode === 'buffer' && mergedCache[currentVoice]) {
+          startBufferPlayback(currentTime);
+        } else if (playbackMode === 'speech') {
+          startSpeechFallback(getSceneAtTime(currentTime).index);
+        } else {
+          handlePlay();
+        }
+      }
+    }
+
+    function handleReplay() {
+      if (isExporting || isGenerating) return;
+      currentTime = 0;
+      isPaused = false;
+      if (mergedCache[currentVoice]) {
+        startBufferPlayback(0);
+      } else if (playbackMode === 'speech') {
+        startSpeechFallback(0);
+      } else {
+        handlePlay();
+      }
+    }
+
+    function jumpToScene(idx) {
+      if (isExporting || isGenerating) return;
+      const target = sceneRanges[idx] ? sceneRanges[idx].start : 0;
+      currentTime = target;
+      updateTimelineUI();
+      renderFrame(currentTime);
+      if (isPlaying) {
+        if (playbackMode === 'buffer' && mergedCache[currentVoice]) {
+          startBufferPlayback(target);
+        } else if (playbackMode === 'speech') {
+          startSpeechFallback(idx);
+        } else {
+          startSilentPlayback(target);
+        }
+      }
+    }
+
+    function startLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      const tick = (now) => {
+        if (!isPlaying || isPaused || isExporting) {
+          rafId = null;
+          return;
+        }
+        const elapsed = (now - playStartPerf) / 1000;
+        currentTime = Math.min(totalDuration, playStartOffset + elapsed);
+        updateTimelineUI();
+        renderFrame(currentTime);
+
+        if (currentTime >= totalDuration) {
+          isPlaying = false;
+          stopAudioSource();
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // HỆ THỐNG VẼ CÔNG THỨC TOÁN TRỰC TIẾP TRÊN CANVAS
+    // =========================================================================
+    const MATH_FONT_FAMILY = '"Cambria Math", "Times New Roman", Georgia, serif';
+
+    function drawSupSub(ctxA, base, sup, sub, x, y, opts = {}) {
+      const size = opts.size || 18;
+      const color = opts.color || '#0f172a';
+      const font = opts.italic ? `italic 600 ${size}px ${MATH_FONT_FAMILY}` : `700 ${size}px "Quicksand", sans-serif`;
+      ctxA.save();
+      ctxA.fillStyle = color;
+      ctxA.textBaseline = 'alphabetic';
+      ctxA.font = font;
+      ctxA.fillText(base, x, y);
+      let w = ctxA.measureText(base).width;
+      const subSize = Math.round(size * 0.68);
+      ctxA.font = `700 ${subSize}px ${MATH_FONT_FAMILY}`;
+      let maxExtra = 0;
+      if (sup) {
+        ctxA.fillText(sup, x + w + 1, y - size * 0.36);
+        maxExtra = Math.max(maxExtra, ctxA.measureText(sup).width + 2);
+      }
+      if (sub) {
+        ctxA.fillText(sub, x + w + 1, y + size * 0.22);
+        maxExtra = Math.max(maxExtra, ctxA.measureText(sub).width + 2);
+      }
+      ctxA.restore();
+      return w + maxExtra;
+    }
+
+    function drawFraction(ctxA, num, den, x, y, opts = {}) {
+      const size = (opts.size || 18) * 0.85;
+      const color = opts.color || '#0f172a';
+      ctxA.save();
+      ctxA.font = `600 ${size}px ${MATH_FONT_FAMILY}`;
+      ctxA.fillStyle = color;
+      ctxA.textAlign = 'center';
+      const nw = ctxA.measureText(num).width;
+      const dw = ctxA.measureText(den).width;
+      const fw = Math.max(nw, dw) + 8;
+      const barY = y - size * 0.32;
+      ctxA.textBaseline = 'bottom';
+      ctxA.fillText(num, x + fw / 2, barY - 2);
+      ctxA.textBaseline = 'top';
+      ctxA.fillText(den, x + fw / 2, barY + 2);
+      ctxA.strokeStyle = color;
+      ctxA.lineWidth = 1.6;
+      ctxA.beginPath();
+      ctxA.moveTo(x + 1, barY);
+      ctxA.lineTo(x + fw - 1, barY);
+      ctxA.stroke();
+      ctxA.restore();
+      return fw + 2;
+    }
+
+    function drawSqrt(ctxA, content, x, y, opts = {}) {
+      const size = opts.size || 18;
+      const color = opts.color || '#0f172a';
+      ctxA.save();
+      ctxA.font = `italic 600 ${size}px ${MATH_FONT_FAMILY}`;
+      const cw = ctxA.measureText(content).width;
+      const hookW = size * 0.55;
+      const topY = y - size * 0.88;
+      const botY = y + size * 0.1;
+      ctxA.strokeStyle = color;
+      ctxA.lineWidth = 1.7;
+      ctxA.beginPath();
+      ctxA.moveTo(x, y - size * 0.32);
+      ctxA.lineTo(x + hookW * 0.35, y - size * 0.25);
+      ctxA.lineTo(x + hookW * 0.65, botY);
+      ctxA.lineTo(x + hookW, topY);
+      ctxA.lineTo(x + hookW + cw + 4, topY);
+      ctxA.stroke();
+      ctxA.fillStyle = color;
+      ctxA.textBaseline = 'alphabetic';
+      ctxA.fillText(content, x + hookW + 2, y);
+      ctxA.restore();
+      return hookW + cw + 6;
+    }
+
+    function measureMathRuns(ctxA, runs, size = 18) {
+      let total = 0;
+      ctxA.save();
+      for (const r of runs) {
+        if (r.t != null) {
+          ctxA.font = `${r.bold ? 800 : 700} ${r.size || size}px "Quicksand", "Baloo 2", sans-serif`;
+          total += ctxA.measureText(r.t).width;
+        } else if (r.m != null) {
+          ctxA.font = `italic 700 ${r.size || size}px ${MATH_FONT_FAMILY}`;
+          total += ctxA.measureText(r.m).width + 1;
+        } else if (r.u != null) {
+          ctxA.font = `700 ${r.size || size}px "Quicksand", sans-serif`;
+          total += ctxA.measureText(r.u).width;
+        } else if (r.sup != null || r.sub != null) {
+          ctxA.font = `italic 700 ${size}px ${MATH_FONT_FAMILY}`;
+          const bw = ctxA.measureText(r.base || '').width;
+          ctxA.font = `700 ${Math.round(size * 0.68)}px ${MATH_FONT_FAMILY}`;
+          const ew = Math.max(r.sup ? ctxA.measureText(r.sup).width : 0, r.sub ? ctxA.measureText(r.sub).width : 0);
+          total += bw + ew + 2;
+        }
+      }
+      ctxA.restore();
+      return total;
+    }
+
+    function drawMathRuns(ctxA, runs, x, y, opts = {}) {
+      const size = opts.size || 18;
+      const defaultColor = opts.color || '#0f172a';
+      let cx = x;
+      if (opts.align === 'center') {
+        cx -= measureMathRuns(ctxA, runs, size) * 0.5;
+      } else if (opts.align === 'right') {
+        cx -= measureMathRuns(ctxA, runs, size);
+      }
+
+      ctxA.save();
+      ctxA.textBaseline = 'alphabetic';
+      ctxA.textAlign = 'left';
+
+      for (const r of runs) {
+        const col = r.color || defaultColor;
+        const sz = r.size || size;
+        if (r.t != null) {
+          ctxA.font = `${r.bold ? 800 : 700} ${sz}px "Quicksand", "Baloo 2", sans-serif`;
+          ctxA.fillStyle = col;
+          ctxA.fillText(r.t, cx, y);
+          cx += ctxA.measureText(r.t).width;
+        } else if (r.m != null) {
+          ctxA.font = `italic 700 ${sz}px ${MATH_FONT_FAMILY}`;
+          ctxA.fillStyle = col;
+          ctxA.fillText(r.m, cx, y);
+          cx += ctxA.measureText(r.m).width + 1;
+        } else if (r.u != null) {
+          ctxA.font = `700 ${sz}px "Quicksand", sans-serif`;
+          ctxA.fillStyle = col;
+          ctxA.fillText(r.u, cx, y);
+          cx += ctxA.measureText(r.u).width;
+        } else if (r.frac) {
+          cx += drawFraction(ctxA, r.frac[0], r.frac[1], cx, y, { size: sz, color: col });
+        } else if (r.sqrt) {
+          cx += drawSqrt(ctxA, r.sqrt, cx, y, { size: sz, color: col });
+        } else if (r.sup != null || r.sub != null) {
+          cx += drawSupSub(ctxA, r.base || '', r.sup, r.sub, cx, y, { size: sz, color: col, italic: r.italic !== false });
+        }
+      }
+      ctxA.restore();
+      return cx - x;
+    }
+
+    // =========================================================================
+    // HỆ CHIẾU TRỤC ĐO 3D (AXONOMETRIC) CHO GÓC PHÒNG NOEL
+    // =========================================================================
+    const ORIGIN_X = 640;
+    const ORIGIN_Y = 428;
+    const SCALE_3D = 96;
+    const AX_ANGLE = 21 * Math.PI / 180;
+    const COS_A = Math.cos(AX_ANGLE);
+    const SIN_A = Math.sin(AX_ANGLE);
+
+    const ROOM_X = 3.6;
+    const ROOM_Y = 3.1;
+    const ROOM_Z = 3.1;
+
+    // Tọa độ chỉ dùng để vẽ hình đúng tỉ lệ thực (KHÔNG in tọa độ ra màn hình)
+    const TREE_A = { x: 3.0, y: 0.5, z: 2.0 };
+    const TREE_B = { x: 0.3, y: 1.5, z: 2.5 };
+
+    function proj(x, y, z) {
+      return {
+        x: ORIGIN_X - x * COS_A * SCALE_3D + y * COS_A * SCALE_3D,
+        y: ORIGIN_Y + x * SIN_A * SCALE_3D + y * SIN_A * SCALE_3D - z * SCALE_3D
+      };
+    }
+
+    // Easing helpers
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function easeOutCubic(t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); }
+    function easeInOutCubic(t) { t = clamp01(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeOutBack(t) {
+      t = clamp01(t);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    function roundRect(ctxA, x, y, w, h, r) {
+      ctxA.beginPath();
+      ctxA.moveTo(x + r, y);
+      ctxA.arcTo(x + w, y, x + w, y + h, r);
+      ctxA.arcTo(x + w, y + h, x, y + h, r);
+      ctxA.arcTo(x, y + h, x, y, r);
+      ctxA.arcTo(x, y, x + w, y, r);
+      ctxA.closePath();
+    }
+
+    function getSceneAtTime(t) {
+      for (let i = 0; i < sceneRanges.length; i++) {
+        const r = sceneRanges[i];
+        if (t <= r.end || i === sceneRanges.length - 1) {
+          const local = Math.max(0, t - r.start);
+          const progress = clamp01(local / Math.max(0.1, r.duration));
+          return { index: i, local, progress, range: r };
+        }
+      }
+      return { index: 0, local: 0, progress: 0, range: sceneRanges[0] };
+    }
+
+    function getCameraState(t) {
+      const { index, local } = getSceneAtTime(t);
+      const blend = easeInOutCubic(local / 1.15);
+
+      const camDefault = { scale: 1.0, tx: 0, ty: -4 };
+      const camLeft = { scale: 1.16, tx: 108, ty: 24 };
+      const camRight = { scale: 1.15, tx: -92, ty: 30 };
+      const camFinal = { scale: 0.96, tx: 0, ty: -24 };
+
+      const lerp = (a, b, k) => ({
+        scale: a.scale + (b.scale - a.scale) * k,
+        tx: a.tx + (b.tx - a.tx) * k,
+        ty: a.ty + (b.ty - a.ty) * k
+      });
+
+      if (index === 0) return camDefault;
+      if (index === 1) return lerp(camDefault, camLeft, blend);
+      if (index === 2) return lerp(camLeft, camRight, blend);
+      return lerp(camRight, camFinal, blend);
+    }
+
+    // =========================================================================
+    // CÁC HÀM VẼ ĐỒ HỌA GÓC PHÒNG NOEL, CÂY THÔNG, ĐƯỜNG GIÓNG & NHÂN VẬT
+    // =========================================================================
+    function drawPoly(pts, fill, stroke = null, lw = 1) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawArrow3D(p1, p2, color, lw = 3.2, prog = 1) {
+      const k = clamp01(prog);
+      if (k <= 0.01) return;
+      const ex = p1.x + (p2.x - p1.x) * k;
+      const ey = p1.y + (p2.y - p1.y) * k;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      if (k > 0.85) {
+        const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        const head = 11;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - head * Math.cos(ang - 0.42), ey - head * Math.sin(ang - 0.42));
+        ctx.lineTo(ex - head * Math.cos(ang + 0.42), ey - head * Math.sin(ang + 0.42));
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawRoom(t) {
+      // Floor (Oxy)
+      const f0 = proj(0, 0, 0);
+      const fx = proj(ROOM_X, 0, 0);
+      const fxy = proj(ROOM_X, ROOM_Y, 0);
+      const fy = proj(0, ROOM_Y, 0);
+
+      // Left wall (Oxz)
+      const wxzTop = proj(ROOM_X, 0, ROOM_Z);
+      const ozTop = proj(0, 0, ROOM_Z);
+      // Right wall (Oyz)
+      const wyzTop = proj(0, ROOM_Y, ROOM_Z);
+
+      // Subtle drop shadow under room base
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 10;
+      drawPoly([f0, fx, fxy, fy], '#e3d6c1', null);
+      ctx.restore();
+
+      // Floor diamond tiles
+      const tileStepsX = 6;
+      const tileStepsY = 5;
+      for (let ix = 0; ix < tileStepsX; ix++) {
+        for (let iy = 0; iy < tileStepsY; iy++) {
+          const x0 = (ix / tileStepsX) * ROOM_X;
+          const x1 = ((ix + 1) / tileStepsX) * ROOM_X;
+          const y0 = (iy / tileStepsY) * ROOM_Y;
+          const y1 = ((iy + 1) / tileStepsY) * ROOM_Y;
+          const col = (ix + iy) % 2 === 0 ? '#f3eadb' : '#e7dac5';
+          drawPoly([proj(x0, y0, 0), proj(x1, y0, 0), proj(x1, y1, 0), proj(x0, y1, 0)], col, 'rgba(180, 155, 120, 0.22)', 0.8);
+        }
+      }
+
+      // Left wall (Oxz)
+      const leftGrad = ctx.createLinearGradient(fx.x, wxzTop.y, f0.x, f0.y);
+      leftGrad.addColorStop(0, '#fcf8f0');
+      leftGrad.addColorStop(1, '#f4ebd9');
+      drawPoly([f0, fx, wxzTop, ozTop], leftGrad, '#d6c7ae', 1.4);
+
+      // Right wall (Oyz)
+      const rightGrad = ctx.createLinearGradient(f0.x, ozTop.y, fy.x, fy.y);
+      rightGrad.addColorStop(0, '#f3ebdc');
+      rightGrad.addColorStop(1, '#e9decb');
+      drawPoly([f0, fy, wyzTop, ozTop], rightGrad, '#d6c7ae', 1.4);
+
+      // Baseboards
+      drawPoly([proj(0, 0, 0), proj(ROOM_X, 0, 0), proj(ROOM_X, 0, 0.14), proj(0, 0, 0.14)], '#b48a60', null);
+      drawPoly([proj(0, 0, 0), proj(0, ROOM_Y, 0), proj(0, ROOM_Y, 0.14), proj(0, 0, 0.14)], '#9f764e', null);
+
+      // Windows on left & right walls with night sky + snow
+      drawWindowLeft(t);
+      drawWindowRight(t);
+
+      // Christmas garlands along upper walls
+      drawGarland(proj(0.15, 0, 2.86), proj(3.35, 0, 2.86), t, 14);
+      drawGarland(proj(0, 0.15, 2.86), proj(0, 2.85, 2.86), t, 12);
+
+      // Wreath on left wall near corner
+      const wr = proj(0.95, 0, 2.05);
+      ctx.save();
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.ellipse(wr.x, wr.y, 18, 22, -0.15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = '#16a34a';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(wr.x, wr.y, 18, 22, -0.15, 0, Math.PI * 2);
+      ctx.stroke();
+      // Red bow
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.arc(wr.x, wr.y - 21, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Floor outer border
+      drawPoly([f0, fx, fxy, fy], null, '#cbd5e1', 1.2);
+    }
+
+    function drawWindowLeft(t) {
+      const pBL = proj(1.85, 0, 1.05);
+      const pBR = proj(2.75, 0, 1.05);
+      const pTR = proj(2.75, 0, 2.25);
+      const pTL = proj(1.85, 0, 2.25);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pBL.x, pBL.y);
+      ctx.lineTo(pBR.x, pBR.y);
+      ctx.lineTo(pTR.x, pTR.y);
+      ctx.lineTo(pTL.x, pTL.y);
+      ctx.closePath();
+      const sky = ctx.createLinearGradient(pTL.x, pTL.y, pBR.x, pBR.y);
+      sky.addColorStop(0, '#1e3a8a');
+      sky.addColorStop(1, '#3b82f6');
+      ctx.fillStyle = sky;
+      ctx.fill();
+      ctx.clip();
+
+      // Snow inside window
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      for (const s of SNOWFLAKES) {
+        if (s.side !== 'left') continue;
+        const minX = Math.min(pBL.x, pBR.x, pTL.x, pTR.x);
+        const maxX = Math.max(pBL.x, pBR.x, pTL.x, pTR.x);
+        const minY = Math.min(pTL.y, pTR.y);
+        const maxY = Math.max(pBL.y, pBR.y);
+        const sx = minX + ((s.seedX + Math.sin(t * 1.4 + s.seedY) * s.sway) % (maxX - minX));
+        const sy = minY + ((s.seedY + t * s.speed) % (maxY - minY));
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Window frame & mullions
+      drawPoly([pBL, pBR, pTR, pTL], null, '#8c6239', 4);
+      ctx.strokeStyle = '#a47548';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      const mB = proj(2.3, 0, 1.05), mT = proj(2.3, 0, 2.25);
+      const mL = proj(1.85, 0, 1.65), mR = proj(2.75, 0, 1.65);
+      ctx.moveTo(mB.x, mB.y); ctx.lineTo(mT.x, mT.y);
+      ctx.moveTo(mL.x, mL.y); ctx.lineTo(mR.x, mR.y);
+      ctx.stroke();
+    }
+
+    function drawWindowRight(t) {
+      const pBL = proj(0, 1.25, 1.05);
+      const pBR = proj(0, 2.25, 1.05);
+      const pTR = proj(0, 2.25, 2.25);
+      const pTL = proj(0, 1.25, 2.25);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pBL.x, pBL.y);
+      ctx.lineTo(pBR.x, pBR.y);
+      ctx.lineTo(pTR.x, pTR.y);
+      ctx.lineTo(pTL.x, pTL.y);
+      ctx.closePath();
+      const sky = ctx.createLinearGradient(pTL.x, pTL.y, pBR.x, pBR.y);
+      sky.addColorStop(0, '#1e3a8a');
+      sky.addColorStop(1, '#2563eb');
+      ctx.fillStyle = sky;
+      ctx.fill();
+      ctx.clip();
+
+      // Crescent moon
+      const moon = proj(0, 1.55, 1.98);
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(moon.x, moon.y, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.arc(moon.x + 4, moon.y - 2, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Snow inside window
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      for (const s of SNOWFLAKES) {
+        if (s.side !== 'right') continue;
+        const minX = Math.min(pBL.x, pBR.x, pTL.x, pTR.x);
+        const maxX = Math.max(pBL.x, pBR.x, pTL.x, pTR.x);
+        const minY = Math.min(pTL.y, pTR.y);
+        const maxY = Math.max(pBL.y, pBR.y);
+        const sx = minX + ((s.seedX + Math.sin(t * 1.2 + s.seedY) * s.sway) % (maxX - minX));
+        const sy = minY + ((s.seedY + t * s.speed) % (maxY - minY));
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      drawPoly([pBL, pBR, pTR, pTL], null, '#8c6239', 4);
+      ctx.strokeStyle = '#a47548';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      const mB = proj(0, 1.75, 1.05), mT = proj(0, 1.75, 2.25);
+      const mL = proj(0, 1.25, 1.65), mR = proj(0, 2.25, 1.65);
+      ctx.moveTo(mB.x, mB.y); ctx.lineTo(mT.x, mT.y);
+      ctx.moveTo(mL.x, mL.y); ctx.lineTo(mR.x, mR.y);
+      ctx.stroke();
+    }
+
+    function drawGarland(p1, p2, t, count) {
+      ctx.save();
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      const mx = (p1.x + p2.x) * 0.5;
+      const my = (p1.y + p2.y) * 0.5 + 28;
+      ctx.quadraticCurveTo(mx, my, p2.x, p2.y);
+      ctx.stroke();
+
+      const colors = ['#facc15', '#ef4444', '#38bdf8', '#fef08a'];
+      for (let i = 1; i < count; i++) {
+        const u = i / count;
+        const bx = (1 - u) * (1 - u) * p1.x + 2 * (1 - u) * u * mx + u * u * p2.x;
+        const by = (1 - u) * (1 - u) * p1.y + 2 * (1 - u) * u * my + u * u * p2.y + 4;
+        const glow = 0.65 + 0.35 * Math.sin(t * 4.5 + i * 1.3);
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.globalAlpha = glow;
+        ctx.beginPath();
+        ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawGiftBox(x, y, size, color, ribbonColor) {
+      const p = proj(x, y, 0);
+      const w = size * SCALE_3D * 0.85;
+      const h = size * SCALE_3D * 0.72;
+      ctx.save();
+      ctx.fillStyle = color;
+      roundRect(ctx, p.x - w / 2, p.y - h, w, h, 3);
+      ctx.fill();
+      ctx.fillStyle = ribbonColor;
+      ctx.fillRect(p.x - w * 0.12, p.y - h, w * 0.24, h);
+      ctx.fillRect(p.x - w / 2, p.y - h * 0.55, w, h * 0.2);
+      ctx.restore();
+    }
+
+    function drawStar(cx, cy, outerR, innerR, rot = 0, glow = true) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      if (glow) {
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.9)';
+        ctx.shadowBlur = 16;
+      }
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+        const sx = Math.cos(ang) * r;
+        const sy = Math.sin(ang) * r;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPineTree(pos, t, growProg = 1, starLabel = 'A', highlightStar = false) {
+      const base = proj(pos.x, pos.y, 0);
+      const top = proj(pos.x, pos.y, pos.z);
+      const hPx = (base.y - top.y) * Math.max(0.01, growProg);
+      if (hPx < 4) return;
+
+      ctx.save();
+      // Floor shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.13)';
+      ctx.beginPath();
+      ctx.ellipse(base.x, base.y + 2, 34 * growProg, 13 * growProg, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Trunk
+      const trunkW = 14 * Math.min(1, growProg);
+      const trunkH = hPx * 0.15;
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(base.x - trunkW / 2, base.y - trunkH, trunkW, trunkH + 2);
+
+      // 4 layered pine tiers
+      const tiers = [
+        { y0: 0.13, y1: 0.44, w: 50, colL: '#15803d', colR: '#166534' },
+        { y0: 0.34, y1: 0.64, w: 41, colL: '#16a34a', colR: '#15803d' },
+        { y0: 0.54, y1: 0.82, w: 31, colL: '#22c55e', colR: '#16a34a' },
+        { y0: 0.72, y1: 0.99, w: 20, colL: '#4ade80', colR: '#16a34a' }
+      ];
+
+      for (const tr of tiers) {
+        const by = base.y - hPx * tr.y0;
+        const ty = base.y - hPx * tr.y1;
+        const hw = tr.w * Math.min(1.05, growProg);
+        // Left lit half
+        ctx.fillStyle = tr.colL;
+        ctx.beginPath();
+        ctx.moveTo(base.x, ty);
+        ctx.lineTo(base.x - hw, by);
+        ctx.quadraticCurveTo(base.x - hw * 0.3, by + 6, base.x, by + 4);
+        ctx.closePath();
+        ctx.fill();
+        // Right shaded half
+        ctx.fillStyle = tr.colR;
+        ctx.beginPath();
+        ctx.moveTo(base.x, ty);
+        ctx.lineTo(base.x + hw, by);
+        ctx.quadraticCurveTo(base.x + hw * 0.3, by + 6, base.x, by + 4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Ornaments
+      const baubles = [
+        { dx: -24, ry: 0.24, c: '#ef4444' },
+        { dx: 18, ry: 0.28, c: '#facc15' },
+        { dx: -6, ry: 0.36, c: '#38bdf8' },
+        { dx: -16, ry: 0.48, c: '#f59e0b' },
+        { dx: 15, ry: 0.52, c: '#ef4444' },
+        { dx: 0, ry: 0.64, c: '#fef08a' },
+        { dx: -9, ry: 0.74, c: '#38bdf8' }
+      ];
+      baubles.forEach((b, i) => {
+        const bx = base.x + b.dx * Math.min(1, growProg);
+        const by = base.y - hPx * b.ry;
+        const pulse = 0.8 + 0.2 * Math.sin(t * 4 + i * 1.4);
+        ctx.fillStyle = b.c;
+        ctx.globalAlpha = pulse;
+        ctx.beginPath();
+        ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Top Star
+      const starY = base.y - hPx;
+      const starScale = highlightStar ? 1.2 + 0.12 * Math.sin(t * 5) : 1.0;
+      drawStar(base.x, starY, 13 * starScale, 5.8 * starScale, Math.sin(t * 1.8) * 0.18, true);
+
+      // Star Label A / B
+      if (growProg > 0.75) {
+        drawPillLabel(base.x, starY - 26, [{ m: starLabel, color: '#92400e', size: 19 }], 'rgba(255,251,235,0.95)', '#f59e0b', 1.8);
+      }
+      ctx.restore();
+    }
+
+    function drawPillLabel(cx, cy, runs, bg = 'rgba(255,255,255,0.94)', border = '#cbd5e1', lw = 1.5, padX = 10, height = 28) {
+      const tw = measureMathRuns(ctx, runs, 17);
+      const pw = tw + padX * 2;
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      roundRect(ctx, cx - pw / 2, cy - height / 2, pw, height, 8);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = border;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+      drawMathRuns(ctx, runs, cx, cy + 6, { size: 17, align: 'center', color: '#0f172a' });
+      ctx.restore();
+    }
+
+    function drawDashed3D(p1, p2, color, lw = 2.6, t = 0, prog = 1) {
+      const k = clamp01(prog);
+      if (k <= 0.01) return;
+      const ex = p1.x + (p2.x - p1.x) * k;
+      const ey = p1.y + (p2.y - p1.y) * k;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.setLineDash([7, 5]);
+      ctx.lineDashOffset = -t * 22;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawRightAngle3D(corner, dir1, dir2, color) {
+      const d = 0.18;
+      const c = proj(corner.x, corner.y, corner.z);
+      const p1 = proj(corner.x + dir1.x * d, corner.y + dir1.y * d, corner.z + dir1.z * d);
+      const p2 = proj(corner.x + dir2.x * d, corner.y + dir2.y * d, corner.z + dir2.z * d);
+      const pm = proj(corner.x + (dir1.x + dir2.x) * d, corner.y + (dir1.y + dir2.y) * d, corner.z + (dir1.z + dir2.z) * d);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(pm.x, pm.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawAxes(t, prog = 1) {
+      const o = proj(0, 0, 0);
+      const px = proj(ROOM_X + 0.45, 0, 0);
+      const py = proj(0, ROOM_Y + 0.45, 0);
+      const pz = proj(0, 0, ROOM_Z + 0.35);
+
+      drawArrow3D(o, px, '#dc2626', 3.2, prog);
+      drawArrow3D(o, py, '#059669', 3.2, prog);
+      drawArrow3D(o, pz, '#2563eb', 3.2, prog);
+
+      if (prog > 0.75) {
+        // Origin O
+        ctx.save();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        drawMathRuns(ctx, [{ m: 'O', color: '#0f172a', size: 22 }], o.x - 16, o.y + 20);
+        drawMathRuns(ctx, [{ m: 'x', color: '#dc2626', size: 23 }], px.x - 18, px.y + 18);
+        drawMathRuns(ctx, [{ m: 'y', color: '#059669', size: 23 }], py.x + 8, py.y + 18);
+        drawMathRuns(ctx, [{ m: 'z', color: '#2563eb', size: 23 }], pz.x + 12, pz.y + 6);
+
+        // Wall labels (Oxz) and (Oyz)
+        const wl = proj(1.75, 0, 2.55);
+        const wr = proj(0, 1.85, 2.55);
+        drawPillLabel(wl.x, wl.y, [{ t: 'Tường ' }, { m: '(Oxz)', color: '#dc2626' }], 'rgba(255,255,255,0.88)', '#fca5a5', 1.4, 9, 25);
+        drawPillLabel(wr.x, wr.y, [{ t: 'Tường ' }, { m: '(Oyz)', color: '#059669' }], 'rgba(255,255,255,0.88)', '#6ee7b7', 1.4, 9, 25);
+
+        // Floor label (Oxy)
+        const wf = proj(2.3, 2.05, 0);
+        drawPillLabel(wf.x, wf.y, [{ t: 'Sàn ' }, { m: '(Oxy)', color: '#2563eb' }], 'rgba(255,255,255,0.85)', '#bfdbfe', 1.2, 8, 23);
+      }
+    }
+
+    function drawTreeGuidesLeft(t, localT) {
+      const pBase = proj(TREE_A.x, TREE_A.y, 0);
+      const pToOxz = proj(TREE_A.x, 0, 0);
+      const pToOyz = proj(0, TREE_A.y, 0);
+
+      // 1. Distance to (Oxz): 0,5 m
+      const p1 = easeOutCubic(localT / 1.2);
+      drawDashed3D(pBase, pToOxz, '#dc2626', 3, t, p1);
+      if (p1 > 0.7) {
+        drawRightAngle3D({ x: TREE_A.x, y: 0, z: 0 }, { x: -1, y: 0, z: 0 }, { x: 0, y: 1, z: 0 }, '#dc2626');
+        const m = { x: (pBase.x + pToOxz.x) * 0.5 - 32, y: (pBase.y + pToOxz.y) * 0.5 + 8 };
+        drawPillLabel(m.x, m.y, [{ t: '0,5 ', color: '#b91c1c' }, { u: 'm', color: '#b91c1c' }], '#fef2f2', '#ef4444', 1.8);
+      }
+
+      // 2. Distance to (Oyz): 3 m
+      const p2 = easeOutCubic((localT - 1.5) / 1.4);
+      if (p2 > 0) {
+        drawDashed3D(pBase, pToOyz, '#2563eb', 3, t, p2);
+        if (p2 > 0.7) {
+          drawRightAngle3D({ x: 0, y: TREE_A.y, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 0, y: 1, z: 0 }, '#2563eb');
+          const m = { x: (pBase.x + pToOyz.x) * 0.5 + 6, y: (pBase.y + pToOyz.y) * 0.5 + 16 };
+          drawPillLabel(m.x, m.y, [{ t: '3 ', color: '#1d4ed8' }, { u: 'm', color: '#1d4ed8' }], '#eff6ff', '#3b82f6', 1.8);
+        }
+      }
+
+      // 3. Height: 2 m
+      const p3 = easeOutCubic((localT - 3.0) / 1.3);
+      if (p3 > 0) {
+        const hBot = proj(TREE_A.x + 0.52, TREE_A.y, 0);
+        const hTop = proj(TREE_A.x + 0.52, TREE_A.y, TREE_A.z);
+        drawDashed3D(proj(TREE_A.x, TREE_A.y, TREE_A.z), hTop, '#d97706', 2, t, p3);
+        drawDashed3D(hBot, hTop, '#d97706', 3, t, p3);
+        if (p3 > 0.7) {
+          drawPillLabel(hBot.x - 36, (hBot.y + hTop.y) * 0.5, [{ t: '2 ', color: '#b45309' }, { u: 'm', color: '#b45309' }], '#fffbeb', '#f59e0b', 1.8);
+        }
+      }
+    }
+
+    function drawTreeGuidesRight(t, localT) {
+      const pBase = proj(TREE_B.x, TREE_B.y, 0);
+      const pToOxz = proj(TREE_B.x, 0, 0);
+      const pToOyz = proj(0, TREE_B.y, 0);
+
+      // 1. Distance to (Oxz): 1,5 m
+      const p1 = easeOutCubic(localT / 1.2);
+      drawDashed3D(pBase, pToOxz, '#dc2626', 3, t, p1);
+      if (p1 > 0.7) {
+        drawRightAngle3D({ x: TREE_B.x, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 0, y: 1, z: 0 }, '#dc2626');
+        const m = { x: (pBase.x + pToOxz.x) * 0.5 + 36, y: (pBase.y + pToOxz.y) * 0.5 - 2 };
+        drawPillLabel(m.x, m.y, [{ t: '1,5 ', color: '#b91c1c' }, { u: 'm', color: '#b91c1c' }], '#fef2f2', '#ef4444', 1.8);
+      }
+
+      // 2. Distance to (Oyz): 0,3 m
+      const p2 = easeOutCubic((localT - 1.5) / 1.2);
+      if (p2 > 0) {
+        drawDashed3D(pBase, pToOyz, '#2563eb', 3, t, p2);
+        if (p2 > 0.7) {
+          drawRightAngle3D({ x: 0, y: TREE_B.y, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 0, y: 1, z: 0 }, '#2563eb');
+          const lblPos = { x: pBase.x + 28, y: pBase.y + 38 };
+          ctx.save();
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo((pBase.x + pToOyz.x) * 0.5, (pBase.y + pToOyz.y) * 0.5);
+          ctx.lineTo(lblPos.x, lblPos.y - 12);
+          ctx.stroke();
+          ctx.restore();
+          drawPillLabel(lblPos.x, lblPos.y, [{ t: '0,3 ', color: '#1d4ed8' }, { u: 'm', color: '#1d4ed8' }], '#eff6ff', '#3b82f6', 1.8);
+        }
+      }
+
+      // 3. Height: 2,5 m
+      const p3 = easeOutCubic((localT - 3.0) / 1.3);
+      if (p3 > 0) {
+        const hBot = proj(TREE_B.x, TREE_B.y + 0.55, 0);
+        const hTop = proj(TREE_B.x, TREE_B.y + 0.55, TREE_B.z);
+        drawDashed3D(proj(TREE_B.x, TREE_B.y, TREE_B.z), hTop, '#d97706', 2, t, p3);
+        drawDashed3D(hBot, hTop, '#d97706', 3, t, p3);
+        if (p3 > 0.7) {
+          drawPillLabel(hBot.x + 42, (hBot.y + hTop.y) * 0.5, [{ t: '2,5 ', color: '#b45309' }, { u: 'm', color: '#b45309' }], '#fffbeb', '#f59e0b', 1.8);
+        }
+      }
+
+      // 4. Visual height comparison (NO subtraction number!)
+      const p4 = easeOutCubic((localT - 4.4) / 1.1);
+      if (p4 > 0.05) {
+        const topA = proj(TREE_A.x, TREE_A.y, TREE_A.z);
+        const topB = proj(TREE_B.x, TREE_B.y, TREE_B.z);
+        const midX = 635;
+        const yA = topA.y;
+        const yB = topB.y;
+        ctx.save();
+        ctx.globalAlpha = p4;
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(5, 150, 105, 0.7)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(topA.x + 18, yA); ctx.lineTo(midX + 32, yA);
+        ctx.moveTo(topB.x - 18, yB); ctx.lineTo(midX - 32, yB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Shaded pulsing height difference band
+        const pulse = 0.16 + 0.10 * Math.sin(t * 5);
+        ctx.fillStyle = `rgba(16, 185, 129, ${pulse})`;
+        ctx.fillRect(midX - 24, yB, 48, Math.max(4, yA - yB));
+
+        // Double arrow
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(midX, yB + 4);
+        ctx.lineTo(midX, yA - 4);
+        ctx.stroke();
+        ctx.restore();
+
+        drawPillLabel(midX, (yA + yB) * 0.5, [{ t: 'Cao hơn', color: '#065f46', size: 14 }], 'rgba(236,253,245,0.96)', '#10b981', 1.6, 8, 22);
+      }
+    }
+
+    function drawCompactTreeBadges(showLeft, showRight) {
+      if (showLeft) {
+        ctx.save();
+        roundRect(ctx, 22, 74, 248, 134, 14);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.10)';
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Title bar
+        roundRect(ctx, 22, 74, 248, 34, 12);
+        ctx.fillStyle = '#eff6ff';
+        ctx.fill();
+        drawMathRuns(ctx, [{ t: '🌲 Cây trái (đỉnh ', color: '#1e3a8a', bold: true }, { m: 'A', color: '#b45309' }, { t: ')', color: '#1e3a8a', bold: true }], 36, 97, { size: 16 });
+
+        drawMathRuns(ctx, [{ t: '• Cách ' }, { m: '(Oxz)', color: '#dc2626' }, { t: ':  ' }, { t: '0,5 ', bold: true, color: '#0f172a' }, { u: 'm' }], 36, 132, { size: 16 });
+        drawMathRuns(ctx, [{ t: '• Cách ' }, { m: '(Oyz)', color: '#2563eb' }, { t: ':  ' }, { t: '3 ', bold: true, color: '#0f172a' }, { u: 'm' }], 36, 160, { size: 16 });
+        drawMathRuns(ctx, [{ t: '• Chiều cao:  ' }, { t: '2 ', bold: true, color: '#b45309' }, { u: 'm', color: '#b45309' }], 36, 188, { size: 16 });
+        ctx.restore();
+      }
+
+      if (showRight) {
+        ctx.save();
+        roundRect(ctx, 1010, 74, 248, 134, 14);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.10)';
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#6ee7b7';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        roundRect(ctx, 1010, 74, 248, 34, 12);
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fill();
+        drawMathRuns(ctx, [{ t: '🎄 Cây phải (đỉnh ', color: '#065f46', bold: true }, { m: 'B', color: '#b45309' }, { t: ')', color: '#065f46', bold: true }], 1024, 97, { size: 16 });
+
+        drawMathRuns(ctx, [{ t: '• Cách ' }, { m: '(Oxz)', color: '#dc2626' }, { t: ':  ' }, { t: '1,5 ', bold: true, color: '#0f172a' }, { u: 'm' }], 1024, 132, { size: 16 });
+        drawMathRuns(ctx, [{ t: '• Cách ' }, { m: '(Oyz)', color: '#2563eb' }, { t: ':  ' }, { t: '0,3 ', bold: true, color: '#0f172a' }, { u: 'm' }], 1024, 160, { size: 16 });
+        drawMathRuns(ctx, [{ t: '• Chiều cao:  ' }, { t: '2,5 ', bold: true, color: '#b45309' }, { u: 'm', color: '#b45309' }], 1024, 188, { size: 16 });
+        ctx.restore();
+      }
+    }
+
+    function drawLedVWire(t, localT) {
+      // Smooth figure-eight sweep on front floor (NEVER stops at optimal, NO coords printed)
+      const u = localT * 0.72;
+      const px3 = 2.05 + 0.65 * Math.sin(u);
+      const py3 = 1.40 + 0.46 * Math.sin(u * 2);
+      const pA = proj(TREE_A.x, TREE_A.y, TREE_A.z);
+      const pB = proj(TREE_B.x, TREE_B.y, TREE_B.z);
+      const pP = proj(px3, py3, 0);
+
+      const drawStrand = (s, e) => {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(e.x, e.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(e.x, e.y);
+        ctx.stroke();
+
+        const cols = ['#fef08a', '#f87171', '#60a5fa', '#4ade80'];
+        const count = 11;
+        for (let i = 1; i < count; i++) {
+          const f = (i / count + t * 0.16) % 1;
+          const bx = s.x + (e.x - s.x) * f;
+          const by = s.y + (e.y - s.y) * f;
+          ctx.fillStyle = cols[i % cols.length];
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.6 + Math.sin(t * 6 + i) * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      drawStrand(pA, pP);
+      drawStrand(pB, pP);
+
+      // Point P marker
+      ctx.save();
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
+      ctx.beginPath();
+      ctx.arc(pP.x, pP.y, 13 + Math.sin(t * 5) * 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.arc(pP.x, pP.y, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      drawPillLabel(pP.x, pP.y + 24, [{ m: 'P', color: '#b91c1c', size: 18 }, { t: '  (chữ V)', color: '#7f1d1d', size: 13 }], 'rgba(254,242,242,0.95)', '#f87171', 1.6, 8, 24);
+    }
+
+    function drawQuestionBanner(t) {
+      const bounce = Math.sin(t * 4.5) * 4;
+      const bw = 720;
+      const bh = 68;
+      const bx = (W - bw) * 0.5;
+      const by = 524;
+
+      ctx.save();
+      roundRect(ctx, bx, by, bw, bh, 16);
+      const grad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+      grad.addColorStop(0, '#fffbeb');
+      grad.addColorStop(1, '#fef3c7');
+      ctx.fillStyle = grad;
+      ctx.shadowColor = 'rgba(217, 119, 6, 0.25)';
+      ctx.shadowBlur = 16;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      drawMathRuns(ctx, [
+        { t: 'Tổng độ dài dây LED ngắn nhất:  ', color: '#78350f', bold: true, size: 22 },
+      ], bx + 28, by + 35);
+
+      // Bouncing ? m badge
+      const qx = bx + 445;
+      const qy = by + 13 + bounce * 0.5;
+      roundRect(ctx, qx, qy, 108, 42, 12);
+      ctx.fillStyle = '#dc2626';
+      ctx.fill();
+      drawMathRuns(ctx, [{ t: '? ', color: '#ffffff', bold: true, size: 24 }, { u: 'm', color: '#fef08a', size: 22 }], qx + 54, qy + 29, { align: 'center' });
+
+      drawMathRuns(ctx, [
+        { t: '(làm tròn đến hàng phần trăm)', color: '#92400e', size: 15 }
+      ], bx + bw - 22, by + 56, { align: 'right' });
+
+      ctx.restore();
+    }
+
+    function drawMascot(x, y, t, waving = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      const bob = Math.sin(t * 2.5) * 3;
+      ctx.translate(0, bob);
+
+      // Body (red Christmas sweater)
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.ellipse(0, 42, 30, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-24, 62, 48, 10);
+
+      // Waving arm
+      const waveAng = waving ? Math.sin(t * 7.5) * 0.45 - 0.5 : -0.15;
+      ctx.save();
+      ctx.translate(-24, 28);
+      ctx.rotate(waveAng);
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 11;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-24, -18);
+      ctx.stroke();
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(-26, -20, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Head
+      ctx.fillStyle = '#ffedd5';
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fed7aa';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Eyes & smile
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-9, -4, 3.2, 0, Math.PI * 2);
+      ctx.arc(9, -4, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#9a3412';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 3, 7, 0.2, Math.PI - 0.2);
+      ctx.stroke();
+      // Rosy cheeks
+      ctx.fillStyle = 'rgba(248, 113, 113, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-15, 4, 4.5, 0, Math.PI * 2);
+      ctx.arc(15, 4, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Santa hat
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.moveTo(-25, -14);
+      ctx.quadraticCurveTo(0, -56, 28, -22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, -28, -20, 56, 11, 6);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(30, -21, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTopHud(sceneIdx) {
+      ctx.save();
+      roundRect(ctx, 20, 14, 480, 38, 12);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      drawMathRuns(ctx, [
+        { t: 'BÀI TOÁN: DÂY ĐÈN LED NGẮN NHẤT (', bold: true, color: '#0f172a', size: 16 },
+        { m: 'Oxyz', color: '#2563eb', size: 17 },
+        { t: ')', bold: true, color: '#0f172a', size: 16 }
+      ], 34, 39);
+
+      roundRect(ctx, W - 126, 14, 106, 38, 12);
+      ctx.fillStyle = '#2563eb';
+      ctx.fill();
+      drawMathRuns(ctx, [{ t: `Cảnh ${sceneIdx + 1}/4`, color: '#ffffff', bold: true, size: 16 }], W - 73, 39, { align: 'center' });
+      ctx.restore();
+    }
+
+    function wrapText(ctxA, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctxA.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawSubtitleBar(text) {
+      const bx = 36;
+      const by = 606;
+      const bw = W - 72;
+      const bh = 98;
+
+      ctx.save();
+      roundRect(ctx, bx, by, bw, bh, 14);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
+      ctx.fill();
+      // Gold top accent
+      roundRect(ctx, bx, by, bw, 4, 2);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+
+      ctx.font = '600 22px "Baloo 2", "Quicksand", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const lines = wrapText(ctx, text, bw - 56).slice(0, 2);
+      if (lines.length === 1) {
+        ctx.fillText(lines[0], W / 2, by + bh / 2 + 2);
+      } else {
+        ctx.fillText(lines[0], W / 2, by + bh / 2 - 14);
+        ctx.fillText(lines[1], W / 2, by + bh / 2 + 18);
+      }
+      ctx.restore();
+    }
+
+    function renderFrame(t) {
+      const { index: sceneIdx, local } = getSceneAtTime(t);
+
+      // Winter sky soft background outside room
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#eef4fb');
+      bg.addColorStop(1, '#dbeafe');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Camera transform for 3D scene
+      const cam = getCameraState(t);
+      ctx.save();
+      ctx.translate(W * 0.5 + cam.tx, H * 0.45 + cam.ty);
+      ctx.scale(cam.scale, cam.scale);
+      ctx.translate(-W * 0.5, -H * 0.45);
+
+      drawRoom(t);
+
+      const axProg = sceneIdx === 0 ? easeOutCubic(local / 1.4) : 1;
+      drawAxes(t, axProg);
+
+      // Gifts around trees
+      drawGiftBox(2.55, 0.72, 0.34, '#dc2626', '#facc15');
+      drawGiftBox(3.25, 0.90, 0.28, '#2563eb', '#ffffff');
+      drawGiftBox(0.65, 1.85, 0.32, '#059669', '#facc15');
+
+      const treeGrow = sceneIdx === 0 ? easeOutBack(Math.min(1, (local - 0.5) / 1.0)) : 1;
+      drawPineTree(TREE_A, t, treeGrow, 'A', sceneIdx === 1);
+      drawPineTree(TREE_B, t, treeGrow, 'B', sceneIdx === 2);
+
+      // Scene-specific 3D guides
+      if (sceneIdx === 1) {
+        drawTreeGuidesLeft(t, local);
+      } else if (sceneIdx === 2) {
+        drawTreeGuidesRight(t, local);
+      } else if (sceneIdx === 3) {
+        drawLedVWire(t, local);
+      }
+
+      ctx.restore();
+
+      // Unit label in Scene 1
+      if (sceneIdx === 0) {
+        drawPillLabel(W * 0.5, 86, [{ t: 'Đơn vị đo: mét (', color: '#1e3a8a', bold: true }, { u: 'm', color: '#dc2626' }, { t: ')', color: '#1e3a8a', bold: true }], 'rgba(255,255,255,0.92)', '#93c5fd', 1.5, 12, 30);
+      }
+
+      // Compact summary badges on left/right margins
+      const showLeftBadge = sceneIdx >= 1;
+      const showRightBadge = sceneIdx >= 2;
+      drawCompactTreeBadges(showLeftBadge, showRightBadge);
+
+      // Mascot on bottom-right margin (waving in Scene 1 & Scene 4)
+      drawMascot(1152, 476, t, sceneIdx === 0 || sceneIdx === 3);
+
+      // Question banner in Scene 4
+      if (sceneIdx === 3) {
+        drawQuestionBanner(t);
+      }
+
+      drawTopHud(sceneIdx);
+      drawSubtitleBar(SCENES[sceneIdx].subtitle);
+    }
+
+    // =========================================================================
+    // XUẤT VIDEO MP4 (WEBCODECS + mp4-muxer, 48kHz MONO)
+    // =========================================================================
+    async function loadMp4Muxer() {
+      try {
+        return await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/+esm');
+      } catch (_) {
+        return await import('https://unpkg.com/mp4-muxer@5.1.3/build/mp4-muxer.mjs');
+      }
+    }
+
+    async function handleExportMp4() {
+      if (isExporting || isGenerating) return;
+      if (!('VideoEncoder' in window) || !('AudioEncoder' in window) || !('VideoFrame' in window) || !('AudioData' in window)) {
+        showNotice('Trình duyệt hiện tại chưa hỗ trợ WebCodecs để xuất MP4. Vui lòng dùng Google Chrome hoặc Microsoft Edge bản mới nhất.');
+        return;
+      }
+
+      showNotice('');
+      stopAudioSource();
+      isPlaying = false;
+      isPaused = false;
+      currentTime = 0;
+
+      // Ensure merged audio exists
+      if (!mergedCache[currentVoice]) {
+        const mode = await ensureAudioForPlayback(currentVoice);
+        if (mode !== 'buffer' || !mergedCache[currentVoice]) {
+          showNotice('Cần có âm thanh AI hoặc file .wav để xuất video MP4 có tiếng.');
+          return;
+        }
+      }
+
+      isExporting = true;
+      btnMp4.disabled = true;
+      showOverlay('Đang chuẩn bị xuất MP4...', 2, 'Nạp bộ mã hóa H.264 / AAC');
+
+      try {
+        const { Muxer, ArrayBufferTarget } = await loadMp4Muxer();
+        const srcBuf = mergedCache[currentVoice].mergedBuffer;
+        const targetSr = 48000;
+        const duration = srcBuf.duration;
+        const fps = 30;
+        const totalFrames = Math.ceil(duration * fps);
+
+        // Resample audio cleanly to 48kHz mono using OfflineAudioContext
+        const offline = new OfflineAudioContext(1, Math.ceil(duration * targetSr), targetSr);
+        const sNode = offline.createBufferSource();
+        sNode.buffer = srcBuf;
+        sNode.connect(offline.destination);
+        sNode.start(0);
+        const resampled = await offline.startRendering();
+
+        const target = new ArrayBufferTarget();
+        const muxer = new Muxer({
+          target,
+          video: { codec: 'avc', width: W, height: H },
+          audio: { codec: 'aac', numberOfChannels: 1, sampleRate: targetSr },
+          fastStart: 'in-memory'
+        });
+
+        // Pick supported H.264 codec
+        const codecs = ['avc1.42001f', 'avc1.4d0020', 'avc1.640028'];
+        let chosenCodec = codecs[0];
+        for (const c of codecs) {
+          const sup = await VideoEncoder.isConfigSupported({ codec: c, width: W, height: H, bitrate: 4_500_000, framerate: fps });
+          if (sup.supported) { chosenCodec = c; break; }
+        }
+
+        const vEncoder = new VideoEncoder({
+          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+          error: (e) => { throw e; }
+        });
+        vEncoder.configure({ codec: chosenCodec, width: W, height: H, bitrate: 4_500_000, framerate: fps });
+
+        const aEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: (e) => { throw e; }
+        });
+        aEncoder.configure({ codec: 'mp4a.40.2', numberOfChannels: 1, sampleRate: targetSr, bitrate: 128_000 });
+
+        // Encode video frames
+        for (let i = 0; i < totalFrames; i++) {
+          const t = i / fps;
+          renderFrame(t);
+          const frame = new VideoFrame(canvas, { timestamp: Math.round(t * 1_000_000) });
+          vEncoder.encode(frame, { keyFrame: i % 60 === 0 });
+          frame.close();
+
+          if (vEncoder.encodeQueueSize > 8) {
+            await new Promise((r) => setTimeout(r, 12));
+          }
+          if (i % 6 === 0 || i === totalFrames - 1) {
+            const pct = Math.round(((i + 1) / totalFrames) * 85);
+            showOverlay(`Đang xuất MP4: ${pct}%`, pct, `Khung hình ${i + 1}/${totalFrames}`);
+            await sleep(0);
+          }
+        }
+
+        // Encode audio in 1024-sample chunks
+        const samples = resampled.getChannelData(0);
+        const chunkSize = 1024;
+        for (let offset = 0; offset < samples.length; offset += chunkSize) {
+          const len = Math.min(chunkSize, samples.length - offset);
+          const slice = new Float32Array(len);
+          slice.set(samples.subarray(offset, offset + len));
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate: targetSr,
+            numberOfFrames: len,
+            numberOfChannels: 1,
+            timestamp: Math.round((offset / targetSr) * 1_000_000),
+            data: slice
+          });
+          aEncoder.encode(audioData);
+          audioData.close();
+        }
+
+        showOverlay('Đang đóng gói MP4: 95%', 95, 'Hoàn tất video & âm thanh');
+        await vEncoder.flush();
+        await aEncoder.flush();
+        muxer.finalize();
+
+        const mp4Blob = new Blob([target.buffer], { type: 'video/mp4' });
+        const url = URL.createObjectURL(mp4Blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = MP4_FILENAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        showNotice(`Đã xuất xong "${MP4_FILENAME}". Có thể chèn trực tiếp vào PowerPoint!`);
+      } catch (err) {
+        showNotice(`Xuất MP4 không thành công: ${err?.message || err}`);
+      } finally {
+        isExporting = false;
+        btnMp4.disabled = false;
+        hideOverlay();
+        renderFrame(currentTime);
+      }
+    }
+
+    // =========================================================================
+    // SỰ KIỆN NÚT BẤM & KHỞI TẠO
+    // =========================================================================
+    btnPlay.addEventListener('click', handlePlay);
+    btnPause.addEventListener('click', handlePauseToggle);
+    btnReplay.addEventListener('click', handleReplay);
+    btnMp4.addEventListener('click', handleExportMp4);
+
+    btnWav.addEventListener('click', async () => {
+      if (isExporting || isGenerating) return;
+      if (!mergedCache[currentVoice]) {
+        const mode = await ensureAudioForPlayback(currentVoice);
+        if (mode !== 'buffer' || !mergedCache[currentVoice]) {
+          showNotice('Chưa có âm thanh AI hoặc file .wav để tải xuống.');
+          return;
+        }
+      }
+      const blob = audioBufferToWavBlob(mergedCache[currentVoice].mergedBuffer);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = LOCAL_WAV_FILES[currentVoice];
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    });
+
+    btnRetryFailed.addEventListener('click', () => {
+      if (failedSceneIndices.length > 0) {
+        generateAllGeminiScenes(currentVoice, failedSceneIndices);
+      }
+    });
+
+    btnUseFallback.addEventListener('click', () => {
+      errorBar.classList.remove('show');
+      startSpeechFallback(getSceneAtTime(currentTime).index);
+    });
+
+    voiceSelect.addEventListener('change', (e) => {
+      stopAudioSource();
+      isPlaying = false;
+      isPaused = false;
+      currentVoice = e.target.value;
+      errorBar.classList.remove('show');
+      applyActiveAudioData(mergedCache[currentVoice]);
+      if (mergedCache[currentVoice]) {
+        const srcTxt = mergedCache[currentVoice].source === 'ai' ? 'AI' : 'cục bộ';
+        setStatus(`Đã có giọng ${srcTxt} · ${formatTime(totalDuration)}`, 'ready');
+      } else {
+        setStatus('Sẵn sàng phát', '');
+      }
+    });
+
+    seekBar.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      currentTime = val;
+      updateTimelineUI();
+      renderFrame(currentTime);
+      if (isPlaying && playbackMode === 'buffer' && mergedCache[currentVoice]) {
+        startBufferPlayback(val);
+      }
+    });
+
+    sceneBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => jumpToScene(i));
+    });
+
+    // Startup after fonts ready
+    (async function init() {
+      applyModeBadge();
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
+      updateTimelineUI();
+      renderFrame(0);
+      notifyIframeHeight();
+
+      if (AUDIO_MODE === 'github_first') {
+        try {
+          const loaded = await fetchLocalWav(currentVoice);
+          applyActiveAudioData(loaded);
+          setStatus(`File cục bộ (.wav) · ${formatTime(totalDuration)}`, 'ready');
+        } catch (_) {
+          setStatus('Sẵn sàng phát (chưa có file .wav)', '');
+        }
+      }
+    })();
+
+    window.addEventListener('resize', notifyIframeHeight);
+  </script>
+</body>
+</html>
