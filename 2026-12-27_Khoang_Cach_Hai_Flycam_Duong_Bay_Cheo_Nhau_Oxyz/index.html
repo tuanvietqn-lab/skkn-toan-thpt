@@ -718,24 +718,40 @@ document.getElementById("quizForm").addEventListener("submit", async e => {
   btn.textContent = "📨 Nộp lại bài";
 });
 
-// === TỰ ĐỘNG CO GIÃN CHIỀU CAO IFRAME VIDEO (KHÔNG THANH KÉO) ===
+// === TỰ ĐỘNG CO GIÃN CHIỀU CAO IFRAME VIDEO (CHỐNG LẶP VÔ TẬN) ===
 (function() {
   const videoFrame = document.getElementById('videoFrame');
   if (!videoFrame) return;
-  let frameResizeObserver = null;
 
   function adjustVideoFrameHeight() {
     try {
       const doc = videoFrame.contentDocument;
       if (!doc || !doc.body) return;
+      // Gỡ min-height: 100vh bên trong iframe để tránh vòng lặp tự giãn
       doc.documentElement.style.overflow = 'hidden';
+      doc.documentElement.style.height = 'auto';
+      doc.documentElement.style.minHeight = '0';
       doc.body.style.overflow = 'hidden';
-      const h = Math.max(
-        doc.body.scrollHeight,
-        doc.documentElement.scrollHeight,
-        doc.body.offsetHeight
-      );
-      if (h > 100) videoFrame.style.height = (h + 8) + 'px';
+      doc.body.style.height = 'auto';
+      doc.body.style.minHeight = '0';
+
+      // Đo đúng chiều cao thực của các phần tử con trong body
+      let maxBottom = 0;
+      const bodyTop = doc.body.getBoundingClientRect().top;
+      for (const el of doc.body.children) {
+        const style = doc.defaultView ? doc.defaultView.getComputedStyle(el) : null;
+        if (style && style.display === 'none') continue;
+        const rect = el.getBoundingClientRect();
+        const mb = style ? (parseFloat(style.marginBottom) || 0) : 0;
+        maxBottom = Math.max(maxBottom, rect.bottom - bodyTop + mb);
+      }
+      const pb = doc.defaultView ? (parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingBottom) || 0) : 0;
+      const targetH = Math.ceil(Math.max(maxBottom + pb, 480));
+      const clampedH = Math.min(targetH, 1200);
+
+      if (Math.abs((parseInt(videoFrame.style.height, 10) || 0) - clampedH) > 2) {
+        videoFrame.style.height = clampedH + 'px';
+      }
     } catch (e) {}
   }
 
@@ -743,14 +759,6 @@ document.getElementById("quizForm").addEventListener("submit", async e => {
     adjustVideoFrameHeight();
     setTimeout(adjustVideoFrameHeight, 250);
     setTimeout(adjustVideoFrameHeight, 800);
-    try {
-      const doc = videoFrame.contentDocument;
-      if (frameResizeObserver) frameResizeObserver.disconnect();
-      if (window.ResizeObserver && doc && doc.body) {
-        frameResizeObserver = new ResizeObserver(adjustVideoFrameHeight);
-        frameResizeObserver.observe(doc.body);
-      }
-    } catch (e) {}
   });
 
   window.addEventListener('resize', adjustVideoFrameHeight);
