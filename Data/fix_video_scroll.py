@@ -1,29 +1,41 @@
 import os
 import re
 
-NEW_FRAME_BLOCK = """<div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
-      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
-    </div>"""
-
-AUTO_RESIZE_JS = """
-// === TỰ ĐỘNG CO GIÃN CHIỀU CAO IFRAME VIDEO (KHÔNG THANH KÉO) ===
+NEW_JS = """
+// === TỰ ĐỘNG CO GIÃN CHIỀU CAO IFRAME VIDEO (CHỐNG LẶP VÔ TẬN) ===
 (function() {
   const videoFrame = document.getElementById('videoFrame');
   if (!videoFrame) return;
-  let frameResizeObserver = null;
 
   function adjustVideoFrameHeight() {
     try {
       const doc = videoFrame.contentDocument;
       if (!doc || !doc.body) return;
+      // Gỡ min-height: 100vh bên trong iframe để tránh vòng lặp tự giãn
       doc.documentElement.style.overflow = 'hidden';
+      doc.documentElement.style.height = 'auto';
+      doc.documentElement.style.minHeight = '0';
       doc.body.style.overflow = 'hidden';
-      const h = Math.max(
-        doc.body.scrollHeight,
-        doc.documentElement.scrollHeight,
-        doc.body.offsetHeight
-      );
-      if (h > 100) videoFrame.style.height = (h + 8) + 'px';
+      doc.body.style.height = 'auto';
+      doc.body.style.minHeight = '0';
+
+      // Đo đúng chiều cao thực của các phần tử con trong body
+      let maxBottom = 0;
+      const bodyTop = doc.body.getBoundingClientRect().top;
+      for (const el of doc.body.children) {
+        const style = doc.defaultView ? doc.defaultView.getComputedStyle(el) : null;
+        if (style && style.display === 'none') continue;
+        const rect = el.getBoundingClientRect();
+        const mb = style ? (parseFloat(style.marginBottom) || 0) : 0;
+        maxBottom = Math.max(maxBottom, rect.bottom - bodyTop + mb);
+      }
+      const pb = doc.defaultView ? (parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingBottom) || 0) : 0;
+      const targetH = Math.ceil(Math.max(maxBottom + pb, 480));
+      const clampedH = Math.min(targetH, 1200);
+
+      if (Math.abs((parseInt(videoFrame.style.height, 10) || 0) - clampedH) > 2) {
+        videoFrame.style.height = clampedH + 'px';
+      }
     } catch (e) {}
   }
 
@@ -31,24 +43,15 @@ AUTO_RESIZE_JS = """
     adjustVideoFrameHeight();
     setTimeout(adjustVideoFrameHeight, 250);
     setTimeout(adjustVideoFrameHeight, 800);
-    try {
-      const doc = videoFrame.contentDocument;
-      if (frameResizeObserver) frameResizeObserver.disconnect();
-      if (window.ResizeObserver && doc && doc.body) {
-        frameResizeObserver = new ResizeObserver(adjustVideoFrameHeight);
-        frameResizeObserver.observe(doc.body);
-      }
-    } catch (e) {}
   });
 
   window.addEventListener('resize', adjustVideoFrameHeight);
 })();
 """
 
-# Bắt đúng thẻ <div> bao ngoài <iframe id="videoFrame"...> đang bị khóa padding-bottom: 56.25%
-WRAP_PATTERN = re.compile(
-    r'<div\b[^>]*>\s*<iframe\b[^>]*id=["\']videoFrame["\'][^>]*>.*?</iframe>\s*</div>',
-    re.IGNORECASE | re.DOTALL
+OLD_JS_PATTERN = re.compile(
+    r'// === (?:TỰ ĐỘNG CO GIÃN|VIDEO MOTION GRAPHIC).*?\}\)\(\);',
+    re.DOTALL
 )
 
 def main():
@@ -60,25 +63,20 @@ def main():
     with open(path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    if not WRAP_PATTERN.search(html):
-        print("[WARN] Không tìm thấy khung <iframe id=\"videoFrame\"> trong index.html.")
-        return
-
-    # 1. Thay khung khóa 16:9 bằng khung co giãn không thanh trượt
-    html = WRAP_PATTERN.sub(NEW_FRAME_BLOCK, html, count=1)
-
-    # 2. Chèn JS tự động đo chiều cao (kèm trễ 250ms & 800ms cho font/layout bên trong)
-    if "adjustVideoFrameHeight" not in html:
+    if OLD_JS_PATTERN.search(html):
+        html = OLD_JS_PATTERN.sub(NEW_JS.strip(), html, count=1)
+    else:
         last_script = html.rfind("</script>")
         if last_script != -1:
-            html = html[:last_script] + AUTO_RESIZE_JS + "\n" + html[last_script:]
-        elif "</body>" in html:
-            html = html.replace("</body>", f"<script>{AUTO_RESIZE_JS}</script>\n</body>", 1)
+            html = html[:last_script] + NEW_JS + "\n" + html[last_script:]
+        else:
+            print("[WARN] Không tìm thấy thẻ </script> trong index.html.")
+            return
 
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
 
-    print("[OK] Đã bỏ khóa 16:9 và bật tự động co giãn chiều cao không thanh kéo cho index.html!")
+    print("[OK] Đã sửa xong lỗi tự chạy dài! Hãy F5 lại trình duyệt.")
 
 if __name__ == "__main__":
     main()
