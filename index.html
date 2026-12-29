@@ -8,6 +8,8 @@
     :root {
       --primary: #1e40af;
       --primary-light: #3b82f6;
+      --accent: #0f766e;
+      --accent-light: #14b8a6;
       --bg: #f8fafc;
       --card-bg: #ffffff;
       --text: #1e293b;
@@ -44,6 +46,50 @@
       max-width: 1080px;
       margin: 0 auto;
       padding: 24px 20px 60px;
+    }
+    /* Thanh Tab điều hướng chính */
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: #334155;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .tab-btn .tab-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
     }
     .toolbar {
       display: flex;
@@ -107,6 +153,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
     }
     .date-tag {
       font-size: 13px;
@@ -119,6 +166,14 @@
       font-size: 12px;
       font-weight: 700;
       padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .exam-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 99px;
     }
     .card h3 {
@@ -156,6 +211,13 @@
     .btn-primary:hover {
       background-color: var(--primary);
     }
+    .btn-exam {
+      background-color: var(--accent-light);
+      color: white;
+    }
+    .btn-exam:hover {
+      background-color: var(--accent);
+    }
     .btn-outline {
       background-color: #f1f5f9;
       color: #334155;
@@ -186,40 +248,81 @@
 
 <header>
   <h1>📐 Kho Học Liệu Số Toán 12</h1>
-  <p>Mô phỏng trực quan • Video bài giảng Manim • Phiếu học tập & Luyện đề TN THPT (Chương trình GDPT 2018)</p>
+  <p>Mô phỏng trực quan • Video bài giảng Manim • Phiếu học tập &amp; Luyện đề TN THPT (Chương trình GDPT 2018)</p>
 </header>
 
 <div class="container">
+  <!-- Thanh chuyển Tab: Chuyên đề học liệu / Đề ôn tập -->
+  <div class="main-tabs" role="tablist">
+    <button type="button" class="tab-btn active" id="tabLessonsBtn" onclick="switchTab('lessons')">
+      📚 Chuyên đề học liệu <span class="tab-count" id="tabLessonsCount">0</span>
+    </button>
+    <button type="button" class="tab-btn" id="tabExamsBtn" onclick="switchTab('exams')">
+      📝 Đề ôn tập <span class="tab-count" id="tabExamsCount">2</span>
+    </button>
+  </div>
+
+  <!-- Thanh tìm kiếm & thống kê -->
   <div class="toolbar">
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm chuyên đề, dạng bài toán (ví dụ: tích phân, thể tích, xác suất)...">
     </div>
-    <div class="stats-badge" id="lessonCount">Đang tải danh sách bài học...</div>
+    <div class="stats-badge" id="itemCount">Đang tải danh sách...</div>
   </div>
 
+  <!-- Danh sách Chuyên đề -->
   <div class="grid" id="lessonsGrid"></div>
+
+  <!-- Danh sách Đề ôn tập -->
+  <div class="grid" id="examsGrid" style="display: none;"></div>
 </div>
 
 <footer>
-  Sáng kiến kinh nghiệm Ứng dụng Công nghệ số & AI trong dạy học Toán THPT
+  Sáng kiến kinh nghiệm Ứng dụng Công nghệ số &amp; AI trong dạy học Toán THPT
 </footer>
 
 <script>
+  let activeTab = "lessons";
   let allLessons = [];
+
+  // ==================== DANH SÁCH ĐỀ ÔN TẬP ====================
+  // Bạn có thể chỉnh đường dẫn path / pdf hoặc thêm Đề Số 3, Số 4... tại đây
+  const PRACTICE_EXAMS = [
+    {
+      id: "de-so-1",
+      title: "Đề ôn tập Số 1",
+      tag: "Cấu trúc 12-4-6 • 90 phút",
+      date: "Ôn thi TN THPT",
+      summary: "Đề luyện tập tổng hợp Toán 12 theo cấu trúc đề minh họa mới (12 câu TN nhiều lựa chọn, 4 câu Đúng/Sai, 6 câu trả lời ngắn).",
+      path: "./de_on_tap/de_so_1/index.html",
+      pdf: "./de_on_tap/de_so_1/de_so_1.pdf"
+    },
+    {
+      id: "de-so-2",
+      title: "Đề ôn tập Số 2",
+      tag: "Cấu trúc 12-4-6 • 90 phút",
+      date: "Ôn thi TN THPT",
+      summary: "Đề luyện tập tổng hợp Toán 12 mức độ vận dụng và thực tế, có chấm điểm tự động và hướng dẫn giải chi tiết.",
+      path: "./de_on_tap/de_so_2/index.html",
+      pdf: "./de_on_tap/de_so_2/de_so_2.pdf"
+    }
+  ];
 
   async function loadLessons() {
     const grid = document.getElementById("lessonsGrid");
-    const countBadge = document.getElementById("lessonCount");
+    const tabLessonsCount = document.getElementById("tabLessonsCount");
 
     try {
-      // Thêm timestamp để tránh trình duyệt lưu cache cũ khi vừa cập nhật bài mới
       const response = await fetch("./lessons.json?t=" + new Date().getTime());
       if (!response.ok) throw new Error("Không tìm thấy file lessons.json");
-      
+
       allLessons = await response.json();
-      renderLessons(allLessons);
+      tabLessonsCount.textContent = allLessons.length;
+      renderCurrentTab();
     } catch (error) {
-      countBadge.textContent = "0 chuyên đề";
+      allLessons = [];
+      tabLessonsCount.textContent = "0";
+      renderCurrentTab();
       grid.innerHTML = `
         <div class="empty-state">
           <h3>Chưa có chuyên đề nào được xuất bản</h3>
@@ -231,7 +334,7 @@
 
   function renderLessons(lessons) {
     const grid = document.getElementById("lessonsGrid");
-    const countBadge = document.getElementById("lessonCount");
+    const countBadge = document.getElementById("itemCount");
     countBadge.textContent = `Tổng số: ${lessons.length} chuyên đề`;
 
     if (lessons.length === 0) {
@@ -255,22 +358,93 @@
           <p>${item.summary || "Mô phỏng tương tác trực quan, video hướng dẫn giải chi tiết và phiếu luyện tập tự chấm điểm."}</p>
         </div>
         <div class="card-actions">
-          <a href="${item.path}" class="btn btn-primary">▶ Vào học & Làm bài</a>
+          <a href="${item.path}" class="btn btn-primary">▶ Vào học &amp; Làm bài</a>
           <a href="${item.pdf}" target="_blank" class="btn btn-outline">📄 Phiếu PDF</a>
         </div>
       </div>
     `).join("");
   }
 
-  document.getElementById("searchInput").addEventListener("input", function(e) {
-    const keyword = e.target.value.toLowerCase().trim();
-    const filtered = allLessons.filter(item =>
-      (item.title && item.title.toLowerCase().includes(keyword)) ||
-      (item.summary && item.summary.toLowerCase().includes(keyword)) ||
-      (item.date && item.date.includes(keyword))
-    );
-    renderLessons(filtered);
-  });
+  function renderExams(exams) {
+    const grid = document.getElementById("examsGrid");
+    const countBadge = document.getElementById("itemCount");
+    countBadge.textContent = `Tổng số: ${exams.length} đề ôn tập`;
+
+    if (exams.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <h3>Không tìm thấy đề ôn tập phù hợp</h3>
+          <p>Thử nhập từ khóa khác (ví dụ: Số 1, Số 2...).</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = exams.map((exam) => `
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="date-tag">🎯 ${exam.date || "Ôn thi TN THPT"}</span>
+            <span class="exam-badge">${exam.tag || "Đề ôn tập"}</span>
+          </div>
+          <h3>${exam.title}</h3>
+          <p>${exam.summary || ""}</p>
+        </div>
+        <div class="card-actions">
+          <a href="${exam.path}" class="btn btn-exam">▶ Làm đề ngay</a>
+          <a href="${exam.pdf}" target="_blank" class="btn btn-outline">📄 Đề PDF</a>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderCurrentTab() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if (activeTab === "lessons") {
+      const filtered = allLessons.filter(item =>
+        (item.title && item.title.toLowerCase().includes(keyword)) ||
+        (item.summary && item.summary.toLowerCase().includes(keyword)) ||
+        (item.date && item.date.includes(keyword))
+      );
+      renderLessons(filtered);
+    } else {
+      const filtered = PRACTICE_EXAMS.filter(exam =>
+        (exam.title && exam.title.toLowerCase().includes(keyword)) ||
+        (exam.summary && exam.summary.toLowerCase().includes(keyword)) ||
+        (exam.tag && exam.tag.toLowerCase().includes(keyword))
+      );
+      renderExams(filtered);
+    }
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    const lessonsGrid = document.getElementById("lessonsGrid");
+    const examsGrid = document.getElementById("examsGrid");
+    const tabLessonsBtn = document.getElementById("tabLessonsBtn");
+    const tabExamsBtn = document.getElementById("tabExamsBtn");
+    const searchInput = document.getElementById("searchInput");
+
+    if (tab === "lessons") {
+      lessonsGrid.style.display = "grid";
+      examsGrid.style.display = "none";
+      tabLessonsBtn.classList.add("active");
+      tabExamsBtn.classList.remove("active");
+      searchInput.placeholder = "🔍 Tìm kiếm chuyên đề, dạng bài toán (ví dụ: tích phân, thể tích, xác suất)...";
+    } else {
+      lessonsGrid.style.display = "none";
+      examsGrid.style.display = "grid";
+      tabLessonsBtn.classList.remove("active");
+      tabExamsBtn.classList.add("active");
+      searchInput.placeholder = "🔍 Tìm kiếm đề ôn tập (ví dụ: Số 1, Số 2)...";
+    }
+
+    renderCurrentTab();
+  }
+
+  document.getElementById("searchInput").addEventListener("input", renderCurrentTab);
+  document.getElementById("tabExamsCount").textContent = PRACTICE_EXAMS.length;
 
   loadLessons();
 </script>
