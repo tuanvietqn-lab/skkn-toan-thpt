@@ -1,4 +1,12 @@
 [   {
+        "id":  "2026-12-31_Ung_Dung_Tich_Phan_The_Tich_Bon_Nuoc_Hinh_Cau",
+        "title":  "Ứng dụng tích phân: Thể tích nước và tốc độ dâng mực nước trong bồn hình cầu",
+        "date":  "2026-12-31",
+        "summary":  "Ứng dụng tích phân tính thể tích chỏm cầu V(h) = π(3h² - h³/3) trong bồn nước hình cầu bán kính R = 3 m, kết hợp đạo hàm tìm độ cao mực nước dâng chậm nhất h* = 3 m và mô phỏng đồ thị đồng bộ.",
+        "path":  "./2026-12-31_Ung_Dung_Tich_Phan_The_Tich_Bon_Nuoc_Hinh_Cau/index.html",
+        "pdf":  "./2026-12-31_Ung_Dung_Tich_Phan_The_Tich_Bon_Nuoc_Hinh_Cau/phieu_hoc_tap.pdf"
+    },
+    {
         "id":  "2026-12-30-Oxyz-Toa-do-xe-keo",
         "title":  "Tọa độ không gian",
         "date":  "2026-12-30",

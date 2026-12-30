@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ứng dụng tích phân: Thể tích nước và tốc độ dâng mực nước trong bồn hình cầu</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root{
+      --bg:#0b1120;--panel:#111827;--panel2:#0f172a;--border:#1e293b;--border2:#334155;
+      --text:#e2e8f0;--muted:#94a3b8;--cyan:#22d3ee;--blue:#38bdf8;--amber:#f59e0b;
+      --green:#10b981;--red:#f43f5e;--indigo:#818cf8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:16px}
+    mjx-container{margin:0 2px !important;vertical-align:baseline !important;}
+    .container{max-width:1180px;margin:0 auto}
+    header{background:linear-gradient(135deg,#0f172a,#0c4a6e);border:1px solid var(--border2);border-radius:16px;padding:22px 24px;margin-bottom:18px}
+    .badge{display:inline-block;background:rgba(34,211,238,.15);color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600;margin-bottom:8px}
+    header h1{font-size:clamp(1.3rem,2.6vw,1.9rem);color:#f8fafc;line-height:1.3}
+    header p{color:#cbd5e1;font-size:.95rem;margin-top:6px}
+    .problem-box{background:linear-gradient(135deg,rgba(14,116,144,.18),rgba(15,23,42,.95));border:1px solid rgba(56,189,248,.45);border-left:5px solid var(--cyan);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+    .problem-box h2{font-size:1.05rem;color:var(--cyan);margin-bottom:8px;letter-spacing:.2px}
+    .problem-box ol{margin:8px 0 0 20px}
+    .problem-box li{margin-bottom:4px}
+    section.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+    .sec-title{font-size:1.18rem;color:#f8fafc;margin-bottom:14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding-bottom:10px}
+    .sim-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+    .canvas-box{background:#09101f;border:1px solid var(--border2);border-radius:12px;padding:10px;position:relative}
+    .canvas-box canvas{width:100%;height:330px;display:block}
+    .canvas-cap{font-size:.82rem;color:var(--muted);text-align:center;margin-top:6px}
+    .controls{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px}
+    .slider-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .slider-row label{font-weight:600;color:#f1f5f9;min-width:190px}
+    .slider-row input[type=range]{flex:1;min-width:180px;accent-color:var(--cyan);cursor:pointer;height:6px}
+    .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:10px;border:1px solid var(--border2);background:#1e293b;color:#f1f5f9;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;transition:.18s}
+    .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,#0284c7,#0891b2);border-color:#38bdf8;color:#fff}
+    .btn-accent{background:linear-gradient(135deg,#d97706,#b45309);border-color:#fbbf24;color:#fff}
+    .btn-opt{background:linear-gradient(135deg,#059669,#047857);border-color:#34d399;color:#fff}
+    .btn.active{background:linear-gradient(135deg,#0284c7,#0891b2);border-color:#38bdf8;color:#fff}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .stat{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+    .stat .k{font-size:.8rem;color:var(--muted)}
+    .stat .v{font-size:1.08rem;font-weight:700;color:var(--cyan);margin-top:2px}
+    .stat.highlight{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.08)}
+    .stat.highlight .v{color:#fbbf24}
+    .video-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .video-utils{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;background:var(--panel2);border:1px solid var(--border);border-radius:10px}
+    .video-utils p{font-size:.88rem;color:#cbd5e1}
+    .doc-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+    .info-grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:16px}
+    .field label{display:block;font-size:.85rem;color:#cbd5e1;margin-bottom:4px;font-weight:600}
+    .field input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--border2);background:var(--panel2);color:var(--text);font-size:.95rem}
+    .field input:focus{outline:none;border-color:var(--cyan)}
+    .q-group-title{font-size:.98rem;color:var(--amber);margin:16px 0 8px;font-weight:700}
+    .q-card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    .q-stem{margin-bottom:10px;color:#f1f5f9}
+    .options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .opt-label{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--border2);border-radius:9px;background:#111827;cursor:pointer;transition:.15s}
+    .opt-label:hover{border-color:var(--cyan)}
+    .opt-label input{accent-color:var(--cyan);width:16px;height:16px}
+    .tf-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-top:1px solid var(--border);flex-wrap:wrap}
+    .tf-row:first-of-type{border-top:none}
+    .tf-text{flex:1;min-width:220px}
+    .tf-choices{display:flex;gap:8px}
+    .tf-choices label{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--border2);border-radius:8px;background:#111827;cursor:pointer;font-size:.9rem}
+    .tf-choices input{accent-color:var(--cyan)}
+    .short-input{width:100%;max-width:280px;padding:10px 12px;border-radius:9px;border:1px solid var(--border2);background:#111827;color:var(--text);font-size:1rem}
+    .submit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+    #resultBox{margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--border2);background:#09101f;display:none}
+    .score-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+    .score-total{font-size:1.45rem;font-weight:800;color:#34d399}
+    .score-parts{font-size:.9rem;color:#cbd5e1}
+    .fb-item{padding:7px 10px;border-radius:8px;margin-bottom:6px;font-size:.9rem}
+    .fb-ok{background:rgba(16,185,129,.12);border-left:3px solid var(--green)}
+    .fb-no{background:rgba(244,63,94,.12);border-left:3px solid var(--red)}
+    #solutionUnlockBox{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.1)}
+    @media(max-width:860px){
+      .sim-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      body{padding:10px}
+      .options-grid,.info-grid,.stats{grid-template-columns:1fr}
+      .canvas-box canvas{height:280px}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="badge">Toán 12 · GDPT 2018 · Ứng dụng tích phân &amp; đạo hàm</span>
+    <h1>Thể tích nước và tốc độ dâng mực nước trong bồn chứa hình cầu</h1>
+    <p>Khám phá trực quan công thức chỏm cầu $V(h) = \int_0^h \pi(6x - x^2)\,dx$ và mối liên hệ với tốc độ dâng mực nước $h'(t) = \frac{Q}{S(h)}$.</p>
+  </header>
+
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Một bồn chứa nước sạch hình cầu có bán kính trong $R = 3\text{ m}$ được đặt cố định trên giá đỡ. Người ta bơm nước vào bồn (ban đầu rỗng) với lưu lượng không đổi $Q = 3\pi\text{ m}^3/\text{phút}$. Gọi $h$ (m) là chiều cao mực nước tính từ đáy bồn ($0 \le h \le 6$).</p>
+    <ol>
+      <li>Thiết lập công thức tính thể tích nước $V(h)$ ($\text{m}^3$) trong bồn theo độ cao $h$ bằng tích phân.</li>
+      <li>Tính thể tích nước khi mực nước đạt độ cao $h = 2\text{ m}$, $h = 4\text{ m}$ và tỉ lệ phần trăm dung tích bồn đã chứa nước.</li>
+      <li>Tìm độ cao $h^*$ để tốc độ dâng lên của mực nước $h'(t)$ đạt giá trị nhỏ nhất và tính giá trị nhỏ nhất đó.</li>
+    </ol>
+  </div>
+
+  <!-- Mục 1: Mô phỏng tương tác -->
+  <section class="card">
+    <h2 class="sec-title">🔬 1. Mô phỏng tương tác &amp; đồ thị biến thiên đồng bộ</h2>
+    <div class="sim-grid">
+      <div class="canvas-box">
+        <canvas id="tankCanvas"></canvas>
+        <div class="canvas-cap">Mặt cắt dọc bồn hình cầu ($R = 3\text{ m}$): thiết diện $S(h)$, mực nước $h$ và tâm $O(3;0)$.</div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="graphCanvas"></canvas>
+        <div class="canvas-cap">Đồ thị đồng bộ: thể tích $V(h)$ (xanh ngọc) &amp; tốc độ dâng mực nước $h'(t)$ (vàng cam).</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="slider-row">
+        <label for="hSlider">Độ cao mực nước $h$: <strong id="hLabel" style="color:#22d3ee">2.00 m</strong></label>
+        <input type="range" id="hSlider" min="0" max="6" step="0.02" value="2">
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="playBtn">▶ Phát mô phỏng bơm</button>
+        <button type="button" class="btn btn-opt" id="optBtn">⭐ Đặt tối ưu ($h^* = 3\text{ m}$)</button>
+        <button type="button" class="btn" data-h="0">Đặt lại ($h = 0$)</button>
+        <button type="button" class="btn" data-h="2">$h = 2\text{ m}$</button>
+        <button type="button" class="btn" data-h="4">$h = 4\text{ m}$</button>
+        <button type="button" class="btn" data-h="5">$h = 5\text{ m}$</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Độ cao mực nước $h$</div><div class="v" id="stH">2.00 m</div></div>
+      <div class="stat"><div class="k">Bán kính mặt thoáng $r(h)$</div><div class="v" id="stR">2.83 m</div></div>
+      <div class="stat"><div class="k">Diện tích mặt thoáng $S(h)$</div><div class="v" id="stS">25.13 m²</div></div>
+      <div class="stat"><div class="k">Thể tích nước $V(h)$ (% bồn)</div><div class="v" id="stV">29.32 m³ (25.9%)</div></div>
+      <div class="stat"><div class="k">Thời gian bơm $t$ ($Q = 3\pi$)</div><div class="v" id="stT">3.11 phút</div></div>
+      <div class="stat highlight"><div class="k">Tốc độ dâng $h'(t)$</div><div class="v" id="stVel">0.375 m/phút</div></div>
+    </div>
+  </section>
+
+  <!-- Mục 2: Video Bài giảng Motion Graphic tương tác -->
+  <section class="card">
+    <h2 class="sec-title">🎥 2. Video Bài giảng Motion Graphic tương tác</h2>
+    <div class="video-tabs">
+      <button type="button" class="btn active" id="tabDeBai" onclick="switchVideo('./de_bai.html', this)">🎬 Video Minh họa Đề bài</button>
+      <button type="button" class="btn" id="tabLoiGiai" onclick="switchVideo('./loi_giai.html', this)">🧮 Video Lời giải chi tiết</button>
+    </div>
+    <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="video-utils">
+      <p>Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</p>
+      <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+    </div>
+  </section>
+
+  <!-- Mục 3: Phiếu & Nộp bài Google Form + Tự động chấm điểm -->
+  <section class="card">
+    <h2 class="sec-title">📝 3. Phiếu học tập &amp; Nộp bài luyện tập (Tự động chấm điểm thang 10)</h2>
+    <div class="doc-bar">
+      <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+      <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+    </div>
+
+    <form id="quizForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse" method="POST">
+      <input type="hidden" name="entry.980969918" value="2026-12-31_Ung_Dung_Tich_Phan_The_Tich_Bon_Nuoc_Hinh_Cau">
+      <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+
+      <div class="info-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh *</label>
+          <input type="text" id="studentName" name="entry.36965356" placeholder="Nhập họ và tên..." required>
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp *</label>
+          <input type="text" id="studentClass" name="entry.100231852" placeholder="VD: 12A1" required>
+        </div>
+      </div>
+
+      <div class="q-group-title">Phần 1. Trắc nghiệm 4 lựa chọn (mỗi câu đúng 1.0 điểm — tối đa 4.0 điểm)</div>
+
+      <div class="q-card">
+        <div class="q-stem"><strong>Câu 1.</strong> Khi bơm nước vào bồn hình cầu bán kính $R = 3\text{ m}$, gọi $h \in [0;6]$ (m) là độ cao mực nước tính từ đáy. Diện tích thiết diện mặt thoáng của nước là:</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="entry.963995213" value="A" required><span><strong>A.</strong> $S(h) = \pi(6h - h^2)$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.963995213" value="B"><span><strong>B.</strong> $S(h) = \pi(9 - h^2)$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.963995213" value="C"><span><strong>C.</strong> $S(h) = \pi\sqrt{6h - h^2}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.963995213" value="D"><span><strong>D.</strong> $S(h) = 2\pi(6h - h^2)$</span></label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-stem"><strong>Câu 2.</strong> Thể tích nước $V(h)$ ($\text{m}^3$) trong bồn hình cầu bán kính $R = 3\text{ m}$ khi mực nước có độ cao $h = 2\text{ m}$ bằng:</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="entry.630697823" value="A" required><span><strong>A.</strong> $\dfrac{20\pi}{3}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.630697823" value="B"><span><strong>B.</strong> $\dfrac{28\pi}{3}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.630697823" value="C"><span><strong>C.</strong> $12\pi$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.630697823" value="D"><span><strong>D.</strong> $\dfrac{32\pi}{3}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-stem"><strong>Câu 3.</strong> Khi nước được bơm vào bồn với lưu lượng không đổi $Q = 3\pi\text{ m}^3/\text{phút}$, tốc độ dâng lên của mực nước $h'(t)$ (m/phút) tại thời điểm mực nước cao $h = 1\text{ m}$ là:</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="entry.1812337632" value="A" required><span><strong>A.</strong> $\dfrac{1}{3}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.1812337632" value="B"><span><strong>B.</strong> $\dfrac{3}{8}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.1812337632" value="C"><span><strong>C.</strong> $\dfrac{3}{5}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.1812337632" value="D"><span><strong>D.</strong> $\dfrac{5}{3}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-stem"><strong>Câu 4.</strong> Một bể cá cảnh dạng chỏm cầu có thể chứa tối đa đến độ cao $h = 4\text{ m}$ được cắt từ hình cầu bán kính $R = 3\text{ m}$. Tỉ lệ thể tích nước ở độ cao $h = 4\text{ m}$ so với thể tích cả hình cầu ban đầu là:</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="entry.386971324" value="A" required><span><strong>A.</strong> $\dfrac{2}{3}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.386971324" value="B"><span><strong>B.</strong> $\dfrac{19}{27}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.386971324" value="C"><span><strong>C.</strong> $\dfrac{20}{27}$</span></label>
+          <label class="opt-label"><input type="radio" name="entry.386971324" value="D"><span><strong>D.</strong> $\dfrac{7}{9}$</span></label>
+        </div>
+      </div>
+
+      <div class="q-group-title">Phần 2. Trắc nghiệm Đúng / Sai (đúng 1 ý 0.4đ, 2 ý 1.0đ, 3 ý 2.0đ, 4 ý 4.0đ)</div>
+
+      <div class="q-card">
+        <div class="q-stem"><strong>Câu 5.</strong> Xét bồn chứa nước hình cầu bán kính trong $R = 3\text{ m}$, ban đầu không có nước, được bơm nước với lưu lượng không đổi $Q = 3\pi\text{ m}^3/\text{phút}$. Gọi $h(t)$ (m) là độ cao mực nước sau $t$ phút ($0 \le t \le 12$). Xét tính đúng/sai của các mệnh đề sau:</div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>a)</strong> Công thức thể tích nước trong bồn theo độ cao $h$ là $V(h) = \pi\left(3h^2 - \dfrac{h^3}{3}\right)$ ($\text{m}^3$) với $0 \le h \le 6$.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="entry.242055718" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="entry.242055718" value="Sai"> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>b)</strong> Thời gian cần thiết để bơm đầy nửa bồn (tức $h = 3\text{ m}$) là $6$ phút.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="entry.1875323159" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="entry.1875323159" value="Sai"> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>c)</strong> Tốc độ dâng lên của mực nước đạt giá trị lớn nhất khi $h = 3\text{ m}$ với tốc độ $\dfrac{1}{3}\text{ m/phút}$.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="entry.337845801" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="entry.337845801" value="Sai"> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>d)</strong> Nếu ngừng bơm khi mực nước cao $h = 4\text{ m}$, thì thể tích phần không khí còn lại phía trên mặt nước đúng bằng thể tích nước khi $h = 2\text{ m}$, tức là $\dfrac{28\pi}{3}\text{ m}^3$.</div>
+          <div class="tf-choices">
+            <label><input type="radio" name="entry.1886196735" value="Đúng" required> Đúng</label>
+            <label><input type="radio" name="entry.1886196735" value="Sai"> Sai</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-group-title">Phần 3. Trắc nghiệm trả lời ngắn (đúng 2.0 điểm)</div>
+
+      <div class="q-card">
+        <div class="q-stem"><strong>Câu 6.</strong> Người ta bơm nước vào một bồn chứa hình cầu bán kính trong $R = 3\text{ m}$ (ban đầu rỗng) cho đến khi mực nước trong bồn cao $h = 5\text{ m}$. Tính thể tích nước đã bơm vào bồn (đơn vị: $\text{m}^3$, làm tròn kết quả đến hàng phần mười).</div>
+        <input class="short-input" type="text" name="entry.296083013" placeholder="Nhập kết quả (VD: 104.7)" required>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary" id="submitBtn">✅ Nộp bài &amp; Chấm điểm</button>
+        <span id="submitStatus" style="font-size:.9rem;color:var(--muted);"></span>
+      </div>
+    </form>
+
+    <div id="resultBox"></div>
+    <div id="solutionUnlockBox" style="display: none;">
+      <p style="margin-bottom:8px;color:#a7f3d0;font-weight:600;">🔓 Bạn đã hoàn thành nộp bài! Tài liệu lời giải chi tiết đã được mở khóa:</p>
+      <a class="btn btn-opt" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📥 Tải Lời giải chi tiết 6 câu luyện tập (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  // ====== 1. MÔ PHỎNG TƯƠNG TÁC & ĐỒ THỊ ĐỒNG BỘ ======
+  const R = 3;            // Bán kính bồn hình cầu (m)
+  const Q = 3 * Math.PI;  // Lưu lượng bơm (m^3/phút)
+  const V_MAX = (4 / 3) * Math.PI * R * R * R; // 36π
+  const T_MAX = V_MAX / Q; // 12 phút
+
+  const vol = h => Math.PI * h * h * (9 - h) / 3;
+  const area = h => Math.PI * (6 * h - h * h);
+  const rad = h => Math.sqrt(Math.max(0, 6 * h - h * h));
+  const vel = h => {
+    const s = 6 * h - h * h;
+    return s > 1e-4 ? 3 / s : Infinity;
+  };
+  // Tìm h từ thời gian t (giải V(h) = Q*t bằng chia đôi)
+  function heightFromTime(t) {
+    const target = Math.min(Math.max(t * Q, 0), V_MAX);
+    let lo = 0, hi = 6;
+    for (let i = 0; i < 36; i++) {
+      const mid = (lo + hi) * 0.5;
+      if (vol(mid) < target) lo = mid; else hi = mid;
+    }
+    return (lo + hi) * 0.5;
+  }
+
+  let currentH = 2.0;
+  let playing = false;
+  let wavePhase = 0;
+  let lastTs = null;
+
+  const hSlider = document.getElementById('hSlider');
+  const hLabel = document.getElementById('hLabel');
+  const playBtn = document.getElementById('playBtn');
+  const optBtn = document.getElementById('optBtn');
+  const tankCanvas = document.getElementById('tankCanvas');
+  const graphCanvas = document.getElementById('graphCanvas');
+
+  function setupCanvas(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = cv.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = Math.max(220, Math.round(rect.height));
+    if (cv.width !== w * dpr || cv.height !== h * dpr) {
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function updateStats(h) {
+    const v = vol(h);
+    const pct = (v / V_MAX) * 100;
+    const r = rad(h);
+    const s = area(h);
+    const t = v / Q;
+    const dh = vel(h);
+    hLabel.textContent = h.toFixed(2) + ' m';
+    document.getElementById('stH').textContent = h.toFixed(2) + ' m';
+    document.getElementById('stR').textContent = r.toFixed(2) + ' m';
+    document.getElementById('stS').textContent = s.toFixed(2) + ' m²';
+    document.getElementById('stV').textContent = v.toFixed(2) + ' m³ (' + pct.toFixed(1) + '%)';
+    document.getElementById('stT').textContent = t.toFixed(2) + ' phút';
+    document.getElementById('stVel').textContent = isFinite(dh) && h > 0.03 && h < 5.97
+      ? dh.toFixed(3) + ' m/phút'
+      : 'Rất lớn';
+  }
+
+  function drawTank(h) {
+    const { ctx, w, h: ch } = setupCanvas(tankCanvas);
+    ctx.clearRect(0, 0, w, ch);
+    const cx = w * 0.52;
+    const cy = ch * 0.48;
+    const radius = Math.min(w * 0.34, ch * 0.39);
+    const scale = radius / R; // px per m
+    const bottomY = cy + radius;
+    const waterY = bottomY - h * scale;
+
+    // Lưới nền nhẹ
+    ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 24; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke(); }
+    for (let y = 24; y < ch; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Vòi bơm trên đỉnh
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(cx - 10, cy - radius - 22, 20, 22);
+    if (playing && h < 5.99) {
+      ctx.strokeStyle = 'rgba(56,189,248,0.85)';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([7, 5]);
+      ctx.lineDashOffset = -wavePhase * 28;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - radius);
+      ctx.lineTo(cx, waterY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Giá đỡ bên dưới
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx - radius * 0.52, bottomY - 12);
+    ctx.lineTo(cx - radius * 0.62, bottomY + 14);
+    ctx.moveTo(cx + radius * 0.52, bottomY - 12);
+    ctx.lineTo(cx + radius * 0.62, bottomY + 14);
+    ctx.moveTo(cx - radius * 0.72, bottomY + 14);
+    ctx.lineTo(cx + radius * 0.72, bottomY + 14);
+    ctx.stroke();
+
+    // Cắt nước bên trong hình cầu
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius - 1.5, 0, Math.PI * 2);
+    ctx.clip();
+    if (h > 0.005) {
+      const grad = ctx.createLinearGradient(0, waterY, 0, bottomY);
+      grad.addColorStop(0, 'rgba(34,211,238,0.82)');
+      grad.addColorStop(1, 'rgba(2,132,199,0.92)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx - radius - 5, bottomY + 5);
+      ctx.lineTo(cx - radius - 5, waterY);
+      const amp = (h > 0.08 && h < 5.92) ? (playing ? 3.2 : 1.4) : 0;
+      for (let x = -radius - 5; x <= radius + 5; x += 6) {
+        const wy = waterY + Math.sin(x * 0.08 + wavePhase * 3.5) * amp;
+        ctx.lineTo(cx + x, wy);
+      }
+      ctx.lineTo(cx + radius + 5, bottomY + 5);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Đường xích đạo tối ưu h* = 3 m
+    ctx.save();
+    ctx.strokeStyle = 'rgba(245,158,11,0.75)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(cx - radius, cy);
+    ctx.lineTo(cx + radius, cy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Bán kính mặt thoáng r(h)
+    const rPx = rad(h) * scale;
+    if (rPx > 4) {
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, waterY);
+      ctx.lineTo(cx + rPx, waterY);
+      ctx.stroke();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      ctx.fillText('r = ' + rad(h).toFixed(2) + 'm', cx + rPx * 0.2, waterY - 6);
+    }
+
+    // Viền hình cầu
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Tâm O(3;0)
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 11px Segoe UI, sans-serif';
+    ctx.fillText('O (h*=3m)', cx - 64, cy - 6);
+
+    // Trục đo chiều cao h bên trái
+    const ax = cx - radius - 26;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(ax, bottomY);
+    ctx.lineTo(ax, cy - radius);
+    ctx.stroke();
+    for (let k = 0; k <= 6; k += 1) {
+      const ty = bottomY - k * scale;
+      ctx.beginPath(); ctx.moveTo(ax - 4, ty); ctx.lineTo(ax + 4, ty); ctx.stroke();
+      ctx.fillStyle = k === 3 ? '#fbbf24' : '#94a3b8';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.fillText(k + 'm', ax - 24, ty + 4);
+    }
+    // Thanh đo mực nước hiện tại
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(ax, bottomY); ctx.lineTo(ax, waterY); ctx.stroke();
+    ctx.fillStyle = '#22d3ee';
+    ctx.beginPath(); ctx.arc(ax, waterY, 5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawGraph(h) {
+    const { ctx, w, h: ch } = setupCanvas(graphCanvas);
+    ctx.clearRect(0, 0, w, ch);
+    const padL = 48, padR = 46, padT = 28, padB = 38;
+    const pw = w - padL - padR;
+    const ph = ch - padT - padB;
+    const xOf = val => padL + (val / 6) * pw;
+    const yV = v => padT + ph - (v / V_MAX) * ph;
+    const velMaxPlot = 1.6;
+    const yVel = v => padT + ph - (Math.min(v, velMaxPlot) / velMaxPlot) * ph;
+
+    // Lưới
+    ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 6; i++) {
+      const gx = xOf(i);
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + ph); ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(i + '', gx, padT + ph + 16);
+    }
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('Chiều cao mực nước h (m)', padL + pw / 2, ch - 6);
+
+    for (let j = 0; j <= 4; j++) {
+      const frac = j / 4;
+      const gy = padT + ph - frac * ph;
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy); ctx.stroke();
+      ctx.fillStyle = '#22d3ee';
+      ctx.textAlign = 'right';
+      ctx.fillText((frac * 36).toFixed(0) + 'π', padL - 6, gy + 4);
+      ctx.fillStyle = '#fbbf24';
+      ctx.textAlign = 'left';
+      ctx.fillText((frac * velMaxPlot).toFixed(1), padL + pw + 6, gy + 4);
+    }
+
+    // Trục
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + ph);
+    ctx.lineTo(padL + pw, padT + ph);
+    ctx.stroke();
+
+    // Đường cong V(h)
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const hv = (i / 120) * 6;
+      const px = xOf(hv), py = yV(vol(hv));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Đường cong tốc độ dâng h'(t)
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 240; i++) {
+      const hv = 0.05 + (i / 240) * 5.9;
+      const vv = vel(hv);
+      if (vv > velMaxPlot) { started = false; continue; }
+      const px = xOf(hv), py = yVel(vv);
+      if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Đường dọc tại h tối ưu = 3 m
+    ctx.strokeStyle = 'rgba(16,185,129,0.55)';
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(xOf(3), padT); ctx.lineTo(xOf(3), padT + ph); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Điểm cực tiểu tốc độ tại (3, 1/3)
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath(); ctx.arc(xOf(3), yVel(1 / 3), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = 'bold 10.5px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('min = 0.33 m/ph', xOf(3), yVel(1 / 3) - 9);
+
+    // Con trỏ hiện tại
+    const curX = xOf(h);
+    ctx.strokeStyle = 'rgba(226,232,240,0.6)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(curX, padT); ctx.lineTo(curX, padT + ph); ctx.stroke();
+
+    ctx.fillStyle = '#22d3ee';
+    ctx.beginPath(); ctx.arc(curX, yV(vol(h)), 5.5, 0, Math.PI * 2); ctx.fill();
+    if (vel(h) <= velMaxPlot) {
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.arc(curX, yVel(vel(h)), 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Chú giải
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 11px Segoe UI, sans-serif';
+    ctx.fillStyle = '#22d3ee';
+    ctx.fillText('— V(h) (m³)', padL + 8, 16);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('--- h\'(t) (m/phút)', padL + 95, 16);
+  }
+
+  function render() {
+    updateStats(currentH);
+    drawTank(currentH);
+    drawGraph(currentH);
+  }
+
+  function animate(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.08);
+    lastTs = ts;
+    wavePhase += dt;
+    if (playing) {
+      // Tăng theo thời gian bơm thực tế (1 giây thật = 1.2 phút mô phỏng)
+      let tNow = vol(currentH) / Q + dt * 1.2;
+      if (tNow >= T_MAX) { tNow = T_MAX; playing = false; playBtn.textContent = '▶ Phát mô phỏng bơm'; }
+      currentH = heightFromTime(tNow);
+      hSlider.value = currentH.toFixed(2);
+    }
+    render();
+    requestAnimationFrame(animate);
+  }
+
+  hSlider.addEventListener('input', () => {
+    currentH = parseFloat(hSlider.value);
+    render();
+  });
+  playBtn.addEventListener('click', () => {
+    if (currentH >= 5.98) currentH = 0;
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸ Tạm dừng' : '▶ Phát mô phỏng bơm';
+  });
+  optBtn.addEventListener('click', () => {
+    playing = false;
+    playBtn.textContent = '▶ Phát mô phỏng bơm';
+    currentH = 3.0;
+    hSlider.value = '3';
+    render();
+  });
+  document.querySelectorAll('[data-h]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ Phát mô phỏng bơm';
+      currentH = parseFloat(btn.dataset.h);
+      hSlider.value = currentH.toFixed(2);
+      render();
+    });
+  });
+  window.addEventListener('resize', render);
+  render();
+  requestAnimationFrame(animate);
+
+  // ====== 2. VIDEO IFRAME TỰ ĐỘNG CO GIÃN KHÔNG THANH TRƯỢT ======
+  const videoFrame = document.getElementById('videoFrame');
+  const openVideoTab = document.getElementById('openVideoTab');
+  let videoObserver = null;
+
+  function adjustVideoHeight() {
+    try {
+      const doc = videoFrame.contentDocument;
+      if (!doc || !doc.body || !doc.documentElement) return;
+      doc.documentElement.style.overflow = 'hidden';
+      doc.body.style.overflow = 'hidden';
+      const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 100) videoFrame.style.height = h + 'px';
+    } catch (e) {}
+  }
+
+  videoFrame.onload = function () {
+    adjustVideoHeight();
+    try {
+      const doc = videoFrame.contentDocument;
+      if (videoObserver) videoObserver.disconnect();
+      if (doc && doc.body && typeof ResizeObserver !== 'undefined') {
+        videoObserver = new ResizeObserver(adjustVideoHeight);
+        videoObserver.observe(doc.body);
+      }
+    } catch (e) {}
+  };
+  window.addEventListener('resize', adjustVideoHeight);
+
+  function switchVideo(src, btnEl) {
+    videoFrame.src = src;
+    openVideoTab.href = src;
+    document.querySelectorAll('.video-tabs .btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+
+  // ====== 3. CHẤM ĐIỂM TỰ ĐỘNG & NỘP GOOGLE FORM ======
+  const mcAnswers = [
+    { name: 'entry.963995213', label: 'Câu 1', correct: 'A', explain: '$S(h) = \\pi y^2 = \\pi(6h - h^2)$.' },
+    { name: 'entry.630697823', label: 'Câu 2', correct: 'B', explain: '$V(2) = \\frac{\\pi \\cdot 2^2 (9-2)}{3} = \\frac{28\\pi}{3}\\text{ m}^3$.' },
+    { name: 'entry.1812337632', label: 'Câu 3', correct: 'C', explain: '$h\'(t) = \\frac{3}{6(1) - 1^2} = \\frac{3}{5}\\text{ m/phút}$.' },
+    { name: 'entry.386971324', label: 'Câu 4', correct: 'C', explain: '$\\frac{V(4)}{V(6)} = \\frac{80\\pi/3}{36\\pi} = \\frac{20}{27}$.' }
+  ];
+  const tfAnswers = [
+    { name: 'entry.242055718', label: 'Câu 5a', correct: 'Đúng', explain: '$V(h) = \\int_0^h \\pi(6x-x^2)\\,dx = \\pi\\left(3h^2 - \\frac{h^3}{3}\\right)$.' },
+    { name: 'entry.1875323159', label: 'Câu 5b', correct: 'Đúng', explain: '$V(3) = 18\\pi \\Rightarrow t = \\frac{18\\pi}{3\\pi} = 6$ phút.' },
+    { name: 'entry.337845801', label: 'Câu 5c', correct: 'Sai', explain: 'Tại $h = 3\\text{ m}$, tốc độ dâng đạt giá trị nhỏ nhất $\\frac{1}{3}\\text{ m/phút}$.' },
+    { name: 'entry.1886196735', label: 'Câu 5d', correct: 'Đúng', explain: '$36\\pi - \\frac{80\\pi}{3} = \\frac{28\\pi}{3} = V(2)$.' }
+  ];
+  const tfScoreTable = [0, 0.4, 1.0, 2.0, 4.0];
+
+  document.getElementById('quizForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const feedback = [];
+
+    // Phần 1
+    let p1 = 0;
+    mcAnswers.forEach(q => {
+      const val = formData.get(q.name) || '';
+      const ok = val === q.correct;
+      if (ok) p1 += 1.0;
+      feedback.push({ ok, text: `<strong>${q.label}:</strong> Bạn chọn <b>${val}</b> — Đáp án đúng: <b>${q.correct}</b>. ${q.explain}` });
+    });
+
+    // Phần 2
+    let tfCount = 0;
+    tfAnswers.forEach(q => {
+      const val = formData.get(q.name) || '';
+      const ok = val === q.correct;
+      if (ok) tfCount += 1;
+      feedback.push({ ok, text: `<strong>${q.label}:</strong> Bạn chọn <b>${val}</b> — Đáp án đúng: <b>${q.correct}</b>. ${q.explain}` });
+    });
+    const p2 = tfScoreTable[tfCount];
+
+    // Phần 3
+    const rawShort = (formData.get('entry.296083013') || '').trim().replace(',', '.');
+    const shortOk = rawShort === '104.7';
+    const p3 = shortOk ? 2.0 : 0.0;
+    feedback.push({ ok: shortOk, text: `<strong>Câu 6:</strong> Bạn trả lời <b>${(formData.get('entry.296083013') || '').trim()}</b> — Đáp án đúng: <b>104.7</b> ($V(5) = \\frac{100\\pi}{3} \\approx 104.7\\text{ m}^3$).` });
+
+    // Tính tổng điểm TRƯỚC khi gửi Google Form
+    const totalScore = p1 + p2 + p3;
+    const totalScoreStr = totalScore.toFixed(1);
+    document.getElementById('entryTotalScore').value = totalScoreStr;
+    formData.set('entry.180077858', totalScoreStr);
+
+    const submitBtn = document.getElementById('submitBtn');
+    const submitStatus = document.getElementById('submitStatus');
+    submitBtn.disabled = true;
+    submitStatus.textContent = 'Đang gửi kết quả...';
+
+    try {
+      const params = new URLSearchParams(formData);
+      await fetch(form.action, { method: 'POST', mode: 'no-cors', body: params });
+      submitStatus.textContent = 'Đã gửi bài và chấm điểm thành công!';
+    } catch (err) {
+      submitStatus.textContent = 'Đã chấm điểm cục bộ (không kết nối được máy chủ Google Form).';
+    } finally {
+      submitBtn.disabled = false;
+    }
+
+    const resultBox = document.getElementById('resultBox');
+    resultBox.innerHTML =
+      `<div class="score-banner">
+         <div class="score-total">Tổng điểm: ${totalScoreStr} / 10</div>
+         <div class="score-parts">Phần 1: <b>${p1.toFixed(1)}</b>/4.0 · Phần 2: <b>${p2.toFixed(1)}</b>/4.0 (${tfCount}/4 ý) · Phần 3: <b>${p3.toFixed(1)}</b>/2.0</div>
+       </div>` +
+      feedback.map(f => `<div class="fb-item ${f.ok ? 'fb-ok' : 'fb-no'}">${f.ok ? '✅' : '❌'} ${f.text}</div>`).join('');
+    resultBox.style.display = 'block';
+    document.getElementById('solutionUnlockBox').style.display = 'block';
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([resultBox]);
+    }
+  });
+</script>
+</body>
+</html>

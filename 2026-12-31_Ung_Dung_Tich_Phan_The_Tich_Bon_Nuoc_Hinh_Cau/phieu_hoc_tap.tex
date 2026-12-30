@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\geometry{top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\definecolor{primary}{HTML}{0E7490}
+\definecolor{accent}{HTML}{B45309}
+\definecolor{softbg}{HTML}{F0F9FF}
+
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\vspace{-0.4em}\color{primary}\rule{\textwidth}{0.8pt}]
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{gray}Toán 12 (GDPT 2018) --- Phiếu học tập}
+\rhead{\small\color{gray}Ứng dụng tích phân \& đạo hàm}
+\cfoot{\small\thepage}
+
+\newtcolorbox{khung}[2][primary]{
+  colback=softbg,
+  colframe=#1,
+  fonttitle=\bfseries,
+  title=#2,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{primary} PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+  {\large\bfseries ỨNG DỤNG TÍCH PHÂN: THỂ TÍCH NƯỚC VÀ TỐC ĐỘ DÂNG MỰC NƯỚC\\ TRONG BỒN CHỨA HÌNH CẦU}
+\end{center}
+\vspace{2pt}
+\textbf{Họ và tên:} \dotfill \hspace{1cm} \textbf{Lớp:} \dotfill \hspace{1cm} \textbf{Điểm:} \dotfill
+
+\section*{I. TÓM TẮT LÝ THUYẾT}
+\begin{khung}{Công thức tính thể tích vật thể bằng tích phân \& bài toán tốc độ thay đổi}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Thể tích vật thể theo diện tích thiết diện:} Cho vật thể nằm giữa hai mặt phẳng vuông góc với trục $Ox$ tại $x=a$ và $x=b$ ($a<b$). Nếu diện tích thiết diện cắt bởi mặt phẳng vuông góc với $Ox$ tại điểm có hoành độ $x$ là hàm liên tục $S(x)$ thì:
+  \[V = \int_a^b S(x)\,dx.\]
+  \item \textbf{Chỏm cầu chiều cao $h$ của hình cầu bán kính $R$:} Chọn trục $Ox$ thẳng đứng hướng lên với gốc $O$ tại đáy hình cầu ($0 \le x \le 2R$). Tâm hình cầu có hoành độ $x=R$, nên thiết diện ngang ở độ cao $x$ là hình tròn bán kính $r(x)=\sqrt{R^2-(x-R)^2}=\sqrt{2Rx-x^2}$, diện tích:
+  \[S(x) = \pi\bigl(2Rx - x^2\bigr).\]
+  Thể tích chỏm cầu có chiều cao $h \in [0;2R]$ là:
+  \[V(h) = \int_0^h \pi\bigl(2Rx - x^2\bigr)\,dx = \pi\left(Rh^2 - \frac{h^3}{3}\right) = \frac{\pi h^2(3R - h)}{3}.\]
+  \item \textbf{Liên hệ với tốc độ dâng mực nước:} Khi bơm chất lỏng vào bồn với lưu lượng không đổi $Q = V'(t) > 0$, lấy đạo hàm hai vế theo thời gian $t$ ta được:
+  \[V'(h)\cdot h'(t) = Q \iff S(h)\cdot h'(t) = Q \implies h'(t) = \frac{Q}{S(h)}.\]
+  Như vậy, mực nước dâng \textbf{chậm nhất} tại độ cao $h^* = R$ (nơi diện tích mặt thoáng $S(h)$ đạt cực đại $\pi R^2$, cũng là điểm uốn của đồ thị $V(h)$).
+\end{enumerate}
+\end{khung}
+
+\section*{II. VÍ DỤ MINH HỌA CÓ LỜI GIẢI}
+\begin{khung}[accent]{Ví dụ minh họa}
+Một bồn chứa hình cầu bán kính trong $R = 6\text{ m}$ (ban đầu rỗng) được bơm nước với lưu lượng không đổi $Q = 9\pi\text{ m}^3/\text{phút}$. Gọi $h$ (m) là độ cao mực nước tính từ đáy bồn ($0 \le h \le 12$).
+\begin{enumerate}[label=\alph*),leftmargin=1.6em,itemsep=2pt]
+  \item Tính thể tích nước trong bồn khi mực nước đạt độ cao $h = 3\text{ m}$.
+  \item Tìm độ cao $h^*$ để tốc độ dâng mực nước $h'(t)$ đạt giá trị nhỏ nhất và tính giá trị đó.
+\end{enumerate}
+\end{khung}
+
+\textbf{Lời giải:}
+\begin{enumerate}[label=\alph*),leftmargin=1.6em,itemsep=3pt]
+  \item Chọn trục $Ox$ thẳng đứng hướng lên, gốc $O$ tại đáy bồn; tâm mặt cầu là $I(6;0)$. Phương trình đường tròn kinh tuyến: $(x-6)^2 + y^2 = 36 \iff y^2 = 12x - x^2$.\\
+  Thiết diện ở độ cao $x$ là hình tròn có diện tích $S(x) = \pi(12x - x^2)$.\\
+  Thể tích nước khi mực nước cao $h$ là:
+  \[V(h) = \int_0^h \pi(12x - x^2)\,dx = \pi\left(6h^2 - \frac{h^3}{3}\right) = \frac{\pi h^2(18 - h)}{3}.\]
+  Thay $h = 3\text{ m}$:
+  \[V(3) = \frac{\pi \cdot 3^2 \cdot (18 - 3)}{3} = 45\pi \approx 141{,}37\text{ m}^3.\]
+  \item Tốc độ dâng lên của mực nước tại độ cao $h \in (0;12)$ là:
+  \[h'(t) = \frac{Q}{S(h)} = \frac{9\pi}{\pi(12h - h^2)} = \frac{9}{12h - h^2}\text{ (m/phút)}.\]
+  Ta có $12h - h^2 = 36 - (h - 6)^2 \le 36$, dấu ``$=$'' xảy ra khi và chỉ khi $h = 6\text{ m}$.\\
+  Vậy tốc độ dâng mực nước đạt giá trị nhỏ nhất là $h'_{\min} = \dfrac{9}{36} = \dfrac{1}{4} = 0{,}25\text{ m/phút}$ tại $h^* = 6\text{ m}$.
+\end{enumerate}
+
+\section*{III. BÀI TẬP LUYỆN TẬP}
+\textbf{Đề bài toán thực tế:} Một bồn chứa nước sạch hình cầu có bán kính trong $R = 3\text{ m}$ được đặt cố định trên giá đỡ. Người ta bơm nước vào bồn (ban đầu rỗng) với lưu lượng không đổi $Q = 3\pi\text{ m}^3/\text{phút}$. Gọi $h$ (m) là chiều cao mực nước tính từ đáy bồn ($0 \le h \le 6$).
+
+\subsection*{Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*,itemsep=6pt]
+  \item Khi bơm nước vào bồn hình cầu bán kính $R = 3\text{ m}$, gọi $h \in [0;6]$ (m) là độ cao mực nước tính từ đáy. Diện tích thiết diện mặt thoáng của nước là:
+  \begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.5em,itemsep=2pt]
+    \item $S(h) = \pi(6h - h^2)$ \hspace{2.2cm}
+    \item $S(h) = \pi(9 - h^2)$
+    \item $S(h) = \pi\sqrt{6h - h^2}$
+    \item $S(h) = 2\pi(6h - h^2)$
+  \end{enumerate}
+
+  \item Thể tích nước $V(h)$ ($\text{m}^3$) trong bồn hình cầu bán kính $R = 3\text{ m}$ khi mực nước có độ cao $h = 2\text{ m}$ bằng:
+  \begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.5em,itemsep=2pt]
+    \item $\dfrac{20\pi}{3}$
+    \item $\dfrac{28\pi}{3}$
+    \item $12\pi$
+    \item $\dfrac{32\pi}{3}$
+  \end{enumerate}
+
+  \item Khi nước được bơm vào bồn với lưu lượng không đổi $Q = 3\pi\text{ m}^3/\text{phút}$, tốc độ dâng lên của mực nước $h'(t)$ (m/phút) tại thời điểm mực nước cao $h = 1\text{ m}$ là:
+  \begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.5em,itemsep=2pt]
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{3}{5}$
+    \item $\dfrac{5}{3}$
+  \end{enumerate}
+
+  \item Một bể cá cảnh dạng chỏm cầu có thể chứa tối đa đến độ cao $h = 4\text{ m}$ được cắt từ hình cầu bán kính $R = 3\text{ m}$. Tỉ lệ thể tích nước ở độ cao $h = 4\text{ m}$ so với thể tích cả hình cầu ban đầu là:
+  \begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.5em,itemsep=2pt]
+    \item $\dfrac{2}{3}$
+    \item $\dfrac{19}{27}$
+    \item $\dfrac{20}{27}$
+    \item $\dfrac{7}{9}$
+  \end{enumerate}
+\end{enumerate}
+
+\subsection*{Phần 2. Trắc nghiệm đúng sai (1 câu gồm 4 ý)}
+\textbf{Câu 5.} Xét bồn chứa nước hình cầu bán kính trong $R = 3\text{ m}$, ban đầu không có nước, được bơm nước với lưu lượng không đổi $Q = 3\pi\text{ m}^3/\text{phút}$. Gọi $h(t)$ (m) là độ cao mực nước sau $t$ phút ($0 \le t \le 12$). Xét tính đúng/sai của các mệnh đề sau:
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=1.8em,itemsep=4pt]
+  \item Công thức thể tích nước trong bồn theo độ cao $h$ là $V(h) = \pi\left(3h^2 - \dfrac{h^3}{3}\right)$ ($\text{m}^3$) với $0 \le h \le 6$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Thời gian cần thiết để bơm đầy nửa bồn (tức $h = 3\text{ m}$) là $6$ phút. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Tốc độ dâng lên của mực nước đạt giá trị lớn nhất khi $h = 3\text{ m}$ với tốc độ $\dfrac{1}{3}\text{ m/phút}$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Nếu ngừng bơm khi mực nước cao $h = 4\text{ m}$, thì thể tích phần không khí còn lại phía trên mặt nước đúng bằng thể tích nước khi $h = 2\text{ m}$, tức là $\dfrac{28\pi}{3}\text{ m}^3$. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\subsection*{Phần 3. Trắc nghiệm trả lời ngắn (1 câu)}
+\textbf{Câu 6.} Người ta bơm nước vào một bồn chứa hình cầu bán kính trong $R = 3\text{ m}$ (ban đầu rỗng) cho đến khi mực nước trong bồn cao $h = 5\text{ m}$. Tính thể tích nước đã bơm vào bồn (đơn vị: $\text{m}^3$, làm tròn kết quả đến hàng phần mười).
+
+\vspace{6pt}
+\textbf{Trả lời:} \rule{4cm}{0.6pt}
+
+\end{document}
