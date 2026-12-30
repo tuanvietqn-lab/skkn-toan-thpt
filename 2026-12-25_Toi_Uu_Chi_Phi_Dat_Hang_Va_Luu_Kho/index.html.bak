@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tối ưu hóa chi phí đặt hàng và lưu kho (EOQ) - Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #a78bfa;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #172554, #1e1b4b);
+      border: 1px solid #3b82f655;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    header h1 { font-size: clamp(1.3rem, 2.5vw, 1.85rem); color: #fff; margin-bottom: 4px; }
+    header p { color: #cbd5e1; font-size: 0.95rem; }
+    .problem-box {
+      background: linear-gradient(135deg, #0f172a, #172033);
+      border: 1px solid #38bdf866;
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .problem-box h2 { font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    section.card > h2 {
+      font-size: 1.18rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .canvas-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .canvas-panel {
+      background: #070d19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .canvas-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    canvas { width: 100%; height: 290px; display: block; border-radius: 8px; }
+    .controls {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .slider-group { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.92rem; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #0b1120; }
+    .btn-accent { background: var(--accent); color: #0b1120; }
+    .btn-ok { background: var(--ok); color: #052e16; }
+    .btn-ghost { background: #0f172a; color: var(--text); border-color: var(--border); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat .label { font-size: 0.78rem; color: var(--muted); }
+    .stat .value { font-size: 1.08rem; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .stat.optimal { border-color: var(--ok); background: #052e1655; }
+    .stat.optimal .value { color: #4ade80; }
+    .video-note { font-size: 0.9rem; color: var(--muted); text-align: center; margin-top: 8px; }
+    .doc-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .doc-links .btn { flex: 1 1 240px; }
+    .student-info {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; }
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .q-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .mcq-grid .q-box { margin-bottom: 0; }
+    .q-title { font-weight: 600; margin-bottom: 10px; font-size: 0.95rem; }
+    .opt-list { display: flex; flex-direction: column; gap: 7px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .opt:hover { border-color: var(--primary); }
+    .opt input { accent-color: var(--primary); }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    .tf-text { flex: 1 1 320px; }
+    .tf-radios { display: flex; gap: 14px; white-space: nowrap; }
+    .tf-radios label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+    #resultBox {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    #resultBox .score { font-size: 1.08rem; font-weight: 700; color: var(--ok); margin-bottom: 6px; }
+    #resultBox .detail { font-size: 0.9rem; color: #cbd5e1; line-height: 1.7; }
+    #solutionUnlockBox {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #052e1644;
+      border: 1px solid var(--ok);
+      text-align: center;
+    }
+    #solutionUnlockBox p { color: #bbf7d0; font-size: 0.93rem; margin-bottom: 10px; }
+    .badge-ok { color: #4ade80; font-weight: 700; }
+    .badge-err { color: #f87171; font-weight: 700; }
+    @media (max-width: 780px) {
+      .canvas-wrap, .mcq-grid, .student-info { grid-template-columns: 1fr; }
+      canvas { height: 245px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ứng dụng đạo hàm: Tối ưu hóa chi phí đặt hàng và lưu kho (EOQ)</h1>
+      <p>Toán 12 · Chương trình GDPT 2018 · Khảo sát hàm số và bài toán tối ưu thực tế</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>
+        Một cửa hàng phân phối điện máy dự kiến bán đều đặn $N = 3\,600$ sản phẩm trong một năm.
+        Mỗi lần đặt hàng từ nhà sản xuất, cửa hàng phải trả chi phí cố định là $A = 500$ nghìn đồng ($0{,}5$ triệu đồng).
+        Chi phí lưu kho cho mỗi sản phẩm trong một năm là $h = 40$ nghìn đồng ($0{,}04$ triệu đồng).
+        Giả sử hàng bán ra đều đặn nên lượng hàng tồn kho trung bình bằng một nửa số lượng hàng $x$ mỗi lần đặt, với $x \in [100;\,1\,200]$.
+        Hãy xác định số lượng sản phẩm $x$ trong mỗi lần đặt hàng để tổng chi phí đặt hàng và lưu kho trong một năm $C(x)$ đạt giá trị nhỏ nhất.
+      </p>
+    </div>
+
+    <section class="card">
+      <h2>1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+      <div class="canvas-wrap">
+        <div class="canvas-panel">
+          <div class="canvas-title">Chu kỳ tồn kho trong 12 tháng ($N = 3\,600$ sp/năm)</div>
+          <canvas id="stockCanvas"></canvas>
+        </div>
+        <div class="canvas-panel">
+          <div class="canvas-title">Đồ thị $C(x)$, $C_{\text{đặt}}(x)$ và $C_{\text{kho}}(x)$ (triệu đồng)</div>
+          <canvas id="graphCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Số sản phẩm mỗi lần đặt $x$:</span>
+            <strong id="xValText" style="color:var(--primary)">500 sản phẩm</strong>
+          </div>
+          <input id="xSlider" type="range" min="100" max="1200" step="10" value="500" />
+        </div>
+        <button type="button" class="btn btn-primary" id="playBtn">▶ Chạy mô phỏng</button>
+        <button type="button" class="btn btn-ok" id="optBtn">🎯 Đặt tối ưu ($x = 300$)</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="label">Số lần đặt/năm ($3600/x$)</div>
+          <div class="value" id="statOrders">7,20 lần</div>
+        </div>
+        <div class="stat">
+          <div class="label">Tồn kho TB ($x/2$)</div>
+          <div class="value" id="statAvg">250 sp</div>
+        </div>
+        <div class="stat">
+          <div class="label">Chi phí đặt hàng</div>
+          <div class="value" id="statOrderCost" style="color:var(--warn)">3,60 tr</div>
+        </div>
+        <div class="stat">
+          <div class="label">Chi phí lưu kho</div>
+          <div class="value" id="statHoldCost" style="color:#34d399">10,00 tr</div>
+        </div>
+        <div class="stat" id="totalCard">
+          <div class="label">Tổng chi phí $C(x)$</div>
+          <div class="value" id="statTotal">13,60 tr</div>
+        </div>
+        <div class="stat">
+          <div class="label">Đạo hàm $C'(x)$</div>
+          <div class="value" id="statDeriv">+0,0128</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Video minh họa trực quan</h2>
+      <video controls preload="metadata" style="width:100%; border-radius:12px;">
+        <source src="./video_hoan_chinh.mp4" type="video/mp4" />
+      </video>
+      <p class="video-note">Video minh họa trực quan đang được cập nhật</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Phiếu học tập &amp; Nộp bài kiểm tra nhanh</h2>
+      <div class="doc-links">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+        <input type="hidden" name="entry.980969918" value="2026-12-25_Toi_Uu_Chi_Phi_Dat_Hang_Va_Luu_Kho" />
+                <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+<div class="student-info">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" required placeholder="Ví dụ: Nguyễn Văn An" />
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" required placeholder="Ví dụ: 12A1" />
+          </div>
+        </div>
+
+        <div class="mcq-grid">
+          <div class="q-box">
+            <div class="q-title">Câu 1. Hàm tổng chi phí đặt hàng và lưu kho trong một năm $C(x)$ (đơn vị: triệu đồng) theo số lượng sản phẩm $x$ mỗi lần đặt là:</div>
+            <div class="opt-list">
+              <label class="opt"><input type="radio" name="entry.963995213" value="A" required /> A. $C(x) = 0{,}04x + \frac{1800}{x}$</label>
+              <label class="opt"><input type="radio" name="entry.963995213" value="B" /> B. $C(x) = 0{,}02x + \frac{1800}{x}$</label>
+              <label class="opt"><input type="radio" name="entry.963995213" value="C" /> C. $C(x) = 0{,}02x + \frac{3600}{x}$</label>
+              <label class="opt"><input type="radio" name="entry.963995213" value="D" /> D. $C(x) = 0{,}04x + \frac{900}{x}$</label>
+            </div>
+          </div>
+
+          <div class="q-box">
+            <div class="q-title">Câu 2. Để tổng chi phí đặt hàng và lưu kho trong năm đạt giá trị nhỏ nhất, cửa hàng cần đặt bao nhiêu sản phẩm trong mỗi lần đặt?</div>
+            <div class="opt-list">
+              <label class="opt"><input type="radio" name="entry.630697823" value="A" required /> A. $200$ sản phẩm</label>
+              <label class="opt"><input type="radio" name="entry.630697823" value="B" /> B. $450$ sản phẩm</label>
+              <label class="opt"><input type="radio" name="entry.630697823" value="C" /> C. $300$ sản phẩm</label>
+              <label class="opt"><input type="radio" name="entry.630697823" value="D" /> D. $600$ sản phẩm</label>
+            </div>
+          </div>
+
+          <div class="q-box">
+            <div class="q-title">Câu 3. Khi đặt hàng theo số lượng tối ưu, tổng chi phí đặt hàng và lưu kho nhỏ nhất trong một năm là:</div>
+            <div class="opt-list">
+              <label class="opt"><input type="radio" name="entry.1812337632" value="A" required /> A. $12$ triệu đồng</label>
+              <label class="opt"><input type="radio" name="entry.1812337632" value="B" /> B. $6$ triệu đồng</label>
+              <label class="opt"><input type="radio" name="entry.1812337632" value="C" /> C. $15$ triệu đồng</label>
+              <label class="opt"><input type="radio" name="entry.1812337632" value="D" /> D. $18$ triệu đồng</label>
+            </div>
+          </div>
+
+          <div class="q-box">
+            <div class="q-title">Câu 4. Nếu cửa hàng chọn đặt $600$ sản phẩm mỗi lần (thay vì số lượng tối ưu) thì tổng chi phí trong năm sẽ tăng thêm bao nhiêu phần trăm so với mức tối ưu?</div>
+            <div class="opt-list">
+              <label class="opt"><input type="radio" name="entry.386971324" value="A" required /> A. $15\%$</label>
+              <label class="opt"><input type="radio" name="entry.386971324" value="B" /> B. $20\%$</label>
+              <label class="opt"><input type="radio" name="entry.386971324" value="C" /> C. $30\%$</label>
+              <label class="opt"><input type="radio" name="entry.386971324" value="D" /> D. $25\%$</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-box">
+          <div class="q-title">Câu 5. Xét tính Đúng/Sai của các mệnh đề sau (với $x \in [100;\,1\,200]$):</div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>a)</strong> Đạo hàm của hàm chi phí là $C'(x) = 0{,}02 - \frac{1800}{x^2}$ và $C'(x) > 0$ với mọi $x \in (300;\,1\,200]$.</div>
+            <div class="tf-radios">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai" /> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>b)</strong> Khi đặt hàng với số lượng tối ưu, số lần đặt hàng trong năm là $12$ lần và chi phí đặt hàng bằng chi phí lưu kho.</div>
+            <div class="tf-radios">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai" /> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>c)</strong> Nếu kho của cửa hàng chỉ có sức chứa tối đa $200$ sản phẩm ($x \le 200$) thì tổng chi phí nhỏ nhất trong năm là $15$ triệu đồng.</div>
+            <div class="tf-radios">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai" /> Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-text"><strong>d)</strong> Nếu cửa hàng đặt $900$ sản phẩm mỗi lần thì tổng chi phí trong năm bằng đúng tổng chi phí khi đặt $100$ sản phẩm mỗi lần.</div>
+            <div class="tf-radios">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required /> Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai" /> Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-box">
+          <div class="q-title">Câu 6 (Trả lời ngắn). Nếu chi phí cố định mỗi lần đặt hàng tăng gấp $4$ lần (lên $2$ triệu đồng/lần) và các điều kiện khác giữ nguyên ($N = 3\,600$ sản phẩm/năm, $h = 0{,}04$ triệu đồng/sản phẩm/năm, $x \in [100;\,1\,200]$), thì tổng chi phí đặt hàng và lưu kho nhỏ nhất trong năm là bao nhiêu triệu đồng?</div>
+          <div class="field" style="max-width:280px;">
+            <input type="text" name="entry.296083013" required placeholder="Nhập số (đơn vị: triệu đồng)" />
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-ok" id="submitBtn">✅ Nộp bài &amp; Chấm điểm nhanh</button>
+          <span id="submitMsg" style="font-size:0.9rem; color:var(--muted);"></span>
+        </div>
+      </form>
+
+      <div id="resultBox"></div>
+      <div id="solutionUnlockBox" style="display: none;">
+        <p>🎉 Bạn đã nộp bài thành công! Đã mở khóa tài liệu lời giải chi tiết:</p>
+        <a class="btn btn-ok" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">🔓 Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const N = 3600, A = 0.5, H = 0.04;
+    const cOrder = x => (A * N) / x;
+    const cHold = x => (H * x) / 2;
+    const cTotal = x => cOrder(x) + cHold(x);
+    const cDeriv = x => H / 2 - (A * N) / (x * x);
+
+    const slider = document.getElementById('xSlider');
+    const xValText = document.getElementById('xValText');
+    const playBtn = document.getElementById('playBtn');
+    const optBtn = document.getElementById('optBtn');
+    const stockCanvas = document.getElementById('stockCanvas');
+    const graphCanvas = document.getElementById('graphCanvas');
+    const totalCard = document.getElementById('totalCard');
+
+    const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
+
+    function resizeCanvas(canvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width));
+      const h = Math.max(200, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawStock(x) {
+      const { ctx, w, h } = resizeCanvas(stockCanvas);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 46, r: 16, t: 20, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const yMax = 1250;
+      const toX = m => pad.l + (m / 12) * pw;
+      const toY = q => pad.t + (1 - q / yMax) * ph;
+
+      // grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let q = 0; q <= 1200; q += 300) {
+        const py = toY(q);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(q, pad.l - 6, py + 4);
+      }
+      for (let m = 0; m <= 12; m += 3) {
+        const px = toX(m);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(m + ' th', px, h - pad.b + 16);
+      }
+
+      // axes
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t);
+      ctx.lineTo(pad.l, h - pad.b);
+      ctx.lineTo(w - pad.r, h - pad.b);
+      ctx.stroke();
+
+      // sawtooth fill & stroke
+      const period = (12 * x) / N;
+      const isOpt = Math.abs(x - 300) < 0.5;
+      ctx.beginPath();
+      let m = 0;
+      ctx.moveTo(toX(0), toY(0));
+      while (m < 12) {
+        const end = Math.min(12, m + period);
+        const endQ = x * (1 - (end - m) / period);
+        ctx.lineTo(toX(m), toY(x));
+        ctx.lineTo(toX(end), toY(Math.max(0, endQ)));
+        m += period;
+      }
+      ctx.lineTo(toX(12), toY(0));
+      ctx.closePath();
+      ctx.fillStyle = isOpt ? 'rgba(34,197,94,0.18)' : 'rgba(56,189,248,0.16)';
+      ctx.fill();
+
+      ctx.beginPath();
+      m = 0;
+      while (m < 12) {
+        const end = Math.min(12, m + period);
+        const endQ = x * (1 - (end - m) / period);
+        ctx.moveTo(toX(m), toY(0));
+        ctx.lineTo(toX(m), toY(x));
+        ctx.lineTo(toX(end), toY(Math.max(0, endQ)));
+        m += period;
+      }
+      ctx.strokeStyle = isOpt ? '#22c55e' : '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // average inventory line
+      const avgY = toY(x / 2);
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = '#a78bfa';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l, avgY); ctx.lineTo(w - pad.r, avgY); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('TB: ' + Math.round(x / 2) + ' sp', w - pad.r - 4, avgY - 6);
+
+      // info badge
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Số lần đặt: ' + fmt(N / x, 1) + ' lần/năm', pad.l + 8, pad.t + 16);
+    }
+
+    function drawGraph(x) {
+      const { ctx, w, h } = resizeCanvas(graphCanvas);
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 44, r: 16, t: 20, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const xMin = 100, xMax = 1200, yMax = 28;
+      const toX = v => pad.l + ((v - xMin) / (xMax - xMin)) * pw;
+      const toY = v => pad.t + (1 - v / yMax) * ph;
+
+      // grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let y = 0; y <= 25; y += 5) {
+        const py = toY(y);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(y, pad.l - 6, py + 4);
+      }
+      for (let gx = 100; gx <= 1200; gx += 200) {
+        const px = toX(gx);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(gx, px, h - pad.b + 16);
+      }
+
+      // axes
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, pad.t);
+      ctx.lineTo(pad.l, h - pad.b);
+      ctx.lineTo(w - pad.r, h - pad.b);
+      ctx.stroke();
+
+      // plot helper
+      const plot = (fn, color, lw, dash = []) => {
+        ctx.beginPath();
+        ctx.setLineDash(dash);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        for (let t = xMin; t <= xMax; t += 10) {
+          const px = toX(t), py = toY(Math.min(yMax, fn(t)));
+          if (t === xMin) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+
+      plot(cOrder, '#f59e0b', 1.8, [5, 4]);
+      plot(cHold, '#34d399', 1.8, [5, 4]);
+      plot(cTotal, '#38bdf8', 2.6);
+
+      // optimal marker (300, 12)
+      const ox = toX(300), oy = toY(12);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(34,197,94,0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ox, h - pad.b); ctx.lineTo(ox, oy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Min (300; 12)', ox + 8, oy - 6);
+
+      // current x guide & dots
+      const cx = toX(x);
+      ctx.strokeStyle = 'rgba(241,245,249,0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, h - pad.b); ctx.stroke();
+
+      const drawDot = (val, color) => {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(cx, toY(Math.min(yMax, val)), 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0b1120'; ctx.lineWidth = 1.5; ctx.stroke();
+      };
+      drawDot(cOrder(x), '#f59e0b');
+      drawDot(cHold(x), '#34d399');
+      drawDot(cTotal(x), '#38bdf8');
+
+      // legend
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('— Tổng C(x)', w - pad.r - 4, pad.t + 14);
+      ctx.fillStyle = '#f59e0b'; ctx.fillText('-- Đặt hàng', w - pad.r - 4, pad.t + 29);
+      ctx.fillStyle = '#34d399'; ctx.fillText('-- Lưu kho', w - pad.r - 4, pad.t + 44);
+    }
+
+    function updateUI(val) {
+      const x = Number(val);
+      const co = cOrder(x), ch = cHold(x), ct = cTotal(x), d = cDeriv(x);
+      const isOpt = x === 300;
+      xValText.textContent = x + ' sản phẩm';
+      document.getElementById('statOrders').textContent = fmt(N / x, 2) + ' lần';
+      document.getElementById('statAvg').textContent = (x / 2) + ' sp';
+      document.getElementById('statOrderCost').textContent = fmt(co) + ' tr';
+      document.getElementById('statHoldCost').textContent = fmt(ch) + ' tr';
+      document.getElementById('statTotal').textContent = fmt(ct) + ' tr' + (isOpt ? ' (Min)' : '');
+      document.getElementById('statDeriv').textContent = (d >= 0 ? '+' : '') + fmt(d, 4);
+      totalCard.classList.toggle('optimal', isOpt);
+      drawStock(x);
+      drawGraph(x);
+    }
+
+    let animId = null, dir = 1;
+    function step() {
+      let v = Number(slider.value) + dir * 5;
+      if (v >= 1200) { v = 1200; dir = -1; }
+      if (v <= 100) { v = 100; dir = 1; }
+      slider.value = v;
+      updateUI(v);
+      animId = requestAnimationFrame(step);
+    }
+    playBtn.addEventListener('click', () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+        playBtn.textContent = '▶ Chạy mô phỏng';
+      } else {
+        playBtn.textContent = '⏸ Tạm dừng';
+        animId = requestAnimationFrame(step);
+      }
+    });
+    optBtn.addEventListener('click', () => {
+      if (animId) { cancelAnimationFrame(animId); animId = null; playBtn.textContent = '▶ Chạy mô phỏng'; }
+      slider.value = 300;
+      updateUI(300);
+    });
+    slider.addEventListener('input', () => updateUI(slider.value));
+    window.addEventListener('resize', () => updateUI(slider.value));
+    updateUI(slider.value);
+
+    // Quiz submit & grading
+    const form = document.getElementById('quizForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitMsg = document.getElementById('submitMsg');
+    const resultBox = document.getElementById('resultBox');
+    const unlockBox = document.getElementById('solutionUnlockBox');
+    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+
+    const ANSWERS = {
+      'entry.963995213': { label: 'Câu 1', ans: 'B' },
+      'entry.630697823': { label: 'Câu 2', ans: 'C' },
+      'entry.1812337632': { label: 'Câu 3', ans: 'A' },
+      'entry.386971324': { label: 'Câu 4', ans: 'D' },
+      'entry.242055718': { label: 'Câu 5a', ans: 'Đúng' },
+      'entry.1875323159': { label: 'Câu 5b', ans: 'Đúng' },
+      'entry.337845801': { label: 'Câu 5c', ans: 'Sai' },
+      'entry.1886196735': { label: 'Câu 5d', ans: 'Đúng' }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitMsg.textContent = 'Đang gửi bài...';
+      const fd = new FormData(form);
+      try {
+      // --- TỰ ĐỘNG TÍNH TỔNG ĐIỂM (THANG 10) NẾU CÓ ---
+      try {
+        let _score = null;
+        if (typeof totalScore !== "undefined") _score = Number(totalScore);
+        else if (typeof score !== "undefined") _score = Number(score);
+        else if (typeof part1Score !== "undefined" && typeof part2Score !== "undefined" && typeof part3Score !== "undefined") {
+          _score = Number(part1Score) + Number(part2Score) + Number(part3Score);
+        }
+        if (_score !== null && !Number.isNaN(_score)) {
+          const _sStr = _score.toFixed(1);
+          const _tsEl = document.getElementById("entryTotalScore");
+          if (_tsEl) _tsEl.value = _sStr;
+          if (typeof fd !== "undefined" && fd.set) {
+            fd.set("entry.180077858", _sStr);
+          } else if (typeof fd !== "undefined" && fd.append) {
+            fd.append("entry.180077858", _sStr);
+          }
+        }
+      } catch (_err) {}
+
+        await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd });
+        let correct = 0;
+        const lines = [];
+        for (const [key, meta] of Object.entries(ANSWERS)) {
+          const picked = (fd.get(key) || '').trim();
+          const ok = picked === meta.ans;
+          if (ok) correct++;
+          lines.push(`${meta.label}: <span class="${ok ? 'badge-ok' : 'badge-err'}">${picked || '—'} ${ok ? '✓' : '✗ (ĐA: ' + meta.ans + ')'}</span>`);
+        }
+        const raw6 = (fd.get('entry.296083013') || '').trim().replace(',', '.');
+        const ok6 = Math.abs(parseFloat(raw6) - 24) < 1e-6;
+        if (ok6) correct++;
+        lines.push(`Câu 6: <span class="${ok6 ? 'badge-ok' : 'badge-err'}">${fd.get('entry.296083013') || '—'} ${ok6 ? '✓' : '✗ (ĐA: 24)'}</span>`);
+
+        resultBox.innerHTML = `<div class="score">Kết quả đối chiếu nhanh: ${correct}/9 ý đúng</div><div class="detail">${lines.join(' · ')}</div>`;
+        resultBox.style.display = 'block';
+        submitMsg.textContent = 'Đã gửi thành công lên hệ thống!';
+        submitMsg.style.color = '#4ade80';
+        unlockBox.style.display = 'block';
+      } catch (err) {
+        submitMsg.textContent = 'Có lỗi mạng khi gửi bài, vui lòng thử lại.';
+        submitMsg.style.color = '#f87171';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

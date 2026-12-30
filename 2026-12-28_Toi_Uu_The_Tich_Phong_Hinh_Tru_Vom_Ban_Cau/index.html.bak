@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tối ưu thể tích phòng triển lãm hình trụ dưới mái vòm bán cầu | Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #111c33;
+      --border: #25344f;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-strong: #0284c7;
+      --accent: #34d399;
+      --gold: #fbbf24;
+      --violet: #a78bfa;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #0b1936 0%, #020617 55%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    mjx-container{margin:0 2px !important;vertical-align:baseline !important;}
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.28), rgba(30, 58, 138, 0.35));
+      border: 1px solid #1e3a5f;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.32rem, 2.7vw, 1.95rem);
+      line-height: 1.3;
+      color: #f8fafc;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .problem-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(23, 37, 84, 0.55));
+      border: 1px solid #2b4c7e;
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .problem-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #7dd3fc;
+      letter-spacing: 0.02em;
+    }
+
+    .problem-box p, .problem-box ul {
+      margin: 6px 0;
+      font-size: 0.98rem;
+    }
+
+    .section-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #f1f5f9;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* Simulation layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .canvas-panel {
+      background: #081020;
+      border: 1px solid #1e2f4a;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .canvas-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 0 4px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    canvas.sim-canvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      border-radius: 8px;
+      background: #050c1a;
+      touch-action: none;
+    }
+
+    .controls-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .slider-row label {
+      font-weight: 600;
+      color: #f8fafc;
+      min-width: 170px;
+      font-size: 0.95rem;
+    }
+
+    .slider-wrap {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .h-pill {
+      font-variant-numeric: tabular-nums;
+      background: #020617;
+      border: 1px solid #334155;
+      color: var(--gold);
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 4px 10px;
+      min-width: 84px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: #132038;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    .btn-ghost.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--primary);
+      color: #7dd3fc;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-card {
+      background: #0a1426;
+      border: 1px solid #1e2f4a;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    /* Video tab bar */
+    .video-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .video-tab {
+      background: #111c33;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .video-tab.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(37, 99, 235, 0.35));
+      border-color: #38bdf8;
+      color: #f8fafc;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+
+    .video-utils {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #0b1426;
+      border: 1px solid #1e2f4a;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .video-hint {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Docs & Quiz */
+    .docs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      background: #0b1426;
+      border: 1px solid #1e2f4a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .quiz-subtitle {
+      font-size: 1rem;
+      color: #7dd3fc;
+      margin: 16px 0 10px;
+      font-weight: 700;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .q-card {
+      background: #0a1426;
+      border: 1px solid #1e2f4a;
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.is-correct { border-color: var(--accent); background: rgba(6, 78, 59, 0.18); }
+    .q-card.is-wrong { border-color: var(--danger); background: rgba(127, 29, 29, 0.18); }
+
+    .q-stem {
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+    }
+
+    .opt-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: #0f1c33;
+      border: 1px solid #243550;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary);
+      background: #142644;
+    }
+
+    .opt-label input { accent-color: var(--primary); margin: 0; }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .tf-table th, .tf-table td {
+      border: 1px solid #243550;
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    .tf-table th {
+      background: #111f38;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .tf-table th.center, .tf-table td.center {
+      text-align: center;
+      width: 82px;
+    }
+
+    .tf-table tr.row-correct td { background: rgba(6, 78, 59, 0.22); }
+    .tf-table tr.row-wrong td { background: rgba(127, 29, 29, 0.22); }
+
+    .tf-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tf-radio input { accent-color: var(--primary); }
+
+    .short-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .short-wrap input[type="text"] {
+      max-width: 220px;
+      padding: 10px 12px;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .submit-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #334155;
+      background: #0b1426;
+      display: none;
+    }
+
+    .status-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .feedback-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-list li { margin-bottom: 4px; }
+    .ok { color: #34d399; font-weight: 600; }
+    .bad { color: #f87171; font-weight: 600; }
+
+    .unlock-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.35), rgba(14, 116, 144, 0.28));
+      border: 1px solid var(--accent);
+      text-align: center;
+    }
+
+    .unlock-box p {
+      margin: 0 0 10px;
+      color: #ecfdf5;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mcq-grid { grid-template-columns: 1fr; }
+      .student-info { grid-template-columns: 1fr; }
+      canvas.sim-canvas { height: 280px; }
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 12px 10px 36px; }
+      .section-card { padding: 14px; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .tf-table th.center, .tf-table td.center { width: 64px; padding: 8px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Toán 12 · Chương trình GDPT 2018</span>
+      <h1>Ứng dụng đạo hàm: Tối ưu thể tích phòng triển lãm hình trụ dưới mái vòm bán cầu</h1>
+      <p>Khảo sát hàm thể tích $V(h) = \pi(108h - h^3)$ và diện tích xung quanh $S_{\mathrm{xq}}(h) = 2\pi h\sqrt{108 - h^2}$ trên miền $0 &lt; h &lt; 6\sqrt{3}\text{ m}$.</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>Một trung tâm khoa học thiết kế một mái vòm kính hình bán cầu có bán kính $R = 6\sqrt{3}\text{ m}$ đặt úp trên mặt phẳng nằm ngang. Bên trong mái vòm, kiến trúc sư xây dựng một <strong>phòng triển lãm hình trụ</strong> đặt thẳng đứng sao cho đáy dưới nằm hoàn toàn trên mặt sàn phẳng của mái vòm và đường tròn đáy trên tiếp xúc sát với mặt trong của mái vòm kính (bỏ qua độ dày tường và mái kính). Gọi $h\text{ (m)}$ là chiều cao của phòng triển lãm ($0 &lt; h &lt; 6\sqrt{3}$) và $r\text{ (m)}$ là bán kính đáy của nó.</p>
+      <ul>
+        <li>Xác định $h$, $r$ để <strong>thể tích</strong> $V$ của phòng triển lãm đạt giá trị lớn nhất; tính $V_{\max}$ và tỉ số giữa $V_{\max}$ với thể tích không gian bên trong mái vòm bán cầu.</li>
+        <li>Xác định $h$ để <strong>diện tích xung quanh</strong> $S_{\mathrm{xq}}$ của bức tường kính hình trụ đạt giá trị lớn nhất; tính $S_{\mathrm{xq},\max}$.</li>
+      </ul>
+    </div>
+
+    <!-- MỤC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="section-num">1</span>Mô phỏng tương tác hình học &amp; đồ thị biến thiên đồng bộ</h2>
+
+      <div class="sim-grid">
+        <div class="canvas-panel">
+          <div class="canvas-caption">
+            <span><strong>Mặt cắt qua trục &amp; phối cảnh mái vòm</strong> ($R = 6\sqrt{3}\text{ m}$)</span>
+            <span style="color:#fbbf24;">$r^2 + h^2 = 108$</span>
+          </div>
+          <canvas id="geomCanvas" class="sim-canvas"></canvas>
+        </div>
+
+        <div class="canvas-panel">
+          <div class="canvas-caption">
+            <span><strong>Đồ thị đồng bộ</strong> <span style="color:#38bdf8;">$V(h)/\pi$</span> &amp; <span style="color:#a78bfa;">$S_{\mathrm{xq}}(h)/\pi$</span></span>
+            <span style="color:#94a3b8;">Kéo trực tiếp trên đồ thị</span>
+          </div>
+          <canvas id="graphCanvas" class="sim-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="slider-row">
+          <label for="hSlider">Chiều cao $h$ (m):</label>
+          <div class="slider-wrap">
+            <span style="font-size:0.82rem;color:#94a3b8;">0,2</span>
+            <input type="range" id="hSlider" min="0.2" max="10.2" step="0.01" value="6.00">
+            <span style="font-size:0.82rem;color:#94a3b8;">10,2</span>
+          </div>
+          <div class="h-pill" id="hReadout">6,00 m</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="playBtn" class="btn btn-primary">▶ Phát tự động</button>
+          <button type="button" id="optVBtn" class="btn btn-gold">★ Tối ưu $V$ ($h = 6\text{ m}$)</button>
+          <button type="button" id="optSBtn" class="btn btn-accent">◆ Tối ưu $S_{\mathrm{xq}}$ ($h = 3\sqrt{6}\text{ m}$)</button>
+          <button type="button" id="boundBtn" class="btn btn-ghost">Biên Câu 6 ($h = 8\text{ m}$)</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Bán kính đáy $r = \sqrt{108 - h^2}$</div>
+          <div class="metric-value" id="mR">8,49 m</div>
+          <div class="metric-sub" id="mRSub">tại $h = 6,00\text{ m}$</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Thể tích $V(h) = \pi(108h - h^3)$</div>
+          <div class="metric-value" id="mV" style="color:#38bdf8;">432,00π m³</div>
+          <div class="metric-sub" id="mVNum">≈ 1 357,17 m³</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Diện tích xung quanh $S_{\mathrm{xq}}(h)$</div>
+          <div class="metric-value" id="mS" style="color:#a78bfa;">101,82π m²</div>
+          <div class="metric-sub" id="mSNum">≈ 319,89 m²</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Đạo hàm $V'(h) = 3\pi(36 - h^2)$</div>
+          <div class="metric-value" id="mDeriv" style="color:#fbbf24;">0,00π</div>
+          <div class="metric-sub" id="mState">Đạt cực đại Vmax</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">So với $V_{\max} = 432\pi\text{ m}^3$</div>
+          <div class="metric-value" id="mPctV">100,00%</div>
+          <div class="metric-sub">Tối ưu tại $h^* = 6\text{ m}$</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">So với $V_{\mathrm{vòm}} = 432\sqrt{3}\pi\text{ m}^3$</div>
+          <div class="metric-value" id="mPctDome" style="color:#34d399;">57,74%</div>
+          <div class="metric-sub">Cực đại đúng bằng $\frac{\sqrt{3}}{3}$</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">So với $S_{\mathrm{xq},\max} = 108\pi\text{ m}^2$</div>
+          <div class="metric-value" id="mPctS">94,28%</div>
+          <div class="metric-sub">Tối ưu tại $h = 3\sqrt{6} \approx 7,35\text{ m}$</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Góc nâng $\alpha = \arcsin(h/R)$</div>
+          <div class="metric-value" id="mAngle">35,26°</div>
+          <div class="metric-sub">Bán kính $R = 6\sqrt{3} \approx 10,39\text{ m}$</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 2: VIDEO BÀI GIẢNG MOTION GRAPHIC -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="section-num">2</span>Video Bài giảng Motion Graphic tương tác</h2>
+
+      <div class="video-tabs">
+        <button type="button" class="video-tab active" data-src="./de_bai.html">🎬 Video Minh họa Đề bài</button>
+        <button type="button" class="video-tab" data-src="./loi_giai.html">🧮 Video Lời giải chi tiết</button>
+      </div>
+
+      <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+        <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+
+      <div class="video-utils">
+        <p class="video-hint">Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</p>
+        <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+      </div>
+    </section>
+
+    <!-- MỤC 3: PHIẾU & NỘP BÀI GOOGLE FORM -->
+    <section class="section-card">
+      <h2 class="section-title"><span class="section-num">3</span>Phiếu học tập &amp; Nộp bài trực tuyến</h2>
+
+      <div class="docs-bar">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+        <input type="hidden" name="entry.980969918" value="2026-12-28_Toi_Uu_The_Tich_Phong_Hinh_Tru_Vom_Ban_Cau">
+        <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+
+        <div class="student-info">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Văn An" required>
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required>
+          </div>
+        </div>
+
+        <div class="quiz-subtitle">Phần 1. Trắc nghiệm nhiều phương án lựa chọn (4 câu — 4,0 điểm)</div>
+        <div class="mcq-grid">
+          <div class="q-card" id="card-q1">
+            <p class="q-stem">Câu 1. Biểu thức thể tích $V(h)$ (theo đơn vị $\text{m}^3$) của phòng triển lãm hình trụ nói trên là:</p>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="entry.963995213" value="A" required> <span><strong>A.</strong> $V(h) = \pi(108h - h^3)$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.963995213" value="B"> <span><strong>B.</strong> $V(h) = \pi(108 - h^2)$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.963995213" value="C"> <span><strong>C.</strong> $V(h) = \pi(36h - h^3)$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.963995213" value="D"> <span><strong>D.</strong> $V(h) = 2\pi(108h - h^3)$</span></label>
+            </div>
+          </div>
+
+          <div class="q-card" id="card-q2">
+            <p class="q-stem">Câu 2. Chiều cao $h$ (theo đơn vị mét) để thể tích phòng triển lãm đạt giá trị lớn nhất là:</p>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="entry.630697823" value="A" required> <span><strong>A.</strong> $h = 3\sqrt{3}$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.630697823" value="B"> <span><strong>B.</strong> $h = 6$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.630697823" value="C"> <span><strong>C.</strong> $h = 6\sqrt{2}$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.630697823" value="D"> <span><strong>D.</strong> $h = 3\sqrt{6}$</span></label>
+            </div>
+          </div>
+
+          <div class="q-card" id="card-q3">
+            <p class="q-stem">Câu 3. Khi thể tích phòng triển lãm đạt giá trị lớn nhất, bán kính đáy $r$ và thể tích lớn nhất $V_{\max}$ lần lượt là:</p>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="entry.1812337632" value="A" required> <span><strong>A.</strong> $r = 6\sqrt{2}\text{ m}$, $V_{\max} = 432\pi\text{ m}^3$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.1812337632" value="B"> <span><strong>B.</strong> $r = 6\text{ m}$, $V_{\max} = 216\pi\text{ m}^3$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.1812337632" value="C"> <span><strong>C.</strong> $r = 3\sqrt{6}\text{ m}$, $V_{\max} = 324\pi\text{ m}^3$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.1812337632" value="D"> <span><strong>D.</strong> $r = 6\sqrt{2}\text{ m}$, $V_{\max} = 144\pi\text{ m}^3$</span></label>
+            </div>
+          </div>
+
+          <div class="q-card" id="card-q4">
+            <p class="q-stem">Câu 4. Diện tích xung quanh lớn nhất $S_{\mathrm{xq},\max}$ của bức tường kính hình trụ bên trong mái vòm bán cầu $R = 6\sqrt{3}\text{ m}$ bằng:</p>
+            <div class="opt-list">
+              <label class="opt-label"><input type="radio" name="entry.386971324" value="A" required> <span><strong>A.</strong> $72\sqrt{2}\pi\text{ m}^2$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.386971324" value="B"> <span><strong>B.</strong> $54\pi\text{ m}^2$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.386971324" value="C"> <span><strong>C.</strong> $108\pi\text{ m}^2$</span></label>
+              <label class="opt-label"><input type="radio" name="entry.386971324" value="D"> <span><strong>D.</strong> $216\pi\text{ m}^2$</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-subtitle">Phần 2. Trắc nghiệm Đúng / Sai (4 ý — 4,0 điểm)</div>
+        <div class="q-card">
+          <p class="q-stem">Câu 5. Xét mô hình mái vòm bán cầu bán kính $R = 6\sqrt{3}\text{ m}$ và phòng triển lãm hình trụ chiều cao $h \in (0; 6\sqrt{3})$ nói trên. Mỗi khẳng định sau là <strong>Đúng</strong> hay <strong>Sai</strong>?</p>
+          <div style="overflow-x:auto;">
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th>Khẳng định</th>
+                  <th class="center">Đúng</th>
+                  <th class="center">Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="row-q5a">
+                  <td><strong>a)</strong> Hàm số thể tích $V(h) = \pi(108h - h^3)$ đồng biến trên khoảng $(0; 6)$ và nghịch biến trên khoảng $(6; 6\sqrt{3})$.</td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.242055718" value="Đúng" required>Đ</label></td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.242055718" value="Sai">S</label></td>
+                </tr>
+                <tr id="row-q5b">
+                  <td><strong>b)</strong> Khi thể tích của phòng triển lãm đạt cực đại thì diện tích xung quanh $S_{\mathrm{xq}}$ của nó cũng đạt giá trị lớn nhất.</td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.1875323159" value="Đúng" required>Đ</label></td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.1875323159" value="Sai">S</label></td>
+                </tr>
+                <tr id="row-q5c">
+                  <td><strong>c)</strong> Tỉ số giữa thể tích lớn nhất của phòng triển lãm và thể tích không gian bên trong mái vòm bán cầu bằng $\dfrac{\sqrt{3}}{3}$.</td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.337845801" value="Đúng" required>Đ</label></td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.337845801" value="Sai">S</label></td>
+                </tr>
+                <tr id="row-q5d">
+                  <td><strong>d)</strong> Nếu chiều cao phòng triển lãm bằng $h = 9\text{ m}$ thì thể tích của phòng lớn hơn một nửa thể tích lớn nhất $V_{\max}$.</td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.1886196735" value="Đúng" required>Đ</label></td>
+                  <td class="center"><label class="tf-radio"><input type="radio" name="entry.1886196735" value="Sai">S</label></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="quiz-subtitle">Phần 3. Trắc nghiệm trả lời ngắn (2,0 điểm)</div>
+        <div class="q-card" id="card-q6">
+          <p class="q-stem">Câu 6. Để đảm bảo yêu cầu không gian trưng bày treo, ban quản lý quy định chiều cao $h$ của phòng triển lãm hình trụ (trong mái vòm bán cầu bán kính $R = 6\sqrt{3}\text{ m}$) phải thỏa mãn $8 \le h &lt; 6\sqrt{3}$. Khi đó, thể tích lớn nhất có thể đạt được của phòng triển lãm bằng $k\pi\text{ (m}^3\text{)}$. Tìm giá trị của $k$.</p>
+          <div class="short-wrap">
+            <label for="shortAns" style="font-weight:600;color:#cbd5e1;">Đáp số $k =$ </label>
+            <input type="text" id="shortAns" name="entry.296083013" placeholder="Nhập số nguyên" required>
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" id="submitBtn" class="btn btn-accent">✅ Nộp bài &amp; Xem kết quả nhanh</button>
+          <button type="reset" id="resetBtn" class="btn btn-ghost">↺ Làm lại</button>
+        </div>
+      </form>
+
+      <div id="submitResult" class="status-box"></div>
+
+      <div id="solutionUnlockBox" class="unlock-box" style="display: none;">
+        <p>🔓 Bạn đã nộp bài thành công! Đã mở khóa tài liệu lời giải chi tiết:</p>
+        <a class="btn btn-primary" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📘 Tải Lời giải chi tiết 6 câu luyện tập (.pdf)</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 1. MÔ PHỎNG HÌNH HỌC & ĐỒ THỊ ĐỒNG BỘ =====
+      const R2 = 108;
+      const R = Math.sqrt(R2); // 6*sqrt(3) ≈ 10.3923
+      const H_OPT_V = 6;
+      const H_OPT_S = Math.sqrt(54); // 3*sqrt(6) ≈ 7.3485
+      const V_MAX_PI = 432;
+      const V_DOME_PI = 432 * Math.sqrt(3);
+      const S_MAX_PI = 108;
+
+      const hSlider = document.getElementById('hSlider');
+      const hReadout = document.getElementById('hReadout');
+      const playBtn = document.getElementById('playBtn');
+      const optVBtn = document.getElementById('optVBtn');
+      const optSBtn = document.getElementById('optSBtn');
+      const boundBtn = document.getElementById('boundBtn');
+
+      const geomCanvas = document.getElementById('geomCanvas');
+      const graphCanvas = document.getElementById('graphCanvas');
+      const gCtx = geomCanvas.getContext('2d');
+      const pCtx = graphCanvas.getContext('2d');
+
+      const mR = document.getElementById('mR');
+      const mRSub = document.getElementById('mRSub');
+      const mV = document.getElementById('mV');
+      const mVNum = document.getElementById('mVNum');
+      const mS = document.getElementById('mS');
+      const mSNum = document.getElementById('mSNum');
+      const mDeriv = document.getElementById('mDeriv');
+      const mState = document.getElementById('mState');
+      const mPctV = document.getElementById('mPctV');
+      const mPctDome = document.getElementById('mPctDome');
+      const mPctS = document.getElementById('mPctS');
+      const mAngle = document.getElementById('mAngle');
+
+      let hVal = 6.0;
+      let playing = false;
+      let dir = 1;
+      let rafId = null;
+      let lastTs = 0;
+
+      function fmt(num, dec) {
+        return num.toFixed(dec).replace('.', ',');
+      }
+
+      function setupCanvas(canvas, ctx) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(260, Math.round(rect.width));
+        const h = Math.max(220, Math.round(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      function drawGeom() {
+        const { w, h } = setupCanvas(geomCanvas, gCtx);
+        gCtx.clearRect(0, 0, w, h);
+
+        // Background subtle grid
+        gCtx.strokeStyle = 'rgba(30, 58, 138, 0.18)';
+        gCtx.lineWidth = 1;
+        for (let x = 24; x < w; x += 28) {
+          gCtx.beginPath(); gCtx.moveTo(x, 0); gCtx.lineTo(x, h); gCtx.stroke();
+        }
+        for (let y = 24; y < h; y += 28) {
+          gCtx.beginPath(); gCtx.moveTo(0, y); gCtx.lineTo(w, y); gCtx.stroke();
+        }
+
+        const cx = w / 2;
+        const baseY = h - 52;
+        const Rp = Math.min(w * 0.40, h * 0.72);
+        const ey = 0.15;
+
+        const rVal = Math.sqrt(Math.max(0, R2 - hVal * hVal));
+        const hp = (hVal / R) * Rp;
+        const rp = (rVal / R) * Rp;
+
+        // Dome floor ellipse
+        gCtx.save();
+        gCtx.beginPath();
+        gCtx.ellipse(cx, baseY, Rp, Rp * ey, 0, 0, Math.PI * 2);
+        gCtx.fillStyle = 'rgba(30, 41, 59, 0.6)';
+        gCtx.fill();
+        gCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        gCtx.lineWidth = 1.4;
+        gCtx.stroke();
+        gCtx.restore();
+
+        // Dome glass fill
+        gCtx.save();
+        gCtx.beginPath();
+        gCtx.arc(cx, baseY, Rp, Math.PI, 0, false);
+        gCtx.ellipse(cx, baseY, Rp, Rp * ey, 0, 0, Math.PI, false);
+        const domeGrad = gCtx.createRadialGradient(cx - Rp * 0.25, baseY - Rp * 0.55, Rp * 0.08, cx, baseY, Rp);
+        domeGrad.addColorStop(0, 'rgba(125, 211, 252, 0.16)');
+        domeGrad.addColorStop(1, 'rgba(14, 116, 144, 0.06)');
+        gCtx.fillStyle = domeGrad;
+        gCtx.fill();
+        gCtx.restore();
+
+        // Cylinder back ellipses & body
+        const isOptV = Math.abs(hVal - H_OPT_V) < 0.06;
+        const isOptS = Math.abs(hVal - H_OPT_S) < 0.06;
+        const bodyHue = isOptV ? 'rgba(251, 191, 36, 0.30)' : (isOptS ? 'rgba(167, 139, 250, 0.30)' : 'rgba(56, 189, 248, 0.26)');
+        const strokeHue = isOptV ? '#fbbf24' : (isOptS ? '#a78bfa' : '#38bdf8');
+
+        // Cylinder lower base
+        gCtx.save();
+        gCtx.beginPath();
+        gCtx.ellipse(cx, baseY, rp, rp * ey, 0, 0, Math.PI * 2);
+        gCtx.fillStyle = bodyHue;
+        gCtx.fill();
+        gCtx.setLineDash([4, 3]);
+        gCtx.strokeStyle = strokeHue;
+        gCtx.lineWidth = 1.3;
+        gCtx.stroke();
+        gCtx.restore();
+
+        // Cylinder vertical body
+        gCtx.save();
+        const cylGrad = gCtx.createLinearGradient(cx - rp, 0, cx + rp, 0);
+        if (isOptV) {
+          cylGrad.addColorStop(0, 'rgba(245, 158, 11, 0.38)');
+          cylGrad.addColorStop(0.5, 'rgba(253, 224, 71, 0.16)');
+          cylGrad.addColorStop(1, 'rgba(217, 119, 6, 0.42)');
+        } else if (isOptS) {
+          cylGrad.addColorStop(0, 'rgba(139, 92, 246, 0.40)');
+          cylGrad.addColorStop(0.5, 'rgba(196, 181, 253, 0.16)');
+          cylGrad.addColorStop(1, 'rgba(124, 58, 237, 0.42)');
+        } else {
+          cylGrad.addColorStop(0, 'rgba(14, 165, 233, 0.38)');
+          cylGrad.addColorStop(0.5, 'rgba(125, 211, 252, 0.14)');
+          cylGrad.addColorStop(1, 'rgba(2, 132, 199, 0.42)');
+        }
+        gCtx.beginPath();
+        gCtx.rect(cx - rp, baseY - hp, rp * 2, hp);
+        gCtx.fillStyle = cylGrad;
+        gCtx.fill();
+        gCtx.strokeStyle = strokeHue;
+        gCtx.lineWidth = 2;
+        gCtx.beginPath();
+        gCtx.moveTo(cx - rp, baseY - hp); gCtx.lineTo(cx - rp, baseY);
+        gCtx.moveTo(cx + rp, baseY - hp); gCtx.lineTo(cx + rp, baseY);
+        gCtx.stroke();
+        gCtx.restore();
+
+        // Cylinder top disk
+        gCtx.save();
+        gCtx.beginPath();
+        gCtx.ellipse(cx, baseY - hp, rp, Math.max(2, rp * ey), 0, 0, Math.PI * 2);
+        gCtx.fillStyle = isOptV ? 'rgba(251, 191, 36, 0.25)' : (isOptS ? 'rgba(167, 139, 250, 0.25)' : 'rgba(56, 189, 248, 0.24)');
+        gCtx.fill();
+        gCtx.strokeStyle = strokeHue;
+        gCtx.lineWidth = 1.9;
+        gCtx.stroke();
+        gCtx.restore();
+
+        // Optimal h* = 6 reference line
+        const hpOpt = (H_OPT_V / R) * Rp;
+        gCtx.save();
+        gCtx.setLineDash([5, 5]);
+        gCtx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        gCtx.lineWidth = 1;
+        gCtx.beginPath();
+        gCtx.moveTo(cx - Rp * 0.96, baseY - hpOpt);
+        gCtx.lineTo(cx + Rp * 0.96, baseY - hpOpt);
+        gCtx.stroke();
+        gCtx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+        gCtx.font = '600 11px system-ui, sans-serif';
+        gCtx.textAlign = 'left';
+        gCtx.fillText('h* = 6 m', cx - Rp * 0.95, baseY - hpOpt - 5);
+        gCtx.restore();
+
+        // Dome outer arc
+        gCtx.save();
+        gCtx.beginPath();
+        gCtx.arc(cx, baseY, Rp, Math.PI, 0, false);
+        gCtx.strokeStyle = '#cbd5e1';
+        gCtx.lineWidth = 2.2;
+        gCtx.stroke();
+        gCtx.restore();
+
+        // Right triangle O-H-A
+        const Ox = cx, Oy = baseY;
+        const Hx = cx, Hy = baseY - hp;
+        const Ax = cx + rp, Ay = baseY - hp;
+
+        // Right angle symbol at H
+        const sq = Math.min(9, hp * 0.35, rp * 0.35);
+        if (sq > 3) {
+          gCtx.strokeStyle = '#e2e8f0';
+          gCtx.lineWidth = 1.2;
+          gCtx.beginPath();
+          gCtx.moveTo(Hx + sq, Hy);
+          gCtx.lineTo(Hx + sq, Hy + sq);
+          gCtx.lineTo(Hx, Hy + sq);
+          gCtx.stroke();
+        }
+
+        // Height OH
+        gCtx.strokeStyle = '#34d399';
+        gCtx.lineWidth = 2.2;
+        gCtx.beginPath();
+        gCtx.moveTo(Ox, Oy);
+        gCtx.lineTo(Hx, Hy);
+        gCtx.stroke();
+
+        // Radius HA
+        gCtx.strokeStyle = '#f472b6';
+        gCtx.lineWidth = 2.2;
+        gCtx.beginPath();
+        gCtx.moveTo(Hx, Hy);
+        gCtx.lineTo(Ax, Ay);
+        gCtx.stroke();
+
+        // Hypotenuse OA = R
+        gCtx.strokeStyle = '#fbbf24';
+        gCtx.lineWidth = 2.2;
+        gCtx.setLineDash([4, 3]);
+        gCtx.beginPath();
+        gCtx.moveTo(Ox, Oy);
+        gCtx.lineTo(Ax, Ay);
+        gCtx.stroke();
+        gCtx.setLineDash([]);
+
+        // Points O, H, A
+        [[Ox, Oy, '#f8fafc'], [Hx, Hy, '#34d399'], [Ax, Ay, '#fbbf24']].forEach(([px, py, col]) => {
+          gCtx.beginPath();
+          gCtx.arc(px, py, 3.8, 0, Math.PI * 2);
+          gCtx.fillStyle = col;
+          gCtx.fill();
+        });
+
+        // Labels
+        gCtx.font = '700 12px system-ui, sans-serif';
+        gCtx.textAlign = 'center';
+        gCtx.fillStyle = '#f8fafc';
+        gCtx.fillText('O', Ox, Oy + 18);
+        gCtx.fillStyle = '#34d399';
+        gCtx.textAlign = 'right';
+        gCtx.fillText(`h = ${fmt(hVal, 2)}`, Ox - 7, Oy - hp / 2 + 4);
+        gCtx.fillStyle = '#f472b6';
+        gCtx.textAlign = 'center';
+        if (rp > 28) gCtx.fillText(`r = ${fmt(rVal, 2)}`, Hx + rp / 2, Hy - 8);
+        gCtx.fillStyle = '#fbbf24';
+        gCtx.textAlign = 'left';
+        gCtx.fillText('R = 6√3', Ox + rp * 0.45 + 6, Oy - hp * 0.42 + 12);
+
+        // Status tag at bottom
+        gCtx.textAlign = 'center';
+        gCtx.font = '600 12px system-ui, sans-serif';
+        if (isOptV) {
+          gCtx.fillStyle = '#fbbf24';
+          gCtx.fillText('★ ĐẠT THỂ TÍCH CỰC ĐẠI: Vmax = 432π m³ (h* = 6 m)', cx, h - 10);
+        } else if (isOptS) {
+          gCtx.fillStyle = '#a78bfa';
+          gCtx.fillText('◆ ĐẠT DIỆN TÍCH XUNG QUANH CỰC ĐẠI: Sxq,max = 108π m²', cx, h - 10);
+        } else {
+          gCtx.fillStyle = '#94a3b8';
+          gCtx.fillText(`Mặt phẳng sàn · Đường kính mái vòm 2R = 12√3 ≈ ${fmt(2 * R, 2)} m`, cx, h - 10);
+        }
+      }
+
+      function getGraphBox(w, h) {
+        return { left: 48, right: w - 44, top: 24, bottom: h - 42 };
+      }
+
+      function drawGraph() {
+        const { w, h } = setupCanvas(graphCanvas, pCtx);
+        pCtx.clearRect(0, 0, w, h);
+
+        const box = getGraphBox(w, h);
+        const gw = box.right - box.left;
+        const gh = box.bottom - box.top;
+
+        const maxV = 480;
+        const maxS = 120;
+        const xOf = (hv) => box.left + (hv / R) * gw;
+        const yV = (vPi) => box.bottom - (vPi / maxV) * gh;
+        const yS = (sPi) => box.bottom - (sPi / maxS) * gh;
+
+        // Shaded constraint region h >= 8 (Câu 6)
+        pCtx.fillStyle = 'rgba(248, 113, 113, 0.10)';
+        pCtx.fillRect(xOf(8), box.top, xOf(R) - xOf(8), gh);
+        pCtx.fillStyle = 'rgba(248, 113, 113, 0.78)';
+        pCtx.font = '600 10px system-ui, sans-serif';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('h ≥ 8', (xOf(8) + xOf(R)) / 2, box.top + 13);
+
+        // Horizontal grid lines (V/pi)
+        pCtx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+        pCtx.lineWidth = 1;
+        pCtx.font = '11px system-ui, sans-serif';
+        [0, 100, 200, 300, 400].forEach((val) => {
+          const y = yV(val);
+          pCtx.beginPath(); pCtx.moveTo(box.left, y); pCtx.lineTo(box.right, y); pCtx.stroke();
+          pCtx.fillStyle = '#38bdf8';
+          pCtx.textAlign = 'right';
+          pCtx.fillText(val === 0 ? '0' : `${val}π`, box.left - 6, y + 4);
+        });
+
+        // Right axis labels (Sxq/pi)
+        [30, 60, 90, 108].forEach((val) => {
+          const y = yS(val);
+          pCtx.fillStyle = '#a78bfa';
+          pCtx.textAlign = 'left';
+          pCtx.fillText(`${val}π`, box.right + 6, y + 4);
+        });
+
+        // Axes
+        pCtx.strokeStyle = '#64748b';
+        pCtx.lineWidth = 1.5;
+        pCtx.beginPath();
+        pCtx.moveTo(box.left, box.top);
+        pCtx.lineTo(box.left, box.bottom);
+        pCtx.lineTo(box.right, box.bottom);
+        pCtx.lineTo(box.right, box.top);
+        pCtx.stroke();
+
+        // X ticks
+        pCtx.fillStyle = '#94a3b8';
+        pCtx.textAlign = 'center';
+        [0, 2, 4, 6, 8, 10].forEach((tick) => {
+          const x = xOf(tick);
+          pCtx.beginPath(); pCtx.moveTo(x, box.bottom); pCtx.lineTo(x, box.bottom + 5); pCtx.stroke();
+          pCtx.fillText(String(tick), x, box.bottom + 18);
+        });
+        pCtx.fillText('h (m)', (box.left + box.right) / 2, h - 8);
+
+        // Dashed peak line for Vmax = 432pi
+        pCtx.save();
+        pCtx.setLineDash([4, 4]);
+        pCtx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        pCtx.beginPath(); pCtx.moveTo(box.left, yV(V_MAX_PI)); pCtx.lineTo(xOf(H_OPT_V), yV(V_MAX_PI)); pCtx.stroke();
+        pCtx.beginPath(); pCtx.moveTo(xOf(H_OPT_V), yV(V_MAX_PI)); pCtx.lineTo(xOf(H_OPT_V), box.bottom); pCtx.stroke();
+        pCtx.restore();
+
+        // Curve Sxq(h)/pi
+        pCtx.save();
+        pCtx.strokeStyle = '#a78bfa';
+        pCtx.lineWidth = 2;
+        pCtx.setLineDash([6, 4]);
+        pCtx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const hv = (i / 200) * R;
+          const sPi = 2 * hv * Math.sqrt(Math.max(0, R2 - hv * hv));
+          if (i === 0) pCtx.moveTo(xOf(hv), yS(sPi));
+          else pCtx.lineTo(xOf(hv), yS(sPi));
+        }
+        pCtx.stroke();
+        pCtx.restore();
+
+        // Curve V(h)/pi
+        pCtx.save();
+        pCtx.strokeStyle = '#38bdf8';
+        pCtx.lineWidth = 2.6;
+        pCtx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const hv = (i / 200) * R;
+          const vPi = (R2 - hv * hv) * hv;
+          if (i === 0) pCtx.moveTo(xOf(hv), yV(vPi));
+          else pCtx.lineTo(xOf(hv), yV(vPi));
+        }
+        pCtx.stroke();
+        pCtx.restore();
+
+        // Optimal points + Câu 6 point
+        // Vmax
+        pCtx.beginPath();
+        pCtx.arc(xOf(H_OPT_V), yV(V_MAX_PI), 4.5, 0, Math.PI * 2);
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.fill();
+        pCtx.font = '700 11px system-ui, sans-serif';
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('Vmax = 432π', xOf(H_OPT_V), yV(V_MAX_PI) - 9);
+
+        // Sxq max
+        pCtx.beginPath();
+        pCtx.arc(xOf(H_OPT_S), yS(S_MAX_PI), 4.2, 0, Math.PI * 2);
+        pCtx.fillStyle = '#a78bfa';
+        pCtx.fill();
+        pCtx.textAlign = 'left';
+        pCtx.fillText('Sxq,max', xOf(H_OPT_S) + 6, yS(S_MAX_PI) - 5);
+
+        // (8, 352pi)
+        pCtx.beginPath();
+        pCtx.arc(xOf(8), yV(352), 3.6, 0, Math.PI * 2);
+        pCtx.fillStyle = '#f87171';
+        pCtx.fill();
+        pCtx.fillStyle = '#fca5a5';
+        pCtx.textAlign = 'left';
+        pCtx.font = '600 10px system-ui, sans-serif';
+        pCtx.fillText('352π', xOf(8) + 5, yV(352) + 4);
+
+        // Active vertical tracker
+        const curX = xOf(hVal);
+        const curV = (R2 - hVal * hVal) * hVal;
+        const curS = 2 * hVal * Math.sqrt(Math.max(0, R2 - hVal * hVal));
+
+        pCtx.save();
+        pCtx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
+        pCtx.lineWidth = 1.3;
+        pCtx.setLineDash([3, 3]);
+        pCtx.beginPath(); pCtx.moveTo(curX, box.top); pCtx.lineTo(curX, box.bottom); pCtx.stroke();
+        pCtx.restore();
+
+        // Active dot on V
+        pCtx.beginPath();
+        pCtx.arc(curX, yV(curV), 6, 0, Math.PI * 2);
+        pCtx.fillStyle = '#38bdf8';
+        pCtx.fill();
+        pCtx.strokeStyle = '#fff';
+        pCtx.lineWidth = 1.8;
+        pCtx.stroke();
+
+        // Active dot on S
+        pCtx.beginPath();
+        pCtx.arc(curX, yS(curS), 5, 0, Math.PI * 2);
+        pCtx.fillStyle = '#a78bfa';
+        pCtx.fill();
+        pCtx.strokeStyle = '#fff';
+        pCtx.lineWidth = 1.5;
+        pCtx.stroke();
+      }
+
+      function updateUI() {
+        const rVal = Math.sqrt(Math.max(0, R2 - hVal * hVal));
+        const vPi = (R2 - hVal * hVal) * hVal;
+        const sPi = 2 * hVal * rVal;
+        const dPi = 3 * (36 - hVal * hVal);
+        const angleDeg = (Math.asin(Math.min(1, hVal / R)) * 180) / Math.PI;
+
+        hReadout.textContent = `${fmt(hVal, 2)} m`;
+        hSlider.value = hVal.toFixed(2);
+        mR.textContent = `${fmt(rVal, 2)} m`;
+        mRSub.textContent = `tại h = ${fmt(hVal, 2)} m`;
+        mV.textContent = `${fmt(vPi, 2)}π m³`;
+        mVNum.textContent = `≈ ${fmt(vPi * Math.PI, 2)} m³`;
+        mS.textContent = `${fmt(sPi, 2)}π m²`;
+        mSNum.textContent = `≈ ${fmt(sPi * Math.PI, 2)} m²`;
+        mDeriv.textContent = `${dPi > 0 ? '+' : ''}${fmt(dPi, 2)}π`;
+
+        if (Math.abs(hVal - H_OPT_V) < 0.06) {
+          mDeriv.style.color = '#fbbf24';
+          mState.textContent = '★ Đạt cực đại Vmax';
+        } else if (dPi > 0) {
+          mDeriv.style.color = '#34d399';
+          mState.textContent = 'V(h) đang tăng (đồng biến)';
+        } else {
+          mDeriv.style.color = '#f87171';
+          mState.textContent = Math.abs(hVal - H_OPT_S) < 0.06 ? '◆ Đạt cực đại Sxq,max' : 'V(h) đang giảm (nghịch biến)';
+        }
+
+        mPctV.textContent = `${fmt((vPi / V_MAX_PI) * 100, 2)}%`;
+        mPctDome.textContent = `${fmt((vPi / V_DOME_PI) * 100, 2)}%`;
+        mPctS.textContent = `${fmt((sPi / S_MAX_PI) * 100, 2)}%`;
+        mAngle.textContent = `${fmt(angleDeg, 2)}°`;
+
+        drawGeom();
+        drawGraph();
+      }
+
+      function setH(next) {
+        hVal = Math.max(0.2, Math.min(10.2, next));
+        updateUI();
+      }
+
+      function stopPlay() {
+        playing = false;
+        playBtn.textContent = '▶ Phát tự động';
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      function tick(ts) {
+        if (!playing) return;
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        let next = hVal + dir * dt * 2.0;
+        if (next >= 10.2) { next = 10.2; dir = -1; }
+        if (next <= 0.2) { next = 0.2; dir = 1; }
+        setH(next);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      hSlider.addEventListener('input', () => {
+        stopPlay();
+        setH(parseFloat(hSlider.value));
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (playing) {
+          stopPlay();
+        } else {
+          playing = true;
+          lastTs = 0;
+          playBtn.textContent = '⏸ Tạm dừng';
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+
+      optVBtn.addEventListener('click', () => { stopPlay(); setH(H_OPT_V); });
+      optSBtn.addEventListener('click', () => { stopPlay(); setH(H_OPT_S); });
+      boundBtn.addEventListener('click', () => { stopPlay(); setH(8.0); });
+
+      // Scrub graph directly by pointer
+      let scrubbing = false;
+      function scrubFromEvent(e) {
+        const rect = graphCanvas.getBoundingClientRect();
+        const box = getGraphBox(rect.width, rect.height);
+        const x = e.clientX - rect.left;
+        const ratio = (x - box.left) / (box.right - box.left);
+        stopPlay();
+        setH(ratio * R);
+      }
+      graphCanvas.addEventListener('pointerdown', (e) => { scrubbing = true; graphCanvas.setPointerCapture(e.pointerId); scrubFromEvent(e); });
+      graphCanvas.addEventListener('pointermove', (e) => { if (scrubbing) scrubFromEvent(e); });
+      graphCanvas.addEventListener('pointerup', () => { scrubbing = false; });
+      graphCanvas.addEventListener('pointercancel', () => { scrubbing = false; });
+
+      window.addEventListener('resize', () => { drawGeom(); drawGraph(); });
+      updateUI();
+
+      // ===== 2. VIDEO IFRAME TỰ ĐỘNG CO GIÃN KHÔNG THANH TRƯỢT =====
+      const videoFrame = document.getElementById('videoFrame');
+      const openVideoTab = document.getElementById('openVideoTab');
+      const videoTabs = document.querySelectorAll('.video-tab');
+      let iframeObserver = null;
+
+      function syncIframeHeight() {
+        try {
+          const doc = videoFrame.contentDocument;
+          if (!doc || !doc.body || !doc.documentElement) return;
+          doc.documentElement.style.overflow = 'hidden';
+          doc.body.style.overflow = 'hidden';
+          const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+          if (h > 0) videoFrame.style.height = h + 'px';
+        } catch (e) {}
+      }
+
+      videoFrame.addEventListener('load', () => {
+        if (iframeObserver) {
+          iframeObserver.disconnect();
+          iframeObserver = null;
+        }
+        try {
+          const doc = videoFrame.contentDocument;
+          if (doc && doc.body && doc.documentElement) {
+            doc.documentElement.style.overflow = 'hidden';
+            doc.body.style.overflow = 'hidden';
+            syncIframeHeight();
+            if (typeof ResizeObserver !== 'undefined') {
+              iframeObserver = new ResizeObserver(() => syncIframeHeight());
+              iframeObserver.observe(doc.body);
+            }
+          }
+        } catch (e) {}
+      });
+
+      window.addEventListener('resize', syncIframeHeight);
+
+      videoTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetSrc = btn.getAttribute('data-src');
+          videoTabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          videoFrame.src = targetSrc;
+          openVideoTab.href = targetSrc;
+        });
+      });
+
+      // ===== 3. NỘP BÀI GOOGLE FORM & CHẤM ĐIỂM TỰ ĐỘNG (THANG 10) =====
+      const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+      const quizForm = document.getElementById('quizForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const submitResult = document.getElementById('submitResult');
+      const solutionUnlockBox = document.getElementById('solutionUnlockBox');
+
+      const ANSWER_KEY = {
+        'entry.963995213': { label: 'Câu 1', ans: 'A', card: 'card-q1', note: '$r^2 = 108 - h^2 \\Rightarrow V(h) = \\pi(108h - h^3)$.' },
+        'entry.630697823': { label: 'Câu 2', ans: 'B', card: 'card-q2', note: '$V\'(h) = 3\\pi(36 - h^2) = 0 \\Rightarrow h = 6\\text{ m}$.' },
+        'entry.1812337632': { label: 'Câu 3', ans: 'A', card: 'card-q3', note: '$r = \\sqrt{108 - 36} = 6\\sqrt{2}\\text{ m}$, $V_{\\max} = 432\\pi\\text{ m}^3$.' },
+        'entry.386971324': { label: 'Câu 4', ans: 'C', card: 'card-q4', note: '$S_{\\mathrm{xq}} = 2\\pi h\\sqrt{108 - h^2} \\le 108\\pi\\text{ m}^2$.' },
+        'entry.242055718': { label: 'Câu 5a', ans: 'Đúng', row: 'row-q5a', note: '$V\'(h) > 0$ trên $(0;6)$ và $V\'(h) < 0$ trên $(6;6\\sqrt{3})$.' },
+        'entry.1875323159': { label: 'Câu 5b', ans: 'Sai', row: 'row-q5b', note: '$V_{\\max}$ tại $h = 6\\text{ m}$, còn $S_{\\mathrm{xq},\\max}$ tại $h = 3\\sqrt{6} \\approx 7{,}35\\text{ m}$.' },
+        'entry.337845801': { label: 'Câu 5c', ans: 'Đúng', row: 'row-q5c', note: '$\\frac{V_{\\max}}{V_{\\mathrm{vòm}}} = \\frac{432\\pi}{432\\sqrt{3}\\pi} = \\frac{\\sqrt{3}}{3}$.' },
+        'entry.1886196735': { label: 'Câu 5d', ans: 'Đúng', row: 'row-q5d', note: '$V(9) = 243\\pi > \\frac{1}{2}V_{\\max} = 216\\pi$.' },
+        'entry.296083013': { label: 'Câu 6', ans: '352', card: 'card-q6', note: 'Trên $[8; 6\\sqrt{3})$, $V(h)$ nghịch biến nên $\\max V = V(8) = 352\\pi \\Rightarrow k = 352$.' }
+      };
+
+      function clearHighlights() {
+        document.querySelectorAll('.q-card').forEach((el) => el.classList.remove('is-correct', 'is-wrong'));
+        document.querySelectorAll('.tf-table tr').forEach((el) => el.classList.remove('row-correct', 'row-wrong'));
+      }
+
+      function scoreTrueFalse(c) {
+        if (c === 4) return 4.0;
+        if (c === 3) return 2.0;
+        if (c === 2) return 1.0;
+        if (c === 1) return 0.4;
+        return 0.0;
+      }
+
+      quizForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearHighlights();
+
+        const formData = new FormData(quizForm);
+
+        // 1. Chấm điểm trước để có Tổng điểm (thang 10) gửi về Google Form
+        let correctCount = 0;
+        let part1Score = 0;
+        let tfCorrectCount = 0;
+        let part3Score = 0;
+        const total = Object.keys(ANSWER_KEY).length;
+        const lines = [];
+
+        Object.entries(ANSWER_KEY).forEach(([field, meta]) => {
+          const userVal = String(formData.get(field) || '').trim();
+          const ok = userVal === meta.ans;
+          if (ok) {
+            correctCount++;
+            if (meta.label.startsWith('Câu 5')) tfCorrectCount++;
+            else if (meta.label === 'Câu 6') part3Score = 2.0;
+            else part1Score += 1.0;
+          }
+
+          if (meta.card) {
+            document.getElementById(meta.card).classList.add(ok ? 'is-correct' : 'is-wrong');
+          }
+          if (meta.row) {
+            document.getElementById(meta.row).classList.add(ok ? 'row-correct' : 'row-wrong');
+          }
+
+          lines.push(
+            `<li><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${meta.label}:</span> ` +
+            `Bạn chọn <strong>${userVal || '(trống)'}</strong> · Đáp án đúng: <strong>${meta.ans}</strong> — ${meta.note}</li>`
+          );
+        });
+
+        const part2Score = scoreTrueFalse(tfCorrectCount);
+        const totalScore = part1Score + part2Score + part3Score;
+        const totalScoreStr = totalScore.toFixed(1);
+
+        // Gán tổng điểm vào ô ẩn và formData để tự động điền sang Google Form (entry.180077858)
+        const totalScoreInput = document.getElementById('entryTotalScore');
+        if (totalScoreInput) totalScoreInput.value = totalScoreStr;
+        formData.set('entry.180077858', totalScoreStr);
+
+        const params = new URLSearchParams();
+        for (const [k, v] of formData.entries()) {
+          params.append(k, String(v).trim());
+        }
+
+        // 2. Gửi dữ liệu kèm Tổng điểm về Google Form
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang gửi bài...';
+
+        let sentOk = true;
+        try {
+          await fetch(FORM_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: params
+          });
+        } catch (err) {
+          sentOk = false;
+        }
+
+        const studentName = String(formData.get('entry.36965356') || '').trim();
+        const studentClass = String(formData.get('entry.100231852') || '').trim();
+
+        submitResult.style.display = 'block';
+        submitResult.innerHTML =
+          `<h3>${sentOk ? '✅ Đã ghi nhận bài nộp!' : '⚠️ Đã chấm nhanh tại máy (không kết nối được máy chủ Google Form)'}</h3>` +
+          `<p style="margin:4px 0 6px;">Học sinh: <strong>${studentName}</strong> · Lớp: <strong>${studentClass}</strong> · Tổng điểm: <strong style="color:#34d399;font-size:1.15rem;">${totalScoreStr} / 10</strong> (${correctCount}/${total} ý đúng)</p>` +
+          `<p style="margin:0 0 8px;font-size:0.88rem;color:#94a3b8;">Phần 1: ${part1Score.toFixed(1)}/4.0đ · Phần 2 (${tfCorrectCount}/4 ý): ${part2Score.toFixed(1)}/4.0đ · Phần 3: ${part3Score.toFixed(1)}/2.0đ</p>` +
+          `<ul class="feedback-list">${lines.join('')}</ul>`;
+
+        if (sentOk) {
+          solutionUnlockBox.style.display = 'block';
+        }
+
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise([submitResult]).catch(() => {});
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Nộp bài & Xem kết quả nhanh';
+        submitResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        clearHighlights();
+        submitResult.style.display = 'none';
+        solutionUnlockBox.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

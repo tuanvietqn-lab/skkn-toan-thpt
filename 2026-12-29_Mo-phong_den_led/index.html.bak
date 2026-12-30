@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ứng dụng Oxyz: Dây đèn LED ngắn nhất giữa hai cây thông Noel — Toán 12</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      chtml: { scale: 1 }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --panel: #172033;
+      --border: #2b3a55;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #14b8a6;
+      --warn: #f59e0b;
+      --purple: #c084fc;
+      --danger: #f43f5e;
+      --ok: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 14px 48px; }
+    mjx-container { margin: 0 2px !important; vertical-align: baseline !important; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(20, 184, 166, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 { margin: 0 0 6px; font-size: clamp(20px, 2.8vw, 28px); line-height: 1.25; color: #ffffff; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.18s;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .problem-box {
+      background: #0f1b2e;
+      border: 1px solid #334e77;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .problem-box h2 { margin: 0 0 8px; font-size: 16px; color: var(--primary); }
+    .problem-box p { margin: 0 0 8px; font-size: 14.5px; }
+    .problem-box ul, .problem-box ol { margin: 6px 0 6px 20px; padding: 0; font-size: 14.5px; }
+    .problem-box li { margin-bottom: 4px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title { margin: 0; font-size: 18px; color: #f8fafc; display: flex; align-items: center; gap: 8px; }
+    .sec-sub { font-size: 13px; color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover { filter: brightness(1.12); border-color: #475569; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #0d9488); border-color: transparent; color: #fff; }
+    .btn-accent { background: rgba(20, 184, 166, 0.18); border-color: rgba(45, 212, 191, 0.45); color: #5eead4; }
+    .btn-accent:hover { background: #0d9488; color: #fff; }
+    .btn-warn { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+    .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25); }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+
+    /* === MỤC 1: MÔ PHỎNG 3D === */
+    .view-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-shell {
+      background: #070d19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .canvas-wrap { height: 340px; }
+    }
+    #canvas3d {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #canvas3d.dragging-p { cursor: move; }
+    #canvas3d.rotating { cursor: grabbing; }
+
+    .hud-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hud-badge {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .hud-badge.optimal {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(6, 78, 59, 0.88);
+    }
+    .hud-lbl { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .hud-val { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .hud-badge.optimal .hud-val.main { color: #4ade80; }
+
+    .hud-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .controls-panel {
+      padding: 14px;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .sliders-grid { grid-template-columns: 1fr; } }
+
+    .slider-box {
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .slider-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .slider-row { display: flex; align-items: center; gap: 6px; }
+    .btn-step {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-step:hover { border-color: var(--primary); color: var(--primary); }
+    input[type="range"] { flex: 1; accent-color: var(--primary); cursor: pointer; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toggles-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #0b1324;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input { margin: 0; accent-color: var(--primary); cursor: pointer; }
+    .toggle-pill:has(input:checked) { color: #f8fafc; border-color: #64748b; background: #1e293b; }
+    .toggle-pill.purple:has(input:checked) { border-color: #a855f7; color: #e9d5ff; background: rgba(147, 51, 234, 0.2); }
+    .toggle-pill.emerald:has(input:checked) { border-color: #10b981; color: #a7f3d0; background: rgba(16, 185, 129, 0.2); }
+
+    /* 2D Sync Sub-panel */
+    .sub-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px 0;
+      background: #0b1324;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+    }
+    .sub-tab-btn.active {
+      background: var(--panel);
+      color: var(--primary);
+      border-color: var(--border);
+      margin-bottom: -1px;
+    }
+    .sub-pane { display: none; padding: 12px; }
+    .sub-pane.active { display: block; }
+    .canvas2d-wrap {
+      width: 100%;
+      height: 240px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #070d19;
+      overflow: hidden;
+    }
+    .canvas2d-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .sub-note { font-size: 12px; color: var(--muted); margin: 7px 0 0; }
+
+    /* Right column in Sim */
+    .sim-side { display: flex; flex-direction: column; gap: 12px; }
+    .side-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .side-box h3 { margin: 0 0 10px; font-size: 15px; color: var(--primary); }
+
+    .coord-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .coord-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    .coord-pill.mirror { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.45); background: rgba(147, 51, 234, 0.16); }
+
+    .status-banner {
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status-banner.optimal {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #4ade80;
+    }
+    .status-banner.near {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .metrics-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    .metrics-table td { padding: 7px 5px; border-bottom: 1px solid rgba(43, 58, 85, 0.65); }
+    .metrics-table tr:last-child td { border-bottom: none; }
+    .metrics-table td:last-child { text-align: right; font-weight: 700; color: #f8fafc; }
+    .metrics-table tr.highlight td { background: rgba(15, 23, 42, 0.65); font-weight: 700; }
+    .metrics-table tr.highlight td:last-child { color: #fbbf24; font-size: 15px; }
+    .metrics-table tr.highlight.is-opt td:last-child { color: #4ade80; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+    details.acc {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after { content: '▾'; color: var(--muted); transition: 0.2s; }
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    details.acc[open] summary { border-bottom: 1px solid var(--border); }
+    .acc-body { padding: 12px 14px; font-size: 13.5px; color: #cbd5e1; }
+
+    .sol-step { margin-bottom: 10px; padding-left: 10px; border-left: 3px solid var(--primary); }
+    .sol-step.ans { border-left-color: var(--ok); }
+    .sol-math {
+      margin: 6px 0;
+      padding: 7px 10px;
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      color: #f8fafc;
+      overflow-x: auto;
+    }
+    .heron-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 12.5px;
+    }
+    .tree-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .tree-grid { grid-template-columns: 1fr; } }
+    .tree-card {
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+    }
+    .tree-card h4 { margin: 0 0 8px; font-size: 13px; color: #4ade80; }
+    .mini-s { margin-bottom: 7px; }
+    .mini-s-head { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin-bottom: 2px; }
+    .mini-s input { width: 100%; }
+
+    /* === MỤC 2: VIDEO MOTION GRAPHIC === */
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .video-utils {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* === MỤC 3: PHIẾU & NỘP BÀI === */
+    .doc-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .form-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .field input:focus { outline: none; border-color: var(--primary); }
+
+    .part-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .q-block {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .q-block.graded-ok { border-color: rgba(34, 197, 94, 0.7); }
+    .q-block.graded-bad { border-color: rgba(244, 63, 94, 0.7); }
+    .q-title { font-weight: 600; margin: 0 0 10px; color: #f8fafc; font-size: 14.5px; }
+
+    .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0f172a;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .opt:hover { border-color: var(--primary); }
+    .opt input { margin-top: 3px; accent-color: var(--primary); }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(43, 58, 85, 0.6);
+    }
+    .tf-row:last-child { border-bottom: none; }
+    .tf-text { flex: 1; font-size: 14px; }
+    .tf-radios { display: flex; gap: 10px; flex-shrink: 0; }
+    .tf-radios label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #0f172a;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .short-input {
+      width: 100%;
+      max-width: 260px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1324;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .short-input:focus { outline: none; border-color: var(--primary); }
+
+    .grading-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0f1b2e;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .grading-panel.visible { display: block; }
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .score-badge {
+      font-size: 24px;
+      font-weight: 800;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      padding: 6px 16px;
+      border-radius: 10px;
+    }
+    .part-scores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .part-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+    .detail-item { padding: 8px 10px; border-radius: 8px; font-size: 13px; border: 1px solid var(--border); }
+    .detail-item.ok { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .detail-item.bad { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
+
+    .unlock-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: rgba(20, 184, 166, 0.12);
+    }
+    .unlock-box p { margin: 0 0 10px; font-weight: 600; color: #99f6e4; }
+
+    @media (max-width: 640px) {
+      .opts-grid, .form-meta { grid-template-columns: 1fr; }
+      .tf-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../index.html">← Quay lại trang chủ học liệu</a>
+
+  <header>
+    <div>
+      <span class="tag">TOÁN 12 · GDPT 2018 · PHƯƠNG PHÁP TỌA ĐỘ Oxyz</span>
+      <h1>Dây đèn LED ngắn nhất giữa hai cây thông Noel ($Oxyz$)</h1>
+      <p>Khám phá trực quan phương pháp lấy điểm đối xứng qua mặt phẳng $(Oxy)$, nguyên lý phản xạ Heron và ứng dụng bất đẳng thức tam giác trong không gian.</p>
+    </div>
+    <nav class="hero-nav">
+      <a class="nav-pill" href="#muc-1">1. Mô phỏng 3D</a>
+      <a class="nav-pill" href="#muc-2">2. Video bài giảng</a>
+      <a class="nav-pill" href="#muc-3">3. Phiếu &amp; Chấm điểm</a>
+    </nav>
+  </header>
+
+  <!-- KHUNG ĐỀ BÀI THỰC TẾ -->
+  <div class="problem-box">
+    <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+    <p>Trong một căn phòng hình hộp chữ nhật gắn hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), mặt sàn là mặt phẳng $(Oxy)$ và hai bức tường vuông góc lần lượt là $(Oxz)$ và $(Oyz)$. Người ta đặt hai cây thông Noel đứng thẳng trên sàn nhà:</p>
+    <ul>
+      <li>Đỉnh ngôi sao <strong>$A$</strong> của cây thông thứ nhất cách tường $(Oyz)$ là $3\text{ m}$, cách tường $(Oxz)$ là $0{,}5\text{ m}$ và có chiều cao $2\text{ m}$ $\Rightarrow A(3;\,0{,}5;\,2)$.</li>
+      <li>Đỉnh ngôi sao <strong>$B$</strong> của cây thông thứ hai cách tường $(Oyz)$ là $0{,}3\text{ m}$, cách tường $(Oxz)$ là $1{,}5\text{ m}$ và có chiều cao $2{,}5\text{ m}$ $\Rightarrow B(0{,}3;\,1{,}5;\,2{,}5)$.</li>
+    </ul>
+    <p>Người ta căng hai đoạn dây đèn LED thẳng từ hai đỉnh ngôi sao $A$ và $B$ nối xuống cùng một điểm $P(x;\,y;\,0)$ trên mặt sàn $(Oxy)$ tạo thành hình chữ <strong>V</strong>.</p>
+    <ol>
+      <li>Tìm điểm đối xứng $A'$ của $A$ qua mặt phẳng $(Oxy)$ và chứng minh $PA + PB = PA' + PB \ge A'B$.</li>
+      <li>Tìm tổng độ dài ngắn nhất $L_{\min} = \min (PA + PB)$ (làm tròn đến hàng phần trăm).</li>
+      <li>Xác định tọa độ vị trí tối ưu $P_{\min} \in (Oxy)$ và kiểm chứng tính chất góc phản xạ $\theta_A = \theta_B$.</li>
+    </ol>
+  </div>
+
+  <!-- MỤC 1: MÔ PHỎNG TƯƠNG TÁC 3D -->
+  <section id="muc-1" class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">1. Mô phỏng tương tác 3D $Oxyz$ &amp; Trải phẳng đối xứng $A'B$</h2>
+        <span class="sec-sub">Kéo trực tiếp điểm $P$ trên sàn 3D/2D hoặc dùng thanh trượt để tìm vị trí dây đèn ngắn nhất</span>
+      </div>
+      <div class="view-presets">
+        <button type="button" class="btn btn-sm active" id="btnViewDefault">Góc 3D chuẩn</button>
+        <button type="button" class="btn btn-sm" id="btnViewTop">Nhìn từ trên (Oxy)</button>
+        <button type="button" class="btn btn-sm" id="btnViewPlane">Nhìn dọc (ABA')</button>
+        <button type="button" class="btn btn-sm" id="btnViewReset">↺ Đặt lại góc nhìn</button>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <!-- CỘT TRÁI: 3D + ĐIỀU KHIỂN + 2D SYNC -->
+      <div>
+        <div class="canvas-shell">
+          <div class="canvas-wrap">
+            <canvas id="canvas3d"></canvas>
+            <div class="hud-overlay">
+              <div class="hud-badge" id="hudBadge">
+                <div>
+                  <span class="hud-lbl">Tổng dây L = PA + PB</span>
+                  <span class="hud-val main" id="hudL">5,50 m</span>
+                </div>
+                <div style="width:1px;height:26px;background:#334155;"></div>
+                <div>
+                  <span class="hud-lbl">Độ lệch ΔL = L − L<sub>min</sub></span>
+                  <span class="hud-val" id="hudDelta">+0,16 m</span>
+                </div>
+              </div>
+            </div>
+            <div class="hud-hint">Kéo nền để xoay 3D · Cuộn để zoom · Kéo điểm P trên sàn</div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="sliders-grid">
+              <div class="slider-box">
+                <div class="slider-head">
+                  <span>Hoành độ <span style="color:var(--primary)">x<sub>P</sub></span> (m)</span>
+                  <span class="slider-val" id="valXp">1,00</span>
+                </div>
+                <div class="slider-row">
+                  <button type="button" class="btn-step" data-target="xp" data-step="-0.05">−</button>
+                  <input type="range" id="sliderXp" min="0" max="4" step="0.01" value="1" />
+                  <button type="button" class="btn-step" data-target="xp" data-step="0.05">+</button>
+                </div>
+              </div>
+
+              <div class="slider-box">
+                <div class="slider-head">
+                  <span>Tung độ <span style="color:var(--primary)">y<sub>P</sub></span> (m)</span>
+                  <span class="slider-val" id="valYp">1,80</span>
+                </div>
+                <div class="slider-row">
+                  <button type="button" class="btn-step" data-target="yp" data-step="-0.05">−</button>
+                  <input type="range" id="sliderYp" min="0" max="3" step="0.01" value="1.8" />
+                  <button type="button" class="btn-step" data-target="yp" data-step="0.05">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="btnToOptimal">🎯 Tới vị trí tối ưu (P<sub>min</sub>)</button>
+              <button type="button" class="btn" id="btnAutoScan">▶ Tự động quét P</button>
+              <button type="button" class="btn" id="btnResetP">↺ Đặt lại P</button>
+            </div>
+
+            <div class="toggles-row">
+              <label class="toggle-pill purple"><input type="checkbox" id="chkMirror" /> Hiện đối xứng A'</label>
+              <label class="toggle-pill"><input type="checkbox" id="chkGuides" checked /> Đường gióng tọa độ</label>
+              <label class="toggle-pill"><input type="checkbox" id="chkAngles" /> So sánh góc phản xạ</label>
+              <label class="toggle-pill"><input type="checkbox" id="chkTrees" checked /> Cây thông 3D</label>
+              <label class="toggle-pill emerald"><input type="checkbox" id="chkPmin" /> Đánh dấu P<sub>min</sub></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- MẶT SÀN 2D & MẶT CẮT A'B -->
+        <div class="sub-panel">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" data-tab="tabFloor">Mặt sàn (Oxy) — kéo điểm P</button>
+            <button type="button" class="sub-tab-btn" data-tab="tabSection">Mặt cắt A'B &amp; Đồ thị L(s)</button>
+          </div>
+          <div class="sub-pane active" id="tabFloor">
+            <div class="canvas2d-wrap"><canvas id="canvasFloor"></canvas></div>
+            <p class="sub-note">Mẹo: Nhấn giữ và kéo trực tiếp điểm <strong>P</strong> trên mặt sàn 2D để tinh chỉnh tọa độ chính xác.</p>
+          </div>
+          <div class="sub-pane" id="tabSection">
+            <div class="canvas2d-wrap"><canvas id="canvasSection"></canvas></div>
+            <p class="sub-note">Bên trái là mặt phẳng trải phẳng qua $A, A', B$. Bên phải là đồ thị hàm độ dài $L(s)$ dọc đoạn nối hai gốc cây.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: THÔNG SỐ + TÙY CHỈNH + LỜI GIẢI -->
+      <div class="sim-side">
+        <div class="side-box">
+          <h3>📊 Đối chiếu giá trị tức thời</h3>
+          <div class="coord-pills">
+            <span class="coord-pill" id="pillA">A(3; 0,5; 2)</span>
+            <span class="coord-pill" id="pillB">B(0,3; 1,5; 2,5)</span>
+            <span class="coord-pill mirror" id="pillAprime">A'(3; 0,5; −2)</span>
+          </div>
+          <div class="status-banner" id="statusBanner">Chưa tối ưu: PA' + PB &gt; A'B</div>
+          <table class="metrics-table">
+            <tbody>
+              <tr><td>Tọa độ điểm P</td><td id="tblP">(1,00; 1,80; 0)</td></tr>
+              <tr><td><span class="dot" style="background:#c084fc"></span>Đoạn PA = PA'</td><td id="tblPA">0,000 m</td></tr>
+              <tr><td><span class="dot" style="background:#f59e0b"></span>Đoạn PB</td><td id="tblPB">0,000 m</td></tr>
+              <tr class="highlight" id="rowTotalL"><td>Tổng L = PA + PB</td><td id="tblL">0,000 m</td></tr>
+              <tr><td><span class="dot" style="background:#22c55e"></span>Ngắn nhất L<sub>min</sub> = A'B</td><td id="tblLmin">5,342 m</td></tr>
+              <tr><td>Độ lệch ΔL = L − A'B</td><td id="tblDelta">0,000 m</td></tr>
+              <tr><td>Góc phản xạ θ<sub>A</sub> / θ<sub>B</sub></td><td id="tblAngles">0,00° / 0,00°</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="acc">
+          <summary>🛠️ Tùy chỉnh vị trí 2 cây thông (Mở rộng)</summary>
+          <div class="acc-body">
+            <div class="tree-grid">
+              <div class="tree-card">
+                <h4>Đỉnh A(x<sub>A</sub>; y<sub>A</sub>; z<sub>A</sub>)</h4>
+                <div class="mini-s"><div class="mini-s-head"><span>x<sub>A</sub></span><span id="valXa">3,00 m</span></div><input type="range" id="sliderXa" min="0.4" max="3.8" step="0.1" value="3.0" /></div>
+                <div class="mini-s"><div class="mini-s-head"><span>y<sub>A</sub></span><span id="valYa">0,50 m</span></div><input type="range" id="sliderYa" min="0.3" max="2.7" step="0.1" value="0.5" /></div>
+                <div class="mini-s"><div class="mini-s-head"><span>z<sub>A</sub></span><span id="valZa">2,00 m</span></div><input type="range" id="sliderZa" min="0.8" max="3.0" step="0.1" value="2.0" /></div>
+              </div>
+              <div class="tree-card">
+                <h4>Đỉnh B(x<sub>B</sub>; y<sub>B</sub>; z<sub>B</sub>)</h4>
+                <div class="mini-s"><div class="mini-s-head"><span>x<sub>B</sub></span><span id="valXb">0,30 m</span></div><input type="range" id="sliderXb" min="0.2" max="3.8" step="0.1" value="0.3" /></div>
+                <div class="mini-s"><div class="mini-s-head"><span>y<sub>B</sub></span><span id="valYb">1,50 m</span></div><input type="range" id="sliderYb" min="0.3" max="2.7" step="0.1" value="1.5" /></div>
+                <div class="mini-s"><div class="mini-s-head"><span>z<sub>B</sub></span><span id="valZb">2,50 m</span></div><input type="range" id="sliderZb" min="0.8" max="3.0" step="0.1" value="2.5" /></div>
+              </div>
+            </div>
+            <div style="margin-top:10px;text-align:right;">
+              <button type="button" class="btn btn-sm" id="btnRestoreDefault">↺ Khôi phục số liệu đề bài</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>📖 Xem lời giải chi tiết bài toán mô phỏng</summary>
+          <div class="acc-body" id="solutionBody"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 2: VIDEO BÀI GIẢNG MOTION GRAPHIC -->
+  <section id="muc-2" class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">2. Video bài giảng Motion Graphic tương tác</h2>
+        <span class="sec-sub">Xem minh họa đề bài và lời giải chi tiết có giọng đọc</span>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <button type="button" class="btn active" id="tabDeBai" onclick="switchVideo('./de_bai.html', this)">🎬 Video Minh họa Đề bài</button>
+      <button type="button" class="btn" id="tabLoiGiai" onclick="switchVideo('./loi_giai.html', this)">🧮 Video Lời giải chi tiết</button>
+    </div>
+    <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+      <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="video-utils">
+      <span>Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</span>
+      <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+    </div>
+  </section>
+
+  <!-- MỤC 3: PHIẾU HỌC TẬP & NỘP BÀI TỰ CHẤM ĐIỂM -->
+  <section id="muc-3" class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">3. Phiếu học tập &amp; Nộp bài luyện tập (Thang 10)</h2>
+        <span class="sec-sub">Hệ thống tự chấm điểm ngay, gửi ngầm về Google Form và mở khóa lời giải chi tiết</span>
+      </div>
+    </div>
+
+    <div class="doc-bar">
+      <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+      <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      <span style="font-size: 13px; color: var(--muted);">Mã bài học: <strong id="topicBadge" style="color: #fde047;"></strong></span>
+    </div>
+
+    <form id="quizForm" novalidate>
+      <input type="hidden" id="entryTotalScore" name="entry.180077858" value="" />
+      <div class="form-meta">
+        <div class="field">
+          <label for="hoTen">Họ và tên học sinh *</label>
+          <input id="hoTen" type="text" placeholder="Ví dụ: Nguyễn Minh An" required />
+        </div>
+        <div class="field">
+          <label for="lop">Lớp *</label>
+          <input id="lop" type="text" placeholder="Ví dụ: 12A1" required />
+        </div>
+      </div>
+
+      <div class="part-heading">Phần I. Trắc nghiệm nhiều phương án lựa chọn (4,0 điểm — 1,0 điểm/câu)</div>
+
+      <div class="q-block" id="card-q1">
+        <p class="q-title">Câu 1. Trong không gian $Oxyz$, điểm đối xứng $A'$ của đỉnh ngôi sao $A(3;\,0{,}5;\,2)$ qua mặt phẳng sàn $(Oxy)$ có tọa độ là:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q1" value="A" /><span><strong>A.</strong> $A'(-3;\,-0{,}5;\,2)$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="B" /><span><strong>B.</strong> $A'(3;\,0{,}5;\,-2)$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="C" /><span><strong>C.</strong> $A'(3;\,-0{,}5;\,2)$</span></label>
+          <label class="opt"><input type="radio" name="q1" value="D" /><span><strong>D.</strong> $A'(3;\,0{,}5;\,0)$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block" id="card-q2">
+        <p class="q-title">Câu 2. Gọi $A'$ là điểm đối xứng của $A$ qua mặt phẳng $(Oxy)$. Với mọi điểm $P(x;\,y;\,0) \in (Oxy)$, khẳng định nào sau đây luôn đúng?</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q2" value="A" /><span><strong>A.</strong> $PA = PA'$ và $PA + PB \ge A'B$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="B" /><span><strong>B.</strong> $PA = PA'$ và $PA + PB \le A'B$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="C" /><span><strong>C.</strong> $PA + PB = AB$ với mọi $P$</span></label>
+          <label class="opt"><input type="radio" name="q2" value="D" /><span><strong>D.</strong> $PA + PB \ge AB$ đạt dấu bằng khi $P \in AB$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block" id="card-q3">
+        <p class="q-title">Câu 3. Với $A(3;\,0{,}5;\,2)$ và $B(0{,}3;\,1{,}5;\,2{,}5)$, giá trị chính xác của bình phương khoảng cách $A'B^2$ bằng:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q3" value="A" /><span><strong>A.</strong> $8{,}54$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="B" /><span><strong>B.</strong> $26{,}54$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="C" /><span><strong>C.</strong> $28{,}54$</span></label>
+          <label class="opt"><input type="radio" name="q3" value="D" /><span><strong>D.</strong> $30{,}25$</span></label>
+        </div>
+      </div>
+
+      <div class="q-block" id="card-q4">
+        <p class="q-title">Câu 4. Trong không gian $Oxyz$, cho hai điểm $M(1;\,2;\,3)$ và $N(5;\,5;\,9)$ cùng nằm về một phía của mặt phẳng $(Oxy)$. Điểm $P \in (Oxy)$ sao cho tổng $PM + PN$ đạt giá trị nhỏ nhất. Giá trị nhỏ nhất đó bằng:</p>
+        <div class="opts-grid">
+          <label class="opt"><input type="radio" name="q4" value="A" /><span><strong>A.</strong> $\sqrt{61}$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="B" /><span><strong>B.</strong> $10$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="C" /><span><strong>C.</strong> $12$</span></label>
+          <label class="opt"><input type="radio" name="q4" value="D" /><span><strong>D.</strong> $13$</span></label>
+        </div>
+      </div>
+
+      <div class="part-heading">Phần II. Câu trắc nghiệm Đúng / Sai (4,0 điểm — 1 ý: 0,4đ | 2 ý: 1,0đ | 3 ý: 2,0đ | 4 ý: 4,0đ)</div>
+
+      <div class="q-block" id="card-q5">
+        <p class="q-title">Câu 5. Xét lại bài toán dây đèn LED nối từ hai đỉnh ngôi sao $A(3;\,0{,}5;\,2)$ và $B(0{,}3;\,1{,}5;\,2{,}5)$ tới điểm $P(x;\,y;\,0) \in (Oxy)$. Chọn Đúng hoặc Sai cho mỗi ý sau:</p>
+        <div class="tf-row">
+          <div class="tf-text"><strong>a)</strong> Vectơ $\overrightarrow{A'B} = (-2{,}7;\,1;\,4{,}5)$ với $A'$ là điểm đối xứng của $A$ qua $(Oxy)$.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5a" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5a" value="Sai" /> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>b)</strong> Tổng độ dài ngắn nhất của dây đèn LED là $L_{\min} = \sqrt{28{,}54} \approx 5{,}34\text{ m}$.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5b" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5b" value="Sai" /> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>c)</strong> Để tổng độ dài dây ngắn nhất thì điểm $P_{\min}$ là trung điểm của đoạn thẳng nối hai gốc cây thông trên sàn $(Oxy)$.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5c" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5c" value="Sai" /> Sai</label>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div class="tf-text"><strong>d)</strong> Tại vị trí tối ưu $P_{\min}$, hai đoạn dây $PA$ và $PB$ hợp với phương thẳng đứng (pháp tuyến mặt sàn) hai góc bằng nhau.</div>
+          <div class="tf-radios">
+            <label><input type="radio" name="q5d" value="Đúng" /> Đúng</label>
+            <label><input type="radio" name="q5d" value="Sai" /> Sai</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-heading">Phần III. Câu trắc nghiệm trả lời ngắn (2,0 điểm)</div>
+
+      <div class="q-block" id="card-q6">
+        <p class="q-title">Câu 6. Trong bài toán trên, gọi $P_{\min}(a;\,b;\,0) \in (Oxy)$ là vị trí nối dây đèn LED trên mặt sàn sao cho tổng độ dài $PA + PB$ đạt giá trị nhỏ nhất. Tính giá trị biểu thức $T = 5a + 18b$.</p>
+        <input class="short-input" id="q6" type="text" placeholder="Nhập kết quả số (ví dụ: 26)" />
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn" style="padding:11px 22px;font-size:15px;">📨 Nộp bài &amp; Chấm điểm ngay</button>
+    </form>
+
+    <div id="gradingPanel" class="grading-panel" aria-live="polite">
+      <div class="score-hero">
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700;">KẾT QUẢ BÀI LÀM</div>
+          <div id="studentSummary" style="font-size:16px;font-weight:700;color:#fff;"></div>
+          <div id="syncNote" style="font-size:12.5px;margin-top:2px;"></div>
+        </div>
+        <div class="score-badge" id="totalScoreText">0.0 / 10</div>
+      </div>
+      <div class="part-scores" id="partScores"></div>
+      <div class="detail-grid" id="detailList"></div>
+    </div>
+
+    <div id="solutionUnlockBox" class="unlock-box" style="display: none;">
+      <p>🔓 Bạn đã hoàn thành nộp bài! Dưới đây là tệp lời giải chi tiết cả 6 câu hỏi luyện tập:</p>
+      <a class="btn btn-accent" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">📥 Tải Lời giải chi tiết (.pdf)</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOPIC_ID = "2026-12-29_Day_Den_LED_Ngan_Nhat_Oxyz";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse";
+document.getElementById("topicBadge").textContent = TOPIC_ID;
+
+function switchVideo(src, btn) {
+  document.getElementById("videoFrame").src = src;
+  document.getElementById("openVideoTab").href = src;
+  document.querySelectorAll(".tab-bar .btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+// ==================== ENGINE MÔ PHỎNG 3D DÂY ĐÈN LED (Oxyz) ====================
+(function () {
+  'use strict';
+
+  const DEFAULT_A = { x: 3.0, y: 0.5, z: 2.0 };
+  const DEFAULT_B = { x: 0.3, y: 1.5, z: 2.5 };
+  const DEFAULT_P = { x: 1.0, y: 1.8 };
+  const ROOM = { maxX: 4.2, maxY: 3.0, maxZ: 3.2 };
+
+  const state = {
+    A: { ...DEFAULT_A },
+    B: { ...DEFAULT_B },
+    P: { ...DEFAULT_P },
+    showMirror: false,
+    showGuides: true,
+    showAngles: false,
+    showTrees: true,
+    showPmin: false,
+    cam: { yaw: 0.72, pitch: 0.44, dist: 8.6, target: { x: 1.65, y: 1.15, z: 0.95 } },
+    activeTab: 'tabFloor',
+    autoScan: false,
+    scanPhase: 0,
+    animatingToOptimal: false,
+    animStart: null,
+    animFrom: null,
+    animTo: null,
+    time: 0,
+  };
+
+  function fmt(n, digits = 2) {
+    if (!Number.isFinite(n)) return '0';
+    return (Math.abs(n) < 1e-9 ? 0 : n).toFixed(digits).replace('.', ',');
+  }
+  function fmtTrim(n, maxDigits = 2) {
+    if (!Number.isFinite(n)) return '0';
+    return (Math.abs(n) < 1e-9 ? 0 : n).toFixed(maxDigits).replace(/\.?0+$/, '').replace('.', ',');
+  }
+  function isDefaultParams() {
+    return Math.abs(state.A.x - DEFAULT_A.x) < 1e-4 &&
+           Math.abs(state.A.y - DEFAULT_A.y) < 1e-4 &&
+           Math.abs(state.A.z - DEFAULT_A.z) < 1e-4 &&
+           Math.abs(state.B.x - DEFAULT_B.x) < 1e-4 &&
+           Math.abs(state.B.y - DEFAULT_B.y) < 1e-4 &&
+           Math.abs(state.B.z - DEFAULT_B.z) < 1e-4;
+  }
+  function dist3(u, v) {
+    return Math.hypot(u.x - v.x, u.y - v.y, u.z - v.z);
+  }
+  function computeMetrics() {
+    const A = state.A, B = state.B;
+    const Ap = { x: A.x, y: A.y, z: -A.z };
+    const P = { x: state.P.x, y: state.P.y, z: 0 };
+    const dxAB = B.x - A.x, dyAB = B.y - A.y, dzApB = B.z - Ap.z;
+    const sq = dxAB * dxAB + dyAB * dyAB + dzApB * dzApB;
+    const Lmin = Math.sqrt(sq);
+    const t = A.z / (A.z + B.z);
+    const Pmin = { x: A.x + t * dxAB, y: A.y + t * dyAB, z: 0 };
+    const PA = dist3(P, A), PB = dist3(P, B), L = PA + PB, delta = L - Lmin;
+    const thetaA = Math.acos(Math.min(1, Math.max(0, A.z / (PA || 1)))) * (180 / Math.PI);
+    const thetaB = Math.acos(Math.min(1, Math.max(0, B.z / (PB || 1)))) * (180 / Math.PI);
+    const dHoriz = Math.hypot(dxAB, dyAB);
+    return {
+      A, B, Ap, P, Pmin, t, sq, Lmin, PA, PB, L, delta, thetaA, thetaB, dHoriz,
+      isOptimal: delta <= 0.005,
+      isNear: delta > 0.005 && delta <= 0.05,
+    };
+  }
+
+  const c3 = document.getElementById('canvas3d');
+  const ctx3 = c3.getContext('2d');
+  let w3 = 0, h3 = 0;
+
+  function getCameraBasis() {
+    const { yaw, pitch, dist, target } = state.cam;
+    const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+    const eye = {
+      x: target.x + dist * cosP * cosY,
+      y: target.y + dist * cosP * sinY,
+      z: target.z + dist * sinP,
+    };
+    const fx = target.x - eye.x, fy = target.y - eye.y, fz = target.z - eye.z;
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    const f = { x: fx / fl, y: fy / fl, z: fz / fl };
+    let rx = f.y, ry = -f.x, rl = Math.hypot(rx, ry);
+    if (rl < 1e-5) { rx = -Math.sin(yaw); ry = Math.cos(yaw); rl = 1; }
+    const r = { x: rx / rl, y: ry / rl, z: 0 };
+    const u = { x: r.y * f.z, y: -r.x * f.z, z: r.x * f.y - r.y * f.x };
+    const focal = Math.min(w3, h3) * 1.18;
+    return { eye, f, r, u, focal };
+  }
+
+  function project(pt, basis) {
+    const vx = pt.x - basis.eye.x, vy = pt.y - basis.eye.y, vz = pt.z - basis.eye.z;
+    const cz = vx * basis.f.x + vy * basis.f.y + vz * basis.f.z;
+    if (cz <= 0.1) return null;
+    const cx = vx * basis.r.x + vy * basis.r.y + vz * basis.r.z;
+    const cy = vx * basis.u.x + vy * basis.u.y + vz * basis.u.z;
+    const scale = basis.focal / cz;
+    return { x: w3 * 0.5 + cx * scale, y: h3 * 0.5 - cy * scale, depth: cz, scale };
+  }
+
+  function unprojectToFloor(sx, sy, basis) {
+    const nx = (sx - w3 * 0.5) / basis.focal;
+    const ny = -(sy - h3 * 0.5) / basis.focal;
+    const dir = {
+      x: basis.f.x + nx * basis.r.x + ny * basis.u.x,
+      y: basis.f.y + nx * basis.r.y + ny * basis.u.y,
+      z: basis.f.z + nx * basis.r.z + ny * basis.u.z,
+    };
+    if (Math.abs(dir.z) < 1e-4) return null;
+    const t = -basis.eye.z / dir.z;
+    if (t <= 0) return null;
+    return { x: basis.eye.x + t * dir.x, y: basis.eye.y + t * dir.y };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawHaloText(ctx, text, x, y, color = '#f8fafc', font = '600 11.5px "Segoe UI", sans-serif', bg = 'rgba(15,23,42,0.85)', border = 'rgba(51,65,85,0.8)') {
+    ctx.save();
+    ctx.font = font;
+    const bw = ctx.measureText(text).width + 10;
+    const bh = 18;
+    ctx.beginPath();
+    roundRectPath(ctx, x - bw * 0.5, y - bh * 0.5, bw, bh, 5);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    if (border) { ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.stroke(); }
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawLine3D(ctx, p1, p2, basis, color, width = 1.5, dash = []) {
+    const a = project(p1, basis), b = project(p2, basis);
+    if (!a || !b) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoly3D(ctx, pts, basis, fill, stroke = null, lineWidth = 1) {
+    const proj = pts.map(p => project(p, basis));
+    if (proj.some(p => !p)) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(proj[0].x, proj[0].y);
+    for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function drawStar(ctx, cx, cy, outerR, innerR, color, glowColor) {
+    ctx.save();
+    if (glowColor) { ctx.shadowColor = glowColor; ctx.shadowBlur = 14; }
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+      const x = cx + Math.cos(angle) * r, y = cy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTickMark3D(ctx, p1, p2, basis, color) {
+    const a = project(p1, basis), b = project(p2, basis);
+    if (!a || !b) return;
+    const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / len) * 5.5, ny = (dx / len) * 5.5;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(mx - nx, my - ny);
+    ctx.lineTo(mx + nx, my + ny);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPineTree3D(ctx, baseX, baseY, height, basis, reflected = false) {
+    const sign = reflected ? -1 : 1;
+    const segments = 10, trunkH = height * 0.14, trunkR = 0.065;
+    ctx.save();
+    ctx.globalAlpha = reflected ? 0.32 : 1;
+    if (!reflected) {
+      const shadowPts = [], sR = Math.min(0.45, height * 0.19);
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2;
+        shadowPts.push({ x: baseX + Math.cos(ang) * sR, y: baseY + Math.sin(ang) * sR, z: 0.002 });
+      }
+      drawPoly3D(ctx, shadowPts, basis, 'rgba(0, 0, 0, 0.35)', null);
+    }
+    const tCol = '#92400e';
+    for (let i = 0; i < 4; i++) {
+      const a0 = (i / 4) * Math.PI * 2, a1 = ((i + 1) / 4) * Math.PI * 2;
+      drawPoly3D(ctx, [
+        { x: baseX + Math.cos(a0) * trunkR, y: baseY + Math.sin(a0) * trunkR, z: 0 },
+        { x: baseX + Math.cos(a1) * trunkR, y: baseY + Math.sin(a1) * trunkR, z: 0 },
+        { x: baseX + Math.cos(a1) * trunkR, y: baseY + Math.sin(a1) * trunkR, z: sign * trunkH },
+        { x: baseX + Math.cos(a0) * trunkR, y: baseY + Math.sin(a0) * trunkR, z: sign * trunkH },
+      ], basis, tCol);
+    }
+    const layers = [
+      { z0: height * 0.13, z1: height * 0.50, r: Math.min(0.48, height * 0.21), colorBase: [21, 128, 61] },
+      { z0: height * 0.36, z1: height * 0.75, r: Math.min(0.37, height * 0.165), colorBase: [22, 163, 74] },
+      { z0: height * 0.60, z1: height * 0.98, r: Math.min(0.25, height * 0.115), colorBase: [34, 197, 94] },
+    ];
+    const lightDir = { x: -0.45, y: 0.55, z: 0.7 };
+    const tris = [];
+    for (const layer of layers) {
+      const apex = { x: baseX, y: baseY, z: sign * layer.z1 };
+      for (let i = 0; i < segments; i++) {
+        const a0 = (i / segments) * Math.PI * 2, a1 = ((i + 1) / segments) * Math.PI * 2, am = (a0 + a1) * 0.5;
+        const p0 = { x: baseX + Math.cos(a0) * layer.r, y: baseY + Math.sin(a0) * layer.r, z: sign * layer.z0 };
+        const p1 = { x: baseX + Math.cos(a1) * layer.r, y: baseY + Math.sin(a1) * layer.r, z: sign * layer.z0 };
+        const mid = { x: (p0.x + p1.x + apex.x) / 3, y: (p0.y + p1.y + apex.y) / 3, z: (p0.z + p1.z + apex.z) / 3 };
+        const pm = project(mid, basis);
+        if (!pm) continue;
+        const dot = Math.max(-0.5, Math.min(1, Math.cos(am) * lightDir.x + Math.sin(am) * lightDir.y + 0.35 * lightDir.z));
+        const shade = 0.75 + dot * 0.28;
+        tris.push({
+          depth: pm.depth,
+          pts: [p0, p1, apex],
+          fill: `rgb(${Math.min(255, Math.round(layer.colorBase[0] * shade))},${Math.min(255, Math.round(layer.colorBase[1] * shade))},${Math.min(255, Math.round(layer.colorBase[2] * shade))})`,
+        });
+      }
+    }
+    tris.sort((a, b) => b.depth - a.depth);
+    for (const tr of tris) drawPoly3D(ctx, tr.pts, basis, tr.fill, 'rgba(6, 78, 59, 0.25)', 0.5);
+
+    if (!reflected) {
+      const baubles = [
+        { z: height * 0.26, r: layers[0].r * 0.78, a: 0.4, c: '#f43f5e' },
+        { z: height * 0.28, r: layers[0].r * 0.76, a: 2.2, c: '#f59e0b' },
+        { z: height * 0.30, r: layers[0].r * 0.72, a: 4.3, c: '#38bdf8' },
+        { z: height * 0.50, r: layers[1].r * 0.72, a: 1.1, c: '#fbbf24' },
+        { z: height * 0.52, r: layers[1].r * 0.68, a: 3.6, c: '#f43f5e' },
+        { z: height * 0.72, r: layers[2].r * 0.65, a: 2.4, c: '#fde047' },
+      ];
+      for (const b of baubles) {
+        const bp = project({ x: baseX + Math.cos(b.a) * b.r, y: baseY + Math.sin(b.a) * b.r, z: b.z }, basis);
+        if (bp) {
+          ctx.beginPath();
+          ctx.arc(bp.x, bp.y, Math.max(2.5, 4 * (bp.scale / 110)), 0, Math.PI * 2);
+          ctx.fillStyle = b.c;
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawLedWire(ctx, p1, p2, basis, isOptimal, tAnim) {
+    const a = project(p1, basis), b = project(p2, basis);
+    if (!a || !b) return;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = isOptimal ? 'rgba(34, 197, 94, 0.45)' : 'rgba(245, 158, 11, 0.42)';
+    ctx.lineWidth = isOptimal ? 9 : 7; ctx.lineCap = 'round'; ctx.stroke();
+
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = isOptimal ? '#22c55e' : '#f59e0b';
+    ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.2; ctx.stroke();
+
+    for (let i = 0; i < 10; i++) {
+      const u = (i / 10 + tAnim * 0.14) % 1;
+      const bx = a.x + (b.x - a.x) * u, by = a.y + (b.y - a.y) * u;
+      const pulse = 0.65 + 0.35 * Math.sin(tAnim * 4 + i * 1.1);
+      ctx.beginPath();
+      ctx.arc(bx, by, 2.3 + pulse * 0.9, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function render3D() {
+    if (w3 <= 0 || h3 <= 0) return;
+    ctx3.clearRect(0, 0, w3, h3);
+    const bgGrad = ctx3.createLinearGradient(0, 0, 0, h3);
+    bgGrad.addColorStop(0, '#070d19');
+    bgGrad.addColorStop(1, '#0f172a');
+    ctx3.fillStyle = bgGrad;
+    ctx3.fillRect(0, 0, w3, h3);
+
+    const basis = getCameraBasis();
+    const m = computeMetrics();
+    const { A, B, Ap, P, Pmin } = m;
+
+    if (state.showMirror) {
+      drawLine3D(ctx3, { x: A.x, y: A.y, z: 0 }, Ap, basis, '#c084fc', 2, [5, 4]);
+      drawTickMark3D(ctx3, { x: A.x, y: A.y, z: 0 }, Ap, basis, '#c084fc');
+      if (state.showTrees) drawPineTree3D(ctx3, A.x, A.y, A.z, basis, true);
+      drawLine3D(ctx3, P, Ap, basis, '#c084fc', 2.4, [6, 4]);
+      drawTickMark3D(ctx3, P, Ap, basis, '#c084fc');
+      drawTickMark3D(ctx3, P, A, basis, '#c084fc');
+      drawLine3D(ctx3, Ap, B, basis, m.isOptimal ? '#22c55e' : 'rgba(34, 197, 94, 0.8)', m.isOptimal ? 3 : 2, m.isOptimal ? [] : [5, 4]);
+      const pAp = project(Ap, basis);
+      if (pAp) {
+        ctx3.beginPath(); ctx3.arc(pAp.x, pAp.y, 5.5, 0, Math.PI * 2);
+        ctx3.fillStyle = '#c084fc'; ctx3.fill();
+        drawHaloText(ctx3, `A'(${fmtTrim(Ap.x)}; ${fmtTrim(Ap.y)}; ${fmtTrim(Ap.z)})`, pAp.x, pAp.y + 18, '#e9d5ff', '600 11px "Segoe UI", sans-serif', 'rgba(88,28,135,0.88)', '#c084fc');
+      }
+    }
+
+    // Walls
+    drawPoly3D(ctx3, [{ x: 0, y: 0, z: 0 }, { x: ROOM.maxX, y: 0, z: 0 }, { x: ROOM.maxX, y: 0, z: ROOM.maxZ }, { x: 0, y: 0, z: ROOM.maxZ }], basis, 'rgba(30, 41, 59, 0.45)', '#334155', 1);
+    drawPoly3D(ctx3, [{ x: 0, y: 0, z: 0 }, { x: 0, y: ROOM.maxY, z: 0 }, { x: 0, y: ROOM.maxY, z: ROOM.maxZ }, { x: 0, y: 0, z: ROOM.maxZ }], basis, 'rgba(30, 41, 59, 0.35)', '#334155', 1);
+    for (let z = 0.5; z < ROOM.maxZ; z += 0.5) {
+      drawLine3D(ctx3, { x: 0, y: 0, z }, { x: ROOM.maxX, y: 0, z }, basis, 'rgba(148, 163, 184, 0.14)', 0.8);
+      drawLine3D(ctx3, { x: 0, y: 0, z }, { x: 0, y: ROOM.maxY, z }, basis, 'rgba(148, 163, 184, 0.14)', 0.8);
+    }
+
+    // Floor
+    drawPoly3D(ctx3, [{ x: 0, y: 0, z: 0 }, { x: ROOM.maxX, y: 0, z: 0 }, { x: ROOM.maxX, y: ROOM.maxY, z: 0 }, { x: 0, y: ROOM.maxY, z: 0 }], basis, state.showMirror ? 'rgba(30, 41, 59, 0.42)' : 'rgba(15, 23, 42, 0.88)', '#475569', 1.2);
+    for (let x = 0.5; x <= ROOM.maxX + 1e-4; x += 0.5) {
+      const isInt = Math.abs(x - Math.round(x)) < 1e-4;
+      drawLine3D(ctx3, { x, y: 0, z: 0 }, { x, y: ROOM.maxY, z: 0 }, basis, isInt ? 'rgba(148, 163, 184, 0.28)' : 'rgba(148, 163, 184, 0.12)', isInt ? 1 : 0.7);
+    }
+    for (let y = 0.5; y <= ROOM.maxY + 1e-4; y += 0.5) {
+      const isInt = Math.abs(y - Math.round(y)) < 1e-4;
+      drawLine3D(ctx3, { x: 0, y, z: 0 }, { x: ROOM.maxX, y, z: 0 }, basis, isInt ? 'rgba(148, 163, 184, 0.28)' : 'rgba(148, 163, 184, 0.12)', isInt ? 1 : 0.7);
+    }
+
+    // Axes
+    drawLine3D(ctx3, { x: 0, y: 0, z: 0 }, { x: ROOM.maxX + 0.35, y: 0, z: 0 }, basis, '#38bdf8', 2.2);
+    drawLine3D(ctx3, { x: 0, y: 0, z: 0 }, { x: 0, y: ROOM.maxY + 0.35, z: 0 }, basis, '#38bdf8', 2.2);
+    drawLine3D(ctx3, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: ROOM.maxZ + 0.35 }, basis, '#38bdf8', 2.2);
+    const pO = project({ x: 0, y: 0, z: 0 }, basis);
+    const pX = project({ x: ROOM.maxX + 0.48, y: 0, z: 0 }, basis);
+    const pY = project({ x: 0, y: ROOM.maxY + 0.48, z: 0 }, basis);
+    const pZ = project({ x: 0, y: 0, z: ROOM.maxZ + 0.48 }, basis);
+    if (pO) drawHaloText(ctx3, 'O', pO.x - 12, pO.y - 2, '#7dd3fc');
+    if (pX) drawHaloText(ctx3, 'x', pX.x, pX.y, '#7dd3fc');
+    if (pY) drawHaloText(ctx3, 'y', pY.x, pY.y, '#7dd3fc');
+    if (pZ) drawHaloText(ctx3, 'z', pZ.x, pZ.y, '#7dd3fc');
+
+    // Guides
+    if (state.showGuides) {
+      drawLine3D(ctx3, A, { x: A.x, y: A.y, z: 0 }, basis, '#38bdf8', 1.3, [4, 4]);
+      drawLine3D(ctx3, { x: A.x, y: A.y, z: 0 }, { x: A.x, y: 0, z: 0 }, basis, '#38bdf8', 1.1, [4, 4]);
+      drawLine3D(ctx3, { x: A.x, y: A.y, z: 0 }, { x: 0, y: A.y, z: 0 }, basis, '#38bdf8', 1.1, [4, 4]);
+      drawLine3D(ctx3, B, { x: B.x, y: B.y, z: 0 }, basis, '#38bdf8', 1.3, [4, 4]);
+      drawLine3D(ctx3, { x: B.x, y: B.y, z: 0 }, { x: B.x, y: 0, z: 0 }, basis, '#38bdf8', 1.1, [4, 4]);
+      drawLine3D(ctx3, { x: B.x, y: B.y, z: 0 }, { x: 0, y: B.y, z: 0 }, basis, '#38bdf8', 1.1, [4, 4]);
+    }
+
+    if (state.showPmin || state.showMirror) {
+      const pMin2 = project(Pmin, basis);
+      if (pMin2) {
+        ctx3.save();
+        ctx3.beginPath(); ctx3.arc(pMin2.x, pMin2.y, 10, 0, Math.PI * 2);
+        ctx3.strokeStyle = '#22c55e'; ctx3.lineWidth = 2; ctx3.setLineDash([3, 3]); ctx3.stroke();
+        ctx3.beginPath(); ctx3.arc(pMin2.x, pMin2.y, 4, 0, Math.PI * 2);
+        ctx3.fillStyle = '#22c55e'; ctx3.fill();
+        ctx3.restore();
+        drawHaloText(ctx3, 'Pmin', pMin2.x, pMin2.y + 18, '#4ade80', '700 11px "Segoe UI", sans-serif', 'rgba(6,78,59,0.9)', '#22c55e');
+      }
+    }
+
+    const dA = project({ x: A.x, y: A.y, z: A.z * 0.4 }, basis)?.depth ?? 0;
+    const dB = project({ x: B.x, y: B.y, z: B.z * 0.4 }, basis)?.depth ?? 0;
+    if (state.showTrees) {
+      for (const k of (dA > dB ? ['A', 'B'] : ['B', 'A'])) {
+        if (k === 'A') drawPineTree3D(ctx3, A.x, A.y, A.z, basis, false);
+        else drawPineTree3D(ctx3, B.x, B.y, B.z, basis, false);
+      }
+    }
+
+    drawLedWire(ctx3, A, P, basis, m.isOptimal, state.time);
+    drawLedWire(ctx3, B, P, basis, m.isOptimal, state.time);
+
+    const midPA = project({ x: (A.x + P.x) * 0.5, y: (A.y + P.y) * 0.5, z: A.z * 0.5 }, basis);
+    const midPB = project({ x: (B.x + P.x) * 0.5, y: (B.y + P.y) * 0.5, z: B.z * 0.5 }, basis);
+    if (midPA) drawHaloText(ctx3, `${fmt(m.PA, 2)} m`, midPA.x - 16, midPA.y, m.isOptimal ? '#4ade80' : '#fcd34d');
+    if (midPB) drawHaloText(ctx3, `${fmt(m.PB, 2)} m`, midPB.x + 16, midPB.y, m.isOptimal ? '#4ade80' : '#fcd34d');
+
+    if (state.showAngles) {
+      const Ntop = { x: P.x, y: P.y, z: Math.min(2.6, Math.max(A.z, B.z)) };
+      drawLine3D(ctx3, P, Ntop, basis, '#e2e8f0', 1.6, [5, 4]);
+      const pN = project(Ntop, basis);
+      if (pN) drawHaloText(ctx3, 'N (pháp tuyến)', pN.x, pN.y - 12, '#e2e8f0');
+      const drawArc = (targetPt, angleDeg, color) => {
+        const dx = targetPt.x - P.x, dy = targetPt.y - P.y, dz = targetPt.z - P.z;
+        const len = Math.hypot(dx, dy, dz) || 1;
+        const ux = dx / len, uy = dy / len, uz = dz / len, radius = 0.65;
+        ctx3.save(); ctx3.beginPath(); let started = false;
+        for (let i = 0; i <= 14; i++) {
+          const f = i / 14;
+          const vx = ux * f, vy = uy * f, vz = 1 * (1 - f) + uz * f;
+          const vl = Math.hypot(vx, vy, vz) || 1;
+          const pp = project({ x: P.x + (vx / vl) * radius, y: P.y + (vy / vl) * radius, z: (vz / vl) * radius }, basis);
+          if (pp) { if (!started) { ctx3.moveTo(pp.x, pp.y); started = true; } else ctx3.lineTo(pp.x, pp.y); }
+        }
+        ctx3.strokeStyle = color; ctx3.lineWidth = 2; ctx3.stroke(); ctx3.restore();
+        const midV = { x: ux * 0.5, y: uy * 0.5, z: 0.5 + uz * 0.5 };
+        const mvl = Math.hypot(midV.x, midV.y, midV.z) || 1;
+        const lp = project({ x: P.x + (midV.x / mvl) * 0.9, y: P.y + (midV.y / mvl) * 0.9, z: (midV.z / mvl) * 0.9 }, basis);
+        if (lp) drawHaloText(ctx3, `${fmt(angleDeg, 1)}°`, lp.x, lp.y, color);
+      };
+      drawArc(A, m.thetaA, '#38bdf8');
+      drawArc(B, m.thetaB, '#fbbf24');
+    }
+
+    const pA = project(A, basis), pB = project(B, basis);
+    if (pA) { drawStar(ctx3, pA.x, pA.y, 10, 4.5, '#facc15', 'rgba(250, 204, 21, 0.85)'); drawHaloText(ctx3, `A(${fmtTrim(A.x)}; ${fmtTrim(A.y)}; ${fmtTrim(A.z)})`, pA.x, pA.y - 20, '#fde047'); }
+    if (pB) { drawStar(ctx3, pB.x, pB.y, 10, 4.5, '#facc15', 'rgba(250, 204, 21, 0.85)'); drawHaloText(ctx3, `B(${fmtTrim(B.x)}; ${fmtTrim(B.y)}; ${fmtTrim(B.z)})`, pB.x, pB.y - 20, '#fde047'); }
+
+    const pP = project(P, basis);
+    if (pP) {
+      ctx3.save();
+      ctx3.beginPath(); ctx3.arc(pP.x, pP.y, 11, 0, Math.PI * 2);
+      ctx3.fillStyle = m.isOptimal ? 'rgba(34, 197, 94, 0.28)' : 'rgba(245, 158, 11, 0.28)'; ctx3.fill();
+      ctx3.beginPath(); ctx3.arc(pP.x, pP.y, 6.5, 0, Math.PI * 2);
+      ctx3.fillStyle = m.isOptimal ? '#22c55e' : '#f59e0b'; ctx3.fill();
+      ctx3.strokeStyle = '#ffffff'; ctx3.lineWidth = 2; ctx3.stroke();
+      ctx3.restore();
+      drawHaloText(ctx3, `P(${fmt(P.x, 2)}; ${fmt(P.y, 2)}; 0)`, pP.x, pP.y + 22, m.isOptimal ? '#4ade80' : '#fcd34d');
+    }
+  }
+
+  // 2D Floor & Section
+  const cFloor = document.getElementById('canvasFloor'), ctxFloor = cFloor.getContext('2d');
+  const cSec = document.getElementById('canvasSection'), ctxSec = cSec.getContext('2d');
+  let wf = 0, hf = 0, ws = 0, hs = 0;
+
+  function getFloorTransform() {
+    const padL = 34, padR = 18, padT = 16, padB = 26;
+    const availW = Math.max(10, wf - padL - padR), availH = Math.max(10, hf - padT - padB);
+    const scale = Math.min(availW / ROOM.maxX, availH / ROOM.maxY);
+    return { ox: padL + (availW - ROOM.maxX * scale) * 0.5, oy: padT + (availH - ROOM.maxY * scale) * 0.5, scale };
+  }
+
+  function renderFloor2D() {
+    if (wf <= 0 || hf <= 0) return;
+    ctxFloor.clearRect(0, 0, wf, hf);
+    const { ox, oy, scale } = getFloorTransform();
+    const toX = x => ox + x * scale, toY = y => oy + (ROOM.maxY - y) * scale;
+    const m = computeMetrics();
+
+    ctxFloor.fillStyle = '#0b1324'; ctxFloor.strokeStyle = '#334155'; ctxFloor.lineWidth = 1.2;
+    ctxFloor.fillRect(ox, oy, ROOM.maxX * scale, ROOM.maxY * scale);
+    ctxFloor.strokeRect(ox, oy, ROOM.maxX * scale, ROOM.maxY * scale);
+
+    for (let x = 0.5; x < ROOM.maxX; x += 0.5) {
+      ctxFloor.beginPath(); ctxFloor.moveTo(toX(x), oy); ctxFloor.lineTo(toX(x), oy + ROOM.maxY * scale);
+      ctxFloor.strokeStyle = Math.abs(x - Math.round(x)) < 1e-4 ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.12)'; ctxFloor.stroke();
+    }
+    for (let y = 0.5; y < ROOM.maxY; y += 0.5) {
+      ctxFloor.beginPath(); ctxFloor.moveTo(ox, toY(y)); ctxFloor.lineTo(ox + ROOM.maxX * scale, toY(y));
+      ctxFloor.strokeStyle = Math.abs(y - Math.round(y)) < 1e-4 ? 'rgba(148,163,184,0.28)' : 'rgba(148,163,184,0.12)'; ctxFloor.stroke();
+    }
+
+    ctxFloor.fillStyle = '#94a3b8'; ctxFloor.font = '600 10px "Segoe UI", sans-serif';
+    ctxFloor.textAlign = 'center'; ctxFloor.textBaseline = 'top';
+    for (let x = 0; x <= 4; x++) ctxFloor.fillText(String(x), toX(x), oy + ROOM.maxY * scale + 5);
+    ctxFloor.textAlign = 'right'; ctxFloor.textBaseline = 'middle';
+    for (let y = 0; y <= 3; y++) ctxFloor.fillText(String(y), ox - 6, toY(y));
+
+    ctxFloor.save(); ctxFloor.setLineDash([5, 4]); ctxFloor.strokeStyle = '#64748b'; ctxFloor.lineWidth = 1.4;
+    ctxFloor.beginPath(); ctxFloor.moveTo(toX(m.A.x), toY(m.A.y)); ctxFloor.lineTo(toX(m.B.x), toY(m.B.y)); ctxFloor.stroke(); ctxFloor.restore();
+
+    ctxFloor.strokeStyle = m.isOptimal ? '#22c55e' : '#f59e0b'; ctxFloor.lineWidth = 2.4;
+    ctxFloor.beginPath(); ctxFloor.moveTo(toX(m.A.x), toY(m.A.y)); ctxFloor.lineTo(toX(m.P.x), toY(m.P.y)); ctxFloor.lineTo(toX(m.B.x), toY(m.B.y)); ctxFloor.stroke();
+
+    if (state.showPmin || state.showMirror) {
+      ctxFloor.beginPath(); ctxFloor.arc(toX(m.Pmin.x), toY(m.Pmin.y), 6, 0, Math.PI * 2);
+      ctxFloor.strokeStyle = '#22c55e'; ctxFloor.lineWidth = 2; ctxFloor.stroke();
+      ctxFloor.fillStyle = '#4ade80'; ctxFloor.font = '700 10.5px "Segoe UI", sans-serif'; ctxFloor.textAlign = 'left';
+      ctxFloor.fillText('Pmin', toX(m.Pmin.x) + 8, toY(m.Pmin.y) - 6);
+    }
+
+    const drawDot = (x, y, col, label, dy = -14) => {
+      ctxFloor.beginPath(); ctxFloor.arc(toX(x), toY(y), 5.5, 0, Math.PI * 2);
+      ctxFloor.fillStyle = col; ctxFloor.fill(); ctxFloor.strokeStyle = '#fff'; ctxFloor.lineWidth = 1.5; ctxFloor.stroke();
+      drawHaloText(ctxFloor, label, toX(x), toY(y) + dy, col);
+    };
+    drawDot(m.A.x, m.A.y, '#4ade80', 'Hₐ', -14);
+    drawDot(m.B.x, m.B.y, '#4ade80', 'Hᵦ', -14);
+    drawDot(m.P.x, m.P.y, m.isOptimal ? '#4ade80' : '#fbbf24', `P(${fmt(m.P.x, 2)}; ${fmt(m.P.y, 2)})`, 18);
+  }
+
+  function renderSection2D() {
+    if (ws <= 0 || hs <= 0) return;
+    ctxSec.clearRect(0, 0, ws, hs);
+    const m = computeMetrics(), d = Math.max(0.1, m.dHoriz);
+    const ux = (m.B.x - m.A.x) / d, uy = (m.B.y - m.A.y) / d;
+    const s = Math.max(0, Math.min(d, (m.P.x - m.A.x) * ux + (m.P.y - m.A.y) * uy));
+    const sOpt = m.t * d, halfW = ws * 0.5;
+
+    const lPadL = 28, lPadR = 20, lPadT = 20, lPadB = 20;
+    const lw = Math.max(40, halfW - lPadL - lPadR), lh = Math.max(40, hs - lPadT - lPadB);
+    const maxZUp = Math.max(m.A.z, m.B.z) + 0.35, maxZDown = m.A.z + 0.35;
+    const sc = Math.min(lw / (d + 0.4), lh / (maxZUp + maxZDown));
+    const ox = lPadL + (lw - d * sc) * 0.5, floorY = lPadT + maxZUp * sc;
+    const sx = v => ox + v * sc, sz = v => floorY - v * sc;
+
+    ctxSec.strokeStyle = '#64748b'; ctxSec.lineWidth = 1.5;
+    ctxSec.beginPath(); ctxSec.moveTo(lPadL - 8, floorY); ctxSec.lineTo(halfW - 12, floorY); ctxSec.stroke();
+
+    ctxSec.strokeStyle = '#22c55e'; ctxSec.lineWidth = 2.5;
+    ctxSec.beginPath(); ctxSec.moveTo(sx(0), floorY); ctxSec.lineTo(sx(0), sz(m.A.z)); ctxSec.moveTo(sx(d), floorY); ctxSec.lineTo(sx(d), sz(m.B.z)); ctxSec.stroke();
+
+    ctxSec.save(); ctxSec.setLineDash([4, 3]); ctxSec.strokeStyle = '#c084fc'; ctxSec.lineWidth = 1.8;
+    ctxSec.beginPath(); ctxSec.moveTo(sx(0), floorY); ctxSec.lineTo(sx(0), sz(-m.A.z)); ctxSec.stroke(); ctxSec.restore();
+
+    ctxSec.strokeStyle = '#22c55e'; ctxSec.lineWidth = 2;
+    ctxSec.beginPath(); ctxSec.moveTo(sx(0), sz(-m.A.z)); ctxSec.lineTo(sx(d), sz(m.B.z)); ctxSec.stroke();
+
+    ctxSec.strokeStyle = '#f59e0b'; ctxSec.lineWidth = 2;
+    ctxSec.beginPath(); ctxSec.moveTo(sx(0), sz(m.A.z)); ctxSec.lineTo(sx(s), floorY); ctxSec.lineTo(sx(d), sz(m.B.z)); ctxSec.stroke();
+
+    ctxSec.save(); ctxSec.setLineDash([4, 3]); ctxSec.strokeStyle = '#c084fc'; ctxSec.lineWidth = 1.6;
+    ctxSec.beginPath(); ctxSec.moveTo(sx(0), sz(-m.A.z)); ctxSec.lineTo(sx(s), floorY); ctxSec.stroke(); ctxSec.restore();
+
+    const pt = (x, z, col, lbl, dy = -10) => {
+      ctxSec.beginPath(); ctxSec.arc(sx(x), sz(z), 4.5, 0, Math.PI * 2); ctxSec.fillStyle = col; ctxSec.fill();
+      ctxSec.fillStyle = col; ctxSec.font = '700 10.5px "Segoe UI", sans-serif'; ctxSec.textAlign = 'center';
+      ctxSec.fillText(lbl, sx(x), sz(z) + dy);
+    };
+    pt(0, m.A.z, '#fde047', 'A', -8); pt(d, m.B.z, '#fde047', 'B', -8);
+    pt(0, -m.A.z, '#c084fc', "A'", 14); pt(sOpt, 0, '#4ade80', 'Pmin', 14); pt(s, 0, '#38bdf8', 'P', -8);
+
+    ctxSec.strokeStyle = '#2b3a55'; ctxSec.lineWidth = 1;
+    ctxSec.beginPath(); ctxSec.moveTo(halfW, 10); ctxSec.lineTo(halfW, hs - 10); ctxSec.stroke();
+
+    // Right: Graph L(s)
+    const rPadL = halfW + 38, rPadR = 16, rPadT = 24, rPadB = 28;
+    const gw = Math.max(40, ws - rPadL - rPadR), gh = Math.max(40, hs - rPadT - rPadB);
+    const Lval = sv => Math.hypot(sv, m.A.z) + Math.hypot(d - sv, m.B.z);
+    const Lmax = Math.max(Lval(0), Lval(d)) + 0.25, LminPlot = Math.max(0, m.Lmin - 0.25);
+    const gx = sv => rPadL + (sv / d) * gw, gy = lv => rPadT + gh - ((lv - LminPlot) / (Lmax - LminPlot)) * gh;
+
+    ctxSec.strokeStyle = '#64748b'; ctxSec.lineWidth = 1.2;
+    ctxSec.beginPath(); ctxSec.moveTo(rPadL, rPadT); ctxSec.lineTo(rPadL, rPadT + gh); ctxSec.lineTo(rPadL + gw, rPadT + gh); ctxSec.stroke();
+    ctxSec.fillStyle = '#94a3b8'; ctxSec.font = '600 10px "Segoe UI", sans-serif';
+    ctxSec.textAlign = 'left'; ctxSec.fillText('L(s) (m)', rPadL + 4, rPadT - 8);
+    ctxSec.textAlign = 'right'; ctxSec.fillText('s (m)', rPadL + gw, rPadT + gh + 18);
+
+    ctxSec.strokeStyle = '#38bdf8'; ctxSec.lineWidth = 2.4; ctxSec.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const sv = (i / 60) * d, x = gx(sv), y = gy(Lval(sv));
+      if (i === 0) ctxSec.moveTo(x, y); else ctxSec.lineTo(x, y);
+    }
+    ctxSec.stroke();
+
+    ctxSec.beginPath(); ctxSec.arc(gx(sOpt), gy(m.Lmin), 5, 0, Math.PI * 2); ctxSec.fillStyle = '#22c55e'; ctxSec.fill();
+    ctxSec.fillStyle = '#4ade80'; ctxSec.font = '700 10px "Segoe UI", sans-serif'; ctxSec.textAlign = 'center';
+    ctxSec.fillText(`min: ${fmt(m.Lmin, 2)} m`, gx(sOpt), gy(m.Lmin) + 14);
+
+    ctxSec.beginPath(); ctxSec.arc(gx(s), gy(Lval(s)), 5.5, 0, Math.PI * 2);
+    ctxSec.fillStyle = '#f59e0b'; ctxSec.fill(); ctxSec.strokeStyle = '#fff'; ctxSec.lineWidth = 1.5; ctxSec.stroke();
+  }
+
+  function updateUI() {
+    const m = computeMetrics();
+    const sXp = document.getElementById('sliderXp'), sYp = document.getElementById('sliderYp');
+    if (Math.abs(parseFloat(sXp.value) - m.P.x) > 0.001) sXp.value = m.P.x.toFixed(2);
+    if (Math.abs(parseFloat(sYp.value) - m.P.y) > 0.001) sYp.value = m.P.y.toFixed(2);
+    document.getElementById('valXp').textContent = fmt(m.P.x, 2);
+    document.getElementById('valYp').textContent = fmt(m.P.y, 2);
+
+    document.getElementById('hudL').textContent = `${fmt(m.L, 2)} m`;
+    document.getElementById('hudDelta').textContent = m.isOptimal ? '0,00 m' : `+${fmt(m.delta, 2)} m`;
+    document.getElementById('hudBadge').classList.toggle('optimal', m.isOptimal);
+
+    document.getElementById('pillA').textContent = `A(${fmtTrim(m.A.x)}; ${fmtTrim(m.A.y)}; ${fmtTrim(m.A.z)})`;
+    document.getElementById('pillB').textContent = `B(${fmtTrim(m.B.x)}; ${fmtTrim(m.B.y)}; ${fmtTrim(m.B.z)})`;
+    document.getElementById('pillAprime').textContent = `A'(${fmtTrim(m.Ap.x)}; ${fmtTrim(m.Ap.y)}; ${fmtTrim(m.Ap.z)})`;
+
+    document.getElementById('tblP').textContent = `(${fmt(m.P.x, 2)}; ${fmt(m.P.y, 2)}; 0)`;
+    document.getElementById('tblPA').textContent = `${fmt(m.PA, 3)} m`;
+    document.getElementById('tblPB').textContent = `${fmt(m.PB, 3)} m`;
+    document.getElementById('tblL').textContent = `${fmt(m.L, 3)} m`;
+    document.getElementById('tblLmin').textContent = `${fmt(m.Lmin, 3)} m`;
+    document.getElementById('tblDelta').textContent = `${fmt(m.delta, 3)} m`;
+    document.getElementById('tblAngles').textContent = `${fmt(m.thetaA, 2)}° / ${fmt(m.thetaB, 2)}°`;
+    document.getElementById('rowTotalL').classList.toggle('is-opt', m.isOptimal);
+
+    const banner = document.getElementById('statusBanner');
+    if (m.isOptimal) {
+      banner.className = 'status-banner optimal';
+      banner.textContent = "✅ Đạt giá trị nhỏ nhất! A', P, B thẳng hàng";
+    } else if (m.isNear) {
+      banner.className = 'status-banner near';
+      banner.textContent = "⚡ Gần tối ưu — hãy tinh chỉnh P thêm chút nữa";
+    } else {
+      banner.className = 'status-banner';
+      banner.textContent = "Chưa tối ưu: PA' + PB > A'B";
+    }
+  }
+
+  function updateSolution() {
+    const m = computeMetrics(), def = isDefaultParams();
+    const dx = m.B.x - m.A.x, dy = m.B.y - m.A.y, dz = m.B.z + m.A.z;
+    const tStr = def ? `\\dfrac{4}{9}` : fmt(m.t, 3).replace(',', '{,}');
+    const pMinStr = def
+      ? `P_{\\min}\\left(\\dfrac{9}{5};\\, \\dfrac{17}{18};\\, 0\\right) \\approx (1{,}80;\\, 0{,}94;\\, 0)`
+      : `P_{\\min}(${fmt(m.Pmin.x, 2).replace(',', '{,}')};\\, ${fmt(m.Pmin.y, 2).replace(',', '{,}')};\\, 0)`;
+    const thetaOpt = Math.acos(Math.min(1, m.A.z / dist3(m.Pmin, m.A))) * 180 / Math.PI;
+
+    const el = document.getElementById('solutionBody');
+    el.innerHTML = `
+      <div class="sol-step">
+        <strong>Bước 1:</strong> Tọa độ hai đỉnh ngôi sao:
+        <div class="sol-math">$A(${fmtTrim(m.A.x).replace(',', '{,}')};\\, ${fmtTrim(m.A.y).replace(',', '{,}')};\\, ${fmtTrim(m.A.z).replace(',', '{,}')}),\\quad B(${fmtTrim(m.B.x).replace(',', '{,}')};\\, ${fmtTrim(m.B.y).replace(',', '{,}')};\\, ${fmtTrim(m.B.z).replace(',', '{,}')})$</div>
+      </div>
+      <div class="sol-step">
+        <strong>Bước 2:</strong> Lấy điểm đối xứng $A'$ của $A$ qua mặt sàn $(Oxy)$:
+        <div class="sol-math">$A'(${fmtTrim(m.Ap.x).replace(',', '{,}')};\\, ${fmtTrim(m.Ap.y).replace(',', '{,}')};\\, ${fmtTrim(m.Ap.z).replace(',', '{,}')}) \\Rightarrow PA = PA'$</div>
+      </div>
+      <div class="sol-step ans">
+        <strong>Bước 3:</strong> Bất đẳng thức tam giác:
+        <div class="sol-math">$L = PA + PB = PA' + PB \\ge A'B = \\sqrt{${fmt(dx*dx, 2).replace(',', '{,}')} + ${fmt(dy*dy, 2).replace(',', '{,}')} + ${fmt(dz*dz, 2).replace(',', '{,}')}} = \\sqrt{${fmt(m.sq, 2).replace(',', '{,}')}} \\approx ${fmt(m.Lmin, 2).replace(',', '{,}')}\\text{ m}$</div>
+      </div>
+      <div class="sol-step">
+        <strong>Bước 4:</strong> Vị trí tối ưu $P_{\\min} = A'B \\cap (Oxy)$ ứng với $t = \\dfrac{z_A}{z_A + z_B} = ${tStr}$:
+        <div class="sol-math">$${pMinStr}$</div>
+      </div>
+      <div class="heron-box">
+        <strong>Nguyên lý Heron (Phản xạ ánh sáng):</strong> Tại $P_{\\min}$, góc tới bằng góc phản xạ $\\theta_A = \\theta_B \\approx ${fmt(thetaOpt, 2)}^\\circ$.
+      </div>
+    `;
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]);
+  }
+
+  // Interactions
+  let interactionMode = null, lastPtr = { x: 0, y: 0 };
+  c3.addEventListener('pointerdown', e => {
+    const rect = c3.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    lastPtr = { x: sx, y: sy };
+    const basis = getCameraBasis();
+    const pP = project({ x: state.P.x, y: state.P.y, z: 0 }, basis);
+    if (pP && Math.hypot(sx - pP.x, sy - pP.y) <= 22) {
+      interactionMode = 'dragP'; state.autoScan = false; state.animatingToOptimal = false; updateScanBtn();
+      c3.classList.add('dragging-p');
+    } else {
+      interactionMode = 'rotate'; c3.classList.add('rotating');
+    }
+    c3.setPointerCapture(e.pointerId);
+  });
+  c3.addEventListener('pointermove', e => {
+    if (!interactionMode) return;
+    const rect = c3.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    if (interactionMode === 'dragP') {
+      const hit = unprojectToFloor(sx, sy, getCameraBasis());
+      if (hit) {
+        state.P.x = Math.max(0, Math.min(4.0, hit.x));
+        state.P.y = Math.max(0, Math.min(3.0, hit.y));
+        updateUI();
+      }
+    } else {
+      state.cam.yaw -= (sx - lastPtr.x) * 0.008;
+      state.cam.pitch = Math.max(0.08, Math.min(1.52, state.cam.pitch + (sy - lastPtr.y) * 0.008));
+      document.querySelectorAll('.view-presets .btn').forEach(b => b.classList.remove('active'));
+    }
+    lastPtr = { x: sx, y: sy };
+  });
+  function endPtr(e) {
+    if (interactionMode) {
+      interactionMode = null; c3.classList.remove('dragging-p', 'rotating');
+      try { c3.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+  }
+  c3.addEventListener('pointerup', endPtr);
+  c3.addEventListener('pointercancel', endPtr);
+  c3.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.cam.dist = Math.max(4.5, Math.min(15.5, state.cam.dist + e.deltaY * 0.004));
+  }, { passive: false });
+
+  let draggingFloor = false;
+  function updateFloorPtr(e) {
+    const rect = cFloor.getBoundingClientRect();
+    const { ox, oy, scale } = getFloorTransform();
+    state.P.x = Math.max(0, Math.min(4.0, (e.clientX - rect.left - ox) / scale));
+    state.P.y = Math.max(0, Math.min(3.0, ROOM.maxY - (e.clientY - rect.top - oy) / scale));
+    updateUI();
+  }
+  cFloor.addEventListener('pointerdown', e => {
+    draggingFloor = true; state.autoScan = false; state.animatingToOptimal = false; updateScanBtn();
+    cFloor.setPointerCapture(e.pointerId); updateFloorPtr(e);
+  });
+  cFloor.addEventListener('pointermove', e => { if (draggingFloor) updateFloorPtr(e); });
+  cFloor.addEventListener('pointerup', e => { draggingFloor = false; try { cFloor.releasePointerCapture(e.pointerId); } catch (_) {} });
+
+  document.getElementById('sliderXp').addEventListener('input', e => {
+    state.autoScan = false; state.animatingToOptimal = false; updateScanBtn();
+    state.P.x = parseFloat(e.target.value); updateUI();
+  });
+  document.getElementById('sliderYp').addEventListener('input', e => {
+    state.autoScan = false; state.animatingToOptimal = false; updateScanBtn();
+    state.P.y = parseFloat(e.target.value); updateUI();
+  });
+  document.querySelectorAll('.btn-step').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.autoScan = false; state.animatingToOptimal = false; updateScanBtn();
+      const step = parseFloat(btn.dataset.step);
+      if (btn.dataset.target === 'xp') state.P.x = Math.max(0, Math.min(4.0, state.P.x + step));
+      else state.P.y = Math.max(0, Math.min(3.0, state.P.y + step));
+      updateUI();
+    });
+  });
+
+  function updateScanBtn() {
+    const btn = document.getElementById('btnAutoScan');
+    btn.textContent = state.autoScan ? '⏸ Dừng quét' : '▶ Tự động quét P';
+    btn.classList.toggle('btn-warn', state.autoScan);
+  }
+  document.getElementById('btnToOptimal').addEventListener('click', () => {
+    const m = computeMetrics();
+    state.autoScan = false; updateScanBtn();
+    state.showMirror = true; state.showPmin = true;
+    document.getElementById('chkMirror').checked = true;
+    document.getElementById('chkPmin').checked = true;
+    state.animatingToOptimal = true; state.animStart = performance.now();
+    state.animFrom = { x: state.P.x, y: state.P.y }; state.animTo = { x: m.Pmin.x, y: m.Pmin.y };
+  });
+  document.getElementById('btnAutoScan').addEventListener('click', () => {
+    state.animatingToOptimal = false; state.autoScan = !state.autoScan; updateScanBtn();
+  });
+  document.getElementById('btnResetP').addEventListener('click', () => {
+    state.autoScan = false; state.animatingToOptimal = false; updateScanBtn();
+    state.P = { ...DEFAULT_P }; updateUI();
+  });
+
+  document.getElementById('chkMirror').addEventListener('change', e => state.showMirror = e.target.checked);
+  document.getElementById('chkGuides').addEventListener('change', e => state.showGuides = e.target.checked);
+  document.getElementById('chkAngles').addEventListener('change', e => state.showAngles = e.target.checked);
+  document.getElementById('chkTrees').addEventListener('change', e => state.showTrees = e.target.checked);
+  document.getElementById('chkPmin').addEventListener('change', e => state.showPmin = e.target.checked);
+
+  function setPreset(yaw, pitch, dist, btnId) {
+    state.cam.yaw = yaw; state.cam.pitch = pitch; state.cam.dist = dist;
+    document.querySelectorAll('.view-presets .btn').forEach(b => b.classList.remove('active'));
+    if (btnId) document.getElementById(btnId).classList.add('active');
+  }
+  document.getElementById('btnViewDefault').addEventListener('click', () => setPreset(0.72, 0.44, 8.6, 'btnViewDefault'));
+  document.getElementById('btnViewTop').addEventListener('click', () => setPreset(0.01, 1.50, 7.6, 'btnViewTop'));
+  document.getElementById('btnViewPlane').addEventListener('click', () => {
+    const ang = Math.atan2(state.B.y - state.A.y, state.B.x - state.A.x) + Math.PI * 0.5;
+    setPreset(ang, 0.16, 8.8, 'btnViewPlane');
+  });
+  document.getElementById('btnViewReset').addEventListener('click', () => setPreset(0.72, 0.44, 8.6, 'btnViewDefault'));
+
+  document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sub-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      state.activeTab = btn.dataset.tab;
+      document.getElementById(state.activeTab).classList.add('active');
+      resizeAll();
+    });
+  });
+
+  const treeBindings = [
+    ['sliderXa', 'valXa', () => state.A.x, v => state.A.x = v],
+    ['sliderYa', 'valYa', () => state.A.y, v => state.A.y = v],
+    ['sliderZa', 'valZa', () => state.A.z, v => state.A.z = v],
+    ['sliderXb', 'valXb', () => state.B.x, v => state.B.x = v],
+    ['sliderYb', 'valYb', () => state.B.y, v => state.B.y = v],
+    ['sliderZb', 'valZb', () => state.B.z, v => state.B.z = v],
+  ];
+  treeBindings.forEach(([sid, vid, getter, setter]) => {
+    document.getElementById(sid).addEventListener('input', e => {
+      const v = parseFloat(e.target.value); setter(v);
+      document.getElementById(vid).textContent = `${fmt(v, 2)} m`;
+      updateUI(); updateSolution();
+    });
+  });
+  document.getElementById('btnRestoreDefault').addEventListener('click', () => {
+    state.A = { ...DEFAULT_A }; state.B = { ...DEFAULT_B };
+    treeBindings.forEach(([sid, vid, getter]) => {
+      const v = getter(); document.getElementById(sid).value = v;
+      document.getElementById(vid).textContent = `${fmt(v, 2)} m`;
+    });
+    updateUI(); updateSolution();
+  });
+
+  function resizeCanvas(canvas, ctx, cb) {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    const w = Math.max(0, Math.floor(rect.width)), h = Math.max(0, Math.floor(rect.height));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cb(w, h);
+  }
+  function resizeAll() {
+    resizeCanvas(c3, ctx3, (w, h) => { w3 = w; h3 = h; });
+    resizeCanvas(cFloor, ctxFloor, (w, h) => { wf = w; hf = h; });
+    resizeCanvas(cSec, ctxSec, (w, h) => { ws = w; hs = h; });
+  }
+  const ro = new ResizeObserver(resizeAll);
+  ro.observe(c3.parentElement); ro.observe(cFloor.parentElement); ro.observe(cSec.parentElement);
+
+  let lastTs = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts; state.time += dt;
+    if (state.animatingToOptimal) {
+      const elap = (ts - state.animStart) / 650;
+      if (elap >= 1) {
+        state.P.x = state.animTo.x; state.P.y = state.animTo.y; state.animatingToOptimal = false;
+      } else {
+        const ease = 1 - Math.pow(1 - elap, 3);
+        state.P.x = state.animFrom.x + (state.animTo.x - state.animFrom.x) * ease;
+        state.P.y = state.animFrom.y + (state.animTo.y - state.animFrom.y) * ease;
+      }
+      updateUI();
+    } else if (state.autoScan) {
+      state.scanPhase += dt * 0.9;
+      const u = 0.5 + 0.5 * Math.sin(state.scanPhase);
+      state.P.x = state.A.x + (state.B.x - state.A.x) * (0.05 + 0.9 * u);
+      state.P.y = state.A.y + (state.B.y - state.A.y) * (0.05 + 0.9 * u);
+      updateUI();
+    }
+    render3D();
+    if (state.activeTab === 'tabFloor') renderFloor2D();
+    else renderSection2D();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('load', () => {
+    resizeAll(); updateUI(); updateSolution(); requestAnimationFrame(loop);
+  });
+})();
+
+// ==================== CHẤM ĐIỂM THANG 10 & GỬI GOOGLE FORM ====================
+const ANSWER_KEY = {
+  q1: "B", q2: "A", q3: "C", q4: "D",
+  q5a: "Đúng", q5b: "Đúng", q5c: "Sai", q5d: "Đúng",
+  q6: 26
+};
+
+function scoreTrueFalse(n) {
+  if (n === 4) return 4.0;
+  if (n === 3) return 2.0;
+  if (n === 2) return 1.0;
+  if (n === 1) return 0.4;
+  return 0.0;
+}
+
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : "";
+}
+
+document.getElementById("quizForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const hoTen = document.getElementById("hoTen").value.trim();
+  const lop = document.getElementById("lop").value.trim();
+  const ans = {
+    q1: getRadio("q1"), q2: getRadio("q2"), q3: getRadio("q3"), q4: getRadio("q4"),
+    q5a: getRadio("q5a"), q5b: getRadio("q5b"), q5c: getRadio("q5c"), q5d: getRadio("q5d"),
+    q6Raw: document.getElementById("q6").value.trim()
+  };
+
+  if (!hoTen || !lop) { alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài."); return; }
+  if (!ans.q1 || !ans.q2 || !ans.q3 || !ans.q4 || !ans.q5a || !ans.q5b || !ans.q5c || !ans.q5d || !ans.q6Raw) {
+    alert("Vui lòng hoàn thành tất cả 6 câu hỏi trước khi nộp bài."); return;
+  }
+
+  // Tính điểm thang 10
+  let part1Score = 0;
+  const p1Res = ["q1", "q2", "q3", "q4"].map((k, i) => {
+    const ok = ans[k] === ANSWER_KEY[k];
+    if (ok) part1Score += 1.0;
+    const card = document.getElementById(`card-${k}`);
+    card.classList.remove("graded-ok", "graded-bad");
+    card.classList.add(ok ? "graded-ok" : "graded-bad");
+    return { label: `Câu ${i + 1}`, ok, detail: ok ? `Đúng (${ans[k]})` : `Sai (Chọn ${ans[k]} | Đáp án: ${ANSWER_KEY[k]})` };
+  });
+
+  let tfCorrect = 0;
+  const p2Res = ["q5a", "q5b", "q5c", "q5d"].map(k => {
+    const ok = ans[k] === ANSWER_KEY[k];
+    if (ok) tfCorrect += 1;
+    return { label: `Câu 5${k.slice(-1)}`, ok, detail: ok ? `Đúng (${ans[k]})` : `Sai (Chọn ${ans[k]} | Đáp án: ${ANSWER_KEY[k]})` };
+  });
+  const part2Score = scoreTrueFalse(tfCorrect);
+  const cardQ5 = document.getElementById("card-q5");
+  cardQ5.classList.remove("graded-ok", "graded-bad");
+  cardQ5.classList.add(tfCorrect === 4 ? "graded-ok" : "graded-bad");
+
+  const q6Num = parseFloat(ans.q6Raw.replace(",", "."));
+  const q6Ok = !Number.isNaN(q6Num) && Math.abs(q6Num - ANSWER_KEY.q6) < 1e-4;
+  const part3Score = q6Ok ? 2.0 : 0.0;
+  const cardQ6 = document.getElementById("card-q6");
+  cardQ6.classList.remove("graded-ok", "graded-bad");
+  cardQ6.classList.add(q6Ok ? "graded-ok" : "graded-bad");
+  const p3Res = { label: "Câu 6 (Trả lời ngắn)", ok: q6Ok, detail: q6Ok ? `Đúng (${ans.q6Raw})` : `Sai (Nhập "${ans.q6Raw}" | Đáp án: 26)` };
+
+  const totalScore = part1Score + part2Score + part3Score;
+  document.getElementById("entryTotalScore").value = totalScore.toFixed(1);
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "Đang chấm điểm & gửi bài...";
+
+  const fd = new FormData();
+  fd.append("entry.980969918", TOPIC_ID);
+  fd.append("entry.36965356", hoTen);
+  fd.append("entry.100231852", lop);
+  fd.append("entry.963995213", ans.q1);
+  fd.append("entry.630697823", ans.q2);
+  fd.append("entry.1812337632", ans.q3);
+  fd.append("entry.386971324", ans.q4);
+  fd.append("entry.242055718", ans.q5a);
+  fd.append("entry.1875323159", ans.q5b);
+  fd.append("entry.337845801", ans.q5c);
+  fd.append("entry.1886196735", ans.q5d);
+  fd.append("entry.296083013", ans.q6Raw);
+  fd.append("entry.180077858", totalScore.toFixed(1));
+
+  let sentOk = true;
+  try {
+    await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: fd });
+  } catch (err) {
+    sentOk = false;
+  }
+
+  document.getElementById("studentSummary").textContent = `${hoTen} — Lớp ${lop}`;
+  document.getElementById("totalScoreText").textContent = `${totalScore.toFixed(1)} / 10`;
+  const syncNote = document.getElementById("syncNote");
+  syncNote.textContent = sentOk
+    ? `✓ Đã ghi nhận bài nộp và tổng điểm (${totalScore.toFixed(1)} đ) lên Google Form.`
+    : "⚠ Đã chấm điểm tại máy, nhưng gửi Google Form gặp lỗi kết nối mạng.";
+  syncNote.style.color = sentOk ? "#4ade80" : "#fca5a5";
+
+  document.getElementById("partScores").innerHTML = `
+    <span class="part-pill">Phần I (TN): <strong>${part1Score.toFixed(1)} / 4.0 đ</strong></span>
+    <span class="part-pill">Phần II (Đ/S - ${tfCorrect}/4 ý): <strong>${part2Score.toFixed(1)} / 4.0 đ</strong></span>
+    <span class="part-pill">Phần III (TLN): <strong>${part3Score.toFixed(1)} / 2.0 đ</strong></span>
+  `;
+  document.getElementById("detailList").innerHTML = [...p1Res, ...p2Res, p3Res]
+    .map(it => `<div class="detail-item ${it.ok ? "ok" : "bad"}"><strong>${it.label}:</strong> ${it.detail}</div>`)
+    .join("");
+
+  const panel = document.getElementById("gradingPanel");
+  panel.classList.add("visible");
+  document.getElementById("solutionUnlockBox").style.display = "block";
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  btn.disabled = false; btn.textContent = "📨 Nộp lại bài";
+});
+
+// === TỰ ĐỘNG CO GIÃN CHIỀU CAO IFRAME VIDEO (CHỐNG LẶP VÔ TẬN) ===
+(function () {
+  const videoFrame = document.getElementById('videoFrame');
+  if (!videoFrame) return;
+
+  function adjustVideoFrameHeight() {
+    try {
+      const doc = videoFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      doc.documentElement.style.overflow = 'hidden';
+      doc.documentElement.style.height = 'auto';
+      doc.documentElement.style.minHeight = '0';
+      doc.body.style.overflow = 'hidden';
+      doc.body.style.height = 'auto';
+      doc.body.style.minHeight = '0';
+
+      let maxBottom = 0;
+      const bodyTop = doc.body.getBoundingClientRect().top;
+      for (const el of doc.body.children) {
+        const style = doc.defaultView ? doc.defaultView.getComputedStyle(el) : null;
+        if (style && style.display === 'none') continue;
+        const rect = el.getBoundingClientRect();
+        const mb = style ? (parseFloat(style.marginBottom) || 0) : 0;
+        maxBottom = Math.max(maxBottom, rect.bottom - bodyTop + mb);
+      }
+      const pb = doc.defaultView ? (parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingBottom) || 0) : 0;
+      const clampedH = Math.min(Math.ceil(Math.max(maxBottom + pb, 480)), 1200);
+      if (Math.abs((parseInt(videoFrame.style.height, 10) || 0) - clampedH) > 2) {
+        videoFrame.style.height = clampedH + 'px';
+      }
+    } catch (e) {}
+  }
+
+  videoFrame.addEventListener('load', () => {
+    adjustVideoFrameHeight();
+    setTimeout(adjustVideoFrameHeight, 250);
+    setTimeout(adjustVideoFrameHeight, 800);
+  });
+  window.addEventListener('resize', adjustVideoFrameHeight);
+})();
+</script>
+</body>
+</html>
