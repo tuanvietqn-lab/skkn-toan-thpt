@@ -1,0 +1,282 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=1.6cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[vietnamese, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{vietnamese}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Thiết lập phông mặc định Noto Sans hỗ trợ đầy đủ tiếng Việt
+\babelfont{rm}{Noto Sans}
+\babelfont[vietnamese]{rm}{Noto Sans}
+
+% Tùy chỉnh danh sách vì ngôn ngữ chính không phải tiếng Anh
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- CÁC GÓI CẦN THIẾT ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+
+% --- BẢNG MÀU HỌC LIỆU ĐỒNG BỘ ---
+\definecolor{primary}{HTML}{0284C7}
+\definecolor{accent}{HTML}{0D9488}
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{skybg}{HTML}{F0F9FF}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{crimson}{HTML}{BE123C}
+\definecolor{indigo}{HTML}{4338CA}
+\definecolor{bordergray}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+
+% Tiêu đề mỗi phần
+\newcommand{\sectionbar}[1]{%
+  \vspace{7pt}%
+  \noindent\colorbox{skybg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \color{primary}\rule{3pt}{11pt}\hspace{6pt}\textbf{#1}%
+    }%
+  }\par\vspace{4pt}%
+}
+
+\begin{document}
+
+% ==================== PHẦN TIÊU ĐỀ & MÃ QR ====================
+\noindent\fcolorbox{primary}{skybg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{4pt}%
+    \begin{minipage}[c]{0.66\textwidth}
+      {\footnotesize\textbf{\textcolor{primary}{TOÁN 12 \textbullet\ CHƯƠNG TRÌNH GDPT 2018 \textbullet\ HỆ TỌA ĐỘ $Oxyz$}}}\\[3pt]
+      {\Large\textbf{\textcolor{navy}{PHIẾU HỌC TẬP SỐ}}}\\[2pt]
+      {\normalsize\textbf{\textcolor{accent}{Ứng dụng $Oxyz$: Kéo căng sợi dây cáp $AB$ (Câu 22)}}}\\[3pt]
+      {\scriptsize\textcolor{muted}{Mã bài học: \texttt{2026-12-30\_Day\_Cap\_AB\_Trong\_Khong\_Gian\_Oxyz} \textbullet\ Thang điểm: 10,0}}
+    \end{minipage}%
+    \hfill%
+    \begin{minipage}[c]{0.32\textwidth}
+      \centering
+      \begin{tabular}{@{}cc@{}}
+        % Thay URL dưới đây bằng liên kết GitHub Pages thực tế của giáo viên
+        \qrcode[height=1.45cm]{https://ten-cua-ban.github.io/hoc-lieu/cau22/} &
+        \qrcode[height=1.45cm]{https://ten-cua-ban.github.io/hoc-lieu/cau22/de-bai/} \\[3pt]
+        {\tiny\textbf{\textcolor{navy}{Web 3D \& Nộp bài}}} &
+        {\tiny\textbf{\textcolor{navy}{Video bài giảng}}}
+      \end{tabular}
+    \end{minipage}%
+    \vspace{4pt}%
+  }%
+}
+
+\vspace{6pt}
+
+% ==================== THÔNG TIN HỌC SINH ====================
+\noindent\fcolorbox{bordergray}{white}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{3pt}%
+    \begin{tabular}{@{}p{0.44\textwidth} p{0.20\textwidth} p{0.19\textwidth} p{0.12\textwidth}@{}}
+      \textbf{Họ và tên:} \dotfill &
+      \textbf{Lớp:} \dotfill &
+      \textbf{Ngày:} \dotfill &
+      \textbf{Điểm:} \dotfill
+    \end{tabular}%
+    \vspace{3pt}%
+  }%
+}
+
+\vspace{6pt}
+
+% ==================== ĐỀ BÀI MÔ PHỎNG GỐC & HÌNH VẼ TIKZ ====================
+\noindent\fcolorbox{bordergray}{softbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{4pt}%
+    \begin{minipage}[c]{0.55\textwidth}
+      \textbf{\textcolor{navy}{Bài toán mở đầu (Câu 22 — Quan sát mô phỏng 3D)}}\\[3pt]
+      Một chiếc xe đang kéo căng sợi dây cáp $AB$ trong công trường xây dựng, trên đó đã thiết lập hệ tọa độ $Oxyz$ với độ dài đơn vị trên các trục tọa độ bằng $1\text{ m}$.
+      \begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=3pt]
+        \item Đỉnh cần trục $A$ nằm trên tia $Oz$ ở độ cao $OA = 10\text{ m}$.
+        \item Móc kéo $B$ của xe nằm ở góc phần tư thứ nhất trên mặt phẳng $(Oxy)$ sao cho $OB = 15\text{ m}$ và $\widehat{BOy} = 30^\circ$.
+        \item Gọi $K, H$ lần lượt là hình chiếu vuông góc của $B$ lên các trục $Ox, Oy$.
+      \end{itemize}
+      \smallskip
+      \textit{Yêu cầu:} Xác định tọa độ $\overrightarrow{AB} = (a;\, b;\, c)$ và tính $T = a\sqrt{3} + b + c$.
+    \end{minipage}%
+    \hfill%
+    \begin{minipage}[c]{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.82]
+        % Tô nhạt các tam giác vuông chiếu trên (Oxy)
+        \fill[accent!10] (0,0) -- (3.85,0) -- (2.30,-1.25) -- cycle;
+        \fill[crimson!6] (0,0) -- (-1.55,-1.25) -- (2.30,-1.25) -- cycle;
+
+        % Trục tọa độ Oxyz
+        \draw[->, >=stealth, thick, navy] (0,0) -- (-2.15,-1.73) node[below left] {$x$};
+        \draw[->, >=stealth, thick, navy] (0,0) -- (4.85,0) node[right] {$y$};
+        \draw[->, >=stealth, thick, navy] (0,0) -- (0,3.55) node[above] {$z$};
+
+        % Kí hiệu góc vuông tại O, H, K
+        \draw[primary, thin] (0.26,0) -- (0.26,0.26) -- (0,0.26);
+        \draw[accent, thin] (3.59,0) -- (3.39,-0.16) -- (3.65,-0.16);
+        \draw[crimson, thin] (-1.35,-1.09) -- (-1.09,-1.09) -- (-1.29,-1.25);
+
+        % Đường gióng hình chiếu KB và HB
+        \draw[dashed, thick, muted] (-1.55,-1.25) -- (2.30,-1.25);
+        \draw[dashed, thick, muted] (3.85,0) -- (2.30,-1.25);
+
+        % Góc BOy = 30 độ
+        \fill[accent!22] (0,0) -- (1.12,0) arc (0:-28.5:1.12) -- cycle;
+        \draw[thick, accent] (1.12,0) arc (0:-28.5:1.12);
+        \node[font=\footnotesize, text=accent] at (1.58,-0.32) {$30^\circ$};
+
+        % Cột cần trục OA (dựng nhẹ giàn thép bên trái)
+        \draw[muted!55, thin] (-0.28,0) -- (-0.28,2.80);
+        \draw[muted!55, thin] (-0.28,0.55) -- (0,0.55) -- (-0.28,1.10) -- (0,1.10) -- (-0.28,1.65) -- (0,1.65) -- (-0.28,2.20) -- (0,2.20) -- (-0.28,2.75);
+        \draw[ultra thick, primary] (0,0) -- (0,2.80);
+
+        % Mũi tên chiều cao 10 m
+        \draw[thin, muted] (-0.98,0) -- (-0.34,0);
+        \draw[thin, muted] (-0.98,2.80) -- (-0.08,2.80);
+        \draw[<->, >=stealth, thick, primary] (-0.82,0) -- (-0.82,2.80)
+          node[midway, left=1pt, font=\footnotesize, fill=softbg, inner sep=1pt] {$10\text{ m}$};
+
+        % Đoạn OB và dây cáp AB
+        \draw[very thick, amber] (0,0) -- (2.30,-1.25);
+        \node[font=\footnotesize, text=amber, fill=softbg, inner sep=1pt] at (0.86,-0.92) {$15\text{ m}$};
+        \draw[->, >=stealth, ultra thick, indigo] (0,2.80) -- (2.30,-1.25);
+
+        % Xe kéo minh họa nhỏ tại điểm B
+        \draw[thick, muted] (2.30,-1.25) -- (2.58,-1.36);
+        \filldraw[fill=amber!85, draw=amber, rounded corners=1pt] (2.58,-1.44) rectangle (3.42,-1.18);
+        \filldraw[fill=primary!30, draw=primary] (2.88,-1.18) rectangle (3.26,-0.92);
+        \filldraw[fill=navy, draw=navy] (2.74,-1.50) circle (0.10);
+        \filldraw[fill=navy, draw=navy] (3.24,-1.50) circle (0.10);
+
+        % Các điểm O, A, B, K, H
+        \fill[navy] (0,0) circle (2pt);
+        \node[font=\footnotesize] at (0.04,-0.26) {$O$};
+        \fill[primary] (0,2.80) circle (2.2pt);
+        \node[above right, font=\footnotesize] at (0,2.72) {$A$};
+        \fill[indigo] (2.30,-1.25) circle (2.2pt);
+        \node[below, font=\footnotesize] at (2.22,-1.32) {$B$};
+        \fill[crimson] (-1.55,-1.25) circle (1.8pt);
+        \node[above left, font=\footnotesize] at (-1.50,-1.22) {$K$};
+        \fill[accent] (3.85,0) circle (1.8pt);
+        \node[above, font=\footnotesize] at (3.85,0.06) {$H$};
+      \end{tikzpicture}
+    \end{minipage}%
+    \vspace{4pt}%
+  }%
+}
+
+% ==================== PHẦN I: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN ====================
+\sectionbar{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm — 1,0 điểm/câu)}
+{\footnotesize\textit{Thí sinh trả lời từ Câu 1 đến Câu 4. Mỗi câu hỏi chỉ chọn một phương án đúng nhất.}}
+
+\vspace{3pt}
+\textbf{Câu 1.} Trong hệ tọa độ $Oxyz$ của bài toán dây cáp $AB$ (đơn vị: mét), điểm $A$ nằm trên tia $Oz$ cách gốc tọa độ $O$ là $10\text{ m}$ và điểm $B$ nằm trên mặt phẳng $(Oxy)$. Khẳng định nào sau đây là đúng?
+\begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+    \textbf{A.} $A(0;\, 0;\, 10)$ và $z_B = 0$. &
+    \textbf{B.} $A(10;\, 0;\, 0)$ và $z_B = 0$. \\
+    \textbf{C.} $A(0;\, 10;\, 0)$ và $y_B = 0$. &
+    \textbf{D.} $A(0;\, 0;\, -10)$ và $z_B = 10$.
+  \end{tabular}
+\end{center}
+
+\textbf{Câu 2.} Biết điểm $B$ nằm ở góc phần tư thứ nhất trên mặt phẳng $(Oxy)$ với $OB = 15\text{ m}$ và $\widehat{BOy} = 30^\circ$. Tọa độ của điểm $B$ là:
+\begin{center}
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+    \textbf{A.} $B\left(\dfrac{15\sqrt{3}}{2};\; \dfrac{15}{2};\; 0\right)$. &
+    \textbf{B.} $B\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 0\right)$. \\
+    \textbf{C.} $B\left(\dfrac{15}{2};\; 0;\; \dfrac{15\sqrt{3}}{2}\right)$. &
+    \textbf{D.} $B\left(15;\; \dfrac{15\sqrt{3}}{2};\; 0\right)$.
+  \end{tabular}
+\end{center}
+
+\textbf{Câu 3.} Với $A(0;\, 0;\, 10)$ và $B\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 0\right)$, tọa độ của vectơ $\overrightarrow{AB}$ là:
+\begin{center}
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+    \textbf{A.} $\overrightarrow{AB} = \left(-\dfrac{15}{2};\; -\dfrac{15\sqrt{3}}{2};\; 10\right)$. &
+    \textbf{B.} $\overrightarrow{AB} = \left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 10\right)$. \\
+    \textbf{C.} $\overrightarrow{AB} = \left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; -10\right)$. &
+    \textbf{D.} $\overrightarrow{AB} = \left(\dfrac{15\sqrt{3}}{2};\; \dfrac{15}{2};\; -10\right)$.
+  \end{tabular}
+\end{center}
+
+\textbf{Câu 4.} Giả sử giữ nguyên chiều cao cần trục $OA = 10\text{ m}$ và khoảng cách $OB' = 15\text{ m}$, nhưng chiếc xe di chuyển sang vị trí mới $B'$ (thuộc góc phần tư thứ nhất trên mặt đất $(Oxy)$) sao cho $\widehat{B'Oy} = 60^\circ$. Khi đó, tọa độ vectơ $\overrightarrow{AB'}$ và độ dài sợi dây cáp $AB'$ lần lượt là:
+\begin{center}
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabular}{@{}p{0.48\textwidth} p{0.48\textwidth}@{}}
+    \textbf{A.} $\overrightarrow{AB'} = \left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; -10\right)$ và $AB' = 5\sqrt{13}\text{ m}$. &
+    \textbf{B.} $\overrightarrow{AB'} = \left(\dfrac{15\sqrt{3}}{2};\; \dfrac{15}{2};\; -10\right)$ và $AB' = 25\text{ m}$. \\
+    \textbf{C.} $\overrightarrow{AB'} = \left(\dfrac{15\sqrt{3}}{2};\; \dfrac{15}{2};\; 10\right)$ và $AB' = 5\sqrt{13}\text{ m}$. &
+    \textbf{D.} $\overrightarrow{AB'} = \left(\dfrac{15\sqrt{3}}{2};\; \dfrac{15}{2};\; -10\right)$ và $AB' = 5\sqrt{13}\text{ m}$.
+  \end{tabular}
+\end{center}
+
+% ==================== PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI ====================
+\sectionbar{PHẦN II. Câu trắc nghiệm đúng sai (4,0 điểm)}
+{\footnotesize\textit{Quy tắc tính điểm: Đúng 1 ý được $0{,}4$ điểm \textbullet\ 2 ý được $1{,}0$ điểm \textbullet\ 3 ý được $2{,}0$ điểm \textbullet\ 4 ý được $4{,}0$ điểm.}}
+
+\vspace{4pt}
+\textbf{Câu 5.} Xét lại mô hình chiếc xe kéo căng sợi dây cáp $AB$ với $A(0;\, 0;\, 10)$, điểm $B$ nằm ở góc phần tư thứ nhất trên mặt phẳng $(Oxy)$ có $OB = 15\text{ m}$ và $\widehat{BOy} = 30^\circ$. Gọi $K, H$ lần lượt là hình chiếu vuông góc của $B$ trên các trục $Ox, Oy$. Đánh dấu ($\checkmark$) vào ô \textbf{Đúng} hoặc \textbf{Sai} cho mỗi khẳng định sau:
+
+\vspace{4pt}
+\begin{center}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{@{}c p{0.73\textwidth} c c@{}}
+    \toprule
+    \textbf{Ý} & \textbf{Mệnh đề} & \textbf{Đúng} & \textbf{Sai} \\
+    \midrule
+    \textbf{a)} & Tọa độ hai điểm hình chiếu là $K(7{,}5;\, 0;\, 0)$ và $H\left(0;\, \dfrac{15\sqrt{3}}{2};\, 0\right)$. & $\square$ & $\square$ \\[3pt]
+    \textbf{b)} & Độ dài thực tế của sợi dây cáp $AB$ bằng $5\sqrt{13}\text{ m}$ (làm tròn đến hàng phần trăm là $18{,}03\text{ m}$). & $\square$ & $\square$ \\[3pt]
+    \textbf{c)} & Biết $\overrightarrow{AB} = (a;\, b;\, c)$, giá trị của biểu thức $T = a\sqrt{3} + b + c$ bằng $15\sqrt{3} + 10$. & $\square$ & $\square$ \\[3pt]
+    \textbf{d)} & Nếu giữ nguyên $OA = 10\text{ m}$, $OB = 15\text{ m}$ và cho xe chạy quanh gốc $O$ trên mặt đất $(Oxy)$ thì góc tạo bởi sợi dây cáp $AB$ và mặt phẳng $(Oxy)$ luôn không đổi và xấp xỉ $33{,}7^\circ$ (làm tròn đến hàng phần mười). & $\square$ & $\square$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+% ==================== PHẦN III: TRẮC NGHIỆM TRẢ LỜI NGẮN ====================
+\sectionbar{PHẦN III. Câu trắc nghiệm trả lời ngắn (2,0 điểm)}
+
+\textbf{Câu 6.} Trong bài toán công trường trên, người ta thay bằng một sợi dây cáp mới vẫn móc tại đỉnh cần trục $A(0;\, 0;\, 10)$, còn chiếc xe kéo lùi ra xa dọc theo tia $OB$ đến vị trí $C(x_C;\, y_C;\, 0)$ trên mặt phẳng $(Oxy)$ (vẫn giữ góc $\widehat{COy} = 30^\circ$) sao cho độ dài sợi dây cáp căng mới là $AC = 26\text{ m}$. Tính giá trị của biểu thức:
+$$P = x_C + \sqrt{3}\,y_C.$$
+
+\vspace{4pt}
+\noindent\textbf{Bài làm / Nháp tính toán:}
+
+\vspace{2pt}
+\noindent\dotfill\\[8pt]
+\noindent\dotfill\\[8pt]
+\noindent\dotfill
+
+\vspace{6pt}
+\noindent\fcolorbox{accent}{softbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{4pt}%
+    \textbf{\textcolor{accent}{Đáp số Câu 6:}} \hspace{0.5cm} \framebox(95,22){}\hfill
+    {\footnotesize\textcolor{muted}{\textit{Quét mã QR ở đầu phiếu để kiểm chứng trên mô phỏng 3D và nộp bài tự chấm điểm!}}}%
+    \vspace{4pt}%
+  }%
+}
+
+\vspace{8pt}
+\begin{center}
+  {\footnotesize\textbf{--- HẾT ---}\\[2pt]
+  \textcolor{muted}{Học sinh nộp bài trực tuyến tại mục 3 của trang học liệu để mở khóa tệp \textit{Lời giải chi tiết}.}}
+\end{center}
+
+\end{document}

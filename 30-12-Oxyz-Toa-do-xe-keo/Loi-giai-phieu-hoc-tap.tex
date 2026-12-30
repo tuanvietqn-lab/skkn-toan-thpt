@@ -1,0 +1,213 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=1.6cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[vietnamese, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{vietnamese}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Thiết lập phông mặc định Noto Sans hỗ trợ đầy đủ tiếng Việt
+\babelfont{rm}{Noto Sans}
+\babelfont[vietnamese]{rm}{Noto Sans}
+
+% Tùy chỉnh danh sách vì ngôn ngữ chính không phải tiếng Anh
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- CÁC GÓI CẦN THIẾT ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+
+% --- BẢNG MÀU HỌC LIỆU ĐỒNG BỘ ---
+\definecolor{primary}{HTML}{0284C7}
+\definecolor{accent}{HTML}{0D9488}
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{skybg}{HTML}{F0F9FF}
+\definecolor{mintbg}{HTML}{ECFDF5}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{crimson}{HTML}{BE123C}
+\definecolor{crimsonbg}{HTML}{FFF1F2}
+\definecolor{indigo}{HTML}{4338CA}
+\definecolor{indigobg}{HTML}{EEF2FF}
+\definecolor{bordergray}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+
+\newcommand{\sectionbar}[1]{%
+  \vspace{7pt}%
+  \noindent\colorbox{skybg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \color{primary}\rule{3pt}{11pt}\hspace{6pt}\textbf{#1}%
+    }%
+  }\par\vspace{4pt}%
+}
+
+\newcommand{\badgeok}[1]{\fcolorbox{accent}{mintbg}{\footnotesize\textbf{\textcolor{accent}{#1}}}}
+\newcommand{\badgebad}[1]{\fcolorbox{crimson}{crimsonbg}{\footnotesize\textbf{\textcolor{crimson}{#1}}}}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ ====================
+\noindent\fcolorbox{indigo}{indigobg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{4pt}%
+    \begin{minipage}[c]{0.78\textwidth}
+      {\footnotesize\textbf{\textcolor{indigo}{TOÁN 12 \textbullet\ CHƯƠNG TRÌNH GDPT 2018 \textbullet\ TÀI LIỆU MỞ KHÓA SAU KHI NỘP BÀI}}}\\[3pt]
+      {\Large\textbf{\textcolor{navy}{ĐÁP ÁN \& LỜI GIẢI CHI TIẾT PHIẾU HỌC TẬP}}}\\[2pt]
+      {\normalsize\textbf{\textcolor{primary}{Bài toán dây cáp $AB$ trong không gian $Oxyz$ (Câu 22)}}}\\[3pt]
+      {\scriptsize\textcolor{muted}{Mã bài học: \texttt{2026-12-30\_Day\_Cap\_AB\_Trong\_Khong\_Gian\_Oxyz} \textbullet\ Tổng: 10,0 điểm}}
+    \end{minipage}%
+    \hfill%
+    \begin{minipage}[c]{0.19\textwidth}
+      \centering
+      \qrcode[height=1.45cm]{https://ten-cua-ban.github.io/hoc-lieu/cau22/}\\[2pt]
+      {\tiny\textbf{\textcolor{navy}{Trang học liệu}}}
+    \end{minipage}%
+    \vspace{4pt}%
+  }%
+}
+
+\vspace{6pt}
+
+% ==================== BẢNG ĐÁP ÁN NHANH & THANG ĐIỂM ====================
+\textbf{\textcolor{navy}{I. Bảng đáp án chuẩn \& quy tắc chấm điểm (Thang 10,0)}}
+\begin{center}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}c c c c c c c c c c@{}}
+    \toprule
+    \textbf{Câu} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5a} & \textbf{5b} & \textbf{5c} & \textbf{5d} & \textbf{6} \\
+    \midrule
+    \textbf{Đáp án} & \textbf{\textcolor{accent}{A}} & \textbf{\textcolor{accent}{B}} & \textbf{\textcolor{accent}{C}} & \textbf{\textcolor{accent}{D}} & \textbf{\textcolor{accent}{Đúng}} & \textbf{\textcolor{accent}{Đúng}} & \textbf{\textcolor{crimson}{Sai}} & \textbf{\textcolor{accent}{Đúng}} & \textbf{\textcolor{indigo}{48}} \\
+    \textbf{Điểm} & $1{,}0$ & $1{,}0$ & $1{,}0$ & $1{,}0$ & \multicolumn{4}{c}{\footnotesize Tổng $4{,}0$ (1ý: $0{,}4$ | 2ý: $1{,}0$ | 3ý: $2{,}0$ | 4ý: $4{,}0$)} & $2{,}0$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+% ==================== PHẦN I: LỜI GIẢI CHI TIẾT ====================
+\sectionbar{PHẦN I. Lời giải chi tiết câu trắc nghiệm nhiều phương án (4,0 điểm)}
+
+\textbf{Câu 1.} \badgeok{Chọn A} \hfill {\footnotesize\textcolor{muted}{(1,0 điểm — Mức độ: Nhận biết)}}\\
+Mọi điểm nằm trên tia $Oz$ cách gốc tọa độ $O$ một khoảng $10$ đơn vị đều có hoành độ bằng $0$, tung độ bằng $0$ và cao độ dương bằng $10$, tức là $A(0;\, 0;\, 10)$. Mọi điểm thuộc mặt phẳng tọa độ $(Oxy)$ đều có cao độ bằng $0$, suy ra $z_B = 0$.\\
+{\footnotesize\textit{Phân tích phương án nhiễu:} B nhầm $A \in Ox$; C nhầm $A \in Oy$ và $B \in (Oxz)$; D nhầm chiều âm tia $Oz$ và $z_B = 10$.}
+
+\vspace{5pt}
+\textbf{Câu 2.} \badgeok{Chọn B} \hfill {\footnotesize\textcolor{muted}{(1,0 điểm — Mức độ: Thông hiểu)}}\\
+Gọi $H, K$ lần lượt là hình chiếu vuông góc của $B$ lên các trục $Oy, Ox$. Vì $B$ thuộc góc phần tư thứ nhất trên mặt phẳng $(Oxy)$ nên $x_B > 0$, $y_B > 0$ và $z_B = 0$. Trong tam giác $OBH$ vuông tại $H$ có $OB = 15\text{ m}$ và $\widehat{BOy} = 30^\circ$:
+$$x_B = HB = OB \cdot \sin 30^\circ = 15 \cdot \dfrac{1}{2} = \dfrac{15}{2}, \qquad y_B = OH = OB \cdot \cos 30^\circ = 15 \cdot \dfrac{\sqrt{3}}{2} = \dfrac{15\sqrt{3}}{2}.$$
+Vậy $B\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 0\right)$.\\
+{\footnotesize\textit{Lưu ý:} Phương án A đổi chỗ $\sin$ và $\cos$ (sai do $\widehat{BOy}$ kề với $OH$, đối với $HB$).}
+
+\vspace{5pt}
+\textbf{Câu 3.} \badgeok{Chọn C} \hfill {\footnotesize\textcolor{muted}{(1,0 điểm — Mức độ: Thông hiểu)}}\\
+Lấy tọa độ điểm cuối $B$ trừ tọa độ điểm đầu $A$:
+$$\overrightarrow{AB} = (x_B - x_A;\; y_B - y_A;\; z_B - z_A) = \left(\dfrac{15}{2} - 0;\; \dfrac{15\sqrt{3}}{2} - 0;\; 0 - 10\right) = \left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; -10\right).$$
+{\footnotesize\textit{Lưu ý:} Phương án A là tọa độ vectơ ngược $\overrightarrow{BA}$; phương án B sai dấu cao độ.}
+
+\vspace{5pt}
+\textbf{Câu 4.} \badgeok{Chọn D} \hfill {\footnotesize\textcolor{muted}{(1,0 điểm — Mức độ: Vận dụng)}}\\
+Khi $\widehat{B'Oy} = 60^\circ$, $OB' = 15\text{ m}$ và $B'$ nằm ở góc phần tư thứ nhất trên $(Oxy)$:
+$$x_{B'} = 15 \cdot \sin 60^\circ = \dfrac{15\sqrt{3}}{2}, \qquad y_{B'} = 15 \cdot \cos 60^\circ = \dfrac{15}{2}, \qquad z_{B'} = 0.$$
+Suy ra $\overrightarrow{AB'} = \left(\dfrac{15\sqrt{3}}{2};\; \dfrac{15}{2};\; -10\right)$. Độ dài sợi dây cáp mới là:
+$$AB' = \sqrt{\left(\dfrac{15\sqrt{3}}{2}\right)^2 + \left(\dfrac{15}{2}\right)^2 + (-10)^2} = \sqrt{\dfrac{675 + 225}{4} + 100} = \sqrt{225 + 100} = \sqrt{325} = 5\sqrt{13}\text{ m}.$$
+{\footnotesize\textit{Liên hệ mô phỏng 3D:} Nhấn nút \textbf{Đổi góc phụ (Câu 4)} trên web để thấy hoành độ và tung độ điểm $B$ hoán đổi cho nhau còn độ dài dây cáp $AB = 5\sqrt{13}\text{ m}$ không thay đổi.}
+
+% ==================== PHẦN II: LỜI GIẢI CHI TIẾT ====================
+\sectionbar{PHẦN II. Lời giải chi tiết câu trắc nghiệm đúng sai (4,0 điểm)}
+
+\textbf{Câu 5.} Với $A(0;\, 0;\, 10)$ và $B\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 0\right) = \left(7{,}5;\; \dfrac{15\sqrt{3}}{2};\; 0\right)$:
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{a)} \badgeok{Đúng} \quad Hình chiếu vuông góc của điểm $B(x_B;\, y_B;\, z_B)$ lên trục $Ox$ là $K(x_B;\, 0;\, 0) = K(7{,}5;\, 0;\, 0)$; hình chiếu vuông góc lên trục $Oy$ là $H(0;\, y_B;\, 0) = H\left(0;\, \dfrac{15\sqrt{3}}{2};\, 0\right)$.
+  \item \textbf{b)} \badgeok{Đúng} \quad Vì $OA \perp (Oxy)$ nên $OA \perp OB$, tam giác $OAB$ vuông tại $O$:
+  $$AB = \sqrt{OA^2 + OB^2} = \sqrt{10^2 + 15^2} = \sqrt{325} = 5\sqrt{13} \approx 18{,}0278\text{ m} \approx 18{,}03\text{ m}.$$
+  \item \textbf{c)} \badgebad{Sai} \quad Ta có $\overrightarrow{AB} = \left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; -10\right)$ nên $a = \dfrac{15}{2}$, $b = \dfrac{15\sqrt{3}}{2}$, $c = -10$. Do đó:
+  $$T = a\sqrt{3} + b + c = \dfrac{15}{2}\sqrt{3} + \dfrac{15\sqrt{3}}{2} - 10 = 15\sqrt{3} - 10 \neq 15\sqrt{3} + 10.$$
+  \item \textbf{d)} \badgeok{Đúng} \quad Vì $AO \perp (Oxy)$ nên $OB$ là hình chiếu vuông góc của $AB$ lên $(Oxy)$. Góc tạo bởi sợi dây cáp $AB$ và mặt phẳng $(Oxy)$ là $\widehat{ABO}$ (như hình mặt cắt đứng $\triangle OAB$ dưới đây):
+  $$\tan \widehat{ABO} = \dfrac{OA}{OB} = \dfrac{10}{15} = \dfrac{2}{3} \Rightarrow \widehat{ABO} \approx 33{,}69^\circ \approx 33{,}7^\circ.$$
+  Góc này chỉ phụ thuộc hai độ dài $OA$ và $OB$, không phụ thuộc góc $\widehat{BOy}$ khi xe di chuyển quanh gốc $O$.
+\end{itemize}
+
+% ==================== HÌNH MẶT CẮT ĐỨNG CHO CÂU 5d VÀ CÂU 6 ====================
+\begin{center}
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.88]
+      \fill[primary!10] (0,0) -- (0,2.0) -- (3.0,0) -- cycle;
+      \draw[navy, thin] (-0.3,0) -- (3.6,0);
+      \draw[primary, thin] (0.24,0) -- (0.24,0.24) -- (0,0.24);
+      \draw[ultra thick, primary] (0,0) -- (0,2.0);
+      \draw[very thick, amber] (0,0) -- (3.0,0);
+      \draw[->, >=stealth, ultra thick, indigo] (0,2.0) -- (3.0,0);
+
+      \fill[accent!25] (3.0,0) -- (2.25,0) arc (180:146.3:0.75) -- cycle;
+      \draw[thick, accent] (2.25,0) arc (180:146.3:0.75);
+      \node[font=\scriptsize, text=accent] at (1.76,0.26) {$\approx 33{,}7^\circ$};
+
+      \fill[navy] (0,0) circle (1.8pt); \node[below left, font=\footnotesize] at (0,0) {$O$};
+      \fill[primary] (0,2.0) circle (2pt); \node[above, font=\footnotesize] at (0,2.02) {$A$};
+      \fill[indigo] (3.0,0) circle (2pt); \node[below, font=\footnotesize] at (3.0,0) {$B$};
+      \node[left, font=\scriptsize, text=primary] at (0,1.0) {$10\text{ m}$};
+      \node[below, font=\scriptsize, text=amber] at (1.5,-0.04) {$15\text{ m}$};
+      \node[above right, font=\scriptsize, text=indigo] at (1.35,1.05) {$5\sqrt{13}\text{ m}$};
+    \end{tikzpicture}\\[2pt]
+    {\footnotesize\textit{Mặt cắt đứng $\triangle OAB$ (Câu 5d).}}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.88]
+      \fill[indigo!8] (0,0) -- (0,1.5) -- (3.6,0) -- cycle;
+      \draw[navy, thin] (-0.3,0) -- (4.1,0);
+      \draw[primary, thin] (0.22,0) -- (0.22,0.22) -- (0,0.22);
+      \draw[ultra thick, primary] (0,0) -- (0,1.5);
+      \draw[very thick, amber] (0,0) -- (3.6,0);
+      \draw[ultra thick, indigo] (0,1.5) -- (3.6,0);
+
+      \fill[navy] (0,0) circle (1.8pt); \node[below left, font=\footnotesize] at (0,0) {$O$};
+      \fill[primary] (0,1.5) circle (2pt); \node[above, font=\footnotesize] at (0,1.52) {$A$};
+      \fill[indigo] (3.6,0) circle (2pt); \node[below, font=\footnotesize] at (3.6,0) {$C$};
+      \node[left, font=\scriptsize, text=primary] at (0,0.75) {$10\text{ m}$};
+      \node[below, font=\scriptsize, text=amber] at (1.8,-0.04) {$OC = 24\text{ m}$};
+      \node[above right, font=\scriptsize, text=indigo] at (1.65,0.78) {$AC = 26\text{ m}$};
+    \end{tikzpicture}\\[2pt]
+    {\footnotesize\textit{Mặt cắt đứng $\triangle OAC$ (Câu 6).}}
+  \end{minipage}
+\end{center}
+
+% ==================== PHẦN III: LỜI GIẢI CHI TIẾT ====================
+\sectionbar{PHẦN III. Lời giải chi tiết câu trắc nghiệm trả lời ngắn (2,0 điểm)}
+
+\textbf{Câu 6.} \badgeok{Đáp số: 48} \hfill {\footnotesize\textcolor{muted}{(2,0 điểm — Mức độ: Vận dụng)}}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item Vì $AO \perp (Oxy)$ và $C \in (Oxy)$ nên tam giác $OAC$ vuông tại $O$. Áp dụng định lí Pythagore:
+  $$OC = \sqrt{AC^2 - OA^2} = \sqrt{26^2 - 10^2} = \sqrt{676 - 100} = \sqrt{576} = 24\text{ m}.$$
+  \item Do $C$ nằm trên tia $OB$ ở góc phần tư thứ nhất trên mặt phẳng $(Oxy)$ và $\widehat{COy} = 30^\circ$:
+  $$x_C = OC \cdot \sin 30^\circ = 24 \cdot \dfrac{1}{2} = 12, \qquad y_C = OC \cdot \cos 30^\circ = 24 \cdot \dfrac{\sqrt{3}}{2} = 12\sqrt{3}, \qquad z_C = 0.$$
+  *(Kiểm chứng trên Web mô phỏng: nhấn nút \textbf{Thử Câu 6 ($AC = 26$)} để thấy trực tiếp $C(12;\, 20{,}78;\, 0)$.)*
+  \item Giá trị của biểu thức $P = x_C + \sqrt{3}\,y_C$ là:
+  $$P = 12 + \sqrt{3} \cdot 12\sqrt{3} = 12 + 12 \cdot 3 = 12 + 36 = 48.$$
+\end{enumerate}
+
+\vspace{4pt}
+
+% ==================== HỘP TỔNG KẾT ====================
+\noindent\fcolorbox{accent}{mintbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{3pt}%
+    \textbf{\textcolor{accent}{Ghi nhớ trọng tâm:}} Khi một điểm $M \in (Oxy)$ nằm ở góc phần tư thứ nhất với khoảng cách $OM = r$ và hợp với tia $Oy$ một góc $\alpha$ ($0^\circ < \alpha < 90^\circ$):
+    $$M(r\sin\alpha;\; r\cos\alpha;\; 0), \qquad \text{với } A(0;\,0;\,h) \Rightarrow \overrightarrow{AM} = (r\sin\alpha;\; r\cos\alpha;\; -h), \qquad AM = \sqrt{r^2 + h^2}.$$%
+    \vspace{3pt}%
+  }%
+}
+
+\end{document}

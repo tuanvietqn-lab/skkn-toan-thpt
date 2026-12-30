@@ -1,0 +1,250 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=1.7cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[vietnamese, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{vietnamese}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Thiết lập phông mặc định Noto Sans hỗ trợ đầy đủ tiếng Việt
+\babelfont{rm}{Noto Sans}
+\babelfont[vietnamese]{rm}{Noto Sans}
+
+% Tùy chỉnh danh sách vì ngôn ngữ chính không phải tiếng Anh
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% --- CÁC GÓI CẦN THIẾT ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+
+% --- BẢNG MÀU HỌC LIỆU ĐỒNG BỘ ---
+\definecolor{primary}{HTML}{0284C7}
+\definecolor{accent}{HTML}{0D9488}
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{skybg}{HTML}{F0F9FF}
+\definecolor{mintbg}{HTML}{ECFDF5}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{amberbg}{HTML}{FFFBEB}
+\definecolor{crimson}{HTML}{BE123C}
+\definecolor{indigo}{HTML}{4338CA}
+\definecolor{bordergray}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{plain}
+
+\newcommand{\stepbox}[2]{%
+  \vspace{4pt}%
+  \noindent\colorbox{skybg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \color{primary}\rule{3pt}{11pt}\hspace{6pt}\textbf{#1}\ \textcolor{navy}{#2}%
+    }%
+  }\par\vspace{2pt}%
+}
+
+\begin{document}
+
+% ==================== TIÊU ĐỀ ====================
+\noindent\fcolorbox{accent}{mintbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{4pt}%
+    \begin{minipage}[c]{0.78\textwidth}
+      {\footnotesize\textbf{\textcolor{accent}{TOÁN 12 \textbullet\ CHƯƠNG TRÌNH GDPT 2018 \textbullet\ TÀI LIỆU HƯỚNG DẪN TRỰC QUAN}}}\\[3pt]
+      {\Large\textbf{\textcolor{navy}{LỜI GIẢI BÀI TOÁN MÔ PHỎNG}}}\\[2pt]
+      {\normalsize\textbf{\textcolor{primary}{Câu 22: Kéo căng sợi dây cáp $AB$ trong không gian $Oxyz$}}}\\[3pt]
+      {\scriptsize\textcolor{muted}{Mã bài học: \texttt{2026-12-30\_Day\_Cap\_AB\_Trong\_Khong\_Gian\_Oxyz}}}
+    \end{minipage}%
+    \hfill%
+    \begin{minipage}[c]{0.19\textwidth}
+      \centering
+      \qrcode[height=1.45cm]{https://ten-cua-ban.github.io/hoc-lieu/cau22/}\\[2pt]
+      {\tiny\textbf{\textcolor{navy}{Mở Web 3D}}}
+    \end{minipage}%
+    \vspace{4pt}%
+  }%
+}
+
+\vspace{6pt}
+
+% ==================== NHẮC LẠI ĐỀ BÀI ====================
+\noindent\fcolorbox{bordergray}{softbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{3pt}%
+    \textbf{\textcolor{navy}{Đề bài (Câu 22):}} Một chiếc xe đang kéo căng sợi dây cáp $AB$ trong công trường xây dựng, trên đó đã thiết lập hệ tọa độ $Oxyz$ với độ dài đơn vị trên các trục tọa độ bằng $1\text{ m}$. Biết đỉnh cần trục $A$ nằm trên tia $Oz$ với $OA = 10\text{ m}$, điểm $B$ thuộc góc phần tư thứ nhất trên mặt phẳng $(Oxy)$ có $OB = 15\text{ m}$ và $\widehat{BOy} = 30^\circ$. Gọi tọa độ của vectơ $\overrightarrow{AB} = (a;\, b;\, c)$. Tính $T = a\sqrt{3} + b + c$.%
+    \vspace{3pt}%
+  }%
+}
+
+\vspace{6pt}
+
+% ==================== HAI HÌNH MINH HỌA TRỰC QUAN ====================
+\begin{center}
+  \begin{minipage}[c]{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80]
+      \fill[accent!10] (0,0) -- (3.85,0) -- (2.30,-1.25) -- cycle;
+      \fill[crimson!6] (0,0) -- (-1.55,-1.25) -- (2.30,-1.25) -- cycle;
+
+      \draw[->, >=stealth, thick, navy] (0,0) -- (-2.15,-1.73) node[below left] {$x$};
+      \draw[->, >=stealth, thick, navy] (0,0) -- (4.75,0) node[right] {$y$};
+      \draw[->, >=stealth, thick, navy] (0,0) -- (0,3.50) node[above] {$z$};
+
+      \draw[primary, thin] (0.26,0) -- (0.26,0.26) -- (0,0.26);
+      \draw[accent, thin] (3.59,0) -- (3.39,-0.16) -- (3.65,-0.16);
+      \draw[crimson, thin] (-1.35,-1.09) -- (-1.09,-1.09) -- (-1.29,-1.25);
+
+      \draw[dashed, thick, muted] (-1.55,-1.25) -- (2.30,-1.25);
+      \draw[dashed, thick, muted] (3.85,0) -- (2.30,-1.25);
+
+      \fill[accent!22] (0,0) -- (1.12,0) arc (0:-28.5:1.12) -- cycle;
+      \draw[thick, accent] (1.12,0) arc (0:-28.5:1.12);
+      \node[font=\footnotesize, text=accent] at (1.58,-0.32) {$30^\circ$};
+
+      \draw[ultra thick, primary] (0,0) -- (0,2.80);
+      \draw[thin, muted] (-0.98,0) -- (-0.12,0);
+      \draw[thin, muted] (-0.98,2.80) -- (-0.12,2.80);
+      \draw[<->, >=stealth, thick, primary] (-0.82,0) -- (-0.82,2.80)
+        node[midway, left=1pt, font=\footnotesize] {$10\text{ m}$};
+
+      \draw[very thick, amber] (0,0) -- (2.30,-1.25);
+      \node[font=\footnotesize, text=amber] at (0.82,-0.92) {$15\text{ m}$};
+      \draw[->, >=stealth, ultra thick, indigo] (0,2.80) -- (2.30,-1.25);
+
+      \fill[navy] (0,0) circle (2pt);
+      \node[font=\footnotesize] at (0.04,-0.26) {$O$};
+      \fill[primary] (0,2.80) circle (2.2pt);
+      \node[above right, font=\footnotesize] at (0,2.72) {$A$};
+      \fill[indigo] (2.30,-1.25) circle (2.2pt);
+      \node[below right, font=\footnotesize] at (2.25,-1.22) {$B$};
+      \fill[crimson] (-1.55,-1.25) circle (1.8pt);
+      \node[above left, font=\footnotesize] at (-1.50,-1.22) {$K$};
+      \fill[accent] (3.85,0) circle (1.8pt);
+      \node[above, font=\footnotesize] at (3.85,0.06) {$H$};
+    \end{tikzpicture}\\[2pt]
+    {\footnotesize\textit{Hình 1. Phối cảnh 3D hệ tọa độ $Oxyz$ và dây cáp $AB$.}}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80]
+      % Tô tam giác OBH trên mặt phẳng (Oxy)
+      \fill[accent!14] (0,0) -- (0,3.25) -- (1.88,3.25) -- cycle;
+
+      % Trục Ox (ngang phải) và Oy (dọc lên)
+      \draw[->, >=stealth, thick, navy] (-0.3,0) -- (3.8,0) node[right] {$x$};
+      \draw[->, >=stealth, thick, navy] (0,-0.3) -- (0,4.2) node[above] {$y$};
+
+      % Hình chữ nhật OHBK
+      \draw[dashed, thick, muted] (1.88,0) -- (1.88,3.25);
+      \draw[dashed, thick, muted] (0,3.25) -- (1.88,3.25);
+
+      % Góc vuông tại O, H, K
+      \draw[navy, thin] (0.24,0) -- (0.24,0.24) -- (0,0.24);
+      \draw[accent, thin] (0,3.01) -- (0.24,3.01) -- (0.24,3.25);
+      \draw[crimson, thin] (1.64,0) -- (1.64,0.24) -- (1.88,0.24);
+
+      % Cung góc BOy = 30 độ và góc phụ BOx = 60 độ
+      \fill[accent!25] (0,0) -- (0,1.15) arc (90:60:1.15) -- cycle;
+      \draw[thick, accent] (0,1.15) arc (90:60:1.15);
+      \node[font=\footnotesize, text=accent] at (0.36,1.38) {$30^\circ$};
+
+      \fill[crimson!15] (0,0) -- (0.85,0) arc (0:60:0.85) -- cycle;
+      \draw[thick, crimson] (0.85,0) arc (0:60:0.85);
+      \node[font=\footnotesize, text=crimson] at (1.02,0.52) {$60^\circ$};
+
+      % Đoạn OB
+      \draw[very thick, amber] (0,0) -- (1.88,3.25);
+      \node[font=\footnotesize, text=amber, fill=white, inner sep=1pt] at (1.35,1.62) {$OB = 15$};
+
+      % Nhãn độ dài cạnh
+      \node[above, font=\scriptsize, text=primary] at (0.94,3.28) {$x_B = HB = 7{,}5$};
+      \node[left, font=\scriptsize, text=accent] at (-0.05,1.95) {$y_B = OH$};
+
+      % Các điểm
+      \fill[navy] (0,0) circle (2pt);
+      \node[below left, font=\footnotesize] at (0,0) {$O$};
+      \fill[crimson] (1.88,0) circle (2pt);
+      \node[below, font=\footnotesize] at (1.88,0) {$K(7{,}5)$};
+      \fill[accent] (0,3.25) circle (2pt);
+      \node[left, font=\footnotesize] at (0,3.25) {$H$};
+      \fill[indigo] (1.88,3.25) circle (2.2pt);
+      \node[above right, font=\footnotesize] at (1.88,3.25) {$B$};
+    \end{tikzpicture}\\[2pt]
+    {\footnotesize\textit{Hình 2. Trải phẳng $(Oxy)$: tam giác vuông $OBH$ và $OBK$.}}
+  \end{minipage}
+\end{center}
+
+% ==================== LỜI GIẢI TỪNG BƯỚC ====================
+\stepbox{Bước 1.}{Xác định tọa độ đỉnh cần trục $A$}
+Vì điểm $A$ nằm trên tia $Oz$ và cách gốc tọa độ $O$ một đoạn $OA = 10\text{ m}$ (đơn vị trục bằng $1\text{ m}$) nên:
+$$A(0;\, 0;\, 10).$$
+
+\stepbox{Bước 2.}{Xác định tọa độ móc kéo $B$ trên mặt phẳng $(Oxy)$}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item Vì $B$ nằm trên mặt phẳng tọa độ $(Oxy)$ nên cao độ $z_B = 0$.
+  \item Gọi $K, H$ lần lượt là hình chiếu vuông góc của $B$ lên các trục $Ox, Oy$. Do $B$ nằm ở góc phần tư thứ nhất trên $(Oxy)$ nên $x_B > 0$, $y_B > 0$; đồng thời tứ giác $OHBK$ là hình chữ nhật nên $x_B = OK = HB$ và $y_B = OH$.
+  \item \textbf{Cách 1 (Xét tam giác vuông $OBH$ tại $H$, có $\widehat{BOH} = 30^\circ$):}
+  $$x_B = HB = OB \cdot \sin 30^\circ = 15 \cdot \dfrac{1}{2} = \dfrac{15}{2} = 7{,}5,$$
+  $$y_B = OH = OB \cdot \cos 30^\circ = 15 \cdot \dfrac{\sqrt{3}}{2} = \dfrac{15\sqrt{3}}{2} \approx 12{,}99.$$
+  \item \textbf{Cách 2 (Kiểm tra bằng góc phụ $\widehat{BOx} = 90^\circ - 30^\circ = 60^\circ$):}
+  Xét tam giác vuông $OBK$ tại $K$:
+  $$x_B = OK = OB \cdot \cos 60^\circ = 15 \cdot \dfrac{1}{2} = \dfrac{15}{2}, \qquad y_B = KB = OB \cdot \sin 60^\circ = 15 \cdot \dfrac{\sqrt{3}}{2} = \dfrac{15\sqrt{3}}{2}.$$
+\end{itemize}
+Vậy tọa độ điểm $B$ là:
+$$B\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 0\right).$$
+
+\stepbox{Bước 3.}{Tính tọa độ vectơ $\overrightarrow{AB}$ và độ dài sợi dây cáp $AB$}
+Áp dụng công thức $\overrightarrow{AB} = (x_B - x_A;\; y_B - y_A;\; z_B - z_A)$:
+$$\overrightarrow{AB} = \left(\dfrac{15}{2} - 0;\; \dfrac{15\sqrt{3}}{2} - 0;\; 0 - 10\right) = \left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; -10\right).$$
+Do đó, độ dài thực tế của sợi dây cáp $AB$ là:
+$$AB = \left|\overrightarrow{AB}\right| = \sqrt{\left(\dfrac{15}{2}\right)^2 + \left(\dfrac{15\sqrt{3}}{2}\right)^2 + (-10)^2} = \sqrt{\dfrac{225 + 675}{4} + 100} = \sqrt{225 + 100} = \sqrt{325} = 5\sqrt{13} \approx 18{,}03\text{ m}.$$
+
+\stepbox{Bước 4.}{Tính giá trị biểu thức $T = a\sqrt{3} + b + c$}
+Từ kết quả Bước 3, ta có $a = \dfrac{15}{2}$, $b = \dfrac{15\sqrt{3}}{2}$, $c = -10$. Thay vào biểu thức $T$:
+$$T = a\sqrt{3} + b + c = \dfrac{15}{2}\sqrt{3} + \dfrac{15\sqrt{3}}{2} + (-10) = 15\sqrt{3} - 10 \approx 15{,}98.$$
+
+\vspace{4pt}
+
+% ==================== BẢNG TỔNG KẾT ====================
+\begin{center}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}p{0.26\textwidth} p{0.38\textwidth} p{0.26\textwidth}@{}}
+    \toprule
+    \textbf{Đại lượng} & \textbf{Giá trị chính xác} & \textbf{Giá trị xấp xỉ} \\
+    \midrule
+    Tọa độ điểm $A$ & $A(0;\, 0;\, 10)$ & $(0;\, 0;\, 10)$ \\
+    Tọa độ điểm $B$ & $B\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; 0\right)$ & $(7{,}50;\, 12{,}99;\, 0)$ \\[4pt]
+    Vectơ $\overrightarrow{AB} = (a;\, b;\, c)$ & $\left(\dfrac{15}{2};\; \dfrac{15\sqrt{3}}{2};\; -10\right)$ & $(7{,}50;\, 12{,}99;\, -10)$ \\[4pt]
+    Độ dài dây cáp $AB$ & $5\sqrt{13}\text{ m}$ & $18{,}03\text{ m}$ \\
+    Biểu thức $T = a\sqrt{3} + b + c$ & $15\sqrt{3} - 10$ & $15{,}981$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\vspace{4pt}
+
+% ==================== SAI LẦM THƯỜNG GẶP ====================
+\noindent\fcolorbox{amber}{amberbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \vspace{3pt}%
+    \textbf{\textcolor{amber}{Lưu ý tránh sai lầm thường gặp:}}
+    \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=3pt]
+      \item \textbf{Nhầm $\sin$ và $\cos$:} Đề bài cho góc hợp với trục $Oy$ ($\widehat{BOy} = 30^\circ$), nên tung độ $y_B$ dùng $\cos 30^\circ$ (cạnh kề), còn hoành độ $x_B$ dùng $\sin 30^\circ$ (cạnh đối) hoặc $\cos 60^\circ$.
+      \item \textbf{Nhầm dấu cao độ $c$:} Vectơ $\overrightarrow{AB}$ hướng từ trên đỉnh $A(0;\,0;\,10)$ xuống mặt đất $B(x_B;\,y_B;\,0)$ nên $c = z_B - z_A = 0 - 10 = -10$ (nhiều bạn lấy nhầm $z_A - z_B = +10$).
+      \item \textbf{Mẹo tự kiểm tra trực quan:} Mở tab \textit{Mặt sàn $(Oxy)$} trên Web mô phỏng 3D và nhấn nút \textit{Đổi góc phụ} để thấy ngay sự hoán đổi $x_B \leftrightarrow y_B$ khi đổi $30^\circ \leftrightarrow 60^\circ$.
+    \end{itemize}%
+    \vspace{2pt}%
+  }%
+}
+
+\end{document}
