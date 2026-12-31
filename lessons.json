@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-31_Toi_Uu_The_Tich_Hop_Lang_Tru_Tam_Giac_Deu",
+    "title": "Ứng dụng đạo hàm: Tối ưu thể tích hộp lăng trụ tam giác đều không nắp",
+    "date": "2026-12-31",
+    "summary": "Ứng dụng đạo hàm khảo sát thể tích V(x) = x(6 - x)² khi cắt 3 góc tấm tôn tam giác đều cạnh 12 dm để gập thành hộp lăng trụ đứng tam giác đều không nắp đạt dung tích lớn nhất 32 lít tại x = 2 dm.",
+    "path": "./2026-12-31_Toi_Uu_The_Tich_Hop_Lang_Tru_Tam_Giac_Deu/index.html",
+    "pdf": "./2026-12-31_Toi_Uu_The_Tich_Hop_Lang_Tru_Tam_Giac_Deu/phieu_hoc_tap.pdf"
+  },
+  {
+    "id": "2026-12-31_Toi_Uu_Chi_Phi_Tram_Chia_Nuoc_Hinh_Chu_Y",
+    "title": "Ứng dụng đạo hàm: Tối ưu chi phí trạm chia nước và đường ống chữ Y",
+    "date": "2026-12-31",
+    "summary": "Ứng dụng đạo hàm khảo sát hàm chi phí C(x) = 96 - 6x + 10√(x² + 144) của mạng đường ống chữ Y nối nhà máy nước A với hai khu dân cư B, C, tìm vị trí trạm chia nước tối ưu PM = 9 km đạt chi phí nhỏ nhất 192 tỉ đồng và điều kiện suy biến về mạng chữ V.",
+    "path": "./2026-12-31_Toi_Uu_Chi_Phi_Tram_Chia_Nuoc_Hinh_Chu_Y/index.html",
+    "pdf": "./2026-12-31_Toi_Uu_Chi_Phi_Tram_Chia_Nuoc_Hinh_Chu_Y/phieu_hoc_tap.pdf"
+  },
+  {
     "id": "2026-12-31_Ung_Dung_Tich_Phan_The_Tich_Bon_Nuoc_Hinh_Cau",
     "title": "Ứng dụng tích phân: Thể tích nước và tốc độ dâng mực nước trong bồn hình cầu",
     "date": "2026-12-31",

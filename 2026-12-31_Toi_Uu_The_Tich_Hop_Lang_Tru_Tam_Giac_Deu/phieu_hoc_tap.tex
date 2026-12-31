@@ -1,0 +1,148 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\geometry{top=1.6cm,bottom=1.8cm,left=1.8cm,right=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\definecolor{primary}{RGB}{15,76,129}
+\definecolor{accent}{RGB}{13,148,136}
+\definecolor{lightbg}{RGB}{241,245,249}
+
+\newcommand{\sectionbar}[1]{%
+  \vspace{8pt}
+  {\colorbox{primary}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\large #1}}}%
+  \vspace{4pt}
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{primary}\bfseries\Large PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}\\[4pt]
+  {\bfseries\large CHUYÊN ĐỀ: ỨNG DỤNG ĐẠO HÀM}\\[2pt]
+  {\color{accent}\bfseries\large TỐI ƯU THỂ TÍCH HỘP LĂNG TRỤ TAM GIÁC ĐỀU KHÔNG NẮP}\\[6pt]
+  \begin{tabularx}{\linewidth}{|X|p{4cm}|}
+    \hline
+    Họ và tên học sinh: \dotfill & Lớp: \dotfill \\
+    \hline
+  \end{tabularx}
+\end{center}
+
+\sectionbar{I. TÓM TẮT LÝ THUYẾT TRỌNG TÂM}
+
+\textbf{1. Quy trình giải bài toán tối ưu hóa thực tế bằng đạo hàm}
+\begin{enumerate}[leftmargin=18pt,itemsep=2pt]
+  \item Chọn biến số $x$ (kèm đơn vị) và xác định chính xác tập xác định thực tế $D$ của $x$.
+  \item Biểu diễn đại lượng cần tối ưu thành một hàm số $y = f(x)$ xác định và liên tục trên $D$.
+  \item Tính đạo hàm $f'(x)$, tìm các điểm tới hạn $x_0 \in D$ sao cho $f'(x_0) = 0$ (hoặc $f'(x_0)$ không xác định).
+  \item Lập bảng biến thiên (hoặc xét dấu $f'(x)$) để suy ra giá trị lớn nhất, giá trị nhỏ nhất của $f(x)$ trên $D$ và kết luận theo yêu cầu bài toán.
+\end{enumerate}
+
+\textbf{2. Công thức hình học lăng trụ đứng tam giác đều}
+Với lăng trụ đứng tam giác đều có cạnh đáy $b$ và chiều cao $h$:
+\begin{itemize}[leftmargin=18pt,itemsep=2pt]
+  \item Diện tích đáy: $S_{\text{đáy}} = \dfrac{b^2\sqrt{3}}{4}$. \qquad Diện tích xung quanh: $S_{\text{xq}} = 3bh$.
+  \item Thể tích khối lăng trụ: $V = S_{\text{đáy}} \cdot h = \dfrac{b^2\sqrt{3}}{4} \cdot h$.
+  \item Khi cắt góc tam giác đều (góc $60^\circ$) theo hai đường vuông góc với hai cạnh tại khoảng cách $x$ từ đỉnh, tia phân giác chia góc thành hai góc $30^\circ$, nên chiều cao gập lên là $h = x\tan 30^\circ = \dfrac{x\sqrt{3}}{3}$.
+\end{itemize}
+
+\sectionbar{II. VÍ DỤ MINH HỌA CÓ LỜI GIẢI}
+
+\textbf{Ví dụ.} Một học sinh có tấm bìa hình tam giác đều cạnh $6\text{ dm}$. Tại mỗi đỉnh, em lấy hai điểm trên hai cạnh kề nhau cùng cách đỉnh một đoạn $x$ ($0 < x < 3$, đơn vị $\text{dm}$), rồi kẻ hai đường thẳng vuông góc với hai cạnh đó cắt nhau tại một điểm bên trong tam giác để cắt bỏ ba tứ giác ở ba góc. Gập phần còn lại theo ba đoạn nối ba giao điểm ta được một chiếc hộp hình lăng trụ đứng tam giác đều không nắp. Tìm $x$ để thể tích chiếc hộp lớn nhất và tính giá trị thể tích lớn nhất đó.
+
+\textbf{Lời giải.}
+\begin{itemize}[leftmargin=18pt,itemsep=3pt]
+  \item Xét tại đỉnh $A$: lấy $M_1 \in AB$, $N_1 \in AC$ với $AM_1 = AN_1 = x$ ($0 < x < 3$). Hai đường vuông góc cắt nhau tại $I_1$. Do $\triangle AM_1I_1 = \triangle AN_1I_1$ (cạnh huyền -- cạnh góc vuông) nên $AI_1$ là tia phân giác góc $\widehat{A} = 60^\circ$, suy ra $\widehat{M_1 A I_1} = 30^\circ$.
+  \item Chiều cao của hộp là $h = M_1I_1 = x\tan 30^\circ = \dfrac{x}{\sqrt{3}} = \dfrac{x\sqrt{3}}{3}\text{ (dm)}$.
+  \item Cạnh đáy tam giác đều $I_1I_2I_3$ bằng $b = M_1M_2 = 6 - 2x\text{ (dm)}$.
+  \item Diện tích đáy: $S_{\text{đáy}} = \dfrac{\sqrt{3}}{4}(6 - 2x)^2 = \sqrt{3}(3 - x)^2\text{ (dm}^2\text{)}$.
+  \item Thể tích chiếc hộp theo $x$:
+  \[
+    V(x) = S_{\text{đáy}} \cdot h = \sqrt{3}(3 - x)^2 \cdot \dfrac{x}{\sqrt{3}} = x(3 - x)^2 = x^3 - 6x^2 + 9x\text{ (dm}^3\text{)}, \quad x \in (0; 3).
+  \]
+  \item Tính đạo hàm: $V'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$.
+  \item Trên khoảng $(0; 3)$, $V'(x) = 0 \iff x = 1$. Ta có $V'(x) > 0$ trên $(0; 1)$ và $V'(x) < 0$ trên $(1; 3)$.
+  \item Do đó hàm số $V(x)$ đạt giá trị lớn nhất trên $(0; 3)$ tại $x = 1\text{ dm}$, với
+  \[
+    V_{\max} = V(1) = 1 \cdot (3 - 1)^2 = 4\text{ (dm}^3\text{)} = 4\text{ lít}.
+  \]
+\end{itemize}
+
+\sectionbar{III. BÀI TẬP LUYỆN TẬP}
+
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\textbf{Đề bài toán thực tế:} Một xưởng cơ khí có một tấm tôn hình tam giác đều $ABC$ cạnh bằng $12\text{ dm}$. Để chế tạo một khay đựng nước hình lăng trụ đứng tam giác đều không nắp, người thợ cắt bỏ ba tứ giác giống nhau ở ba góc của tấm tôn rồi gập các cạnh lên. Cụ thể, tại đỉnh $A$, lấy hai điểm $M_1 \in AB$, $N_1 \in AC$ sao cho $AM_1 = AN_1 = x$ ($0 < x < 6$, đơn vị $\text{dm}$), kẻ đường thẳng vuông góc với $AB$ tại $M_1$ và đường thẳng vuông góc với $AC$ tại $N_1$ cắt nhau tại $I_1$; thực hiện tương tự tại hai đỉnh $B, C$ để được $I_2, I_3$. Phần cắt bỏ là ba tứ giác $AM_1I_1N_1$, $BM_2I_2N_2$, $CM_3I_3N_3$. Gập theo ba đoạn $I_1I_2$, $I_2I_3$, $I_3I_1$ ta được chiếc hộp hình lăng trụ đứng tam giác đều không nắp có đáy là $\triangle I_1I_2I_3$.
+}}
+
+\vspace{6pt}
+\textbf{PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn (4 câu, mỗi câu 1,0 điểm)}
+
+\textbf{Câu 1.} Theo giả thiết bài toán trên (tấm tôn tam giác đều cạnh $12\text{ dm}$, cắt tại mỗi góc đoạn dài $x\text{ dm}$ với $0 < x < 6$), chiều cao $h$ và cạnh đáy $b$ của hộp lăng trụ đứng tam giác đều là:
+
+\begin{tabularx}{\linewidth}{XX}
+  \textbf{A.} $h = x\sqrt{3}$, $b = 12 - 2x$ & \textbf{B.} $h = \dfrac{x\sqrt{3}}{3}$, $b = 12 - 2x$ \\[6pt]
+  \textbf{C.} $h = \dfrac{x}{2}$, $b = 12 - x$ & \textbf{D.} $h = \dfrac{x\sqrt{3}}{3}$, $b = 12 - x$
+\end{tabularx}
+
+\vspace{4pt}
+\textbf{Câu 2.} Hàm số biểu thị thể tích $V(x)$ (đơn vị: $\text{dm}^3$) của chiếc hộp lăng trụ theo $x \in (0; 6)$ là:
+
+\begin{tabularx}{\linewidth}{XX}
+  \textbf{A.} $V(x) = x(6 - x)^2$ & \textbf{B.} $V(x) = \dfrac{1}{2}x(12 - 2x)^2$ \\[6pt]
+  \textbf{C.} $V(x) = \sqrt{3}\,x(6 - x)^2$ & \textbf{D.} $V(x) = x^2(6 - x)$
+\end{tabularx}
+
+\vspace{4pt}
+\textbf{Câu 3.} Giá trị của $x$ để thể tích chiếc hộp đạt lớn nhất và thể tích lớn nhất đó lần lượt là:
+
+\begin{tabularx}{\linewidth}{XX}
+  \textbf{A.} $x = 3\text{ dm}$ và $V_{\max} = 27\text{ dm}^3$ & \textbf{B.} $x = 4\text{ dm}$ và $V_{\max} = 16\text{ dm}^3$ \\[6pt]
+  \textbf{C.} $x = 2\text{ dm}$ và $V_{\max} = 32\text{ dm}^3$ & \textbf{D.} $x = 1\text{ dm}$ và $V_{\max} = 25\text{ dm}^3$
+\end{tabularx}
+
+\vspace{4pt}
+\textbf{Câu 4.} Mở rộng bài toán cho một tấm tôn hình tam giác đều cạnh $a$ (đơn vị: $\text{dm}$, $a > 0$) được cắt gập theo cùng cách trên. Khi thể tích chiếc hộp đạt giá trị lớn nhất thì tỉ số giữa diện tích tôn bị cắt bỏ và diện tích tấm tôn ban đầu bằng:
+
+\begin{tabularx}{\linewidth}{XXXX}
+  \textbf{A.} $\dfrac{1}{4}$ & \textbf{B.} $\dfrac{1}{6}$ & \textbf{C.} $\dfrac{1}{12}$ & \textbf{D.} $\dfrac{1}{9}$
+\end{tabularx}
+
+\vspace{8pt}
+\textbf{PHẦN 2. Câu trắc nghiệm đúng sai (tối đa 4,0 điểm)}
+
+\textbf{Câu 5.} Xét bài toán gốc với tấm tôn tam giác đều cạnh $12\text{ dm}$ và $x \in (0; 6)$ ($\text{dm}$). Xét tính đúng hoặc sai của mỗi mệnh đề sau:
+\begin{enumerate}[label=\textbf{\alph*)},leftmargin=22pt,itemsep=4pt]
+  \item Đạo hàm của hàm thể tích là $V'(x) = 3(x - 2)(x - 6)$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Thể tích chiếc hộp tăng khi $x$ tăng trên khoảng $(0; 3)$. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Khi thể tích chiếc hộp đạt lớn nhất thì diện tích xung quanh bằng diện tích mặt đáy của chiếc hộp. \hfill $\square$ Đúng \quad $\square$ Sai
+  \item Nếu người thợ muốn chiếc hộp có thể tích ít nhất $25\text{ dm}^3$ thì phải chọn $x \in [1; 4]$. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\vspace{8pt}
+\textbf{PHẦN 3. Câu trắc nghiệm trả lời ngắn (2,0 điểm)}
+
+\textbf{Câu 6.} Xưởng cơ khí dùng tấm tôn trên (cạnh $12\text{ dm}$) để gập thành chiếc hộp có thể tích lớn nhất ($32\text{ dm}^3$), sau đó sơn phủ toàn bộ \textbf{mặt trong} của chiếc hộp (gồm mặt đáy và $3$ mặt xung quanh, không tính nắp và bỏ qua độ dày tôn). Biết chi phí sơn là $50\,000$ đồng cho mỗi $\text{dm}^2$ và $\sqrt{3} \approx 1{,}732$. Tính tổng chi phí sơn mặt trong chiếc hộp (đơn vị: nghìn đồng, làm tròn đến hàng đơn vị).
+
+\vspace{6pt}
+\textbf{Trả lời:} \rule{5cm}{0.4pt}
+
+\vspace{10pt}
+\begin{center}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{Câu 1} & \textbf{Câu 2} & \textbf{Câu 3} & \textbf{Câu 4} & \textbf{Câu 5a} & \textbf{Câu 5b} & \textbf{Câu 5c} & \textbf{Câu 5d} & \textbf{Câu 6} \\
+    \hline
+    \phantom{AAA} & \phantom{AAA} & \phantom{AAA} & \phantom{AAA} & \phantom{Đúng} & \phantom{Đúng} & \phantom{Đúng} & \phantom{Đúng} & \phantom{000000} \\[6pt]
+    \hline
+  \end{tabular}
+\end{center}
+
+\end{document}

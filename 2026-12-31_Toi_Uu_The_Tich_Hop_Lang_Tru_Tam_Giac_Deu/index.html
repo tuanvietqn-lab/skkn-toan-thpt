@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tối ưu thể tích hộp lăng trụ tam giác đều không nắp | Toán 12</title>
+  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #07101f;
+      --card: #0f1b30;
+      --card2: #13223b;
+      --border: #253654;
+      --text: #e8eef8;
+      --muted: #9ab0ce;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at top right, #132544 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      line-height: 1.58;
+    }
+    mjx-container{margin:0 2px !important;vertical-align:baseline !important;}
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(16,185,129,0.14));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 { margin: 0 0 6px; font-size: clamp(1.32rem, 2.7vw, 1.95rem); line-height: 1.25; }
+    header p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .problem-box {
+      background: linear-gradient(180deg, rgba(245,158,11,0.1), rgba(15,27,48,0.96));
+      border: 1px solid rgba(245,158,11,0.45);
+      border-left: 5px solid var(--amber);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .problem-box h2 { margin: 0 0 8px; font-size: 1.05rem; color: #fcd34d; }
+    .problem-box p { margin: 0; font-size: 0.98rem; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+    section.card > h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .canvas-panel {
+      background: #0b1324;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .canvas-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas { width: 100%; height: 320px; display: block; border-radius: 8px; }
+    .controls {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .slider-wrap { flex: 1 1 260px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      color: #fff;
+      background: #1e293b;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+    .btn-primary:hover { background: linear-gradient(135deg, #0369a1, #0284c7); }
+    .btn-accent { background: linear-gradient(135deg, #059669, #10b981); }
+    .btn-accent:hover { background: linear-gradient(135deg, #047857, #059669); }
+    .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); color: #07101f; }
+    .btn-outline { background: #0f172a; border-color: #334155; color: var(--text); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .stat {
+      background: #0b1324;
+      border: 1px solid #263855;
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+    .stat .label { font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
+    .stat .val { font-size: 1.04rem; font-weight: 700; color: #f8fafc; }
+    .stat .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .stat.highlight { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.08); }
+    .stat.optimal { border-color: rgba(245,158,11,0.75); box-shadow: 0 0 0 1px rgba(245,158,11,0.28) inset; }
+    .balance-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.25);
+      font-size: 0.89rem;
+      color: #dbeafe;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .video-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .video-tab {
+      flex: 1 1 210px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1324;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .video-tab.active {
+      background: linear-gradient(135deg, rgba(14,165,233,0.25), rgba(16,185,129,0.2));
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .video-util {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .docs-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .docs-bar .btn { flex: 1 1 250px; padding: 12px 16px; }
+    .student-info {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1324;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .field input[type="text"]:focus { outline: none; border-color: var(--primary); }
+    .part-title {
+      margin: 18px 0 10px;
+      padding: 6px 12px;
+      border-left: 4px solid var(--primary);
+      background: rgba(56,189,248,0.09);
+      border-radius: 0 8px 8px 0;
+      font-weight: 700;
+      color: #bae6fd;
+      font-size: 0.96rem;
+    }
+    .q-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+    .q-stem { margin: 0 0 10px; font-size: 0.96rem; }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: #0b1324;
+      border: 1px solid #2b3f5f;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+    .opt-label:hover { border-color: var(--primary); }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-top: 1px dashed #2d4263;
+      font-size: 0.94rem;
+    }
+    .tf-row:first-of-type { border-top: none; }
+    .tf-text { flex: 1 1 320px; }
+    .tf-choices { display: flex; gap: 10px; }
+    .tf-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: #0b1324;
+      border: 1px solid #2b3f5f;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .short-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1324;
+      color: #fff;
+      font-size: 1rem;
+    }
+    #submitBtn { width: 100%; padding: 13px 18px; font-size: 1rem; margin-top: 8px; }
+    #resultBox {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0b1324;
+      border: 1px solid #334155;
+    }
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(14,165,233,0.16));
+      border: 1px solid rgba(16,185,129,0.45);
+      margin-bottom: 12px;
+    }
+    .score-big { font-size: 1.5rem; font-weight: 800; color: #6ee7b7; }
+    .detail-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+    .detail-list li {
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #13223b;
+      font-size: 0.91rem;
+      border-left: 4px solid #64748b;
+    }
+    .detail-list li.ok { border-left-color: var(--accent); }
+    .detail-list li.bad { border-left-color: var(--rose); }
+    #solutionUnlockBox {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(245,158,11,0.12));
+      border: 1px solid rgba(16,185,129,0.5);
+      text-align: center;
+    }
+    #solutionUnlockBox p { margin: 0 0 10px; font-weight: 600; color: #a7f3d0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 10px; }
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      canvas { height: 290px; }
+      .opt-grid, .student-info { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .container { padding: 14px 11px 36px; }
+      section.card { padding: 15px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Toán 12 · GDPT 2018 · Ứng dụng đạo hàm</div>
+      <h1>Tối ưu thể tích hộp lăng trụ tam giác đều không nắp</h1>
+      <p>Khảo sát hình học tấm tôn cắt góc, mô hình hộp lăng trụ 3D và đồ thị thể tích $V(x) = x(6 - x)^2$ theo thời gian thực.</p>
+    </header>
+
+    <div class="problem-box">
+      <h2>📌 ĐỀ BÀI TOÁN THỰC TẾ</h2>
+      <p>
+        Một xưởng cơ khí có một tấm tôn hình tam giác đều $ABC$ cạnh bằng $12\text{ dm}$. Để chế tạo một khay đựng nước hình lăng trụ đứng tam giác đều không nắp, người thợ cắt bỏ ba tứ giác giống nhau ở ba góc của tấm tôn rồi gập các cạnh lên. Cụ thể, tại đỉnh $A$, lấy hai điểm $M_1 \in AB$, $N_1 \in AC$ sao cho $AM_1 = AN_1 = x$ ($0 &lt; x &lt; 6$, đơn vị $\text{dm}$), kẻ đường thẳng vuông góc với $AB$ tại $M_1$ và đường thẳng vuông góc với $AC$ tại $N_1$ cắt nhau tại $I_1$; thực hiện tương tự tại hai đỉnh $B, C$ để được $I_2, I_3$. Phần cắt bỏ là ba tứ giác $AM_1I_1N_1$, $BM_2I_2N_2$, $CM_3I_3N_3$. Gập theo ba đoạn $I_1I_2$, $I_2I_3$, $I_3I_1$ ta được chiếc hộp hình lăng trụ đứng tam giác đều không nắp có đáy là tam giác đều $I_1I_2I_3$. Hỏi phải chọn $x$ bằng bao nhiêu để thể tích chiếc hộp lớn nhất và giá trị thể tích lớn nhất đó bằng bao nhiêu?
+      </p>
+    </div>
+
+    <!-- MỤC 1: MÔ PHỎNG TƯƠNG TÁC -->
+    <section class="card">
+      <h2>📐 1. Mô phỏng tương tác &amp; Đồ thị biến thiên đồng bộ</h2>
+
+      <div class="sim-grid">
+        <div class="canvas-panel">
+          <div class="canvas-title">
+            <span>Tấm tôn tam giác đều $ABC$ &amp; Hộp gập 3D</span>
+            <span id="stateChip" style="color:#7dd3fc;">Đang khảo sát</span>
+          </div>
+          <canvas id="geoCanvas" aria-label="Mô phỏng hình học cắt tấm tôn tam giác đều và hộp lăng trụ 3D"></canvas>
+        </div>
+        <div class="canvas-panel">
+          <div class="canvas-title">
+            <span>Đồ thị thể tích $V(x) = x(6 - x)^2$ trên $[0; 6]$</span>
+            <span style="color:#fcd34d;">Cực đại: $(2; 32)$</span>
+          </div>
+          <canvas id="graphCanvas" aria-label="Đồ thị biến thiên thể tích V(x)"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-wrap">
+          <div class="slider-label">
+            <label for="xSlider">Độ dài đoạn cắt góc $x = AM_1$ ($\text{dm}$):</label>
+            <strong id="xReadout" style="color:#38bdf8;">1.20 dm</strong>
+          </div>
+          <input type="range" id="xSlider" min="0.10" max="5.90" step="0.05" value="1.20">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="playPauseBtn">▶ Phát tự động</button>
+          <button type="button" class="btn btn-amber" id="optBtn">🎯 Đặt tối ưu ($x = 2$)</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="label">Đoạn cắt $x$</div>
+          <div class="val" id="mX">1.20 dm</div>
+          <div class="sub">$0 &lt; x &lt; 6$</div>
+        </div>
+        <div class="stat">
+          <div class="label">Cạnh đáy $b = 12 - 2x$</div>
+          <div class="val" id="mB">9.60 dm</div>
+          <div class="sub">$\triangle I_1I_2I_3$ đều</div>
+        </div>
+        <div class="stat">
+          <div class="label">Chiều cao $h = \frac{x\sqrt{3}}{3}$</div>
+          <div class="val" id="mH">0.69 dm</div>
+          <div class="sub">$x\tan 30^\circ$</div>
+        </div>
+        <div class="stat highlight" id="vCard">
+          <div class="label">Thể tích $V(x)$</div>
+          <div class="val" id="mV">27.65 dm³</div>
+          <div class="sub" id="mVpct">86.4% tối đa</div>
+        </div>
+        <div class="stat">
+          <div class="label">Đạo hàm $V'(x)$</div>
+          <div class="val" id="mVp">11.52</div>
+          <div class="sub" id="mTrend">Đồng biến</div>
+        </div>
+        <div class="stat">
+          <div class="label">Tôn cắt bỏ $S_{\text{cắt}}$</div>
+          <div class="val" id="mCut">2.49 dm²</div>
+          <div class="sub" id="mCutPct">4.0% tấm gốc</div>
+        </div>
+      </div>
+      <div class="balance-note" id="balanceNote">
+        <span>Diện tích đáy: <strong id="mSb">39.91 dm²</strong></span>
+        <span>Diện tích xung quanh: <strong id="mSxq">19.95 dm²</strong></span>
+        <span>Tổng diện tích mặt trong: <strong id="mSin">59.86 dm²</strong></span>
+      </div>
+    </section>
+
+    <!-- MỤC 2: VIDEO BÀI GIẢNG MOTION GRAPHIC -->
+    <section class="card">
+      <h2>🎬 2. Video Bài giảng Motion Graphic tương tác</h2>
+      <div class="video-tabs">
+        <button type="button" class="video-tab active" onclick="switchVideoTab('./de_bai.html', this)">🎬 Video Minh họa Đề bài</button>
+        <button type="button" class="video-tab" onclick="switchVideoTab('./loi_giai.html', this)">🧮 Video Lời giải chi tiết</button>
+      </div>
+      <div class="video-frame-wrap" style="width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #334155; background: #0b1324;">
+        <iframe id="videoFrame" src="./de_bai.html" title="Video bài giảng Motion Graphic có tiếng" scrolling="no" style="display: block; width: 100%; height: 680px; border: 0; overflow: hidden;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="video-util">
+        <span>Chọn tab Đề bài hoặc Lời giải, sau đó bấm Phát Video và chọn giọng Cô giáo / Thầy giáo để nghe giảng.</span>
+        <a id="openVideoTab" class="btn btn-primary" href="./de_bai.html" target="_blank" rel="noopener">⛶ Mở video ở tab mới</a>
+      </div>
+    </section>
+
+    <!-- MỤC 3: PHIẾU HỌC TẬP & NỘP BÀI GOOGLE FORM -->
+    <section class="card">
+      <h2>📝 3. Phiếu học tập &amp; Nộp bài tự động chấm điểm</h2>
+      <div class="docs-bar">
+        <a class="btn btn-primary" href="./phieu_hoc_tap.pdf" target="_blank" rel="noopener">📄 Xem &amp; Tải Phiếu học tập (.pdf)</a>
+        <a class="btn btn-accent" href="./loi_giai_mo_phong.pdf" target="_blank" rel="noopener">💡 Lời giải bài toán mô phỏng (.pdf)</a>
+      </div>
+
+      <form id="quizForm">
+        <input type="hidden" name="entry.980969918" value="2026-12-31_Toi_Uu_The_Tich_Hop_Lang_Tru_Tam_Giac_Deu">
+        <input type="hidden" id="entryTotalScore" name="entry.180077858" value="">
+
+        <div class="student-info">
+          <div class="field">
+            <label for="studentName">Họ và tên học sinh *</label>
+            <input type="text" id="studentName" name="entry.36965356" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp *</label>
+            <input type="text" id="studentClass" name="entry.100231852" placeholder="Ví dụ: 12A1" required>
+          </div>
+        </div>
+
+        <div class="part-title">PHẦN 1. Trắc nghiệm 4 lựa chọn (4 câu — mỗi câu đúng 1,0 điểm, tối đa 4,0 điểm)</div>
+
+        <div class="q-card">
+          <p class="q-stem"><strong>Câu 1.</strong> Theo giả thiết bài toán (tấm tôn tam giác đều cạnh $12\text{ dm}$, cắt tại mỗi góc đoạn dài $x\text{ dm}$ với $0 &lt; x &lt; 6$), chiều cao $h$ và cạnh đáy $b$ của hộp lăng trụ đứng tam giác đều là:</p>
+          <div class="opt-grid">
+            <label class="opt-label"><input type="radio" name="entry.963995213" value="A" required><span><strong>A.</strong> $h = x\sqrt{3}$, $b = 12 - 2x$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.963995213" value="B"><span><strong>B.</strong> $h = \frac{x\sqrt{3}}{3}$, $b = 12 - 2x$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.963995213" value="C"><span><strong>C.</strong> $h = \frac{x}{2}$, $b = 12 - x$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.963995213" value="D"><span><strong>D.</strong> $h = \frac{x\sqrt{3}}{3}$, $b = 12 - x$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <p class="q-stem"><strong>Câu 2.</strong> Hàm số biểu thị thể tích $V(x)$ (đơn vị: $\text{dm}^3$) của chiếc hộp lăng trụ theo $x \in (0; 6)$ là:</p>
+          <div class="opt-grid">
+            <label class="opt-label"><input type="radio" name="entry.630697823" value="A" required><span><strong>A.</strong> $V(x) = x(6 - x)^2$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.630697823" value="B"><span><strong>B.</strong> $V(x) = \frac{1}{2}x(12 - 2x)^2$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.630697823" value="C"><span><strong>C.</strong> $V(x) = \sqrt{3}\,x(6 - x)^2$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.630697823" value="D"><span><strong>D.</strong> $V(x) = x^2(6 - x)$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <p class="q-stem"><strong>Câu 3.</strong> Giá trị của $x$ để thể tích chiếc hộp đạt lớn nhất và thể tích lớn nhất đó lần lượt là:</p>
+          <div class="opt-grid">
+            <label class="opt-label"><input type="radio" name="entry.1812337632" value="A" required><span><strong>A.</strong> $x = 3\text{ dm}$ và $V_{\max} = 27\text{ dm}^3$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.1812337632" value="B"><span><strong>B.</strong> $x = 4\text{ dm}$ và $V_{\max} = 16\text{ dm}^3$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.1812337632" value="C"><span><strong>C.</strong> $x = 2\text{ dm}$ và $V_{\max} = 32\text{ dm}^3$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.1812337632" value="D"><span><strong>D.</strong> $x = 1\text{ dm}$ và $V_{\max} = 25\text{ dm}^3$</span></label>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <p class="q-stem"><strong>Câu 4.</strong> Mở rộng bài toán cho một tấm tôn hình tam giác đều cạnh $a$ (đơn vị: $\text{dm}$, $a &gt; 0$) được cắt gập theo cùng cách trên. Khi thể tích chiếc hộp đạt giá trị lớn nhất thì tỉ số giữa diện tích tôn bị cắt bỏ và diện tích tấm tôn ban đầu bằng:</p>
+          <div class="opt-grid">
+            <label class="opt-label"><input type="radio" name="entry.386971324" value="A" required><span><strong>A.</strong> $\frac{1}{4}$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.386971324" value="B"><span><strong>B.</strong> $\frac{1}{6}$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.386971324" value="C"><span><strong>C.</strong> $\frac{1}{12}$</span></label>
+            <label class="opt-label"><input type="radio" name="entry.386971324" value="D"><span><strong>D.</strong> $\frac{1}{9}$</span></label>
+          </div>
+        </div>
+
+        <div class="part-title">PHẦN 2. Trắc nghiệm Đúng / Sai (đúng 1 ý: 0,4đ · 2 ý: 1,0đ · 3 ý: 2,0đ · 4 ý: 4,0đ)</div>
+
+        <div class="q-card">
+          <p class="q-stem"><strong>Câu 5.</strong> Xét bài toán gốc với tấm tôn tam giác đều cạnh $12\text{ dm}$ và $x \in (0; 6)$ ($\text{dm}$). Chọn Đúng hoặc Sai cho mỗi mệnh đề:</p>
+          <div class="tf-row">
+            <span class="tf-text"><strong>a)</strong> Đạo hàm của hàm thể tích là $V'(x) = 3(x - 2)(x - 6)$.</span>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.242055718" value="Đúng" required>Đúng</label>
+              <label><input type="radio" name="entry.242055718" value="Sai">Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <span class="tf-text"><strong>b)</strong> Thể tích chiếc hộp tăng khi $x$ tăng trên khoảng $(0; 3)$.</span>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1875323159" value="Đúng" required>Đúng</label>
+              <label><input type="radio" name="entry.1875323159" value="Sai">Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <span class="tf-text"><strong>c)</strong> Khi thể tích chiếc hộp đạt lớn nhất thì diện tích xung quanh bằng diện tích mặt đáy của chiếc hộp.</span>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.337845801" value="Đúng" required>Đúng</label>
+              <label><input type="radio" name="entry.337845801" value="Sai">Sai</label>
+            </div>
+          </div>
+          <div class="tf-row">
+            <span class="tf-text"><strong>d)</strong> Nếu người thợ muốn chiếc hộp có thể tích ít nhất $25\text{ dm}^3$ thì phải chọn $x \in [1; 4]$.</span>
+            <div class="tf-choices">
+              <label><input type="radio" name="entry.1886196735" value="Đúng" required>Đúng</label>
+              <label><input type="radio" name="entry.1886196735" value="Sai">Sai</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="part-title">PHẦN 3. Trả lời ngắn (1 câu — đúng 2,0 điểm)</div>
+
+        <div class="q-card">
+          <p class="q-stem"><strong>Câu 6.</strong> Xưởng cơ khí dùng tấm tôn trên (cạnh $12\text{ dm}$) để gập thành chiếc hộp có thể tích lớn nhất ($32\text{ dm}^3$), sau đó sơn phủ toàn bộ <strong>mặt trong</strong> của chiếc hộp (gồm mặt đáy và $3$ mặt xung quanh, không tính nắp và bỏ qua độ dày tôn). Biết chi phí sơn là $50\,000$ đồng cho mỗi $\text{dm}^2$ và $\sqrt{3} \approx 1{,}732$. Tính tổng chi phí sơn mặt trong chiếc hộp (đơn vị: nghìn đồng, làm tròn đến hàng đơn vị).</p>
+          <input type="text" class="short-input" name="entry.296083013" placeholder="Nhập đáp số (ví dụ: 1234)" required>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-accent">🚀 Nộp bài &amp; Chấm điểm tự động</button>
+      </form>
+
+      <div id="resultBox"></div>
+
+      <div id="solutionUnlockBox" style="display: none;">
+        <p>🎉 Chúc mừng em đã hoàn thành nộp bài! Lời giải chi tiết 6 câu hỏi đã được mở khóa.</p>
+        <a class="btn btn-amber" href="./loi_giai_chi_tiet.pdf" target="_blank" rel="noopener">🔓 Tải Lời giải chi tiết (.pdf)</a>
+      </div>
+    </section>
+
+    <footer>Học liệu số Toán 12 — Chương trình GDPT 2018</footer>
+  </div>
+
+  <script>
+    // ---------- MÔ PHỎNG TƯƠNG TÁC ----------
+    const A = 12;
+    const SQRT3 = Math.sqrt(3);
+    const S0 = A * A * SQRT3 / 4; // 36 sqrt(3)
+    const V_MAX = 32;
+
+    const geoCanvas = document.getElementById('geoCanvas');
+    const graphCanvas = document.getElementById('graphCanvas');
+    const xSlider = document.getElementById('xSlider');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const optBtn = document.getElementById('optBtn');
+
+    let currentX = parseFloat(xSlider.value);
+    let playing = false;
+    let dir = 1;
+    let lastTs = 0;
+    let rafId = null;
+
+    function calc(x) {
+      const b = A - 2 * x;
+      const h = x / SQRT3;
+      const sBase = SQRT3 * (6 - x) * (6 - x);
+      const sLat = 3 * b * h;
+      const sIn = sBase + sLat;
+      const sCut = x * x * SQRT3;
+      const V = x * (6 - x) * (6 - x);
+      const Vp = 3 * (x - 2) * (x - 6);
+      return { x, b, h, sBase, sLat, sIn, sCut, V, Vp };
+    }
+
+    function fitCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(260, Math.floor(rect.width));
+      const h = Math.max(240, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawGeo(d) {
+      const { ctx, w, h } = fitCanvas(geoCanvas);
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle background grid
+      ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = 20; gx < w; gx += 24) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 20; gy < h; gy += 24) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      const isOpt = Math.abs(d.x - 2) < 0.06;
+
+      // Left zone: 2D equilateral triangle ABC
+      const leftW = w * 0.6;
+      const triH_math = A * SQRT3 / 2;
+      const scale = Math.min((leftW - 44) / A, (h - 56) / triH_math);
+      const cx = leftW * 0.5 + 4;
+      const baseY = h * 0.5 + triH_math * scale * 0.48;
+
+      const B = { x: cx - (A / 2) * scale, y: baseY };
+      const C = { x: cx + (A / 2) * scale, y: baseY };
+      const Av = { x: cx, y: baseY - triH_math * scale };
+
+      function lerp(p, q, t) { return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }; }
+      const t = d.x / A;
+
+      const M1 = lerp(Av, B, t), N1 = lerp(Av, C, t);
+      const M2 = lerp(B, Av, t), N2 = lerp(B, C, t);
+      const M3 = lerp(C, B, t), N3 = lerp(C, Av, t);
+
+      // Inward offset for I1, I2, I3: along unit bisector length = 2x/sqrt(3)
+      const bi = (2 * d.x / SQRT3) * scale;
+      const I1 = { x: Av.x, y: Av.y + bi };
+      const uB = { x: SQRT3 / 2, y: -0.5 };
+      const uC = { x: -SQRT3 / 2, y: -0.5 };
+      const I2 = { x: B.x + uB.x * bi, y: B.y + uB.y * bi };
+      const I3 = { x: C.x + uC.x * bi, y: C.y + uC.y * bi };
+
+      // Fill side wall rectangles
+      ctx.fillStyle = isOpt ? 'rgba(245,158,11,0.28)' : 'rgba(16,185,129,0.24)';
+      const drawPoly = (pts, fill, stroke, dash) => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) {
+          ctx.save();
+          if (dash) ctx.setLineDash(dash);
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = dash ? 1.4 : 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
+
+      drawPoly([M1, M2, I2, I1], isOpt ? 'rgba(245,158,11,0.25)' : 'rgba(16,185,129,0.22)', 'rgba(16,185,129,0.55)');
+      drawPoly([N2, M3, I3, I2], isOpt ? 'rgba(245,158,11,0.25)' : 'rgba(16,185,129,0.22)', 'rgba(16,185,129,0.55)');
+      drawPoly([N3, N1, I1, I3], isOpt ? 'rgba(245,158,11,0.25)' : 'rgba(16,185,129,0.22)', 'rgba(16,185,129,0.55)');
+
+      // Cut kites
+      drawPoly([Av, M1, I1, N1], 'rgba(251,113,133,0.32)', '#fb7185', [4, 3]);
+      drawPoly([B, M2, I2, N2], 'rgba(251,113,133,0.32)', '#fb7185', [4, 3]);
+      drawPoly([C, M3, I3, N3], 'rgba(251,113,133,0.32)', '#fb7185', [4, 3]);
+
+      // Inner base I1 I2 I3
+      drawPoly([I1, I2, I3], isOpt ? 'rgba(251,191,36,0.34)' : 'rgba(56,189,248,0.28)', isOpt ? '#fcd34d' : '#38bdf8');
+
+      // Outer triangle outline
+      drawPoly([Av, B, C], null, 'rgba(226,232,240,0.85)');
+
+      // Labels
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText('A', Av.x, Av.y - 10);
+      ctx.fillText('B', B.x - 10, B.y + 12);
+      ctx.fillText('C', C.x + 10, C.y + 12);
+
+      ctx.font = '600 11px Segoe UI, sans-serif';
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillText('I₁', I1.x, I1.y + 14);
+      ctx.fillText('I₂', I2.x + 10, I2.y - 4);
+      ctx.fillText('I₃', I3.x - 10, I3.y - 4);
+
+      ctx.fillStyle = '#fda4af';
+      ctx.fillText(`x=${d.x.toFixed(1)}`, (Av.x + M1.x) * 0.5 - 24, (Av.y + M1.y) * 0.5);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.fillText(`b=${d.b.toFixed(1)}`, (N2.x + M3.x) * 0.5, baseY + 18);
+
+      // Divider
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(leftW + 4, 16);
+      ctx.lineTo(leftW + 4, h - 16);
+      ctx.stroke();
+
+      // Right zone: 3D isometric preview of folded open prism
+      const rx = leftW + (w - leftW) * 0.5 + 4;
+      const maxBoxW = (w - leftW) - 38;
+      const s3 = maxBoxW / 12.2;
+      const pR = Math.max(0.15, d.b) * s3 * 0.62; // radius for equilateral triangle in iso
+      const ry = pR * 0.42;
+      const ph = Math.max(4, d.h * s3 * 1.45);
+      const baseCY = h * 0.69;
+
+      const angles = [Math.PI * 0.5, Math.PI * 1.1667, Math.PI * 1.8333]; // front vertex at bottom
+      const botPts = angles.map(a => ({ x: rx + Math.cos(a) * pR, y: baseCY + Math.sin(a) * ry }));
+      const topPts = botPts.map(p => ({ x: p.x, y: p.y - ph }));
+
+      // Back face slightly dimmer
+      drawPoly([botPts[1], botPts[2], topPts[2], topPts[1]], 'rgba(14,165,233,0.16)', 'rgba(125,211,252,0.45)');
+      // Base
+      drawPoly(botPts, isOpt ? 'rgba(245,158,11,0.34)' : 'rgba(56,189,248,0.26)', isOpt ? '#fcd34d' : '#38bdf8');
+      // Front-left face
+      drawPoly([botPts[0], botPts[1], topPts[1], topPts[0]], isOpt ? 'rgba(245,158,11,0.38)' : 'rgba(16,185,129,0.36)', isOpt ? '#fcd34d' : '#34d399');
+      // Front-right face
+      drawPoly([botPts[0], botPts[2], topPts[2], topPts[0]], isOpt ? 'rgba(217,119,6,0.30)' : 'rgba(5,150,105,0.28)', isOpt ? '#fbbf24' : '#10b981');
+      // Open top rim
+      drawPoly(topPts, null, '#e0f2fe');
+
+      ctx.fillStyle = isOpt ? '#fcd34d' : '#e2e8f0';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Hộp gập 3D (không nắp)', rx, 28);
+      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      ctx.fillStyle = isOpt ? '#fbbf24' : '#6ee7b7';
+      ctx.fillText(`V = ${d.V.toFixed(2)} dm³`, rx, h - 22);
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(`b = ${d.b.toFixed(2)} | h = ${d.h.toFixed(2)} dm`, rx, h - 40);
+    }
+
+    function drawGraph(d) {
+      const { ctx, w, h } = fitCanvas(graphCanvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 46, r: 22, t: 30, b: 38 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const xToPx = x => pad.l + (x / 6) * pw;
+      const yToPx = y => pad.t + ph - (y / 38) * ph;
+
+      // Grid
+      ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+      ctx.lineWidth = 1;
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      for (let gx = 0; gx <= 6; gx++) {
+        const px = xToPx(gx);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(String(gx), px, pad.t + ph + 16);
+      }
+      for (let gy = 0; gy <= 32; gy += 8) {
+        const py = yToPx(gy);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(String(gy), pad.l - 7, py + 4);
+      }
+
+      // Axes
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.textAlign = 'center';
+      ctx.fillText('x (dm)', pad.l + pw * 0.5, h - 6);
+      ctx.save();
+      ctx.translate(14, pad.t + ph * 0.5);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('V(x) (dm³)', 0, 0);
+      ctx.restore();
+
+      // Shaded area under curve up to currentX
+      ctx.beginPath();
+      ctx.moveTo(xToPx(0), yToPx(0));
+      for (let i = 0; i <= 120; i++) {
+        const xi = (d.x * i) / 120;
+        ctx.lineTo(xToPx(xi), yToPx(xi * (6 - xi) * (6 - xi)));
+      }
+      ctx.lineTo(xToPx(d.x), yToPx(0));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56,189,248,0.16)';
+      ctx.fill();
+
+      // Curve
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const xi = (6 * i) / 180;
+        const yi = xi * (6 - xi) * (6 - xi);
+        if (i === 0) ctx.moveTo(xToPx(xi), yToPx(yi));
+        else ctx.lineTo(xToPx(xi), yToPx(yi));
+      }
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Optimal dashed guide & marker (2, 32)
+      const ox = xToPx(2), oy = yToPx(32);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(245,158,11,0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ox, yToPx(0)); ctx.lineTo(ox, oy); ctx.lineTo(pad.l, oy); ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath(); ctx.arc(ox, oy, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b'; ctx.fill();
+      ctx.strokeStyle = '#07101f'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#fcd34d';
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      ctx.fillText('Max (2; 32)', ox + 8, oy - 6);
+
+      // Current point drop lines
+      const cx = xToPx(d.x), cy = yToPx(d.V);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = 'rgba(16,185,129,0.6)';
+      ctx.beginPath(); ctx.moveTo(cx, yToPx(0)); ctx.lineTo(cx, cy); ctx.lineTo(pad.l, cy); ctx.stroke();
+      ctx.restore();
+
+      // Tangent segment showing slope V'(x)
+      const dxSpan = 0.65;
+      const x1 = Math.max(0, d.x - dxSpan), y1 = d.V + d.Vp * (x1 - d.x);
+      const x2 = Math.min(6, d.x + dxSpan), y2 = d.V + d.Vp * (x2 - d.x);
+      const tanColor = Math.abs(d.Vp) < 0.9 ? '#f59e0b' : (d.Vp > 0 ? '#10b981' : '#fb7185');
+      ctx.beginPath();
+      ctx.moveTo(xToPx(x1), yToPx(y1));
+      ctx.lineTo(xToPx(x2), yToPx(y2));
+      ctx.strokeStyle = tanColor;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Current point dot
+      ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = tanColor; ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+
+      // Floating legend
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`Tiếp tuyến: hệ số góc V'(${d.x.toFixed(2)}) = ${d.Vp.toFixed(2)}`, w - pad.r, 17);
+    }
+
+    function updateUI() {
+      const d = calc(currentX);
+      const isOpt = Math.abs(d.x - 2) < 0.06;
+
+      xSlider.value = currentX.toFixed(2);
+      document.getElementById('xReadout').textContent = `${d.x.toFixed(2)} dm`;
+      document.getElementById('mX').textContent = `${d.x.toFixed(2)} dm`;
+      document.getElementById('mB').textContent = `${d.b.toFixed(2)} dm`;
+      document.getElementById('mH').textContent = `${d.h.toFixed(2)} dm`;
+      document.getElementById('mV').textContent = `${d.V.toFixed(2)} dm³`;
+      document.getElementById('mVpct').textContent = `${((d.V / V_MAX) * 100).toFixed(1)}% tối đa`;
+      document.getElementById('mVp').textContent = d.Vp.toFixed(2);
+      document.getElementById('mTrend').textContent = isOpt ? '⭐ Đạt cực đại' : (d.Vp > 0 ? '↗ Đồng biến' : '↘ Nghịch biến');
+      document.getElementById('mCut').textContent = `${d.sCut.toFixed(2)} dm²`;
+      document.getElementById('mCutPct').textContent = `${((d.sCut / S0) * 100).toFixed(1)}% tấm gốc`;
+      document.getElementById('mSb').textContent = `${d.sBase.toFixed(2)} dm²`;
+      document.getElementById('mSxq').textContent = `${d.sLat.toFixed(2)} dm²`;
+      document.getElementById('mSin').textContent = `${d.sIn.toFixed(2)} dm²`;
+
+      const vCard = document.getElementById('vCard');
+      const stateChip = document.getElementById('stateChip');
+      if (isOpt) {
+        vCard.classList.add('optimal');
+        stateChip.textContent = '★ Đạt thể tích tối ưu!';
+        stateChip.style.color = '#fcd34d';
+      } else {
+        vCard.classList.remove('optimal');
+        stateChip.textContent = d.Vp > 0 ? 'Đang tăng thể tích' : 'Đang giảm thể tích';
+        stateChip.style.color = d.Vp > 0 ? '#6ee7b7' : '#fda4af';
+      }
+
+      drawGeo(d);
+      drawGraph(d);
+    }
+
+    function stepAnim(ts) {
+      if (!playing) return;
+      if (!lastTs) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      currentX += dir * dt * 1.1;
+      if (currentX >= 5.8) { currentX = 5.8; dir = -1; }
+      if (currentX <= 0.2) { currentX = 0.2; dir = 1; }
+      updateUI();
+      rafId = requestAnimationFrame(stepAnim);
+    }
+
+    xSlider.addEventListener('input', () => {
+      currentX = parseFloat(xSlider.value);
+      updateUI();
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      playing = !playing;
+      playPauseBtn.textContent = playing ? '⏸ Tạm dừng' : '▶ Phát tự động';
+      if (playing) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(stepAnim);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+    });
+
+    optBtn.addEventListener('click', () => {
+      playing = false;
+      playPauseBtn.textContent = '▶ Phát tự động';
+      if (rafId) cancelAnimationFrame(rafId);
+      currentX = 2.00;
+      updateUI();
+    });
+
+    window.addEventListener('resize', updateUI);
+    updateUI();
+
+    // ---------- IFRAME TỰ ĐỘNG CO GIÃN KHÔNG THANH TRƯỢT ----------
+    const videoFrame = document.getElementById('videoFrame');
+    const openVideoTab = document.getElementById('openVideoTab');
+    let frameResizeObserver = null;
+
+    function syncVideoFrameHeight() {
+      try {
+        const doc = videoFrame.contentDocument || (videoFrame.contentWindow && videoFrame.contentWindow.document);
+        if (!doc || !doc.body) return;
+        doc.documentElement.style.overflow = 'hidden';
+        doc.body.style.overflow = 'hidden';
+        const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+        if (h > 100) videoFrame.style.height = h + 'px';
+      } catch (e) {}
+    }
+
+    videoFrame.addEventListener('load', () => {
+      if (frameResizeObserver) {
+        frameResizeObserver.disconnect();
+        frameResizeObserver = null;
+      }
+      syncVideoFrameHeight();
+      try {
+        const doc = videoFrame.contentDocument || (videoFrame.contentWindow && videoFrame.contentWindow.document);
+        if (doc && doc.body && typeof ResizeObserver !== 'undefined') {
+          frameResizeObserver = new ResizeObserver(() => syncVideoFrameHeight());
+          frameResizeObserver.observe(doc.body);
+        }
+      } catch (e) {}
+    });
+    window.addEventListener('resize', syncVideoFrameHeight);
+
+    function switchVideoTab(src, btnEl) {
+      document.querySelectorAll('.video-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      if (videoFrame.getAttribute('src') !== src) {
+        videoFrame.setAttribute('src', src);
+      } else {
+        syncVideoFrameHeight();
+      }
+      openVideoTab.setAttribute('href', src);
+    }
+
+    // ---------- CHẤM ĐIỂM & GỬI GOOGLE FORM ----------
+    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdFYziGDXiiON-hF0DSgGGlc1pxvgWKpb1h_HQfKkd_U2u8Pw/formResponse';
+    const ANSWER_KEY = {
+      q1: { name: 'entry.963995213', ans: 'B', label: 'Câu 1', note: '$h = x\\tan 30^\\circ = \\frac{x\\sqrt{3}}{3}$, cạnh đáy $b = 12 - 2x$.' },
+      q2: { name: 'entry.630697823', ans: 'A', label: 'Câu 2', note: '$V(x) = \\frac{\\sqrt{3}}{4}(12-2x)^2 \\cdot \\frac{x}{\\sqrt{3}} = x(6-x)^2$.' },
+      q3: { name: 'entry.1812337632', ans: 'C', label: 'Câu 3', note: '$V\'(x) = 3(x-2)(x-6)=0 \\implies x=2\\text{ dm}$, $V_{\\max}=32\\text{ dm}^3$.' },
+      q4: { name: 'entry.386971324', ans: 'D', label: 'Câu 4', note: '$x=\\frac{a}{6} \\implies \\frac{S_{\\text{cắt}}}{S_0}=\\frac{x^2\\sqrt{3}}{a^2\\sqrt{3}/4}=\\frac{1}{9}$.' },
+      tf: [
+        { name: 'entry.242055718', ans: 'Đúng', label: 'Câu 5a', note: '$V(x)=x^3-12x^2+36x \\implies V\'(x)=3(x-2)(x-6)$.' },
+        { name: 'entry.1875323159', ans: 'Sai', label: 'Câu 5b', note: '$V(x)$ chỉ đồng biến trên $(0;2)$ và nghịch biến trên $(2;3)$.' },
+        { name: 'entry.337845801', ans: 'Đúng', label: 'Câu 5c', note: 'Tại $x=2$: $S_{\\text{đáy}} = S_{\\text{xq}} = 16\\sqrt{3}\\text{ dm}^2$.' },
+        { name: 'entry.1886196735', ans: 'Sai', label: 'Câu 5d', note: '$V(4)=16 &lt; 25$; điều kiện đúng là $x \\in \\left[1; \\frac{11-\\sqrt{21}}{2}\\right]$.' }
+      ],
+      q6: { name: 'entry.296083013', ans: 2771, label: 'Câu 6', note: '$S_{\\text{trong}} = 32\\sqrt{3}\\text{ dm}^2$, chi phí $32\\sqrt{3}\\cdot 50 \\approx 2771$ nghìn đồng.' }
+    };
+    const TF_POINTS = [0, 0.4, 1.0, 2.0, 4.0];
+
+    const quizForm = document.getElementById('quizForm');
+    const resultBox = document.getElementById('resultBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const unlockBox = document.getElementById('solutionUnlockBox');
+
+    quizForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(quizForm);
+
+      // 1. Chấm điểm TRƯỚC khi gửi về Google Form
+      let p1 = 0;
+      const details = [];
+      ['q1', 'q2', 'q3', 'q4'].forEach(k => {
+        const item = ANSWER_KEY[k];
+        const picked = (formData.get(item.name) || '').trim();
+        const ok = picked === item.ans;
+        if (ok) p1 += 1.0;
+        details.push({
+          ok,
+          html: `<strong>${item.label}:</strong> Chọn <strong>${picked || '—'}</strong> · Đáp án đúng: <strong>${item.ans}</strong> — ${ok ? 'Đúng (+1,0đ)' : 'Sai (+0,0đ)'}. ${item.note}`
+        });
+      });
+
+      let tfRight = 0;
+      ANSWER_KEY.tf.forEach(item => {
+        const picked = (formData.get(item.name) || '').trim();
+        const ok = picked === item.ans;
+        if (ok) tfRight++;
+        details.push({
+          ok,
+          html: `<strong>${item.label}:</strong> Chọn <strong>${picked || '—'}</strong> · Đáp án: <strong>${item.ans}</strong> — ${ok ? 'Đúng' : 'Sai'}. ${item.note}`
+        });
+      });
+      const p2 = TF_POINTS[tfRight];
+
+      const rawQ6 = (formData.get(ANSWER_KEY.q6.name) || '').trim().replace(/\s+/g, '').replace(',', '.');
+      const valQ6 = parseFloat(rawQ6);
+      const q6Ok = !isNaN(valQ6) && Math.abs(valQ6 - ANSWER_KEY.q6.ans) <= 0.01;
+      const p3 = q6Ok ? 2.0 : 0.0;
+      details.push({
+        ok: q6Ok,
+        html: `<strong>Câu 6:</strong> Trả lời <strong>${formData.get(ANSWER_KEY.q6.name) || '—'}</strong> · Đáp án đúng: <strong>2771</strong> — ${q6Ok ? 'Đúng (+2,0đ)' : 'Sai (+0,0đ)'}. ${ANSWER_KEY.q6.note}`
+      });
+
+      const totalScore = p1 + p2 + p3;
+      const totalScoreStr = totalScore.toFixed(1);
+
+      // Gán tổng điểm vào input ẩn & formData trước khi đóng gói gửi POST
+      document.getElementById('entryTotalScore').value = totalScoreStr;
+      formData.set('entry.180077858', totalScoreStr);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Đang gửi bài và lưu điểm...';
+
+      let sentOk = false;
+      try {
+        const params = new URLSearchParams();
+        for (const [k, v] of formData.entries()) params.append(k, v);
+        await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: params });
+        sentOk = true;
+      } catch (err) {
+        sentOk = false;
+      }
+
+      const statusMsg = sentOk
+        ? '✅ Đã nộp bài thành công và gửi tổng điểm về hệ thống.'
+        : '⚠️ Không kết nối được máy chủ Google Form (kiểm tra mạng và bấm nộp lại). Điểm tự chấm bên dưới:';
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <div class="score-banner">
+          <div>
+            <div style="font-weight:700;margin-bottom:2px;">${statusMsg}</div>
+            <div style="font-size:0.9rem;color:#cbd5e1;">
+              Phần 1: <strong>${p1.toFixed(1)} / 4.0</strong>đ ·
+              Phần 2: <strong>${p2.toFixed(1)} / 4.0</strong>đ (${tfRight}/4 ý đúng) ·
+              Phần 3: <strong>${p3.toFixed(1)} / 2.0</strong>đ
+            </div>
+          </div>
+          <div class="score-big">Tổng điểm: ${totalScoreStr} / 10</div>
+        </div>
+        <ul class="detail-list">
+          ${details.map(d => `<li class="${d.ok ? 'ok' : 'bad'}">${d.html}</li>`).join('')}
+        </ul>
+      `;
+
+      if (sentOk) {
+        unlockBox.style.display = 'block';
+      }
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([resultBox]);
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = '🔄 Nộp lại bài làm';
+    });
+  </script>
+</body>
+</html>

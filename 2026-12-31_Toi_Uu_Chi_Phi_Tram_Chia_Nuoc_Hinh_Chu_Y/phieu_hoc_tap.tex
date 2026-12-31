@@ -1,0 +1,133 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\large\textbf{PHIẾU HỌC TẬP TOÁN 12 (GDPT 2018)}}\\[4pt]
+    {\Large\textbf{ỨNG DỤNG ĐẠO HÀM: TỐI ƯU CHI PHÍ TRẠM CHIA NƯỚC VÀ ĐƯỜNG ỐNG CHỮ Y}}\\[4pt]
+    \rule{\textwidth}{0.8pt}
+\end{center}
+
+\textbf{Họ và tên:} \dotfill \qquad \textbf{Lớp:} \dotfill
+
+\section*{I. Tóm tắt lý thuyết}
+\begin{enumerate}[leftmargin=1.6em]
+    \item \textbf{Quy trình giải bài toán tối ưu thực tế bằng đạo hàm:}
+    \begin{itemize}[leftmargin=1.4em]
+        \item \emph{Bước 1:} Chọn ẩn số $x$ (đại lượng hình học đặc trưng) và xác định tập xác định thực tế $x \in [a; b]$.
+        \item \emph{Bước 2:} Biểu diễn đại lượng cần tối ưu (chiều dài $L(x)$, chi phí $C(x)$, diện tích, thể tích...) theo biến $x$.
+        \item \emph{Bước 3:} Tính đạo hàm $C'(x)$, tìm các điểm tới hạn $x_0 \in (a; b)$ thỏa mãn $C'(x_0) = 0$ (hoặc nơi $C'(x)$ không xác định).
+        \item \emph{Bước 4:} Lập bảng biến thiên hoặc so sánh giá trị $C(x)$ tại các điểm tới hạn và hai đầu mút $a, b$ để kết luận giá trị nhỏ nhất (hoặc lớn nhất).
+    \end{itemize}
+    \item \textbf{Đạo hàm hàm chứa căn thức thường gặp:}
+    Với $u = u(x) > 0$, ta có:
+    \[
+        \left(\sqrt{u}\right)' = \frac{u'}{2\sqrt{u}}, \qquad \text{đặc biệt} \qquad \left(\sqrt{x^2 + d^2}\right)' = \frac{x}{\sqrt{x^2 + d^2}}.
+    \]
+    Hàm $f(x) = \dfrac{x}{\sqrt{x^2 + d^2}}$ (với $d > 0$) luôn đồng biến trên $[0; +\infty)$, do đó mọi phương trình dạng $\dfrac{x}{\sqrt{x^2 + d^2}} = k$ ($0 < k < 1$) có duy nhất một nghiệm dương.
+    \item \textbf{Đặc điểm mạng ống chữ $Y$ đối xứng:}
+    Cho hai điểm $B, C$ đối xứng qua đường thẳng $AM$ ($M$ là trung điểm $BC$, $BM = d$, $AM = h$). Đặt điểm chia $P \in AM$ với $PM = x \in [0; h]$, đơn giá ống chính $PA$ là $c_1$ và mỗi ống nhánh $PB, PC$ là $c_2$:
+    \[
+        C(x) = c_1(h - x) + 2c_2\sqrt{x^2 + d^2}, \qquad C'(x) = -c_1 + \frac{2c_2 x}{\sqrt{x^2 + d^2}}.
+    \]
+    \begin{itemize}[leftmargin=1.4em]
+        \item Khi $c_1 = c_2$ (bài toán điểm Fermat--Torricelli tối thiểu hóa tổng chiều dài), nghiệm nội tại $x^*$ thỏa mãn $\cos\widehat{BPM} = \dfrac{1}{2}$, tức $\widehat{APB} = \widehat{BPC} = \widehat{CPA} = 120^\circ$.
+        \item Khi $c_1 \ge \dfrac{2c_2 h}{\sqrt{h^2 + d^2}}$, ta có $C'(x) \le 0$ trên toàn đoạn $[0; h]$ nên vị trí tối ưu suy biến về đầu mút $x = h$ ($P \equiv A$, nối trực tiếp chữ $V$).
+    \end{itemize}
+\end{enumerate}
+
+\section*{II. Ví dụ minh họa}
+\textbf{Ví dụ.} Hai trạm phát điện gió $B, C$ cách nhau $BC = 6\sqrt{3}\text{ km}$, trạm biến áp $A$ nằm trên đường trung trực của $BC$ và cách đoạn $BC$ một khoảng $AM = 5\text{ km}$ ($M$ là trung điểm của $BC$). Người ta đặt một trạm gom điện $P$ trên đoạn $AM$ (đặt $PM = x\text{ km}$, $0 \le x \le 5$) rồi kéo đường dây $PA, PB, PC$. Biết đơn giá thi công các đoạn dây đều bằng nhau. Tìm $x$ để tổng chiều dài đường dây $L(x) = PA + PB + PC$ là ngắn nhất và tính giá trị ngắn nhất đó.
+
+\textbf{Lời giải.}
+Vì $M$ là trung điểm $BC$ nên $BM = MC = 3\sqrt{3}\text{ km}$. Trong tam giác vuông $PMB$ vuông tại $M$, ta có:
+\[
+    PB = PC = \sqrt{PM^2 + BM^2} = \sqrt{x^2 + \left(3\sqrt{3}\right)^2} = \sqrt{x^2 + 27}\text{ (km)}, \qquad PA = 5 - x\text{ (km)}.
+\]
+Hàm tổng chiều dài đường dây là:
+\[
+    L(x) = 5 - x + 2\sqrt{x^2 + 27}, \qquad x \in [0; 5].
+\]
+Tính đạo hàm:
+\[
+    L'(x) = -1 + \frac{2x}{\sqrt{x^2 + 27}}.
+\]
+Giải $L'(x) = 0$:
+\[
+    \frac{2x}{\sqrt{x^2 + 27}} = 1 \iff 2x = \sqrt{x^2 + 27} \iff \begin{cases} x \ge 0 \\ 4x^2 = x^2 + 27 \end{cases} \iff 3x^2 = 27 \iff x = 3 \in [0; 5].
+\]
+So sánh các giá trị của $L(x)$ tại $x = 3$ và hai đầu mút $x = 0$, $x = 5$:
+\begin{itemize}[leftmargin=1.4em]
+    \item $L(0) = 5 + 6\sqrt{3} \approx 15{,}39\text{ (km)}$.
+    \item $L(3) = 2 + 2\sqrt{36} = 14\text{ (km)}$.
+    \item $L(5) = 2\sqrt{52} = 4\sqrt{13} \approx 14{,}42\text{ (km)}$.
+\end{itemize}
+Vậy tổng chiều dài đường dây ngắn nhất là $L_{\min} = 14\text{ km}$ khi đặt trạm gom tại $P$ cách $M$ một khoảng $x = 3\text{ km}$. Khi đó $\tan\widehat{BPM} = \dfrac{3\sqrt{3}}{3} = \sqrt{3} \implies \widehat{BPM} = 60^\circ$, nên $\widehat{APB} = \widehat{BPC} = \widehat{CPA} = 120^\circ$.
+
+\section*{III. Bài toán thực tế và luyện tập}
+\fbox{\parbox{0.97\textwidth}{
+\textbf{ĐỀ BÀI TOÁN THỰC TẾ:} Một nhà máy nước sạch đặt tại vị trí $A$ cần cung cấp nước cho hai khu dân cư $B$ và $C$ cách nhau $BC = 24\text{ km}$. Biết nhà máy $A$ nằm trên đường trung trực của đoạn thẳng $BC$ và cách đoạn $BC$ một khoảng $AM = 16\text{ km}$ (với $M$ là trung điểm của $BC$). Để tiết kiệm chi phí, kỹ sư dự định đặt một trạm chia nước $P$ nằm trên đoạn thẳng $AM$ (đặt $PM = x\text{ km}$, $0 \le x \le 16$) rồi lắp đặt mạng đường ống hình chữ $Y$ gồm một tuyến ống chính $PA$ dẫn lưu lượng lớn và hai tuyến ống nhánh $PB, PC$. Biết chi phí lắp đặt mỗi ki-lô-mét ống chính là $6$ tỉ đồng và mỗi ki-lô-mét ống nhánh là $5$ tỉ đồng. Tìm vị trí trạm chia nước $P$ (tức giá trị $x$) để tổng chi phí lắp đặt đường ống là nhỏ nhất và tính tổng chi phí nhỏ nhất đó.
+}}
+
+\subsection*{Phần 1. Câu trắc nghiệm nhiều phương án lựa chọn (4 câu)}
+
+\textbf{Câu 1.} Biểu thức hàm tổng chi phí lắp đặt đường ống $C(x)$ (đơn vị: tỉ đồng) theo biến $x = PM$ ($0 \le x \le 16$) là
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=2.2em, itemsep=2pt]
+    \item $C(x) = 96 - 6x + 10\sqrt{x^2 + 144}$
+    \item $C(x) = 96 - 6x + 5\sqrt{x^2 + 144}$
+    \item $C(x) = 6x + 10\sqrt{(16 - x)^2 + 144}$
+    \item $C(x) = 96 - 6x + 10\sqrt{x^2 + 576}$
+\end{enumerate}
+
+\textbf{Câu 2.} Đạo hàm $C'(x)$ của hàm chi phí và nghiệm của phương trình $C'(x) = 0$ trên đoạn $[0; 16]$ lần lượt là
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=2.2em, itemsep=2pt]
+    \item $C'(x) = -6 + \dfrac{5x}{\sqrt{x^2 + 144}}$ và $x = 12$
+    \item $C'(x) = -6 + \dfrac{10x}{\sqrt{x^2 + 144}}$ và $x = 9$
+    \item $C'(x) = -6 + \dfrac{10x}{\sqrt{x^2 + 144}}$ và $x = 5$
+    \item $C'(x) = -6 + \dfrac{20x}{\sqrt{x^2 + 144}}$ và $x = 4\sqrt{3}$
+\end{enumerate}
+
+\textbf{Câu 3.} So với phương án đặt trạm chia nước tại trung điểm $M$ ($x = 0$, mạng chữ $T$), phương án tối ưu ($x = 9$) giúp tiết kiệm được bao nhiêu tỉ đồng?
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=2.2em, itemsep=2pt]
+    \item $8$ tỉ đồng
+    \item $16$ tỉ đồng
+    \item $24$ tỉ đồng
+    \item $4$ tỉ đồng
+\end{enumerate}
+
+\textbf{Câu 4.} Nếu chi phí mỗi ki-lô-mét ống nhánh vẫn là $5$ tỉ đồng nhưng chi phí mỗi ki-lô-mét ống chính tăng lên thành $c_1$ (tỉ đồng/km), thì giá trị nhỏ nhất của $c_1$ để phương án nối trực tiếp hình chữ $V$ ($P \equiv A$, tức $x = 16$) trở thành phương án tối ưu là
+\begin{enumerate}[label=\textbf{\Alph*.}, leftmargin=2.2em, itemsep=2pt]
+    \item $c_1 = 6$
+    \item $c_1 = 7{,}5$
+    \item $c_1 = 10$
+    \item $c_1 = 8$
+\end{enumerate}
+
+\subsection*{Phần 2. Câu trắc nghiệm đúng sai (1 câu gồm 4 ý)}
+
+\textbf{Câu 5.} Xét bài toán trên với $BC = 24\text{ km}$, $AM = 16\text{ km}$, $PM = x\text{ km}$ ($0 \le x \le 16$), đơn giá ống chính $PA$ là $6$ tỉ đồng/km và đơn giá mỗi ống nhánh $PB, PC$ là $5$ tỉ đồng/km. Xét tính đúng hoặc sai của mỗi mệnh đề sau:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=2.2em, itemsep=3pt]
+    \item Khi đặt trạm chia nước cách $BC$ một khoảng $x = 5\text{ km}$, độ dài mỗi nhánh $PB = PC = 13\text{ km}$ và tổng chi phí lắp đặt là $196$ tỉ đồng. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Hàm chi phí $C(x)$ nghịch biến trên khoảng $(0; 9)$ và đồng biến trên khoảng $(9; 16)$, nên chi phí nhỏ nhất đạt được khi $PA = 9\text{ km}$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Tại vị trí tối ưu $x = 9\text{ km}$, tổng chiều dài cả ba đoạn ống $PA + PB + PC$ bằng $37\text{ km}$, lớn hơn tổng chiều dài nhỏ nhất có thể đạt được của mạng ống chữ $Y$ nối ba điểm $A, B, C$. \hfill $\square$ Đúng \quad $\square$ Sai
+    \item Tại vị trí tối ưu $x = 9\text{ km}$, góc $\widehat{BPC}$ tạo bởi hai nhánh ống là góc tù và bằng đúng $120^\circ$. \hfill $\square$ Đúng \quad $\square$ Sai
+\end{enumerate}
+
+\subsection*{Phần 3. Câu trắc nghiệm trả lời ngắn (1 câu)}
+
+\textbf{Câu 6.} Giả sử vẫn giữ nguyên vị trí $A, B, C$ ($BC = 24\text{ km}$, $AM = 16\text{ km}$). Nhà đầu tư có một phương án thiết kế thứ hai dùng cả ba tuyến ống cùng loại (đơn giá bằng nhau và đều bằng $5$ tỉ đồng/km) để tối thiểu hóa tổng chiều dài đường ống $L(x) = PA + PB + PC$. Tính tổng chi phí nhỏ nhất (đơn vị: tỉ đồng, làm tròn đến hàng phần mười) của phương án thứ hai này.
+
+\medskip
+\textbf{Đáp số:} \makebox[4cm]{\dotfill}
+
+\end{document}
